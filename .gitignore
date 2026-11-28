@@ -15,3 +15,6 @@ results/
 
 # local secrets and Neo4j docker volumes
 neo4j/
+
+# FoodKG downloads (see scripts/load_foodkg.py)
+data/foodkg/
