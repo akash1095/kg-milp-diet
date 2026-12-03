@@ -92,7 +92,7 @@ def solve(kg: BaseKG, cm: CompiledModel, elastic: bool = False, time_limit: int 
     q = {f: pulp.lpSum(v for (ff, _), v in x.items() if ff == f) for f in foods}
     y = {f: pulp.LpVariable(f"y_{_k(f)}", cat="Binary") for f in foods}
     for f in foods:
-        prob += q[f] <= fn[f]["max_servings"] * y[f], f"LINK_{_k(f)}"
+        prob += q[f] >= y[f], f"LINK_LO{_k(f)}" # link binary to servings
     prob += pulp.lpSum(y.values()) <= cm.max_foods, "M1_max_foods"
 
     def intake(n: str):
