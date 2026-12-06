@@ -284,6 +284,7 @@ def push(kg: KG, driver=None, database: str | None = None, source: str = "") -> 
                 run(q, rows=rows[i:i + BATCH])
 
         run(_query("load_meta"), schema=json.dumps({"nodes": node_keys, "edges": edge_keys}), source=source)
+        run(_query("sr_link"))  # wipe keeps the SR Legacy layer but drops its links to the planner foods
         counts = {"nodes": {r["label"]: r["n"] for r in run(_query("stats_nodes"))},
                   "edges": {r["type"]: r["n"] for r in run(_query("stats_edges"))}}
     finally:

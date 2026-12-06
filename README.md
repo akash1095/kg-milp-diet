@@ -50,6 +50,13 @@ or `poetry shell` to activate the virtualenv for the session.
 - The unit tests use the memory backend. The Neo4j parity tests reload Neo4j from the CSVs
   and are skipped when the container is down.
 
+- `kgdiet sr-load` adds the **full USDA SR Legacy 2018-04 food table** (7,793 foods, 149 nutrients,
+  644,125 nutrient values, 14,449 portions, 28 categories) to the same Neo4j as a reference layer
+  (`src/kgdiet/sr_legacy.py`; labels `SRFood`, `SRNutrient`, `SRPortion`, `SRCategory`, all also
+  `SRLegacy`). Each of the 50 planner foods links to its record with `(:Food)-[:SAME_AS]->(:SRFood)`.
+  The planner does **not** use these foods yet: its queries skip the `SRLegacy` label, and they have no
+  class, allergen or meal-slot tags. `neo4j-load` keeps the layer and re-links it.
+
 To explore the graph, open http://localhost:7481, drag `cypher/style.grass` onto the
 Browser for colours and captions, and paste queries from `cypher/explore.cypher`
 (schema, class and allergen trees, rule tables with quotes, exclusion paths, data checks).
@@ -58,6 +65,7 @@ Browser for colours and captions, and paste queries from `cypher/explore.cypher`
 
 ```powershell
 kgdiet neo4j-load                                        # rebuild Neo4j from data\*.csv
+kgdiet sr-load                                           # add all 7,793 USDA SR Legacy foods (reference layer)
 kgdiet stats                                             # KG node and edge counts
 kgdiet --backend memory solve profiles\p07_t2dm_htn_treenut.json   # same plan, no Neo4j
 kgdiet solve profiles\p07_t2dm_htn_treenut.json          # plan + reasons + independent check
@@ -100,6 +108,7 @@ validator, which rejects any term it cannot map to a KG node.
 | `profiles/v1/*.json` | Benchmark v1: 62 generated profiles, tiers T1-T4 |
 | `scripts/make_benchmark.py` | Benchmark generator (labels T4 from the rule table, not the solver) |
 | `tests/test_competency_questions.py` | 15 competency questions the KG must answer |
+| `src/kgdiet/sr_legacy.py` | Loader for the full USDA SR Legacy table (`kgdiet sr-load`) |
 | `scripts/import_usda.py` | Load nutrient values from a USDA FDC CSV download (writes `nutrient_provenance.csv`) |
 
 ## Mapping rules implemented
@@ -152,4 +161,5 @@ result measures what the baselines miss. Earlier runs: `results/v1`, `results/v2
 1. Verify every rule in `data/condition_rules.csv` against its guideline statement.
 2. Grow the benchmark toward 300 profiles.
 3. Later papers: CP-SAT / QP solver comparison; LLM front end (`src/kgdiet/llm.py`, parked).
-4. Load the full USDA SR Legacy food table into Neo4j (the backend no longer limits KG size).
+4. Tag SR Legacy foods (class, allergens, meal slots) so the planner can use more than the 50 foods.
+   The table itself is already in Neo4j (`kgdiet sr-load`).

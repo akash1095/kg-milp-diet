@@ -114,6 +114,21 @@ def cmd_neo4j_load(args) -> int:
     return 0
 
 
+def cmd_sr_load(args) -> int:
+    from .neo4j_kg import connect, env
+    from .sr_legacy import find_sr_dir, load_sr_legacy
+    sr_dir = find_sr_dir(args.sr_dir)
+    driver = connect(args.uri, args.user)
+    try:
+        counts = load_sr_legacy(driver, sr_dir, database=args.database, log=lambda m: print(m, file=sys.stderr))
+    finally:
+        driver.close()
+    print(f"Loaded USDA SR Legacy from {sr_dir}")
+    print(json.dumps(counts, indent=2))
+    print(f"Browse: http://localhost:{env('NEO4J_HTTP_PORT', '7481')}  (queries: cypher/explore.cypher, section 16)")
+    return 0
+
+
 def cmd_export(args) -> int:
     from .cypher_export import export
     print(f"Wrote {export(KG.load(args.data), args.out)}")
@@ -169,6 +184,10 @@ def main(argv: list[str] | None = None) -> int:
 
     n = sub.add_parser("neo4j-load", help="replace the Neo4j graph with the KG built from --data")
     n.set_defaults(func=cmd_neo4j_load)
+
+    r = sub.add_parser("sr-load", help="load the full USDA SR Legacy food table into Neo4j (reference layer)")
+    r.add_argument("--sr-dir", help="unzipped FoodData_Central_sr_legacy_food_csv folder (default: found under data/)")
+    r.set_defaults(func=cmd_sr_load)
 
     args = ap.parse_args(argv)
     from .neo4j_kg import KGUnavailable

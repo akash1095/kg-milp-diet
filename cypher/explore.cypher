@@ -73,3 +73,15 @@ MATCH (f:Food)-[k:CONTAINS]->(:Nutrient {id: 'potassium_mg'}), (f)-[e:CONTAINS]-
 WHERE e.amount_per_100g > 0
 RETURN f.name AS food, round(100 * k.amount_per_100g / e.amount_per_100g, 1) AS mg_per_100kcal
 ORDER BY mg_per_100kcal DESC LIMIT 15;
+
+// 16. USDA SR Legacy reference layer (kgdiet sr-load): counts, and the 50 planner foods linked to it
+MATCH (n:SRLegacy) RETURN [l IN labels(n) WHERE l <> 'SRLegacy'][0] AS label, count(*) AS nodes ORDER BY nodes DESC;
+MATCH (f:Food)-[:SAME_AS]->(s:SRFood)-[:IN_CATEGORY]->(c:SRCategory)
+RETURN f.name AS planner_food, s.name AS sr_legacy_name, s.ndb_number AS ndb, c.name AS category ORDER BY f.id;
+
+// 17. Full-text search in all SR Legacy foods, with energy and one portion
+CALL db.index.fulltext.queryNodes('sr_food_text', 'lentils AND cooked') YIELD node AS s, score
+OPTIONAL MATCH (s)-[e:HAS_NUTRIENT]->(:SRNutrient {number: '208'})
+OPTIONAL MATCH (s)-[:HAS_PORTION]->(p:SRPortion {seq: 1})
+RETURN s.name AS food, e.amount AS kcal_per_100g, p.amount + ' ' + coalesce(p.unit, '') AS portion, p.gram_weight AS grams
+ORDER BY score DESC LIMIT 10;

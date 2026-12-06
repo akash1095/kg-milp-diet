@@ -68,8 +68,8 @@ MATCH (f:Food)-[c:CONTAINS]->(n:Nutrient)
 RETURN f.id AS food, n.id AS nutrient, c.amount_per_100g AS amount
 ORDER BY c.seq;
 
-// [nodes] node table (cached once per process)
-MATCH (n) WHERE NOT n:KGMeta
+// [nodes] node table (cached once per process); the SR Legacy reference layer is not part of the planner KG
+MATCH (n) WHERE NOT n:KGMeta AND NOT n:SRLegacy
 RETURN labels(n)[0] AS label, properties(n) AS props
 ORDER BY n.seq;
 
@@ -79,19 +79,19 @@ RETURN labels(d)[0] AS label, d.id AS key, properties(r) AS props
 ORDER BY r.seq;
 
 // [stats_nodes]
-MATCH (n) WHERE NOT n:KGMeta
+MATCH (n) WHERE NOT n:KGMeta AND NOT n:SRLegacy
 RETURN labels(n)[0] AS label, count(*) AS n;
 
 // [stats_edges]
-MATCH ()-[r]->()
+MATCH (a)-[r]->(b) WHERE NOT a:SRLegacy AND NOT b:SRLegacy
 RETURN type(r) AS type, count(*) AS n;
 
 // [meta] property schema written by the loader (Neo4j drops null properties)
 MATCH (m:KGMeta {id: 'schema'})
 RETURN m.schema AS schema, m.source AS source, m.loaded_at AS loaded_at;
 
-// [wipe]
-MATCH (n) DETACH DELETE n;
+// [wipe] the planner KG only; the SR Legacy layer stays (kgdiet sr-load replaces it)
+MATCH (n) WHERE NOT n:SRLegacy DETACH DELETE n;
 
 // [load_nodes]
 UNWIND $rows AS row
@@ -104,3 +104,9 @@ CREATE (a)-[r:__TYPE__]->(b) SET r = row.p;
 
 // [load_meta]
 CREATE (:KGMeta {id: 'schema', schema: $schema, source: $source, loaded_at: datetime()});
+
+// [sr_link] planner foods -> their SR Legacy record (needs kgdiet sr-load; matches nothing before it)
+MATCH (f:Food) WHERE toInteger(f.fdc_id) IS NOT NULL
+MATCH (s:SRFood {fdc_id: toInteger(f.fdc_id)})
+MERGE (f)-[:SAME_AS]->(s)
+RETURN count(*) AS linked;
