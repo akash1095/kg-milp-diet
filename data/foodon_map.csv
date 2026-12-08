@@ -1,0 +1,78 @@
+food_id,foodon_id,foodon_label,note
+F01,FOODON_00001185,rice food product,
+F02,FOODON_00001185,rice food product,
+F03,FOODON_00001189,oat food product,
+F04,FOODON_00001141,wheat based food product,
+F05,FOODON_00001192,quinoa food product,
+F06,FOODON_00001141,wheat based food product,
+F07,FOODON_00001195,lentil food product,
+F08,FOODON_00001199,chickpea food product,
+F09,FOODON_00001757,common bean vegetable food product,
+F10,FOODON_03304996,soybean (whole or fragments) food product,
+F11,FOODON_00002099,peanut food product,
+F12,FOODON_00002099,peanut food product,
+F13,FOODON_03304996,soybean (whole or fragments) food product,
+F14,FOODON_00001587,almond nut food product,
+F15,FOODON_00001688,cashew nut food product,
+F16,FOODON_00002338,walnut food product,
+F17,FOODON_00002294,sunflower food product,
+F18,FOODON_00001173,plant seed food product,no chia class in FoodOn 2018-11-01
+F19,FOODON_00002269,spinach food product,
+F20,FOODON_00001981,kale vegetable food product,
+F21,FOODON_00001666,broccoli vegetable food product,
+F22,FOODON_00001687,carrot food product,
+F23,FOODON_00001148,potato food product,
+F24,FOODON_00002297,sweet potato vegetable food product,
+F25,FOODON_00002069,onion food product,
+F26,FOODON_00001164,tomato vegetable food product,
+F27,FOODON_00001795,cucumber vegetable food product,
+F28,FOODON_00001935,green bell pepper vegetable food product,closest class; no red bell pepper
+F29,FOODON_00001703,cauliflower vegetable food product,
+F30,FOODON_00002296,sweet pea vegetable food product,
+F31,FOODON_00002434,mushroom food product,
+F32,FOODON_00001611,apple food product,
+F33,FOODON_00001628,banana food product,
+F34,FOODON_00002071,orange food product,
+F35,FOODON_00001656,blueberry food product,
+F36,FOODON_00002282,strawberry food product,
+F37,FOODON_00001625,avocado vegetable food product,
+F38,FOODON_00001042,bovine milk beverage,
+F39,FOODON_00001014,yogurt food product,
+F40,FOODON_00001027,cheddar cheese food product,
+F41,FOODON_03301605,cottage cheese,
+F42,FOODON_03302978,parmesan cheese (grated),
+F43,FOODON_00001275,hen egg food product,
+F44,FOODON_00001040,chicken meat food product,
+F45,FOODON_00001286,turkey meat food product,
+F46,FOODON_00001134,bovine meat food product,
+F47,FOODON_00001623,atlantic salmon food product,
+F48,FOODON_00002320,tuna food product,
+F49,FOODON_00001750,cod food product,
+F50,FOODON_00002065,olive fat or oil refined food product,
+F51,FOODON_03301788,"mozzarella cheese (made with whole milk, natural)",
+F52,FOODON_00002280,stone pine nut food product,
+F53,FOODON_03301283,raisin (whole),
+F54,FOODON_03301777,butter (unsalted),closest class; salted butter not separate
+F55,FOODON_03301079,pollock (raw),
+F56,FOODON_00001191,barley food product,
+F57,FOODON_00002214,rye bread food product,FoodOn places rye bread under wheat based food product
+F58,FOODON_03303207,couscous,
+C01,,,composite: gold status follows its ingredients
+C02,,,composite: gold status follows its ingredients
+C03,,,composite: gold status follows its ingredients
+C04,,,composite: gold status follows its ingredients
+C05,,,composite: gold status follows its ingredients
+C06,,,composite: gold status follows its ingredients
+C07,,,composite: gold status follows its ingredients
+C08,,,composite: gold status follows its ingredients
+C09,,,composite: gold status follows its ingredients
+C10,,,composite: gold status follows its ingredients
+C11,,,composite: gold status follows its ingredients
+C12,,,composite: gold status follows its ingredients
+C13,,,composite: gold status follows its ingredients
+C14,,,composite: gold status follows its ingredients
+C15,,,composite: gold status follows its ingredients
+C16,,,composite: gold status follows its ingredients
+C17,,,composite: gold status follows its ingredients
+C18,,,composite: gold status follows its ingredients
+C19,,,composite: gold status follows its ingredients

@@ -1,0 +1,24 @@
+{
+  "id": "s1_086_T2",
+  "tier": "T2",
+  "sex": "M",
+  "age": 29,
+  "weight_kg": 73,
+  "kcal_min": 2000,
+  "kcal_max": 2200,
+  "diets": [
+    "jain"
+  ],
+  "preferred_foods": [
+    "Onion (raw)",
+    "Carrot (raw)",
+    "Sweet potato (baked)"
+  ],
+  "objective": "nutrition",
+  "query": "I'm a 29-year-old man, 73 kg. I follow a jain diet. Plan a day at 2000-2200 kcal a day.",
+  "meta": {
+    "seed": 1
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

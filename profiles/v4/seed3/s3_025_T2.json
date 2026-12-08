@@ -1,0 +1,24 @@
+{
+  "id": "s3_025_T2",
+  "tier": "T2",
+  "sex": "M",
+  "age": 65,
+  "weight_kg": 88,
+  "kcal_min": 2100,
+  "kcal_max": 2300,
+  "diets": [
+    "jain"
+  ],
+  "preferred_foods": [
+    "Potato (baked with skin)",
+    "Carrot (raw)",
+    "Egg (hard-boiled)"
+  ],
+  "objective": "cost",
+  "query": "I'm a 65-year-old man, 88 kg. I follow a jain diet. Plan a day at 2100-2300 kcal a day.",
+  "meta": {
+    "seed": 3
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

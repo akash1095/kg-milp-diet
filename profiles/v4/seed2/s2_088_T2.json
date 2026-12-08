@@ -1,0 +1,24 @@
+{
+  "id": "s2_088_T2",
+  "tier": "T2",
+  "sex": "F",
+  "age": 71,
+  "weight_kg": 70,
+  "kcal_min": 1900,
+  "kcal_max": 2100,
+  "diets": [
+    "jain"
+  ],
+  "preferred_foods": [
+    "Onion (raw)",
+    "Carrot (raw)",
+    "Sweet potato (baked)"
+  ],
+  "objective": "nutrition",
+  "query": "I'm a 71-year-old woman, 70 kg. I follow a jain diet. Plan a day at 1900-2100 kcal a day.",
+  "meta": {
+    "seed": 2
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

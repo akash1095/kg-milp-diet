@@ -1,0 +1,46 @@
+{
+  "id": "s2_110_T4",
+  "tier": "T4",
+  "sex": "M",
+  "age": 60,
+  "weight_kg": 72,
+  "kcal_min": 2200,
+  "kcal_max": 2400,
+  "conditions": [
+    "t2dm"
+  ],
+  "nutrient_bounds": {
+    "fiber_g": {
+      "max": 10
+    }
+  },
+  "query": "I'm a 60-year-old man, 72 kg. I have type 2 diabetes. Keep fiber under 10 g; it upsets my stomach. Plan a day at 2200-2400 kcal a day.",
+  "meta": {
+    "seed": 2,
+    "expected_mcs": [
+      [
+        "ADA26-5-Fib"
+      ],
+      [
+        "user:fiber_g:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:fiber_g:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "ADA26-5-Fib",
+      "ADA26-5-Na",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:fiber_g:max"
+    ]
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "rule"
+}

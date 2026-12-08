@@ -1,0 +1,23 @@
+{
+  "id": "s1_038_T2",
+  "tier": "T2",
+  "sex": "F",
+  "age": 72,
+  "weight_kg": 61,
+  "kcal_min": 1700,
+  "kcal_max": 1900,
+  "conditions": [
+    "dyslipidaemia"
+  ],
+  "preferred_foods": [
+    "Cheddar cheese",
+    "Butter (salted)"
+  ],
+  "objective": "cost",
+  "query": "I'm a 72-year-old woman, 61 kg. I have high LDL cholesterol. Plan a day at 1700-1900 kcal a day.",
+  "meta": {
+    "seed": 1
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

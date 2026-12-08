@@ -4,11 +4,14 @@ Input: a resolved UserSpec and the KG. Output: a solver-independent
 ``CompiledModel`` in which every exclusion, bound, ratio row and goal
 carries the provenance (rule id, KG path, guideline source) that produced it.
 
-Compiler rules (see the proposal's "KG schema and mapping" tab):
+Compiler rules:
   1. Units: rule values are converted to the nutrient's unit; unknown units stop compilation.
-  2. Merge: several upper bounds keep the tightest (min); several lower bounds keep the highest.
-  3. Pre-solve conflicts: merged lower > merged upper is reported before solving.
-  4. Provenance: every row name maps to its provenance records.
+  2. Basis: per_day (absolute), per_kg (x body weight), per_rda (x the instance's DRI reference value),
+     pct_kcal and per_1000kcal (linear rows relative to energy).
+  3. Merge: several upper bounds keep the tightest (min); several lower bounds keep the highest.
+  4. Pre-solve conflicts: merged lower > merged upper is reported before solving.
+  5. Provenance: every row carries its rule id, KG path, source and statement group; rows from the
+     same source statement share a group, which is the unit of conflict repair.
 """
 from __future__ import annotations
 
@@ -45,10 +48,11 @@ class Prov:
     status: str = ""
     rule_id: str = ""
     statement: str = ""
+    group: str = ""          # source statement id (repair relaxes whole statements)
 
     def as_dict(self) -> dict:
-        return {"rule": self.rule, "rule_id": self.rule_id, "kg_path": self.path, "source": self.source,
-                "statement": self.statement, "status": self.status}
+        return {"rule": self.rule, "rule_id": self.rule_id, "group": self.group, "kg_path": self.path,
+                "source": self.source, "statement": self.statement, "status": self.status}
 
 
 @dataclass
@@ -172,16 +176,25 @@ def compile_spec(kg: BaseKG, spec: UserSpec, options: CompileOptions | None = No
         _exclude(kg.q_diet_forbidden_foods(spec.diet_ids, opts.hierarchy), "M3")
     if opts.drug_rules:
         _exclude(kg.q_drug_avoid_foods(spec.drug_ids, opts.hierarchy), "M4")
+    if opts.clinical_rules and hasattr(kg, "q_condition_forbidden_foods"):
+        _exclude(kg.q_condition_forbidden_foods(spec.condition_ids, opts.hierarchy), "M3")
 
-    # M5-M7: condition rules
+    # reference values of the instance's DRI group (used by per_rda rules)
+    rda_of = {_key(r["nutrient"]): r["rda"] for r in kg.q_dri(spec.life_stage) if r.get("rda") is not None}
+
+    # M5-M7: condition rules; TARGETS become soft goals (M9)
     if opts.clinical_rules:
         for r in kg.q_condition_rules(spec.condition_ids, context=opts.rule_context):
             if r["rule_type"] == "ADVISES":
                 cm.advice.append(r)
             elif not r["active"]:
                 cm.suspended.append(r)
+            elif r["rule_type"] == "TARGETS":
+                _compile_target(kg, cm, r, rda_of)
             else:
-                _compile_rate_rule(kg, cm, r, "M5" if r["rule_type"] == "LIMITS" else "M7")
+                _compile_rate_rule(kg, cm, r, "M5", rda_of)
+    if opts.drug_rules and hasattr(kg, "q_drug_advice"):
+        cm.advice += kg.q_drug_advice(spec.drug_ids)
 
     # M8: drug ranges
     if opts.drug_rules:
@@ -220,11 +233,46 @@ def compile_spec(kg: BaseKG, spec: UserSpec, options: CompileOptions | None = No
         else:
             cm.preferred.append(f)
 
+    _label_ranges(cm)
     _merge(cm)
     return cm
 
 
-def _compile_rate_rule(kg: BaseKG, cm: CompiledModel, r: dict, rule: str) -> None:
+def _label_ranges(cm: CompiledModel) -> None:
+    """M8: a floor and a ceiling on the same nutrient from one source statement form a two-sided range."""
+    senses: dict[tuple, set] = {}
+    for b in cm.bounds:
+        if b.rule == "M5" and b.prov.group:
+            senses.setdefault((b.prov.group, b.nutrient), set()).add(b.sense)
+    for b in cm.bounds:
+        if b.rule == "M5" and senses.get((b.prov.group, b.nutrient)) == {"min", "max"}:
+            b.rule = "M8"
+            b.prov.rule = "M8"
+
+
+def _compile_target(kg: BaseKG, cm: CompiledModel, r: dict, rda_of: dict) -> None:
+    """A condition target (e.g. ADA 0.8 g/kg protein) is a soft goal: its shortfall enters Phi1."""
+    n = _key(r["nutrient"])
+    node = kg.nodes[r["nutrient"]]
+    value = _absolute(cm, r, r["min"], node, rda_of)
+    cm.goals.append(Goal(n, value, 1.0, _prov("M9", r)))
+
+
+def _absolute(cm: CompiledModel, r: dict, raw: float, node: dict, rda_of: dict) -> float:
+    basis = r["basis"]
+    if basis == "per_kg":
+        return convert(raw * cm.spec.weight_kg, r["unit"], node["unit"])
+    if basis == "per_day":
+        return convert(raw, r["unit"], node["unit"])
+    if basis == "per_rda":
+        n = node["key"]
+        if n not in rda_of:
+            raise CompileError(f"{n}: per_rda rule but the DRI group has no reference value")
+        return raw * rda_of[n]
+    raise CompileError(f"unknown basis {basis!r} on {r['path']}")
+
+
+def _compile_rate_rule(kg: BaseKG, cm: CompiledModel, r: dict, rule: str, rda_of: dict | None = None) -> None:
     n = _key(r["nutrient"])
     node = kg.nodes[r["nutrient"]]
     basis = r["basis"]
@@ -248,18 +296,13 @@ def _compile_rate_rule(kg: BaseKG, cm: CompiledModel, r: dict, rule: str) -> Non
                                   value / 1000.0, "M7", prov,
                                   f"{node['name']} {'≤' if sense == 'max' else '≥'} {raw:g} {r['unit']} per 1,000 kcal ({cond})"))
         return
-    if basis == "per_kg":
-        value = convert(raw * cm.spec.weight_kg, r["unit"], node["unit"])
-    elif basis == "per_day":
-        value = convert(raw, r["unit"], node["unit"])
-    else:
-        raise CompileError(f"unknown basis {basis!r} on {r['path']}")
+    value = _absolute(cm, r, raw, node, rda_of or {})
     cm.bounds.append(Bound(n, sense, value, rule, _prov(rule, r)))
 
 
 def _prov(rule: str, r: dict) -> Prov:
     return Prov(rule, r["path"], r.get("source", ""), r.get("status", ""),
-                r.get("rule_id", ""), r.get("statement", ""))
+                r.get("rule_id", ""), r.get("statement", ""), r.get("statement_id") or r.get("rule_id", ""))
 
 
 SEMANTIC_RULES = {"M5", "M6", "M7", "M8"}

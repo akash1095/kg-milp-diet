@@ -1,0 +1,103 @@
+% =====================================================================
+\section{Instance specification}
+\label{app:spec}
+% =====================================================================
+
+An instance specification is a JSON object. The fields \texttt{id},
+\texttt{age}, \texttt{sex}, \texttt{weight\_kg}, \texttt{kcal\_min} and
+\texttt{kcal\_max} are required; \texttt{conditions},
+\texttt{allergies}, \texttt{drugs}, \texttt{diets},
+\texttt{nutrient\_bounds} (per property, \texttt{min} and/or
+\texttt{max}), \texttt{max\_foods}, \texttt{preferred\_foods} and
+\texttt{objective} are optional, and unknown fields are rejected. The
+validator maps each term to a KG node through identifiers, names and
+aliases, checks value ranges (age 1--120 years, weight 20--300\,kg,
+energy band 800--5000\,kcal) and assigns the reference group; a term
+that cannot be resolved stops processing. Profile s1\_058\_T3 of the benchmark (seed~1) reads, with the
+free-text \texttt{query} field and the generator metadata omitted
+(neither is used by the method):
+\begin{verbatim}
+{ "id": "s1_058_T3", "tier": "T3", "sex": "F", "age": 62,
+  "weight_kg": 69, "kcal_min": 1600, "kcal_max": 1800,
+  "conditions": ["t2dm", "coeliac"], "allergies": [],
+  "diets": ["vegan"], "drugs": ["warfarin"],
+  "preferred_foods": ["Beef barley soup (ready to serve)",
+    "Cheddar cheese", "Cheese pizza (regular crust)",
+    "Chicken breast (cooked)", "Couscous (cooked)",
+    "Egg (hard-boiled)", "Greek yogurt (plain nonfat)",
+    "Kale (raw)", "Potato (baked with skin)", "Spinach (raw)",
+    "Whole wheat bread"],
+  "objective": "cost", "expect_infeasible": false }
+\end{verbatim}
+Eight of the eleven preferred foods are excluded for this profile, 33
+of the 77 foods in all. The coeliac exclusion removes the bread, the
+couscous, the pizza and the beef barley soup through class and
+ingredient closure; the vegan pattern removes the cheese, the chicken,
+the egg and the yoghurt, and also the pizza and the soup. Warfarin adds
+advice on a consistent vitamin~K intake, which bears on the kale and
+the spinach that remain allowed.
+
+% =====================================================================
+\section{Benchmark generator}
+\label{app:bench}
+% =====================================================================
+
+Sex is drawn uniformly, age uniformly from 25--75 years and body weight
+from 52--75\,kg for women and 65--95\,kg for men. The lower end of the
+energy band is 1600\,kcal for women and 2000\,kcal for men plus a
+uniform draw from $\{0, 100, 200, 300\}$\,kcal, and the band is 200\,kcal
+wide. Preferences in T2 and T3 name foods that the profile's rules
+forbid or restrict: almonds and walnuts for a tree-nut allergy, Greek
+yoghurt and eggs for a vegan pattern, whole wheat bread, couscous,
+cheese pizza and beef barley soup for coeliac disease. Injected
+requests contradict one gold rule each: a ceiling becomes a floor of
+1.2 to 1.6 times the ceiling, and a floor becomes a ceiling of 0.5 to
+0.8 times the floor. The T4-S search draws one to three conditions, an
+optional diet pattern, up to two allergies, an optional drug and one to
+three demanding requests (for example at least 18\,mg of iron or at
+most 700\,mg of phosphorus), keeps profiles that are feasible at the
+level of bounds but have no solution, and enumerates the correction
+sets. A profile is labelled infeasible when the highest applicable gold
+floor on a property exceeds the lowest applicable gold ceiling, with
+energy-relative floors evaluated at the lower end of the energy band.
+Seeds 1, 2 and 3 give the profile sets used in the paper.
+
+% =====================================================================
+\section{Gold reference}
+\label{app:gold}
+% =====================================================================
+
+\Cref{tab:gold} lists the gold rows. The column \emph{Step} names the
+step of the combining procedure of \cref{sec:c-gold}; \emph{Verified}
+records how far each row has been checked: \emph{secondary} means
+checked against a secondary source that quotes the guideline,
+\emph{abstract} and \emph{press-release} against those documents only,
+\emph{partly} against part of the full text, and \emph{no} not yet
+checked.
+
+{\scriptsize
+\input{generated/gold_table}
+}
+
+% =====================================================================
+\section{Violation rate by seed}
+\label{app:seeds}
+% =====================================================================
+
+\Cref{tab:seeds} repeats the violation rate of \cref{tab:ladder} for
+each seed of the benchmark.
+
+\begin{table}[tbp]
+\centering
+\caption{Violation rate (\%) by seed, rule-feasible profiles with a
+plan, external gold.}
+\label{tab:seeds}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Seed & Nutrient table & Flat table & No closure & No conditions & Full KG \\
+\midrule
+\inputtab{generated/tab_seeds.tex}
+\bottomrule
+\end{tabular}
+\end{table}

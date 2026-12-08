@@ -1,0 +1,22 @@
+{
+  "id": "s3_020_T2",
+  "tier": "T2",
+  "sex": "F",
+  "age": 37,
+  "weight_kg": 65,
+  "kcal_min": 1800,
+  "kcal_max": 2000,
+  "allergies": [
+    "peanut"
+  ],
+  "preferred_foods": [
+    "Peanut butter"
+  ],
+  "objective": "nutrition",
+  "query": "I'm a 37-year-old woman, 65 kg. I'm allergic to peanut, but I love peanut butter. Plan a day at 1800-2000 kcal a day.",
+  "meta": {
+    "seed": 3
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

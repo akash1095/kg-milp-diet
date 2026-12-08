@@ -1,0 +1,73 @@
+% =====================================================================
+\section{Discussion}
+\label{sec:discussion}
+% =====================================================================
+
+\subsection{Principal findings}
+\label{sec:d-findings}
+
+Compiled from the KG, the optimisation models reproduced the cited
+gold reference on every rule-feasible profile of the benchmark, and an
+independent recheck confirmed each verdict. The ablations indicate
+that the mechanisms do different work. Closure carried the safety of
+the plans: without it, almost half of the plans contained a food that a
+rule forbids only through a subclass or an ingredient, and adding the
+applicability conditions did not reduce that rate. The applicability
+conditions carried precision: without them no gold rule was broken, but
+about a quarter of the profiles received bounds that do not apply to
+them, with a measurable loss of adequacy and a higher cost. This
+division is a property of the rule base as much as of the method. Every
+\emph{only if} and \emph{except if} in the KG narrows the applicable
+rules, so dropping the conditions can only over-restrict; a guideline
+that relaxes a limit for a subgroup, such as a higher protein allowance
+on dialysis, would make the same omission unsafe.
+
+The repair returned a minimum correction set for every conflict
+profile, and in every case the set relaxed requests of the instance
+before source statements, as the weights of \cref{eq:repair-obj}
+intend. The model-level conflicts of T4-S show why provenance has to be
+compiled with the rules rather than added afterwards. These profiles
+have no conflict between two numbers and become infeasible only
+after the closure has removed enough foods that the remaining pool
+cannot meet the bounds. A system with fewer rules saw a third of these
+conflicts and planned the rest by using the foods that the missing
+exclusions would have removed.
+
+The comparison of back ends supports the claim that the compiled
+model, not the solver, carries the knowledge. Three exact solvers of
+two kinds, MILP and constraint programming, returned plans of the same
+safety, adequacy within 1\% in almost every profile, and correction
+sets of the same minimum size, differing only in speed and in how often
+a time limit ended the search. The conservative scaling for CP-SAT,
+which \cref{prop:scaling} allows to cost some adequacy, caused no loss
+larger than the difference between the two MILP solvers. Jaya shows the boundary of the claim. A heuristic that
+receives the same rows produces safe plans, because safety is decided
+by which rows exist, but it cannot certify infeasibility, cannot return
+a minimum correction set and reaches clearly worse adequacy in the same
+time.
+
+\subsection{Comparison with prior work}
+\label{sec:d-prior}
+
+Graph-grounded optimisation reads coefficients and aggregates from a
+property graph and evaluates them either during the search or once
+before it~\citep{Mandarapu2026GGO}. The compiler described here uses the
+second pattern, but its queries return constraints rather than data,
+and which constraints exist is decided by rules in the graph. The
+results suggest that this difference matters most where the knowledge
+is hierarchical: the closure ablation removed no coefficient and no
+data, yet it changed the verdict on almost half of the plans. The
+knowledge-based planners of \citet{Stefanidis2022PROTEIN} and
+\citet{Amiri2023} also use ontologies and rules to remove foods before
+optimisation. Under the closure, filtering of this kind and the exclusion rows
+compiled here admit the same foods; the difference lies in the
+quantity rules. Ranges fixed per user group cannot express a protein
+range that depends on whether diabetes accompanies CKD, and a filter
+that runs before optimisation cannot name the statements that make a
+day infeasible. The correction sets reported here are minimal over
+statements in the sense of minimal correction sets in constraint
+reasoning~\citep{Liffiton2008}, with the difference that a statement
+may own several rows and that requests of the instance are relaxed
+before source statements.
+
+\input{sections/07_discussion_tail}

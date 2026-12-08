@@ -1,0 +1,35 @@
+{
+  "id": "s1_068_T3",
+  "tier": "T3",
+  "sex": "F",
+  "age": 32,
+  "weight_kg": 66,
+  "kcal_min": 1700,
+  "kcal_max": 1900,
+  "conditions": [
+    "coeliac",
+    "heart_failure"
+  ],
+  "allergies": [],
+  "diets": [
+    "vegetarian"
+  ],
+  "drugs": [],
+  "preferred_foods": [
+    "Beef barley soup (ready to serve)",
+    "Cheddar cheese",
+    "Cheese pizza (regular crust)",
+    "Chicken breast (cooked)",
+    "Couscous (cooked)",
+    "Potato (baked with skin)",
+    "Salmon (cooked)",
+    "Whole wheat bread"
+  ],
+  "objective": "cost",
+  "query": "I'm a 32-year-old woman, 66 kg. I have coeliac disease and heart failure. I follow a vegetarian diet. Plan a day at 1700-1900 kcal a day.",
+  "meta": {
+    "seed": 1
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

@@ -1,0 +1,60 @@
+{
+  "tier": "T4-S",
+  "sex": "M",
+  "age": 25,
+  "weight_kg": 86,
+  "kcal_min": 2000,
+  "kcal_max": 2100,
+  "conditions": [
+    "coeliac",
+    "dyslipidaemia"
+  ],
+  "diets": [],
+  "allergies": [
+    "fish"
+  ],
+  "drugs": [],
+  "nutrient_bounds": {
+    "iron_mg": {
+      "min": 18
+    },
+    "phosphorus_mg": {
+      "max": 700
+    }
+  },
+  "id": "s1_132_T4-S",
+  "query": "I'm a 25-year-old man, 86 kg. I have coeliac disease and high LDL cholesterol. I'm allergic to fish. I want at least 18 mg of iron and no more than 700 mg of phosphorus a day. Plan a day at 2000-2100 kcal a day.",
+  "meta": {
+    "seed": 1,
+    "conflict_level": "model",
+    "expected_mcs": [
+      [
+        "user:iron_mg:min"
+      ],
+      [
+        "user:phosphorus_mg:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:iron_mg:min"
+      ],
+      [
+        "user:phosphorus_mg:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "LIP13-SFA",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:iron_mg:min",
+      "user:phosphorus_mg:max"
+    ],
+    "reference": "brute-force enumeration, <=3 groups"
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "model"
+}

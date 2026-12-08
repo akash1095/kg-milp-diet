@@ -1,0 +1,72 @@
+{
+  "tier": "T4-S",
+  "sex": "F",
+  "age": 37,
+  "weight_kg": 70,
+  "kcal_min": 1700,
+  "kcal_max": 1800,
+  "conditions": [
+    "t2dm"
+  ],
+  "diets": [],
+  "allergies": [
+    "tree nuts"
+  ],
+  "drugs": [
+    "warfarin"
+  ],
+  "nutrient_bounds": {
+    "iron_mg": {
+      "min": 18
+    },
+    "phosphorus_mg": {
+      "max": 700
+    },
+    "protein_g": {
+      "min": 70
+    }
+  },
+  "id": "s2_131_T4-S",
+  "query": "I'm a 37-year-old woman, 70 kg. I have type 2 diabetes. I'm allergic to tree nuts. I take warfarin. I want at least 18 mg of iron and no more than 700 mg of phosphorus and at least 70 g of protein a day. Plan a day at 1700-1800 kcal a day.",
+  "meta": {
+    "seed": 2,
+    "conflict_level": "model",
+    "expected_mcs": [
+      [
+        "user:iron_mg:min"
+      ],
+      [
+        "user:phosphorus_mg:max"
+      ],
+      [
+        "user:protein_g:min"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:iron_mg:min"
+      ],
+      [
+        "user:phosphorus_mg:max"
+      ],
+      [
+        "user:protein_g:min"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "ADA26-5-Fib",
+      "ADA26-5-Na",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:iron_mg:min",
+      "user:phosphorus_mg:max",
+      "user:protein_g:min"
+    ],
+    "reference": "brute-force enumeration, <=3 groups"
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "model"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "s1_055_T3",
+  "tier": "T3",
+  "sex": "M",
+  "age": 73,
+  "weight_kg": 75,
+  "kcal_min": 2200,
+  "kcal_max": 2400,
+  "conditions": [
+    "ckd"
+  ],
+  "allergies": [],
+  "diets": [
+    "jain"
+  ],
+  "drugs": [],
+  "preferred_foods": [
+    "Carrot (raw)",
+    "Cheddar cheese",
+    "Egg (hard-boiled)",
+    "Potato (baked with skin)"
+  ],
+  "objective": "cost",
+  "query": "I'm a 73-year-old man, 75 kg. I have chronic kidney disease stage 3. I follow a jain diet. Plan a day at 2200-2400 kcal a day.",
+  "meta": {
+    "seed": 1
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

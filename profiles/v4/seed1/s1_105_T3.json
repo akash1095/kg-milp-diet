@@ -1,0 +1,25 @@
+{
+  "id": "s1_105_T3",
+  "tier": "T3",
+  "sex": "F",
+  "age": 56,
+  "weight_kg": 52,
+  "kcal_min": 1700,
+  "kcal_max": 1900,
+  "conditions": [
+    "t2dm",
+    "ckd"
+  ],
+  "preferred_foods": [
+    "Potato (baked with skin)",
+    "Banana",
+    "Chicken breast (cooked)"
+  ],
+  "objective": "nutrition",
+  "query": "I'm a 56-year-old woman, 52 kg. I have type 2 diabetes and chronic kidney disease stage 3. Plan a day at 1700-1900 kcal a day.",
+  "meta": {
+    "seed": 1
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

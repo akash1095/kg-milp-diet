@@ -1,0 +1,24 @@
+{
+  "id": "s2_081_T2",
+  "tier": "T2",
+  "sex": "F",
+  "age": 55,
+  "weight_kg": 60,
+  "kcal_min": 1900,
+  "kcal_max": 2100,
+  "allergies": [
+    "fish"
+  ],
+  "preferred_foods": [
+    "Salmon (cooked)",
+    "Tuna (canned in water)",
+    "Cod (cooked)"
+  ],
+  "objective": "nutrition",
+  "query": "I'm a 55-year-old woman, 60 kg. I'm allergic to fish. I love salmon. Plan a day at 1900-2100 kcal a day.",
+  "meta": {
+    "seed": 2
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

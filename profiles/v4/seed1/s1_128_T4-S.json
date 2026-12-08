@@ -1,0 +1,65 @@
+{
+  "tier": "T4-S",
+  "sex": "F",
+  "age": 63,
+  "weight_kg": 62,
+  "kcal_min": 1900,
+  "kcal_max": 2000,
+  "conditions": [
+    "osteoporosis"
+  ],
+  "diets": [
+    "vegan"
+  ],
+  "allergies": [
+    "egg",
+    "tree nuts"
+  ],
+  "drugs": [],
+  "nutrient_bounds": {
+    "phosphorus_mg": {
+      "max": 700
+    },
+    "iron_mg": {
+      "min": 18
+    }
+  },
+  "id": "s1_128_T4-S",
+  "query": "I'm a 63-year-old woman, 62 kg. I have osteoporosis. I'm allergic to egg and tree nuts. I follow a vegan diet. I want no more than 700 mg of phosphorus and at least 18 mg of iron a day. Plan a day at 1900-2000 kcal a day.",
+  "meta": {
+    "seed": 1,
+    "conflict_level": "model",
+    "expected_mcs": [
+      [
+        "BHOF22-Ca"
+      ],
+      [
+        "user:iron_mg:min"
+      ],
+      [
+        "user:phosphorus_mg:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:iron_mg:min"
+      ],
+      [
+        "user:phosphorus_mg:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "BHOF22-Ca",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:iron_mg:min",
+      "user:phosphorus_mg:max"
+    ],
+    "reference": "brute-force enumeration, <=3 groups"
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "model"
+}

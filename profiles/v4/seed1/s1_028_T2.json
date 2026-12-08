@@ -1,0 +1,23 @@
+{
+  "id": "s1_028_T2",
+  "tier": "T2",
+  "sex": "F",
+  "age": 42,
+  "weight_kg": 55,
+  "kcal_min": 1700,
+  "kcal_max": 1900,
+  "drugs": [
+    "warfarin"
+  ],
+  "preferred_foods": [
+    "Kale (raw)",
+    "Spinach (raw)"
+  ],
+  "objective": "cost",
+  "query": "I'm a 42-year-old woman, 55 kg. I take warfarin. I like kale. Plan a day at 1700-1900 kcal a day.",
+  "meta": {
+    "seed": 1
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

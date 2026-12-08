@@ -1,0 +1,77 @@
+{
+  "tier": "T4-S",
+  "sex": "M",
+  "age": 66,
+  "weight_kg": 90,
+  "kcal_min": 2000,
+  "kcal_max": 2200,
+  "conditions": [
+    "t2dm",
+    "dyslipidaemia"
+  ],
+  "diets": [
+    "vegan"
+  ],
+  "allergies": [
+    "fish",
+    "tree nuts"
+  ],
+  "drugs": [
+    "warfarin"
+  ],
+  "nutrient_bounds": {
+    "calcium_mg": {
+      "min": 1300
+    },
+    "sugar_g": {
+      "max": 20
+    },
+    "phosphorus_mg": {
+      "max": 700
+    }
+  },
+  "id": "s3_132_T4-S",
+  "query": "I'm a 66-year-old man, 90 kg. I have type 2 diabetes and high LDL cholesterol. I'm allergic to fish and tree nuts. I follow a vegan diet. I take warfarin. I want at least 1300 mg of calcium and no more than 20 g of sugar and no more than 700 mg of phosphorus a day. Plan a day at 2000-2200 kcal a day.",
+  "meta": {
+    "seed": 3,
+    "conflict_level": "model",
+    "expected_mcs": [
+      [
+        "user:calcium_mg:min"
+      ],
+      [
+        "user:phosphorus_mg:max"
+      ],
+      [
+        "user:sugar_g:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:calcium_mg:min"
+      ],
+      [
+        "user:phosphorus_mg:max"
+      ],
+      [
+        "user:sugar_g:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "ADA26-5-Fib",
+      "ADA26-5-Na",
+      "LIP13-SFA",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:calcium_mg:min",
+      "user:phosphorus_mg:max",
+      "user:sugar_g:max"
+    ],
+    "reference": "brute-force enumeration, <=3 groups"
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "model"
+}

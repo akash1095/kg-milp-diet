@@ -1,0 +1,2 @@
+rule_id,statement_id,condition_id,forbids_class,source,statement,quote,url,status
+X01,ACG23-GFD,coeliac,gluten_cereal,ACG Guidelines Update: Diagnosis and Management of Celiac Disease 2023,Treatment: gluten-free diet,"a permanent immune-mediated response to gluten present in wheat, barley, and rye; treatment requires strict adherence to a gluten-free diet",https://doi.org/10.14309/ajg.0000000000002075,quoted-abstract

@@ -1,0 +1,22 @@
+{
+  "id": "s3_017_T2",
+  "tier": "T2",
+  "sex": "F",
+  "age": 27,
+  "weight_kg": 71,
+  "kcal_min": 1600,
+  "kcal_max": 1800,
+  "allergies": [
+    "egg"
+  ],
+  "preferred_foods": [
+    "Egg (hard-boiled)"
+  ],
+  "objective": "cost",
+  "query": "I'm a 27-year-old woman, 71 kg. I'm allergic to egg, but I love egg. Plan a day at 1600-1800 kcal a day.",
+  "meta": {
+    "seed": 3
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

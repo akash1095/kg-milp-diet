@@ -1,0 +1,25 @@
+{
+  "id": "s2_100_T3",
+  "tier": "T3",
+  "sex": "M",
+  "age": 54,
+  "weight_kg": 86,
+  "kcal_min": 2200,
+  "kcal_max": 2400,
+  "conditions": [
+    "hypertension",
+    "ckd"
+  ],
+  "preferred_foods": [
+    "Potato (baked with skin)",
+    "Banana",
+    "Chicken breast (cooked)"
+  ],
+  "objective": "nutrition",
+  "query": "I'm a 54-year-old man, 86 kg. I have high blood pressure and chronic kidney disease stage 3. Plan a day at 2200-2400 kcal a day.",
+  "meta": {
+    "seed": 2
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

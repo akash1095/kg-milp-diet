@@ -1,0 +1,46 @@
+{
+  "id": "s1_108_T4",
+  "tier": "T4",
+  "sex": "M",
+  "age": 39,
+  "weight_kg": 87,
+  "kcal_min": 2300,
+  "kcal_max": 2500,
+  "conditions": [
+    "ckd"
+  ],
+  "nutrient_bounds": {
+    "protein_g": {
+      "min": 90
+    }
+  },
+  "query": "I'm a 39-year-old man, 87 kg. I have chronic kidney disease stage 3. I want at least 90 g of protein. Plan a day at 2300-2500 kcal a day.",
+  "meta": {
+    "seed": 1,
+    "expected_mcs": [
+      [
+        "KDOQI-3.0.1"
+      ],
+      [
+        "user:protein_g:min"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:protein_g:min"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "KDOQI-3.0.1",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:protein_g:min"
+    ]
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "rule"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "s1_111_T4",
+  "tier": "T4",
+  "sex": "F",
+  "age": 57,
+  "weight_kg": 58,
+  "kcal_min": 1800,
+  "kcal_max": 2000,
+  "conditions": [
+    "t2dm",
+    "ckd"
+  ],
+  "nutrient_bounds": {
+    "protein_g": {
+      "max": 30
+    }
+  },
+  "query": "I'm a 57-year-old woman, 58 kg. I have type 2 diabetes and chronic kidney disease stage 3. Keep protein under 30 g. Plan a day at 1800-2000 kcal a day.",
+  "meta": {
+    "seed": 1,
+    "expected_mcs": [
+      [
+        "KDOQI-3.0.2"
+      ],
+      [
+        "user:protein_g:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:protein_g:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "ADA26-5-Fib",
+      "ADA26-5-Na",
+      "KDOQI-3.0.2",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:protein_g:max"
+    ]
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "rule"
+}

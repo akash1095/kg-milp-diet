@@ -1,0 +1,21 @@
+{
+  "id": "s1_004_T1",
+  "tier": "T1",
+  "sex": "F",
+  "age": 69,
+  "weight_kg": 66,
+  "kcal_min": 1800,
+  "kcal_max": 2000,
+  "nutrient_bounds": {
+    "protein_g": {
+      "min": 100
+    }
+  },
+  "objective": "cost",
+  "query": "I'm a 69-year-old woman, 66 kg. I want at least 100 g of protein. Plan a day at 1800-2000 kcal a day.",
+  "meta": {
+    "seed": 1
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

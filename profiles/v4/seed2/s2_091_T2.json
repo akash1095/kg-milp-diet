@@ -1,0 +1,25 @@
+{
+  "id": "s2_091_T2",
+  "tier": "T2",
+  "sex": "M",
+  "age": 64,
+  "weight_kg": 69,
+  "kcal_min": 2000,
+  "kcal_max": 2200,
+  "conditions": [
+    "coeliac"
+  ],
+  "preferred_foods": [
+    "Whole wheat bread",
+    "Couscous (cooked)",
+    "Cheese pizza (regular crust)",
+    "Beef barley soup (ready to serve)"
+  ],
+  "objective": "nutrition",
+  "query": "I'm a 64-year-old man, 69 kg. I have coeliac disease. Plan a day at 2000-2200 kcal a day.",
+  "meta": {
+    "seed": 2
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

@@ -1,0 +1,60 @@
+{
+  "tier": "T4-S",
+  "sex": "M",
+  "age": 64,
+  "weight_kg": 74,
+  "kcal_min": 2200,
+  "kcal_max": 2300,
+  "conditions": [
+    "osteoporosis",
+    "coeliac"
+  ],
+  "diets": [
+    "vegan"
+  ],
+  "allergies": [
+    "milk"
+  ],
+  "drugs": [],
+  "nutrient_bounds": {
+    "sugar_g": {
+      "max": 25
+    },
+    "sat_fat_g": {
+      "max": 8
+    },
+    "phosphorus_mg": {
+      "max": 700
+    }
+  },
+  "id": "s3_126_T4-S",
+  "query": "I'm a 64-year-old man, 74 kg. I have osteoporosis and coeliac disease. I'm allergic to milk. I follow a vegan diet. I want no more than 25 g of sugar and no more than 8 g of saturated fat and no more than 700 mg of phosphorus a day. Plan a day at 2200-2300 kcal a day.",
+  "meta": {
+    "seed": 3,
+    "conflict_level": "model",
+    "expected_mcs": [
+      [
+        "user:phosphorus_mg:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:phosphorus_mg:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "BHOF22-Ca",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:phosphorus_mg:max",
+      "user:sat_fat_g:max",
+      "user:sugar_g:max"
+    ],
+    "reference": "brute-force enumeration, <=3 groups"
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "model"
+}

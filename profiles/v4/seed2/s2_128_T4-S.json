@@ -1,0 +1,62 @@
+{
+  "tier": "T4-S",
+  "sex": "M",
+  "age": 26,
+  "weight_kg": 71,
+  "kcal_min": 2300,
+  "kcal_max": 2500,
+  "conditions": [
+    "ckd",
+    "coeliac",
+    "t2dm"
+  ],
+  "diets": [
+    "jain"
+  ],
+  "allergies": [
+    "egg"
+  ],
+  "drugs": [
+    "warfarin"
+  ],
+  "nutrient_bounds": {
+    "calcium_mg": {
+      "min": 1000
+    },
+    "phosphorus_mg": {
+      "max": 700
+    }
+  },
+  "id": "s2_128_T4-S",
+  "query": "I'm a 26-year-old man, 71 kg. I have chronic kidney disease stage 3 and coeliac disease and type 2 diabetes. I'm allergic to egg. I follow a jain diet. I take warfarin. I want at least 1000 mg of calcium and no more than 700 mg of phosphorus a day. Plan a day at 2300-2500 kcal a day.",
+  "meta": {
+    "seed": 2,
+    "conflict_level": "model",
+    "expected_mcs": [
+      [
+        "user:phosphorus_mg:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:phosphorus_mg:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "ADA26-5-Fib",
+      "ADA26-5-Na",
+      "KDOQI-3.0.2",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:calcium_mg:min",
+      "user:phosphorus_mg:max"
+    ],
+    "reference": "brute-force enumeration, <=3 groups"
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "model"
+}

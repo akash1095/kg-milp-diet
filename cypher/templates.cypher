@@ -26,6 +26,16 @@ RETURN oid AS owner, r.seq AS rule_seq, k.id AS cls, properties(r) AS props,
        [n IN nodes(p) | n.id] AS chain, [x IN relationships(p) | x.seq] AS chain_seq,
        f.id AS food, i.seq AS seq;
 
+// [q_condition_forbidden_foods] M3 condition food-class exclusion (e.g. coeliac disease) through the class hierarchy
+UNWIND $owners AS oid
+MATCH (:Condition {id: oid})-[r:FORBIDS]->(k:FoodClass)
+MATCH p = (k)<-[:SUBCLASS_OF*0..]-(sub:FoodClass)
+WHERE $hierarchy OR length(p) = 0
+MATCH (sub)<-[i:IS_A]-(f:Food)
+RETURN oid AS owner, r.seq AS rule_seq, k.id AS cls, properties(r) AS props,
+       [n IN nodes(p) | n.id] AS chain, [x IN relationships(p) | x.seq] AS chain_seq,
+       f.id AS food, i.seq AS seq;
+
 // [q_drug_avoid_foods] M4 drug-food avoidance (severity high = hard, else soft)
 UNWIND $owners AS oid
 MATCH (:Drug {id: oid})-[r:AVOID]->(k:FoodClass)
@@ -36,14 +46,24 @@ RETURN oid AS owner, r.seq AS rule_seq, k.id AS cls, properties(r) AS props,
        [n IN nodes(p) | n.id] AS chain, [x IN relationships(p) | x.seq] AS chain_seq,
        f.id AS food, i.seq AS seq;
 
+// [q_containing] composite foods that contain a food (HAS_INGREDIENT*1..), for M2-M4
+UNWIND $foods AS fid
+MATCH p = (:Food {id: fid})<-[:HAS_INGREDIENT*1..]-(c:Food)
+RETURN fid AS food, [n IN nodes(p) | n.id] AS chain, [r IN relationships(p) | r.seq] AS chain_seq;
+
 // [q_condition_rules] M5-M7 condition rules (only_if / except_if are checked in Python)
 UNWIND $owners AS oid
-MATCH (:Condition {id: oid})-[r:LIMITS|REQUIRES|ADVISES]->(n:Nutrient)
+MATCH (:Condition {id: oid})-[r:LIMITS|REQUIRES|TARGETS|ADVISES]->(n:Nutrient)
 RETURN oid AS owner, type(r) AS rule_type, n.id AS nutrient, properties(r) AS props, r.seq AS seq;
 
 // [q_drug_stable] M8 drug nutrient range
 UNWIND $owners AS oid
 MATCH (:Drug {id: oid})-[r:STABLE]->(n:Nutrient)
+RETURN oid AS owner, n.id AS nutrient, properties(r) AS props, r.seq AS seq;
+
+// [q_drug_advice] qualitative drug-nutrient advice (recorded, never compiled)
+UNWIND $owners AS oid
+MATCH (:Drug {id: oid})-[r:ADVISES]->(n:Nutrient)
 RETURN oid AS owner, n.id AS nutrient, properties(r) AS props, r.seq AS seq;
 
 // [q_dri] M9/M10 DRI goals and upper limits for one life stage

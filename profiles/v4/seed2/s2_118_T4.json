@@ -1,0 +1,68 @@
+{
+  "tier": "T4",
+  "sex": "M",
+  "age": 54,
+  "weight_kg": 86,
+  "kcal_min": 2200,
+  "kcal_max": 2400,
+  "conditions": [
+    "hypertension",
+    "ckd"
+  ],
+  "preferred_foods": [
+    "Potato (baked with skin)",
+    "Banana",
+    "Chicken breast (cooked)"
+  ],
+  "objective": "nutrition",
+  "id": "s2_118_T4",
+  "nutrient_bounds": {
+    "protein_g": {
+      "max": 27
+    }
+  },
+  "query": "I'm a 54-year-old man, 86 kg. I have high blood pressure and chronic kidney disease stage 3. I want no more than 27 g of protein a day. Plan a day at 2200-2400 kcal a day.",
+  "meta": {
+    "seed": 2,
+    "derived_from": "s2_100_T3",
+    "injected_conflict": {
+      "group": "user:protein_g:max",
+      "nutrient": "protein_g",
+      "sense": "max",
+      "value": 27,
+      "contradicts": "gold[CKD-Pro] protein_g range 0.55-0.60 per_kg"
+    },
+    "injected_conflicts": [
+      {
+        "group": "user:protein_g:max",
+        "nutrient": "protein_g",
+        "sense": "max",
+        "value": 27,
+        "contradicts": "gold[CKD-Pro] protein_g range 0.55-0.60 per_kg"
+      }
+    ],
+    "expected_mcs": [
+      [
+        "user:protein_g:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:protein_g:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "AHA25-Na",
+      "KDOQI-3.0.1",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:protein_g:max"
+    ]
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "rule"
+}

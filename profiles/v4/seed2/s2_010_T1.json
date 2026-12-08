@@ -1,0 +1,21 @@
+{
+  "id": "s2_010_T1",
+  "tier": "T1",
+  "sex": "M",
+  "age": 53,
+  "weight_kg": 70,
+  "kcal_min": 2300,
+  "kcal_max": 2500,
+  "nutrient_bounds": {
+    "protein_g": {
+      "min": 100
+    }
+  },
+  "objective": "cost",
+  "query": "I'm a 53-year-old man, 70 kg. I want at least 100 g of protein. Plan a day at 2300-2500 kcal a day.",
+  "meta": {
+    "seed": 2
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

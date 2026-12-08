@@ -1,0 +1,25 @@
+{
+  "id": "s3_097_T3",
+  "tier": "T3",
+  "sex": "F",
+  "age": 31,
+  "weight_kg": 67,
+  "kcal_min": 1900,
+  "kcal_max": 2100,
+  "conditions": [
+    "hypertension",
+    "ckd"
+  ],
+  "preferred_foods": [
+    "Potato (baked with skin)",
+    "Banana",
+    "Chicken breast (cooked)"
+  ],
+  "objective": "nutrition",
+  "query": "I'm a 31-year-old woman, 67 kg. I have high blood pressure and chronic kidney disease stage 3. Plan a day at 1900-2100 kcal a day.",
+  "meta": {
+    "seed": 3
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

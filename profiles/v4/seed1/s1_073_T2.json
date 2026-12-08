@@ -1,0 +1,24 @@
+{
+  "id": "s1_073_T2",
+  "tier": "T2",
+  "sex": "F",
+  "age": 26,
+  "weight_kg": 52,
+  "kcal_min": 1800,
+  "kcal_max": 2000,
+  "allergies": [
+    "tree nuts"
+  ],
+  "preferred_foods": [
+    "Almonds",
+    "Cashews",
+    "Walnuts"
+  ],
+  "objective": "nutrition",
+  "query": "I'm a 26-year-old woman, 52 kg. I'm allergic to tree nuts. I love almonds. Plan a day at 1800-2000 kcal a day.",
+  "meta": {
+    "seed": 1
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

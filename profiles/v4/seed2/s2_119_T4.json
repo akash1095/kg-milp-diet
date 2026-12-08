@@ -1,0 +1,68 @@
+{
+  "tier": "T4",
+  "sex": "F",
+  "age": 28,
+  "weight_kg": 57,
+  "kcal_min": 1900,
+  "kcal_max": 2100,
+  "conditions": [
+    "hypertension",
+    "ckd"
+  ],
+  "preferred_foods": [
+    "Potato (baked with skin)",
+    "Banana",
+    "Chicken breast (cooked)"
+  ],
+  "objective": "nutrition",
+  "id": "s2_119_T4",
+  "nutrient_bounds": {
+    "protein_g": {
+      "max": 20
+    }
+  },
+  "query": "I'm a 28-year-old woman, 57 kg. I have high blood pressure and chronic kidney disease stage 3. I want no more than 20 g of protein a day. Plan a day at 1900-2100 kcal a day.",
+  "meta": {
+    "seed": 2,
+    "derived_from": "s2_099_T3",
+    "injected_conflict": {
+      "group": "user:protein_g:max",
+      "nutrient": "protein_g",
+      "sense": "max",
+      "value": 20,
+      "contradicts": "gold[CKD-Pro] protein_g range 0.55-0.60 per_kg"
+    },
+    "injected_conflicts": [
+      {
+        "group": "user:protein_g:max",
+        "nutrient": "protein_g",
+        "sense": "max",
+        "value": 20,
+        "contradicts": "gold[CKD-Pro] protein_g range 0.55-0.60 per_kg"
+      }
+    ],
+    "expected_mcs": [
+      [
+        "user:protein_g:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:protein_g:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "AHA25-Na",
+      "KDOQI-3.0.1",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:protein_g:max"
+    ]
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "rule"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "s2_027_T2",
+  "tier": "T2",
+  "sex": "M",
+  "age": 46,
+  "weight_kg": 80,
+  "kcal_min": 2000,
+  "kcal_max": 2200,
+  "drugs": [
+    "warfarin"
+  ],
+  "preferred_foods": [
+    "Kale (raw)",
+    "Spinach (raw)"
+  ],
+  "objective": "nutrition",
+  "query": "I'm a 46-year-old man, 80 kg. I take warfarin. I like kale. Plan a day at 2000-2200 kcal a day.",
+  "meta": {
+    "seed": 2
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

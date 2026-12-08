@@ -1,0 +1,28 @@
+{
+  "id": "s1_063_T3",
+  "tier": "T3",
+  "sex": "F",
+  "age": 42,
+  "weight_kg": 63,
+  "kcal_min": 1800,
+  "kcal_max": 2000,
+  "conditions": [
+    "dyslipidaemia",
+    "t2dm"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [],
+  "preferred_foods": [
+    "Butter (salted)",
+    "Cheddar cheese",
+    "Potato (baked with skin)"
+  ],
+  "objective": "cost",
+  "query": "I'm a 42-year-old woman, 63 kg. I have high LDL cholesterol and type 2 diabetes. Plan a day at 1800-2000 kcal a day.",
+  "meta": {
+    "seed": 1
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

@@ -1,0 +1,62 @@
+{
+  "tier": "T4-S",
+  "sex": "F",
+  "age": 71,
+  "weight_kg": 59,
+  "kcal_min": 1900,
+  "kcal_max": 2000,
+  "conditions": [
+    "hypertension",
+    "coeliac"
+  ],
+  "diets": [],
+  "allergies": [
+    "fish",
+    "milk"
+  ],
+  "drugs": [],
+  "nutrient_bounds": {
+    "phosphorus_mg": {
+      "max": 700
+    },
+    "protein_g": {
+      "min": 70
+    }
+  },
+  "id": "s1_126_T4-S",
+  "query": "I'm a 71-year-old woman, 59 kg. I have high blood pressure and coeliac disease. I'm allergic to fish and milk. I want no more than 700 mg of phosphorus and at least 70 g of protein a day. Plan a day at 1900-2000 kcal a day.",
+  "meta": {
+    "seed": 1,
+    "conflict_level": "model",
+    "expected_mcs": [
+      [
+        "user:phosphorus_mg:max"
+      ],
+      [
+        "user:protein_g:min"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:phosphorus_mg:max"
+      ],
+      [
+        "user:protein_g:min"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "AHA17-K",
+      "AHA25-Na",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:phosphorus_mg:max",
+      "user:protein_g:min"
+    ],
+    "reference": "brute-force enumeration, <=3 groups"
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "model"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "s2_042_T2",
+  "tier": "T2",
+  "sex": "F",
+  "age": 38,
+  "weight_kg": 52,
+  "kcal_min": 1900,
+  "kcal_max": 2100,
+  "conditions": [
+    "coeliac"
+  ],
+  "preferred_foods": [
+    "Whole wheat bread",
+    "Couscous (cooked)",
+    "Cheese pizza (regular crust)",
+    "Beef barley soup (ready to serve)"
+  ],
+  "objective": "nutrition",
+  "query": "I'm a 38-year-old woman, 52 kg. I have coeliac disease. Plan a day at 1900-2100 kcal a day.",
+  "meta": {
+    "seed": 2
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

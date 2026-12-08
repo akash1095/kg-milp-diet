@@ -1,0 +1,18 @@
+rule,kind,owner,include,exclude,note
+allergy_peanut,allergy,peanut,FOODON_00002099,,peanut food product
+allergy_tree_nut,allergy,tree_nut,FOODON_00001172,FOODON_00001264,nut food product minus legume food product (FDA tree nuts exclude peanut)
+allergy_almond,allergy,almond,FOODON_00001587,,almond nut food product
+allergy_cashew,allergy,cashew,FOODON_00001688,,cashew nut food product
+allergy_walnut,allergy,walnut,FOODON_00002338,,walnut food product
+allergy_pine_nut,allergy,pine_nut,FOODON_00002280,,stone pine nut food product
+allergy_milk,allergy,milk,FOODON_00001256,,dairy food product
+allergy_egg,allergy,egg,FOODON_00001105,,avian egg food product
+allergy_fish,allergy,fish,FOODON_00001248,,fish food product
+allergy_salmon,allergy,salmon,FOODON_00001623,,atlantic salmon food product
+allergy_tuna,allergy,tuna,FOODON_00002320,,tuna food product
+allergy_cod,allergy,cod,FOODON_00001750,,cod food product (includes pollock in FoodOn)
+diet_vegan,diet,vegan,FOODON_00001092|FOODON_00001176,,vertebrate or invertebrate animal food product
+diet_vegetarian,diet,vegetarian,FOODON_00001006|FOODON_00001248|FOODON_00001293,,meat or fish or shellfish food product
+diet_jain,diet,jain,FOODON_00001006|FOODON_00001248|FOODON_00001293|FOODON_00001274|FOODON_00001147,,meat fish shellfish egg food product or plant root food product
+drug_phenelzine,drug,phenelzine,FOODON_00001027|FOODON_03302978,,aged cheeses named on the label: cheddar and parmesan (TODO: cite label section)
+condition_coeliac,condition,coeliac,FOODON_00001141|FOODON_00001191|FOODON_00001190,,"wheat based, barley or rye food product (ACG 2023: gluten in wheat, barley and rye)"

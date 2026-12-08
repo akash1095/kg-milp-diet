@@ -41,3 +41,9 @@ M_71_plus,iron_mg,8,45,NIH DRI,approximate
 M_71_plus,potassium_mg,3400,,NIH DRI 2019 (AI),approximate
 M_71_plus,vitamin_k_ug,120,,NIH DRI (AI),approximate
 M_71_plus,sodium_mg,,2300,NIH DRI 2019 (CDRR),approximate
+F_19_50,vitamin_d_ug,15,100,"IOM 2011 DRI for calcium and vitamin D (RDA, UL)",confirmed-ODS
+F_51_70,vitamin_d_ug,15,100,"IOM 2011 DRI for calcium and vitamin D (RDA, UL)",confirmed-ODS
+F_71_plus,vitamin_d_ug,20,100,"IOM 2011 DRI for calcium and vitamin D (RDA, UL)",confirmed-ODS
+M_19_50,vitamin_d_ug,15,100,"IOM 2011 DRI for calcium and vitamin D (RDA, UL)",confirmed-ODS
+M_51_70,vitamin_d_ug,15,100,"IOM 2011 DRI for calcium and vitamin D (RDA, UL)",confirmed-ODS
+M_71_plus,vitamin_d_ug,20,100,"IOM 2011 DRI for calcium and vitamin D (RDA, UL)",confirmed-ODS

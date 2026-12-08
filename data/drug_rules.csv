@@ -1,3 +1,3 @@
-rule_id,rule_type,drug_id,target,lo,hi,unit,severity,source,statement,quote,url,status
-R14,STABLE,warfarin,vitamin_k_ug,90,150,ug,,NIH ODS vitamin K fact sheet,to find,keep vitamin K intake consistent (range 90-150 ug is a modelling assumption),https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/,assumption
-R09,AVOID,phenelzine,aged_cheese,,,,high,Phenelzine drug label,to find,avoid high-tyramine foods such as aged cheese,,to-verify
+rule_id,statement_id,rule_type,drug_id,target,lo,hi,unit,severity,source,statement,quote,url,status
+R20,ODS-VitK,ADVISES,warfarin,vitamin_k_ug,,,,,NIH ODS Vitamin K Fact Sheet for Health Professionals,Interactions with medications: warfarin,consume consistent amounts of vitamin K on a daily basis,https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/,advice-unverified
+R21,NARDIL-Tyr,AVOID,phenelzine,aged_cheese,,,,high,Nardil (phenelzine sulfate) prescribing information,Warnings: foods high in tyramine,"avoid foods with high tyramine content, such as aged cheeses",https://www.accessdata.fda.gov/drugsatfda_docs/label/2009/011909s038lbl.pdf,to-verify

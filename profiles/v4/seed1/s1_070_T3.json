@@ -1,0 +1,33 @@
+{
+  "id": "s1_070_T3",
+  "tier": "T3",
+  "sex": "M",
+  "age": 49,
+  "weight_kg": 90,
+  "kcal_min": 2200,
+  "kcal_max": 2400,
+  "conditions": [
+    "osteoporosis",
+    "gout"
+  ],
+  "allergies": [],
+  "diets": [
+    "vegan"
+  ],
+  "drugs": [],
+  "preferred_foods": [
+    "Banana",
+    "Cheddar cheese",
+    "Chicken breast (cooked)",
+    "Egg (hard-boiled)",
+    "Greek yogurt (plain nonfat)",
+    "Potato (baked with skin)"
+  ],
+  "objective": "cost",
+  "query": "I'm a 49-year-old man, 90 kg. I have osteoporosis and gout. I follow a vegan diet. Plan a day at 2200-2400 kcal a day.",
+  "meta": {
+    "seed": 1
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

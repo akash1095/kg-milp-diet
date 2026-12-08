@@ -1,0 +1,2055 @@
+% =====================================================================
+%  main.tex -- Draft v1 (29 Nov 2026)
+%  Working title: Compiling food and clinical knowledge graphs into
+%  mixed-integer programs for guideline-compliant diet planning.
+%
+%  Target template: Elsevier elsarticle (assumed target: Journal of
+%  Biomedical Informatics; confirm). If elsarticle.cls is not installed,
+%  the file falls back to the standard article class so that it still
+%  compiles; the front matter macros below emulate elsarticle.
+%
+%  Placeholders: every value that is not yet measured is written with
+%  \INSERT{...} and prints in red. Search for "\INSERT" before submission.
+% =====================================================================
+\IfFileExists{elsarticle.cls}{%
+  \documentclass[preprint,11pt,authoryear=false]{elsarticle}%
+  \def\USINGELS{}%
+}{%
+  \documentclass[11pt,a4paper]{article}%
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,multirow,array,tabularx}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{pifont}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc,backgrounds}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{siunitx}
+\usepackage{url}
+\usepackage{longtable}
+\ifdefined\USINGELS
+  \def\BIBSTYLE{elsarticle-num}
+\else
+  \def\BIBSTYLE{unsrtnat}
+  \usepackage[numbers,sort&compress]{natbib}
+  \usepackage[margin=2.5cm]{geometry}
+\fi
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+% ---------------------------------------------------------------- macros
+\newcommand{\INSERT}[1]{\textcolor{red}{\textbf{[INSERT: #1]}}}
+\newcommand{\tbd}{\textcolor{red}{\textbf{[INSERT]}}}  % table cell awaiting a measured value
+\setlength{\emergencystretch}{2em}
+\newcommand{\sysname}{\textsc{KGDiet}}   % working name; see pending tasks
+\newcommand{\cmark}{\textcolor{green!50!black}{\ding{51}}}
+\newcommand{\xmark}{\textcolor{red!70!black}{\ding{55}}}
+\newcommand{\pmark}{\textcolor{orange!90!black}{\ding{115}}}
+\newcommand{\rel}[1]{\textsf{\small #1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+% placeholder figure box
+\newcommand{\figplaceholder}[2]{%
+  \fbox{\parbox[c][#1][c]{0.92\linewidth}{\centering\small
+  \textcolor{red}{\textbf{[FIGURE PLACEHOLDER]}}\\[2pt] #2}}}
+
+% ------------------------------------------- fallback front matter (article)
+\ifdefined\USINGELS\else
+  \newenvironment{frontmatter}{}{\maketitle\thispagestyle{plain}\showabstract}
+  \newcommand{\journal}[1]{}
+  \newcommand{\affiliation}[1]{\gdef\theaffil{#1}}
+  \newcommand{\theaffil}{}
+  \renewcommand{\author}[1]{\gdef\theauthors{#1}}
+  \newcommand{\theauthors}{}
+  \makeatletter
+  \renewcommand{\@maketitle}{%
+    \begin{center}{\LARGE\bfseries\@title\par}\vskip 1em
+    {\large\theauthors\par}\vskip 0.3em{\small\theaffil\par}\vskip 1em\end{center}}
+  \makeatother
+  \newsavebox{\absbox}
+  \renewenvironment{abstract}{\global\setbox\absbox=\vbox\bgroup\hsize=\linewidth
+     \noindent\textbf{Abstract}\par\smallskip\small}{\egroup}
+  \newsavebox{\kwbox}
+  \newenvironment{keyword}{\global\setbox\kwbox=\vbox\bgroup\hsize=\linewidth
+     \noindent\small\textbf{Keywords:} }{\egroup}
+  \newcommand{\showabstract}{\noindent\usebox{\absbox}\par\medskip
+     \noindent\usebox{\kwbox}\par\medskip\hrule\medskip}
+  \newcommand{\sep}{; }
+\fi
+
+\begin{document}
+\begin{frontmatter}
+
+\title{Compiling Food and Clinical Knowledge Graphs into Mixed-Integer
+Programs for Guideline-Compliant, Explainable Diet Planning in
+Multimorbidity}
+
+\author{\INSERT{author names}}
+\affiliation{\INSERT{affiliations and corresponding author e-mail}}
+
+\begin{abstract}
+\textbf{Objective:} Patients with several chronic conditions must follow
+dietary rules from several guidelines at once. Mathematical diet
+optimisation produces plans that meet nutrient targets exactly, but its
+constraints are written by hand and ignore food hierarchies, rule
+exceptions and the source of each rule. Food knowledge graphs (KGs)
+encode this semantics but stop at filtering or ranking and do not
+determine portions. This study proposes a method that compiles a food
+and clinical KG directly into a mixed-integer linear program (MILP).
+
+\textbf{Methods:} The KG encodes a food taxonomy with ingredient
+links, allergen classes, nutrient composition, diet patterns, drug--food
+rules and guideline rules annotated with applicability conditions and
+exceptions. For each patient, a compiler resolves which rules apply,
+expands exclusions through class and ingredient hierarchies, merges
+bounds, and emits MILP constraints that each carry provenance to a
+guideline statement. A lexicographic objective prioritises nutritional
+adequacy, then preferences, then cost. When rules conflict, a repair
+model returns the minimum set of guideline statements whose relaxation
+admits a plan. The method was evaluated on \INSERT{number} synthetic
+multimorbidity profiles in five tiers against ablated, table-based,
+strict-MILP and three LLM-based planners, using a gold standard derived
+from FoodOn and guideline text independently of the compiled rule base.
+
+\textbf{Results:} \INSERT{semantic violation rates of the proposed
+method and the strongest baselines, with confidence intervals};
+\INSERT{nutritional cost of compliance}; \INSERT{conflict detection
+rate and accuracy of minimum correction sets}; \INSERT{solve time at
+the largest food pool}.
+
+\textbf{Conclusion:} Compiling KG semantics into the optimisation model
+makes rule compliance a property of the formulation and turns
+infeasibility into explanations expressed as guideline statements.
+\end{abstract}
+
+\begin{keyword}
+diet optimisation \sep knowledge graph \sep mixed-integer programming
+\sep clinical practice guidelines \sep multimorbidity \sep
+explainability \sep provenance
+\end{keyword}
+
+\end{frontmatter}
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+% =====================================================================
+
+Diet is among the most important modifiable determinants of long-term
+health. A review of large prospective cohorts estimates that a healthy
+diet, combined with other healthy lifestyle factors, may extend
+disease-free life expectancy by eight to ten
+years~\cite{Hu2024DietStrategies}. Turning this evidence into an
+individual meal plan is difficult because dietary guidance is issued one
+disease at a time, while many patients live with several conditions.
+More than 60\% of adults over 65 are multimorbid~\cite{MitPlan2019}, and
+evidence-based guidelines rarely address comorbidity
+explicitly~\cite{Lugtenberg2011}. A patient with hypertension and
+chronic kidney disease (CKD) who is also allergic to tree nuts needs a
+plan that satisfies three bodies of guidance at once, expressed in
+portions that can be prepared and eaten.
+
+This paper addresses the automatic construction of such plans. The
+starting observation is that dietary rules are structurally
+heterogeneous and cannot be transcribed one by one into an optimisation
+model without loss. Some rules are \emph{hierarchical}: excluding tree
+nuts must also exclude almonds, cashews and every product that contains
+them. Others are \emph{conditional}: potassium intake should be raised
+for hypertension unless CKD is present. All of them originate in
+guideline statements that a clinician must be able to inspect, and some
+of them contradict each other or a patient's own target. When rules are
+encoded as unconditional hard constraints, models also become
+infeasible: in a recent benchmark, a hard-constraint integer program
+returned no solution for more than half of the
+instances~\cite{AguileraMoreno2026MIGP}. The position taken here is
+that this knowledge belongs in a knowledge graph (KG), and that the
+graph should be \emph{compiled} into the optimisation model rather than
+consulted beside it.
+
+\paragraph{The need for automated, personalised planning.}
+Meal planning couples a selection problem with an arithmetic one. A
+dietitian must choose foods that the patient will accept, exclude every
+contraindicated item, and balance energy, macronutrients and
+micronutrients across meals. Done by hand, this process is slow,
+error-prone and hard to repeat whenever a prescription changes.
+Mathematical diet optimisation was developed to replace this
+trial-and-error design~\cite{Donkor2023}. Automation is also a question
+of scale, because patients increasingly consult general-purpose
+conversational agents instead of a dietitian. This substitution carries
+measurable risk. In a comparison of 60 adolescent diet plans produced by
+five large language models (LLMs) with plans prepared by a dietitian,
+the LLM plans underestimated energy by 695\,kcal on average, and no
+model approximated the reference across all
+nutrients~\cite{Bilen2026}. For allergic users, LLM-generated diets are
+generally accurate but occasionally unsafe~\cite{Niszczota2023}.
+Personalised planning is needed, but it must be correct by construction
+rather than merely plausible.
+
+\paragraph{Limitations of mathematical diet optimisation.}
+Linear and mixed-integer linear programming (LP and MILP) have been
+applied to diet design since Stigler's least-cost diet
+problem~\cite{Stigler1945, Dantzig1963}. These methods give plans with
+provable nutrient adequacy, but every coefficient, bound and exclusion
+must be specified by the modeller. Most studies keep the basic
+formulation: a systematic review of 56 diet-optimisation studies found
+only two that departed from standard LP~\cite{Donkor2023}. Constraints
+are also typically patient-agnostic. A recent hybrid MILP--LLM planner
+applies the same per-meal sodium ceiling and potassium floor to every
+user~\cite{Alkeyeva2026}, although kidney-care guidance adjusts
+potassium to the individual patient's serum
+level~\cite{Ikizler2020KDOQI}. In the same system, an LLM filters a
+pool of 297 candidate foods for allergens, cultural fit and medical
+conflicts before optimisation, a step that cannot be audited, and the
+standalone MILP was more nutrient-accurate than the
+hybrid~\cite{Alkeyeva2026}.
+
+\paragraph{Limitations of food knowledge graphs and recommenders.}
+Food KGs supply the semantic knowledge that optimisers lack. FoodKG
+links recipes, ingredients and nutrient records~\cite{Haussmann2019};
+FoodOn provides a harmonised food ontology~\cite{Dooley2018FoodOn}; the
+Swiss Food Knowledge Graph joins substitutions, dietary restrictions,
+allergens and national guidelines~\cite{SwissFKG2025}; pFoodReQ casts
+personalised recommendation as constrained question answering over
+FoodKG~\cite{pFoodReQ2021}; and KERL passes retrieved KG subgraphs to an
+LLM that selects matching recipes~\cite{KERL2025}. These systems filter,
+retrieve, rank or prompt. None of them determines portion sizes, so none
+can guarantee that a complete daily plan meets a patient's energy and
+nutrient targets. Guideline-grounded multi-agent LLM architectures
+reduce the risk without removing it: NutriOrion reports a drug--food
+interaction violation rate of 12.1\% on stroke patients with
+multimorbidity~\cite{Wu2026NutriOrion}. Food recommenders more generally
+optimise preference or a generic healthiness score rather than
+individually prescribed targets~\cite{Min2020FoodRec}.
+
+\paragraph{Limitations of guideline-interaction research.}
+Clinical informatics has addressed multimorbidity directly. TMR4I
+represents clinical recommendations in Semantic Web languages and infers
+contradictory, alternative and repeated recommendations when guidelines
+are combined~\cite{Zamborlini2016}. Constraint logic programming has
+been used to derive a therapy for a pair of guidelines together with the
+revisions that remove adverse interactions~\cite{Wilk2013}, and MitPlan
+recasts this mitigation as automated planning~\cite{MitPlan2021}. These
+methods contribute machine-readable rules, explicit conflict types and
+traceable revisions, all of which diet planning requires. All of them
+operate, however, on medications, tests and therapeutic actions, and
+produce qualitative plans or alerts. None of them propagates guideline
+rules into the nutrient arithmetic of a meal plan.
+
+\paragraph{Combining semantics and optimisation.}
+Two observations indicate that neither family of methods suffices on its
+own. First, the identity of a food matters, not only its nutrient
+vector. A low-carbohydrate diet built on animal fat and protein and one
+built on plant fat and protein can share macronutrient totals while
+differing in the associated mortality risk~\cite{Hu2024DietStrategies}.
+A model that sees foods only as nutrient vectors cannot tell these diets
+apart; it needs the type information that a food ontology encodes.
+Second, the relevant knowledge is scattered across composition tables,
+ontologies and guideline documents. KGs provide a shared vocabulary and
+linked structure for integrating such sources~\cite{MinLiu2022Patterns}.
+These observations suggest a division of labour. Semantic reasoning
+decides \emph{which} foods and bounds apply to a given patient and
+\emph{why}. Mathematical optimisation decides \emph{how much} of each
+admissible food to eat, satisfying many targets at once and certifying
+either that a plan exists or that none does.
+\Cref{tab:semantics_vs_optimization} summarises the capabilities of each
+paradigm and of the compilation proposed here.
+
+\begin{table}[t]
+\centering
+\caption{Capabilities of semantic reasoning, mathematical optimisation
+and KG-to-MILP compilation for personalised diet planning.}
+\label{tab:semantics_vs_optimization}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.19\textwidth} p{0.235\textwidth} p{0.235\textwidth} p{0.235\textwidth}@{}}
+\toprule
+\textbf{Capability} & \textbf{Semantic reasoning (KG)} &
+\textbf{Optimisation (LP/MILP)} & \textbf{KG compiled into MILP} \\
+\midrule
+Hierarchies and rules
+ & \cmark{} Class inheritance, rule inference
+ & \xmark{} Constraints written by hand
+ & \cmark{} Constraints generated from hierarchies and rules \\
+Conditional rules and exceptions
+ & \cmark{} Context-dependent rules
+ & \xmark{} Uniform bounds across patients
+ & \cmark{} Constraints instantiated per patient \\
+Quantitative nutrient targets
+ & \xmark{} Filtering or ranking only
+ & \cmark{} Exact, with feasibility certificate
+ & \cmark{} Exact, with feasibility certificate \\
+Trade-off optimisation
+ & \xmark{} Heuristic at best
+ & \cmark{} Optimal for the stated model
+ & \cmark{} Optimal for the stated model \\
+Explanation of plans and infeasibility
+ & \pmark{} Explains rules, not quantities
+ & \pmark{} Detects infeasibility, not its cause
+ & \cmark{} Constraints and repairs traced to guideline statements \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Proposed approach.}
+This paper proposes \sysname{}, a method that compiles a food and
+clinical KG directly into a MILP. The KG encodes a food taxonomy with
+ingredient composition, allergen classes, nutrient composition, diet
+patterns, drug--food rules, and guideline rules annotated with
+applicability conditions. For a given patient, a compiler
+traverses the graph, selects the rules whose applicability conditions
+hold, and emits the corresponding constraints. Class hierarchies and
+ingredient links yield exclusion sets; conditional rules and
+exceptions yield patient-specific bounds; and every constraint keeps a
+provenance record that points to its source guideline statement. A
+standard solver then computes an optimal plan or proves that none
+exists. When rules conflict, a repair model returns the smallest set of
+guideline statements whose relaxation restores feasibility, so that a
+proof of infeasibility becomes an explanation a clinician can act on.
+Because hierarchies, rules and exceptions are enforced inside the
+optimisation model rather than by an external pre-filter, the solver
+cannot return a plan that violates the compiled rules.
+
+\paragraph{Contributions.}
+The contributions of this paper are as follows.
+\begin{enumerate}[leftmargin=*,label=(C\arabic*)]
+  \item A compilation of food-class hierarchies and ingredient
+  composition into exclusion constraints, so that a single rule (for
+  example, the exclusion of tree nuts) is enforced for every subclass
+  and every composite food that contains one.
+  \item A translation of context-dependent guideline rules with
+  applicability conditions and exceptions (for example, raising
+  potassium intake unless CKD is present) into patient-specific MILP
+  bounds, with a formal applicability semantics and a soundness
+  guarantee for the resulting plans.
+  \item A constraint-level provenance model that links every row of the
+  MILP to the guideline statement, KG path and patient attribute from
+  which it was derived.
+  \item A conflict-explanation procedure that detects bound conflicts
+  before solving and computes a minimum-cardinality set of guideline
+  statements whose relaxation restores feasibility, together with an
+  objective measure of explanation accuracy on benchmark instances with
+  known injected conflicts.
+  \item An evaluation on a tiered multimorbidity benchmark against
+  ablated, table-based, strict-MILP and LLM-based planners, scored
+  against a gold standard derived independently of the compiled rule
+  base, covering rule violations, nutrient adequacy, conflict
+  explanation, sensitivity and scalability.
+\end{enumerate}
+
+\paragraph{Organisation.}
+\Cref{sec:related} reviews related work on diet optimisation, food KGs
+and guideline interaction. \Cref{sec:method} describes the KG, the rule
+semantics, the compiler, the MILP and the conflict repair.
+\Cref{sec:setup} presents the benchmark, gold standard, baselines and
+metrics, and \cref{sec:results} reports the results.
+\Cref{sec:discussion} discusses implications and limitations, and
+\cref{sec:conclusion} concludes.
+
+% =====================================================================
+\section{Related Work}
+\label{sec:related}
+% =====================================================================
+
+The present work lies between two research traditions that have
+developed largely apart. Mathematical diet optimisation, rooted in
+operations research, builds menus of provable nutritional adequacy with
+linear, integer and goal programming~\cite{Gazan2018, vanDooren2018,
+Donkor2023}. Knowledge-driven food recommendation, rooted in the
+Semantic Web and machine learning, builds food KGs from recipes,
+composition tables and guidelines, and reasons over them to retrieve,
+filter and substitute foods~\cite{Haussmann2019, Min2020FoodRec}. A
+third line, computer-interpretable clinical guidelines, studies how
+recommendations from several guidelines interact in multimorbid
+patients~\cite{Riano2017, Bilici2018}. This section reviews each line
+and then positions the proposed compilation against systems that have
+begun to couple them.
+
+\subsection{Diet optimisation with mathematical programming}
+\label{sec:rw-mp}
+
+Diet optimisation selects the combination of foods that satisfies a set
+of constraints while minimising or maximising an
+objective~\cite{Gazan2018}. In its canonical linear form, with $x_j$ the
+quantity of food $j$,
+\begin{equation}
+  \min_{\mathbf{x}\ge \mathbf{0}} \; \mathbf{c}^{\top}\mathbf{x}
+  \quad \text{subject to} \quad
+  \mathbf{L} \le \mathbf{A}\mathbf{x} \le \mathbf{U},
+  \label{eq:lp-diet}
+\end{equation}
+where $\mathbf{A}$ holds nutrient content per unit of food,
+$\mathbf{L}$ and $\mathbf{U}$ are intake limits, and $\mathbf{c}$ is a
+per-unit cost such as price, emissions or deviation from an observed
+diet. Stigler posed the problem as the least expensive diet that meets a
+soldier's requirements~\cite{Stigler1945}, and the simplex method made
+it tractable at scale~\cite{Dantzig1963}. Since 2000 the same machinery
+has been used to derive food-based dietary guidelines, minimum-cost and
+low-emission diets, and complementary feeding
+plans~\cite{Gazan2018, vanDooren2018}, while the constraint set has
+grown from nutrients to cost, acceptability and ecological
+limits~\cite{vanDooren2018}.
+
+For the purposes of this paper, the central question is not the
+solution procedure but the origin of $\mathbf{A}$, $\mathbf{L}$,
+$\mathbf{U}$ and the candidate food set. In nearly all studies these
+inputs are assembled by hand: coefficients come from national
+composition tables, bounds are transcribed from dietary reference
+intakes, and acceptability is encoded through food-level bounds,
+removals or limits on deviation from current
+intake~\cite{Baungaard2024}. Expert judgement is required for the choice
+of variables, objective and constraints~\cite{Gazan2018}. The semantic
+knowledge of what may be eaten, by whom and in what combination is
+therefore kept outside the model.
+
+Two extensions address the practical shortcomings of LP. MILP replaces
+continuous quantities with integer or binary variables, which removes
+fractional servings and permits structural menu rules. Goal programming
+(GP)~\cite{CharnesCooper1961} replaces hard constraints with soft
+targets and explicit deviation variables, so that a best-effort plan is
+returned when targets conflict. Bi-objective GP has been used to trace
+the efficient trade-off between cost and nutritional
+adequacy~\cite{Koenen2022}. Mixed Integer Goal Programming (MIGP)
+combines integer servings with normalised GP deviations; across 810
+benchmark instances built from 30 USDA foods it found a solution in
+every case, whereas a hard-constraint integer program did so in only
+48\%~\cite{AguileraMoreno2026MIGP}. Clinical planners encode each
+disease as a fixed constraint set, for example for diabetes, kidney
+disease and gout~\cite{Choosri2015} or for
+hypertension~\cite{Muhammad2026}.
+
+These advances largely settle the solver side of the problem. The input
+side remains weak in four respects. Semantic exclusion is absent, so an
+allergy must be expanded by hand into every product that contains the
+allergen. Disease rules are hard-coded per condition, so multimorbid
+patients and guideline revisions require the model to be rewritten.
+Acceptability is represented numerically rather than semantically, so a
+least-cost plan may be mathematically optimal yet unusable for nearly
+any patient~\cite{Prajapati2025}. Finally, inputs are fragmented and
+untraceable: when a model becomes infeasible, or GP absorbs a large
+deviation, the failure cannot be traced to the guideline or rule
+responsible, and the diagnostic value of infeasibility noted by Gazan
+et al.~\cite{Gazan2018} is lost. GP and MIGP make conflicting targets
+tractable but do not ensure that the constraints themselves are
+correct, complete or explainable.
+
+\subsection{Food knowledge graphs and health-aware recommendation}
+\label{sec:rw-kg}
+
+Food KGs integrate heterogeneous sources under a shared vocabulary.
+FoodKG links about one million recipes to USDA nutrient records and
+FoodOn food classes~\cite{Haussmann2019}. FoodOn supplies a harmonised,
+farm-to-fork food ontology whose class hierarchy can carry allergen and
+food-group semantics~\cite{Dooley2018FoodOn}. HeLiS models food,
+physical activity and rules for monitoring violations of healthy
+lifestyle recommendations~\cite{Dragoni2018HeLiS}. The Swiss Food
+Knowledge Graph joins recipes, ingredient substitutions, nutrient data,
+dietary restrictions and allergen information~\cite{SwissFKG2025}.
+Reviews of KGs in food science describe search, reasoning and
+decision-support uses across the food chain~\cite{MinLiu2022Patterns}.
+
+Several systems reason over such graphs to recommend food. pFoodReQ
+formulates personalised recommendation as constrained question
+answering over FoodKG, expressing health guidelines as additional query
+constraints~\cite{pFoodReQ2021}. KERL retrieves KG subgraphs and passes
+them to an LLM that selects recipes~\cite{KERL2025}, and DietQA combines
+KGs, retrieval-augmented generation and LLMs for multi-diet recipe
+retrieval~\cite{Tsampos2025DietQA}. Graph-learning recommenders embed
+health signals into recipe KGs~\cite{Chen2023FKGM} or learn
+multi-objective, health-aware rankings~\cite{Zhang2025MOPI}. KG-based
+substitution identifies healthier ingredient
+replacements~\cite{Shirai2021}. CARE adds an explicit constraint
+verification step after KG-based retrieval and reports per-item
+constraint satisfaction rising from 85.0\% to 98.5\% when verification
+is applied~\cite{Fu2026CARE}. Benchmarks such as NGQA pair real NHANES
+user profiles with nutrient-threshold rules for personalised nutritional
+reasoning~\cite{Zhang2025NGQA}.
+
+These systems share a common endpoint: a ranked or filtered set of
+recipes or foods. Portion sizes are not decided, and joint nutrient
+targets over a whole day are therefore not guaranteed. Constraint
+handling is also item-wise. A recipe can satisfy a sodium threshold on
+its own while a day composed of such recipes exceeds the daily limit,
+and a filter-and-verify pipeline that does not reach 100\% item-level
+satisfaction~\cite{Fu2026CARE} cannot offer a plan-level guarantee.
+
+\subsection{LLM-based and hybrid planners}
+\label{sec:rw-hybrid}
+
+LLMs have been applied to diet planning directly and as orchestrators of
+numerical tools. Direct generation is fluent but numerically
+unreliable: LLM plans for adolescents underestimated energy by about
+700\,kcal relative to dietitian plans~\cite{Bilen2026}, and diets for
+allergic users were mostly appropriate but occasionally
+unsafe~\cite{Niszczota2023}. Hybrid designs couple an LLM with a
+solver. In the MILP+LLM system of Alkeyeva et al., GPT-4o first filters
+a 297-item food pool according to the user profile, a MILP solver then
+produces candidate plans, and the LLM selects among
+them~\cite{Alkeyeva2026}. Agentic Numeric Optimization uses an LLM
+orchestrator with a numeric optimiser for meal selection and quantity
+assignment~\cite{Soman2026ANO}. NutriOrion decomposes nutrition planning
+across specialised agents and injects pharmacological contraindications
+as hard negative constraints during synthesis~\cite{Wu2026NutriOrion}.
+In a different domain, OptiMUS uses LLMs to formulate MILP models from
+natural-language problem descriptions~\cite{AhmadiTeshnizi2024OptiMUS}.
+
+In every hybrid of this kind, the semantic step (which foods are
+admissible, which bounds apply) is performed by a language model whose
+decision is neither guaranteed nor directly traceable to a guideline
+statement. Rule-based meal planners avoid this problem but rely on
+hand-built rule sets and heuristic search rather than exact
+optimisation~\cite{Amiri2023, Salloum2021}.
+
+\subsection{Computable guidelines and multimorbidity}
+\label{sec:rw-cig}
+
+Research on computer-interpretable guidelines has studied how
+recommendations interact when several guidelines apply to one
+patient~\cite{Riano2017, Bilici2018}. TMR4I infers contradictory,
+alternative and repeated recommendations using Semantic Web
+representations~\cite{Zamborlini2016}, and its extension analyses
+interactions across multiple clinical guidelines in rehabilitation
+case studies~\cite{Zamborlini2017}. Constraint logic programming has
+been used to mitigate adverse interactions between pairs of
+guidelines~\cite{Wilk2013}, and MitPlan extends mitigation to concurrent
+guidelines through automated planning~\cite{MitPlan2021}. A
+literature-based feature set and clinician-designed benchmark cases now
+support comparison of multimorbidity decision-support
+systems~\cite{OSullivan2021AMIA}. This line provides conflict
+typologies, revision operators and test cases. Its outputs, however,
+are therapy plans or alerts; nutrient arithmetic and portioning are
+outside its scope.
+
+\subsection{Explaining infeasible optimisation models}
+\label{sec:rw-xai}
+
+When an optimisation model is infeasible, the classical diagnostic is
+an irreducible infeasible subsystem (IIS), a set of constraints that is
+infeasible while every proper subset is feasible; elastic programming
+offers a complementary route by adding penalised slack to constraints
+and reporting which slacks become active~\cite{Chinneck2008}. In
+constraint programming, QuickXplain computes preferred conflicts and
+relaxations according to an ordering of constraints~\cite{Junker2004}.
+Counterfactual explanations for optimisation-based decisions answer
+questions of the form ``why not this alternative?''~\cite{Korikov2021IJCAI},
+and explainable operational research has been organised into a broader
+research agenda~\cite{DeBock2024}. These techniques operate on rows and
+columns of a model. Without a link from each row to a knowledge
+source, an IIS or an active slack names a constraint, not the guideline
+statement or patient attribute that produced it.
+
+\subsection{Positioning}
+\label{sec:rw-position}
+
+The closest conceptual relative of the proposed method is
+graph-grounded optimisation, in which decision variables, constraints
+and objective coefficients are sourced from a property KG through
+Cypher queries rather than from text or static
+tables~\cite{Mandarapu2026GGO}. That work is evaluated on drug
+repurposing, trial-site selection, logistics and related problems, not
+on diet planning, and it compares metaheuristics with classical
+solvers. The method proposed here shares the idea that a graph, not a
+modeller, supplies the model, and differs in three respects: it defines
+an applicability semantics for conditional guideline rules with
+exceptions, it compiles class and ingredient hierarchies into
+exclusions with a soundness guarantee, and it links every row to
+guideline provenance so that infeasibility can be explained as a
+minimum set of guideline statements to relax.
+
+\Cref{tab:rw-compare} contrasts representative systems along these
+dimensions. To the best of the authors' knowledge, no prior system
+combines hierarchical exclusion, conditional guideline rules, exact
+optimisation of portions and provenance-based conflict explanation in a
+single pipeline. The next section describes how the proposed method
+achieves this combination.
+
+\begin{table}[t]
+\centering
+\caption{Comparison of representative diet planning and food
+recommendation systems.}
+\label{tab:rw-compare}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.25\textwidth}cccccc@{}}
+\toprule
+\textbf{System} & \textbf{Hier.} & \textbf{Cond.} & \textbf{Portions}
+ & \textbf{Day-level} & \textbf{Provenance} & \textbf{Conflict} \\
+ & \textbf{excl.} & \textbf{rules} & \textbf{optimised} & \textbf{guarantee}
+ & & \textbf{explanation} \\
+\midrule
+LP/MILP planners~\cite{Gazan2018, Choosri2015} & \xmark & \xmark & \cmark & \cmark & \xmark & \xmark \\
+MIGP~\cite{AguileraMoreno2026MIGP} & \xmark & \xmark & \cmark & \pmark & \xmark & \pmark \\
+pFoodReQ~\cite{pFoodReQ2021} & \cmark & \xmark & \xmark & \xmark & \xmark & \xmark \\
+KERL~\cite{KERL2025} & \pmark & \xmark & \xmark & \xmark & \xmark & \xmark \\
+CARE~\cite{Fu2026CARE} & \pmark & \xmark & \xmark & \xmark & \xmark & \xmark \\
+MILP+LLM~\cite{Alkeyeva2026} & \xmark & \xmark & \cmark & \pmark & \xmark & \xmark \\
+NutriOrion~\cite{Wu2026NutriOrion} & \xmark & \pmark & \xmark & \xmark & \pmark & \xmark \\
+TMR4I / MitPlan~\cite{Zamborlini2016, MitPlan2021} & \cmark & \cmark & \xmark & \xmark & \cmark & \cmark \\
+\sysname{} (this work) & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\footnotesize \cmark{} supported; \pmark{} partly supported; \xmark{} not supported.
+\INSERT{verify each cell of this table against the cited paper before submission}
+\end{table}
+
+% =====================================================================
+\section{Method}
+\label{sec:method}
+% =====================================================================
+
+This section describes \sysname{}. \Cref{sec:m-overview} states the
+planning problem and gives an overview of the pipeline.
+\Cref{sec:m-kg} describes the knowledge graph. \Cref{sec:m-excl,sec:m-rules}
+define the semantics of exclusions and of conditional guideline rules.
+\Cref{sec:m-compiler} presents the compiler, \cref{sec:m-milp} the
+mixed-integer model, \cref{sec:m-prov} the provenance model, and
+\cref{sec:m-repair} the detection and explanation of conflicts.
+\Cref{sec:m-props} states the formal properties of the method.
+
+\subsection{Problem statement and overview}
+\label{sec:m-overview}
+
+A \emph{patient specification} $P$ records age, sex, body weight
+$w_P$, an energy band $[E^{\mathrm{lo}}_P, E^{\mathrm{hi}}_P]$, sets of
+conditions $C_P$, allergies $A_P$, medications $D_P$ and diet patterns
+$T_P$, optional nutrient targets set by the patient, and optional
+preferred foods. The task is to produce a one-day plan, expressed as
+whole servings of foods assigned to meal slots, that (i) excludes every
+food the patient must not eat, (ii) satisfies every quantitative
+guideline rule that applies to the patient, (iii) meets dietary
+reference intakes as closely as possible, and (iv) among such plans,
+respects preferences and minimises cost. When (i) and (ii) cannot be
+met together, the task is to report the smallest set of rules whose
+relaxation would allow a plan, with the guideline statement behind each
+rule.
+
+\Cref{fig:architecture} shows the pipeline. A specification, written by
+hand or produced by a parser, is validated against the KG vocabulary;
+every term must resolve to a KG node, and unknown terms are rejected
+rather than guessed. The compiler queries the KG for the patient and
+emits a solver-independent \emph{compiled model}: an exclusion set,
+merged nutrient bounds, energy-relative ratio rows, soft goals, meal
+structure and a provenance registry. A MILP solver computes a plan, or
+the conflict-repair model computes a minimum correction set. Explanations
+are generated only from provenance records. An independent checker,
+used for evaluation, reads the raw sources with its own code.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=10mm,
+              text width=25mm, fill=#1},
+  box/.default=white,
+  arr/.style={-{Stealth[length=2mm]}, semithick},
+  lbl/.style={font=\scriptsize, fill=white, inner sep=1pt}]
+\node[box=blue!6] (spec) at (0,0) {Patient\\specification (JSON)};
+\node[box=blue!6] (val) at (3.4,0) {Validator:\\terms $\rightarrow$ KG nodes};
+\node[box=orange!10] (comp) at (6.8,0) {\textbf{Compiler}\\mapping rules M1--M12};
+\node[box=orange!10, text width=27mm] (cm) at (10.4,0) {Compiled model: exclusions, bounds, ratio rows, goals, provenance};
+\node[box=green!8, text width=40mm] (kg) at (6.8,2.4) {\textbf{Knowledge graph}: food taxonomy, ingredients, allergens, nutrients, rules with provenance};
+\node[box=gray!10, text width=27mm] (solve) at (10.4,-2.2) {MILP solver (HiGHS/CBC), lexicographic objective};
+\node[box=green!12, text width=27mm] (plan) at (6.8,-4.3) {Plan and explanations from provenance};
+\node[box=red!8, text width=27mm] (rep) at (10.4,-4.3) {Minimum correction set: statements to relax};
+\node[box=gray!4, text width=30mm, dashed] (chk) at (1.0,-4.3) {Independent checker with gold constraints (evaluation only)};
+\draw[arr] (spec) -- (val);
+\draw[arr] (val) -- (comp);
+\draw[arr] (kg) -- node[lbl, right]{Cypher queries} (comp);
+\draw[arr] (comp) -- (cm);
+\draw[arr] (cm) -- (solve);
+\draw[arr] (solve.south) -- ++(0,-0.4) -| node[lbl, pos=0.25]{feasible} (plan.north);
+\draw[arr] (solve) -- node[lbl, right]{conflict} (rep);
+\draw[arr, dashed] (plan) -- node[lbl, above=1pt]{plans of all systems} (chk);
+\end{tikzpicture}
+\caption{Architecture of \sysname{}.}
+\label{fig:architecture}
+\end{figure}
+
+The checker in \cref{fig:architecture} shares no query or compilation
+code with the pipeline, so that a defect in the compiler cannot hide
+itself during evaluation. It scores the plans of every system, not
+only those of \sysname{}, against gold constraints built from external
+sources (\cref{sec:s-gold}), and it re-implements the semantics of
+\cref{sec:m-excl,sec:m-rules} with separate code.
+
+\subsection{Knowledge graph}
+\label{sec:m-kg}
+
+The KG is a labelled property graph. \Cref{fig:schema} shows its schema
+and \cref{tab:notation} lists the notation used in the remainder of the
+section. Foods are typed by a food-class taxonomy
+(\rel{IS\_A}, \rel{SUBCLASS\_OF}) and carry allergen tags
+(\rel{HAS\_ALLERGEN}) into an allergen taxonomy whose top level follows
+the major food allergens. Composite foods are linked to constituent
+ingredients (\rel{HAS\_INGREDIENT}). Nutrient content is stored per
+100\,g on \rel{CONTAINS} edges, with the source record of every value.
+Food classes are aligned with FoodOn classes~\cite{Dooley2018FoodOn}
+(\rel{EQUIVALENT\_TO}) so that class membership can be checked against
+an external ontology. Conditions carry quantitative rules
+(\rel{LIMITS}, \rel{REQUIRES}) and qualitative advice
+(\rel{ADVISES}) on nutrients. Diet patterns forbid food classes
+(\rel{FORBIDS}); drugs either forbid food classes (\rel{AVOID}, with a
+severity) or require a stable nutrient intake (\rel{STABLE}). Life
+stages carry dietary reference intakes (\rel{DRI}, with recommended
+intake and tolerable upper level). Foods are suitable for meal slots
+(\rel{SUITABLE\_FOR}), and substitution edges (\rel{SUBSTITUTE\_FOR})
+propose alternatives for excluded favourites.
+
+Every rule edge carries a provenance record: guideline source and
+version, statement number, verbatim quote, URL and a verification
+status. The patient is not stored in the KG; the specification is
+joined to KG nodes at query time through the resolved identifiers.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\scriptsize,
+  ent/.style={draw, rounded corners=3pt, fill=#1, minimum height=6mm,
+              minimum width=17mm, align=center},
+  ent/.default=white,
+  e/.style={-{Stealth[length=1.6mm]}},
+  lab/.style={fill=white, inner sep=1pt, font=\tiny\sffamily}]
+\node[ent=green!10] (food) at (0,0) {Food};
+\node[ent=green!10] (cls) at (-4.2,1.0) {FoodClass};
+\node[ent=gray!10]  (foodon) at (-8.0,1.0) {FoodOn class};
+\node[ent=green!10] (alg) at (-4.2,-1.5) {Allergen};
+\node[ent=orange!12] (diet) at (-5.8,2.9) {DietPattern};
+\node[ent=orange!12] (drug) at (-1.6,2.9) {Drug};
+\node[ent=blue!8]   (nut) at (4.8,0) {Nutrient};
+\node[ent=orange!12] (cond) at (4.8,2.4) {Condition};
+\node[ent=blue!8]   (life) at (4.8,-2.3) {LifeStage};
+\node[ent=gray!8]   (slot) at (0,-2.3) {MealSlot};
+\draw[e] (food) -- node[lab, sloped]{IS\_A} (cls);
+\draw[e] (cls) to[out=230, in=270, looseness=4] node[lab, below left]{SUBCLASS\_OF} (cls);
+\draw[e] (cls) -- node[lab, above]{EQUIVALENT\_TO} (foodon);
+\draw[e] (food) -- node[lab, sloped]{HAS\_ALLERGEN} (alg);
+\draw[e] (alg) to[out=160, in=200, looseness=4] node[lab, left]{SUBCLASS\_OF} (alg);
+\draw[e] (diet) -- node[lab, sloped]{FORBIDS} (cls);
+\draw[e] (drug) -- node[lab, sloped]{AVOID \{severity\}} (cls);
+\draw[e] (drug) -- node[lab, sloped, pos=0.55]{STABLE \{lo, hi\}} (nut);
+\draw[e] (food) -- node[lab]{CONTAINS \{per 100\,g\}} (nut);
+\draw[e] (cond) -- node[lab, right, align=left]{LIMITS / REQUIRES / ADVISES\\\{value, basis, only\_if,\\\ except\_if, provenance\}} (nut);
+\draw[e] (life) -- node[lab, right]{DRI \{rda, ul\}} (nut);
+\draw[e] (food) -- node[lab]{SUITABLE\_FOR} (slot);
+\draw[e] (food) to[out=-40, in=-80, looseness=7] node[lab, right]{HAS\_INGREDIENT} (food);
+\draw[e] (food) to[out=60, in=100, looseness=7] node[lab, above]{SUBSTITUTE\_FOR} (food);
+\end{tikzpicture}}
+\caption{Schema of the knowledge graph. Edge properties are shown in braces.}
+\label{fig:schema}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Notation.}
+\label{tab:notation}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$\mathcal{F}$, $\mathcal{N}$, $\mathcal{M}$ & foods, nutrients, meal slots \\
+$\mathcal{F}_m \subseteq \mathcal{F}$ & foods suitable for slot $m$ \\
+$X_P \subseteq \mathcal{F}$ & foods excluded for patient $P$ \\
+$\mathcal{R}$, $\mathcal{R}_P \subseteq \mathcal{R}$ & quantitative rules; rules applicable to $P$ \\
+$a_{fn}$ & amount of nutrient $n$ in one serving of food $f$ \\
+$\bar{s}_f$, $\bar{s}$ & maximum daily servings of $f$; maximum servings per meal \\
+$K$ & maximum number of distinct foods \\
+$\kappa_n$ & energy density of nutrient $n$ (kcal/g) \\
+$L_n$, $U_n$ & merged lower and upper daily bound for nutrient $n$ \\
+$\mathrm{RDA}_n$ & recommended intake for $P$'s life stage \\
+$\sigma^{\mathrm{lo}}_m, \sigma^{\mathrm{hi}}_m$ & energy share bounds of slot $m$ \\
+$p_f$ & price of one serving of $f$ \\
+$x_{fm} \in \Z_{\ge 0}$ & servings of $f$ in slot $m$ \\
+$q_f$, $y_f$ & total servings of $f$; indicator that $f$ is used \\
+$I_n$, $E$ & daily intake of nutrient $n$; daily energy \\
+$\varepsilon$ & relative tolerance for rounding of nutrient values \\
+$\pi(\cdot)$ & provenance record of a rule or constraint row \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exclusion semantics}
+\label{sec:m-excl}
+
+Exclusions follow the transitive closure of the class, allergen and
+ingredient relations. Let $\preceq_c$ denote the reflexive--transitive
+closure of \rel{SUBCLASS\_OF} over food classes, $\preceq_a$ the same
+closure over allergens, and $\sqsubseteq$ the reflexive--transitive
+closure of \rel{HAS\_INGREDIENT} over foods, so that $g \sqsubseteq f$
+means that $g$ is $f$ or an ingredient of $f$ at any depth.
+
+\begin{definition}[Excluded foods]
+\label{def:excl}
+For a patient $P$, a food $f$ is excluded, $f \in X_P$, if there exists
+an ingredient $g \sqsubseteq f$ such that at least one of the following
+holds:
+(a) $g$ has an allergen tag $b$ with $b \preceq_a a$ for some
+$a \in A_P$;
+(b) $g$ \rel{IS\_A} a class $k$ with $k \preceq_c k'$ for some class
+$k'$ forbidden by a diet pattern in $T_P$;
+(c) $g$ \rel{IS\_A} a class $k$ with $k \preceq_c k'$ for some class
+$k'$ that a drug in $D_P$ must avoid with high severity.
+Drug--class pairs of lower severity yield a penalty rather than an
+exclusion.
+\end{definition}
+
+Excluded foods are removed from the model by eliminating the
+corresponding variables, which is equivalent to fixing $x_{fm}=0$ and requires no
+big-$M$ constraint~\cite{Bonami2015}. The closure is computed by
+variable-length path queries in the KG, for example
+\begin{center}\small
+\texttt{(f)-[:HAS\_INGREDIENT*0..]->(g)-[:HAS\_ALLERGEN]->(b)}\\
+\texttt{(b)-[:SUBCLASS\_OF*0..]->(a)},\quad $a \in A_P$,
+\end{center}
+and the matched path is stored as the provenance of the exclusion.
+\Cref{fig:example}(a) illustrates the closure for a tree-nut allergy.
+
+\subsection{Semantics of conditional guideline rules}
+\label{sec:m-rules}
+
+A quantitative guideline rule is a tuple
+\begin{equation}
+  r = \bigl(o_r,\; n_r,\; \tau_r,\; v_r,\; u_r,\; \beta_r,\; \Omega_r,\; \Xi_r,\; \pi_r\bigr),
+\end{equation}
+where $o_r$ is the owning condition, $n_r$ the nutrient,
+$\tau_r \in \{\textsc{limits}, \textsc{requires}\}$ the direction,
+$v_r$ the value in unit $u_r$, and
+$\beta_r \in \{\text{per\_day}, \text{per\_kg}, \text{pct\_kcal},
+\text{per\_1000kcal}\}$ the basis. The set $\Omega_r$ (``only if'')
+lists conditions that must also be present, the set $\Xi_r$ (``except
+if'') lists conditions whose presence suspends the rule, and $\pi_r$ is
+the provenance record. Rules of type \textsc{advises} carry a quote but
+no value and are kept as qualitative guidance and never compiled.
+
+\begin{definition}[Applicability]
+\label{def:applicable}
+Rule $r$ applies to patient $P$ if and only if
+\begin{equation}
+  o_r \in C_P \;\wedge\; \Omega_r \subseteq C_P \;\wedge\; \Xi_r \cap C_P = \emptyset .
+  \label{eq:applicable}
+\end{equation}
+The set of applicable rules is $\mathcal{R}_P$. A rule with
+$o_r \in C_P$ that fails \cref{eq:applicable} is \emph{suspended}, and
+the failing condition is recorded as the reason.
+\end{definition}
+
+Applicability depends only on the patient's attributes, never on
+decision variables. Rule context is therefore resolved before the model
+is built, and no indicator constraints are required. Each applicable
+rule is normalised to the nutrient's unit $u_{n_r}$ by a unit factor
+$\gamma(u_r, u_{n_r})$; compilation stops with an error if no factor
+exists. Rules on a per-day or per-kilogram basis become daily bounds,
+\begin{equation}
+  b_r = \gamma(u_r, u_{n_r})\, v_r \cdot
+  \begin{cases} 1 & \beta_r = \text{per\_day}\\ w_P & \beta_r = \text{per\_kg}\end{cases},
+  \label{eq:daily-bound}
+\end{equation}
+which enter the merged bounds of \cref{eq:merge}. Rules relative to
+energy become linear ratio rows. For $\beta_r = \text{pct\_kcal}$, a
+\textsc{limits} rule requires $\kappa_{n_r} I_{n_r} \le (v_r/100)\,E$;
+for $\beta_r = \text{per\_1000kcal}$, a \textsc{requires} rule requires
+$I_{n_r} \ge (\gamma v_r/1000)\,E$. Both forms stay linear because $E$
+is itself a linear expression in the decision variables.
+
+Several sources can bound the same nutrient: guideline rules, drug
+ranges, DRI upper levels and the patient's own targets. These bounds are
+merged by keeping the tightest bound on each side,
+\begin{equation}
+  L_n = \max_{k \in \mathcal{B}^{\mathrm{lo}}_n} b_k, \qquad
+  U_n = \min_{k \in \mathcal{B}^{\mathrm{hi}}_n} b_k,
+  \label{eq:merge}
+\end{equation}
+where $\mathcal{B}^{\mathrm{lo}}_n$ and $\mathcal{B}^{\mathrm{hi}}_n$ are
+the lower and upper bounds collected for $n$. The sources attaining the
+maximum or minimum are recorded as the \emph{binding} provenance of the
+row. Because a bound implied by a tighter one is redundant, keeping the
+tightest bound preserves every source rule (\cref{prop:sound}). The
+merge is a conjunction, not a priority scheme: no rule overrides
+another, and genuine contradictions surface as conflicts
+(\cref{sec:m-repair}) rather than being silently resolved. Exceptions
+between rules are expressed explicitly through $\Omega_r$ and $\Xi_r$,
+which mirrors how the source guidelines state them.
+
+\Cref{fig:example}(b) illustrates the semantics on protein for a
+patient with CKD stage~3. Without diabetes, the KDOQI limit of
+0.6\,g/kg applies~\cite{Ikizler2020KDOQI}. With diabetes, that rule is
+suspended by its exception, the diabetes-specific range of
+0.6--0.8\,g/kg becomes applicable through its ``only if'' condition,
+and the diabetes rule against intake below 0.8\,g/kg in kidney
+disease~\cite{ADA2026Sec5} narrows the merged range to a single value.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  n/.style={draw, rounded corners=2pt, minimum height=5mm, inner sep=2pt, fill=#1},
+  n/.default=white,
+  e/.style={-{Stealth[length=1.5mm]}},
+  lab/.style={font=\tiny\sffamily, fill=white, inner sep=1pt}]
+% (a) hierarchy and ingredients
+\node[font=\footnotesize\bfseries] at (-0.2,2.5) {(a)};
+\node[n=orange!12] (pat) at (0.9,2.5) {Patient: tree-nut allergy};
+\node[n=green!10] (tn) at (0.9,1.5) {Allergen: tree nut};
+\node[n=green!10] (alm) at (-0.6,0.5) {almond};
+\node[n=green!10] (cas) at (0.9,0.5) {cashew};
+\node[n=green!10] (wal) at (2.4,0.5) {walnut};
+\node[n=red!10] (fa) at (-0.6,-0.5) {Almonds};
+\node[n=red!10] (fc) at (0.9,-0.5) {Cashews};
+\node[n=red!10] (fw) at (2.4,-0.5) {Walnuts};
+\node[n=red!10] (mix) at (0.9,-1.6) {Trail mix (composite)};
+\draw[e] (pat) -- (tn);
+\draw[e] (alm) -- node[lab, sloped, above]{SUBCLASS\_OF} (tn);
+\draw[e] (cas) -- (tn);
+\draw[e] (wal) -- (tn);
+\draw[e] (fa) -- node[lab, left]{HAS\_ALLERGEN} (alm);
+\draw[e] (fc) -- (cas);
+\draw[e] (fw) -- (wal);
+\draw[e] (mix) -- node[lab, sloped, below]{HAS\_INGREDIENT} (fa);
+\draw[e] (mix) -- (fc);
+\node[font=\tiny, align=center, text width=45mm] at (0.9,-2.35)
+  {shaded red: foods excluded by the single allergy rule};
+% (b) conditional rules
+\begin{scope}[xshift=6.3cm]
+\node[font=\footnotesize\bfseries] at (-1.3,2.5) {(b)};
+\node[n=orange!12, text width=46mm, align=left] (r6) at (1.3,2.0)
+  {R06 CKD3: protein $\le$ 0.6 g/kg \textit{except if} T2DM};
+\node[n=orange!12, text width=46mm, align=left] (r7) at (1.3,1.2)
+  {R07 CKD3: 0.6 $\le$ protein $\le$ 0.8 g/kg \textit{only if} T2DM};
+\node[n=orange!12, text width=46mm, align=left] (r3) at (1.3,0.4)
+  {R03 T2DM: protein $\ge$ 0.8 g/kg \textit{only if} CKD3};
+\node[n=blue!6, text width=21mm, align=center] (p1) at (0.0,-0.8) {CKD3 only};
+\node[n=blue!6, text width=21mm, align=center] (p2) at (2.6,-0.8) {CKD3 + T2DM};
+\node[n=green!12, text width=21mm, align=center] (o1) at (0.0,-1.9)
+  {R06 active\\$U = 0.6\,w_P$};
+\node[n=green!12, text width=21mm, align=center] (o2) at (2.6,-1.9)
+  {R06 suspended\\R07, R03 active\\$L = U = 0.8\,w_P$};
+\draw[e] (p1) -- (o1);
+\draw[e] (p2) -- (o2);
+\end{scope}
+\end{tikzpicture}
+\caption{Worked examples. (a) Exclusion closure for a tree-nut allergy.
+(b) Applicability of protein rules for CKD stage 3 with and without
+type 2 diabetes. Rule identifiers refer to \cref{tab:rulebase}.}
+\label{fig:example}
+\end{figure}
+
+\subsection{Compiler}
+\label{sec:m-compiler}
+
+The compiler implements twelve mapping rules, M1--M12, each of which
+matches a KG pattern and emits one kind of model element
+(\cref{tab:mapping}). M1 encodes the patient's own energy band, nutrient
+targets and food-count limit. M2--M4 produce exclusions and soft
+avoidance according to \cref{def:excl}. M5--M7 compile applicable
+condition rules according to \cref{def:applicable} and
+\cref{eq:daily-bound}. M8 turns drug ranges into two-sided bounds. M9
+and M10 add DRI goals and upper levels. M11 adds meal slots and
+slot energy shares, and M12 adds substitutes for excluded favourites and the
+repair layer of \cref{sec:m-repair}. Each mapping rule can be switched
+off independently, which is how the ablations of \cref{sec:s-systems}
+are obtained without changing any other part of the pipeline.
+
+\begin{table}[t]
+\centering
+\caption{Mapping rules from KG patterns to model elements.}
+\label{tab:mapping}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ID & KG pattern & Model element \\
+\midrule
+M1 & Patient specification & Energy band; patient nutrient bounds; $\sum_f y_f \le K$ \\
+M2 & \rel{HAS\_INGREDIENT*}, \rel{HAS\_ALLERGEN}, \rel{SUBCLASS\_OF*} & Exclusion of food \\
+M3 & \rel{FORBIDS}, \rel{IS\_A}, \rel{SUBCLASS\_OF*} & Exclusion of food class \\
+M4 & \rel{AVOID} \{severity\} & Exclusion (high severity) or penalty \\
+M5 & \rel{LIMITS} \{per\_day, per\_kg\} & Upper bound (per kg $\times$ body weight) \\
+M6 & \rel{LIMITS} \{pct\_kcal\} & $\kappa_n I_n \le (v/100)\,E$ \\
+M7 & \rel{REQUIRES} \{per\_day, per\_kg, per\_1000kcal\} & Lower bound, or $I_n \ge (v/1000)\,E$ \\
+-- & \texttt{only\_if}, \texttt{except\_if} on rule edges & Rule applied or suspended (\cref{def:applicable}) \\
+-- & \rel{ADVISES} & Qualitative guidance with provenance; not compiled \\
+M8 & \rel{STABLE} \{lo, hi\} & Two-sided bound \\
+M9 & \rel{DRI} \{rda\} & Soft goal (normalised shortfall) \\
+M10 & \rel{DRI} \{ul\} & Upper bound \\
+M11 & \rel{SUITABLE\_FOR}, MealSlot shares & Per-meal variables and energy shares \\
+M12 & \rel{SUBSTITUTE\_FOR}; rule groups & Substitutes for excluded favourites; repair model \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The KG is accessed through a fixed set of named Cypher query templates,
+one per mapping rule, and every query returns the matched path together
+with the result. An in-memory backend built from the same source tables
+returns identical rows and is used for unit testing; parity between the
+two backends is checked automatically. The compiled model is independent
+of any solver library, so the same model can be passed to different
+solvers (\cref{sec:r-scale}).
+
+\subsection{Mixed-integer model}
+\label{sec:m-milp}
+
+Let $\mathcal{F}_P = \mathcal{F} \setminus X_P$ be the admissible foods.
+The decision variables are integer servings
+$x_{fm} \in \{0, \dots, \min(\bar{s}, \bar{s}_f)\}$ for
+$f \in \mathcal{F}_P \cap \mathcal{F}_m$, and binary indicators $y_f$.
+With $q_f = \sum_m x_{fm}$, daily intake is
+$I_n = \sum_{f \in \mathcal{F}_P} a_{fn}\, q_f$ and energy is
+$E = I_{\mathrm{energy}}$. The constraints are
+\begin{align}
+  & q_f \le \bar{s}_f\, y_f, \qquad \textstyle\sum_{f} y_f \le K,
+    && \text{(food selection)} \label{eq:link}\\
+  & E^{\mathrm{lo}}_P \le E \le E^{\mathrm{hi}}_P,
+    && \text{(energy band)} \label{eq:energy}\\
+  & (1-\varepsilon) L_n \le I_n \le (1+\varepsilon) U_n,
+    && n \in \mathcal{N}, \label{eq:bounds}\\
+  & \kappa_n I_n \le \rho_r E \;\;\text{or}\;\; I_n \ge \rho_r E,
+    && r \in \mathcal{R}_P \text{ energy-relative}, \label{eq:ratio}\\
+  & \sigma^{\mathrm{lo}}_m E \le \textstyle\sum_{f} a_{f,\mathrm{energy}}\, x_{fm} \le \sigma^{\mathrm{hi}}_m E,
+    && m \in \mathcal{M}, \label{eq:meals}\\
+  & I_n + d_n \ge \mathrm{RDA}_n,\quad d_n \ge 0,
+    && n \in \mathcal{G}_P, \label{eq:goals}
+\end{align}
+where $\rho_r$ is the energy coefficient of rule $r$, $\mathcal{G}_P$
+the nutrients with a recommended intake for $P$'s life stage, and
+$\varepsilon$ a small relative tolerance that absorbs rounding in
+composition data. The tolerance turns point ranges such as
+$L_n = U_n = 0.8\,w_P$ into narrow but full-dimensional bands.
+Bounds absent for a nutrient are omitted.
+
+The objective is lexicographic~\cite{Mavrotas2009}. Nutritional
+adequacy comes first, acceptability second and cost last:
+\begin{align}
+  \Phi_1^\star &= \min \; \Phi_1 = \sum_{n \in \mathcal{G}_P} \frac{d_n}{\mathrm{RDA}_n},
+    \label{eq:lex1}\\
+  \Phi_2^\star &= \min \; \Phi_2 = \lambda \sum_{f \in S_P} q_f - \sum_{f \in \Pi_P} y_f
+    \quad \text{s.t. } \Phi_1 \le \Phi_1^\star + \delta,
+    \label{eq:lex2}\\
+  & \min \; \Phi_3 = \sum_{f} p_f\, q_f + \eta \sum_f y_f
+    \quad \text{s.t. } \Phi_1 \le \Phi_1^\star + \delta,\; \Phi_2 \le \Phi_2^\star,
+    \label{eq:lex3}
+\end{align}
+where $\Pi_P$ contains the admissible preferred foods and the
+substitutes chosen for excluded ones, $S_P$ contains foods with a
+low-severity drug penalty, $\lambda$ weights that penalty, and $\eta$
+is a small parsimony weight. The tolerance $\delta \ge 0$ states how
+much normalised shortfall may be given up for preferences;
+$\delta = 0$ gives strict priority to adequacy. The lexicographic form
+removes the need to weight incommensurable terms against each other. A
+weighted-sum scalarisation of the same three terms is retained as a
+sensitivity analysis (\cref{sec:r-sens}). Semantic safety does not
+depend on the objective: exclusions and applicable rules are hard
+constraints in every stage, so any feasible point, optimal or not, is
+compliant (\cref{prop:sound}).
+
+\subsection{Constraint-level provenance}
+\label{sec:m-prov}
+
+Every model element carries a provenance record
+\begin{equation}
+  \pi = \bigl(\text{mapping rule},\; \text{rule identifier},\;
+  \text{KG path},\; \text{source},\; \text{statement},\;
+  \text{status}\bigr).
+\end{equation}
+For an exclusion, the KG path is the matched path from the patient's
+allergy, diet or drug to the food; for a merged bound, the record lists
+every binding source; for a ratio row, it names the rule and the
+condition that owns it. A registry maps each row name of the MILP to
+its records. The registry is the only input of the explanation
+generator, which renders templates such as ``Sodium $\le$ 1500 mg/day
+because of hypertension [guideline, statement]'' and never introduces
+content that is not in a record. Suspended rules are reported with the reason for
+suspension, and qualitative advice with its quote. The records map onto the
+PROV-O vocabulary~\cite{Lebo2013PROVO}, with the compiled row as a
+\texttt{prov:Entity} derived from the guideline statement and the
+patient attribute, and the compilation run as a \texttt{prov:Activity};
+an export in this form is provided for interoperability.
+
+\subsection{Conflict detection and minimum correction sets}
+\label{sec:m-repair}
+
+Conflicts arise at two levels. A \emph{bound conflict} occurs when the
+merge in \cref{eq:merge} yields $L_n > U_n$; it is detected before any
+solver call, and the binding provenance of both sides names the
+statements in conflict. A \emph{model conflict} occurs when every bound
+is consistent on its own but the rows cannot be satisfied together with
+the admissible foods, for example when a restrictive diet pattern
+removes the foods needed to reach a protein floor. A model conflict is
+detected when the strict model is proven infeasible.
+
+In both cases the repair model explains the conflict in terms of
+guideline statements rather than rows. The relaxable rows are
+partitioned into \emph{rule groups} $g \in \mathcal{Q}$, one per
+guideline rule, drug rule, DRI upper level or patient target, so that
+the rows produced by one statement are relaxed together. Exclusions and
+the energy band are never relaxed, because relaxing an allergy or a
+diet pattern is not a clinically acceptable repair. For each relaxable
+row $k$ in group $g(k)$, a slack $e_k \ge 0$ and a binary $z_g$ are
+added:
+\begin{equation}
+  \text{row}_k(\mathbf{x}) \ge \text{rhs}_k - e_k \;\;\text{(or $\le$ rhs$_k + e_k$)},
+  \qquad e_k \le \bar{e}_k\, z_{g(k)},
+  \label{eq:repair-row}
+\end{equation}
+where $\bar{e}_k$ is a valid upper bound on the slack computed from the
+food data. The repair is solved lexicographically:
+\begin{equation}
+  Z^\star = \min \sum_{g \in \mathcal{Q}} \omega_g z_g,
+  \qquad\text{then}\qquad
+  \min \sum_k e_k / |\text{rhs}_k| \;\text{ s.t. } \sum_g \omega_g z_g \le Z^\star .
+  \label{eq:repair-obj}
+\end{equation}
+With unit weights, the set $\mathcal{Q}^\star = \{g : z_g = 1\}$ is a
+minimum-cardinality correction set: the smallest number of statements
+whose relaxation admits a plan~\cite{Chinneck2008}. Non-uniform weights
+express a preference order among statements, in the spirit of preferred
+relaxations~\cite{Junker2004}; the default gives patient targets a
+lower weight than guideline rules, so that the repair first questions
+the patient's request. The report lists each statement in
+$\mathcal{Q}^\star$ with its provenance and the size of the relaxation,
+and a plan computed under the relaxation is shown only with that
+report. \Cref{alg:pipeline} summarises the complete procedure.
+
+\begin{algorithm}[t]
+\caption{Planning and repair for one patient specification.}
+\label{alg:pipeline}
+\small
+\begin{algorithmic}[1]
+\Require patient specification $P$, knowledge graph $\mathcal{K}$
+\State resolve every term of $P$ to a node of $\mathcal{K}$; reject unknown terms
+\State $X_P \gets$ exclusion closure (\cref{def:excl}), with paths as provenance
+\State $\mathcal{R}_P \gets$ applicable rules (\cref{def:applicable}); record suspended rules
+\State build bounds (\cref{eq:daily-bound}), ratio rows, goals and meal rows; merge (\cref{eq:merge})
+\If{some nutrient has $L_n > U_n$}
+  \State report bound conflict with binding provenance; \textbf{go to} line~\ref{ln:repair}
+\EndIf
+\State solve \cref{eq:lex1,eq:lex2,eq:lex3} subject to \cref{eq:link,eq:energy,eq:bounds,eq:ratio,eq:meals,eq:goals}
+\If{a plan is found}
+  \State \Return plan, explanations from provenance, optimality gap
+\EndIf
+\State solve repair model \cref{eq:repair-row,eq:repair-obj}; $\mathcal{Q}^\star \gets \{g : z_g = 1\}$ \label{ln:repair}
+\State \Return $\mathcal{Q}^\star$ with provenance, relaxation sizes, and the relaxed plan marked for review
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Formal properties}
+\label{sec:m-props}
+
+The following properties hold for the compiled model and concern the
+faithfulness of compilation relative to the KG; whether the KG itself
+matches the guidelines is an empirical question addressed in
+\cref{sec:s-gold}.
+
+\begin{proposition}[Soundness]
+\label{prop:sound}
+Let $\mathbf{x}$ be any integer point that satisfies
+\cref{eq:link,eq:energy,eq:bounds,eq:ratio,eq:meals,eq:goals} for
+patient $P$. Then the plan $\mathbf{x}$ contains no food in $X_P$, and
+for every rule $r \in \mathcal{R}_P$ the intake of $n_r$ satisfies $r$
+up to the relative tolerance $\varepsilon$.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+Foods in $X_P$ have no variables and therefore cannot appear. Let
+$r \in \mathcal{R}_P$ be a per-day or per-kilogram \textsc{limits} rule
+with bound $b_r$ from \cref{eq:daily-bound}. Then $b_r$ is an element of
+$\mathcal{B}^{\mathrm{hi}}_{n_r}$, so $U_{n_r} \le b_r$ by
+\cref{eq:merge}, and \cref{eq:bounds} gives
+$I_{n_r} \le (1+\varepsilon) U_{n_r} \le (1+\varepsilon) b_r$. The
+\textsc{requires} case is symmetric. Energy-relative rules are emitted
+one-to-one as rows of \cref{eq:ratio}, which are the rules themselves
+written in linear form. The argument holds for every feasible point and
+therefore does not require optimality.
+\end{proof}
+
+\begin{proposition}[Bound conflicts are data-independent]
+\label{prop:conflict}
+If $L_n > (1+\varepsilon)U_n/(1-\varepsilon)$ for some nutrient $n$,
+the strict model is infeasible for every food database and every food
+pool, and the two binding statements form an infeasible pair.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+\Cref{eq:bounds} requires
+$(1-\varepsilon)L_n \le I_n \le (1+\varepsilon)U_n$, which has no
+solution in $I_n$ under the stated inequality, whatever the
+coefficients $a_{fn}$.
+\end{proof}
+
+\begin{proposition}[Minimality of the repair]
+\label{prop:mcs}
+With unit weights, an optimal solution of \cref{eq:repair-obj} relaxes
+the smallest possible number of rule groups among all relaxations of
+the relaxable rows that admit an integer plan.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+Any relaxation that admits a plan defines a feasible point of the
+repair model with $z_g = 1$ exactly for the relaxed groups, because
+$\bar{e}_k$ bounds every slack that a plan can require. The first stage
+minimises $\sum_g z_g$ over all such points.
+\end{proof}
+
+\Cref{prop:sound} is the reason why semantic violations of the proposed
+method are not reported as an experimental finding: relative to its own
+KG, the method is compliant by construction. The experiments instead
+measure (i) how far the KG agrees with independently derived gold
+constraints, and (ii) how often planners that lack hierarchy, context
+or exact optimisation violate those constraints.
+
+% =====================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+% =====================================================================
+
+The evaluation tests whether compiling hierarchy and rule context into
+the optimisation model changes the safety and quality of plans relative
+to planners that lack either the semantics or the exact optimisation.
+\Cref{prop:sound} already guarantees compliance with the compiled KG,
+so the evaluation is designed around constraints derived independently
+of that KG.
+
+\subsection{Research questions}
+\label{sec:s-rq}
+
+\begin{description}[leftmargin=*, font=\normalfont\bfseries]
+  \item[RQ1 (compliance).] How often do planners without hierarchical
+  exclusion, rule context, or exact optimisation produce plans that
+  violate independently derived gold constraints, and how closely does
+  the compiled KG match those constraints?
+  \item[RQ2 (cost of compliance).] What does compliance cost in
+  nutritional adequacy, plan cost and plan size?
+  \item[RQ3 (conflicts).] Does the method detect rule-level and
+  model-level infeasibility, and does the minimum correction set
+  identify the conflicting statements?
+  \item[RQ4 (robustness and scale).] How sensitive are the findings to
+  the strength of preferences for forbidden foods, to the choice of
+  solver, and to the size of the food pool?
+\end{description}
+
+\subsection{Knowledge graph instantiation}
+\label{sec:s-kg}
+
+\paragraph{Foods and nutrients.}
+The core KG contains 50 single-ingredient foods across grains, legumes,
+nuts and seeds, vegetables, fruits, dairy, eggs, meat, poultry, fish and
+oils, with 13 nutrients (energy, protein, carbohydrate, total fat,
+saturated fat, fibre, total sugars, sodium, potassium, phosphorus,
+calcium, iron and vitamin~K). Of the 650 nutrient values, 645 are taken
+from USDA FoodData Central SR Legacy, release
+2018-04~\cite{USDA2018SRLegacy}; the remaining five are not reported
+there, are imputed, and are listed in a provenance table. Each food has
+a serving size in grams, a maximum number of daily servings, a price per
+100\,g, suitable meal slots and one class in a 23-node food taxonomy.
+The allergen taxonomy has five top-level allergens (peanut, tree nut,
+milk, egg and fish) and six subclasses. The core KG is extended with
+\INSERT{number} composite foods whose ingredient lists are taken from
+\INSERT{source of ingredient lists, e.g.\ FNDDS ingredient tables},
+linked by \rel{HAS\_INGREDIENT} to the core foods, and every food class
+is aligned with a FoodOn class~\cite{Dooley2018FoodOn}. For the
+scalability study (\cref{sec:r-scale}), larger pools are drawn from the
+full SR Legacy table, with USDA food groups as coarse classes.
+
+\paragraph{Guideline rules.}
+Three conditions are modelled: type~2 diabetes (T2DM), hypertension and
+CKD stage~3. Quantitative rules are taken from the 2026 ADA Standards of
+Care, Section~5~\cite{ADA2026Sec5}, the 2017 ACC/AHA and 2025
+AHA/ACC hypertension guidelines~\cite{Whelton2018ACCAHA, Jones2025AHA},
+and the KDOQI 2020 nutrition guideline for CKD~\cite{Ikizler2020KDOQI}.
+\Cref{tab:rulebase} lists the rule base. Each rule records the guideline
+statement and a verbatim quote, and each was checked against its source
+document by \INSERT{who verified the rules and how; add dietitian audit
+if obtained}. Two drugs are modelled: warfarin, for which vitamin~K
+intake must be kept consistent~\cite{NIHODSVitaminK}, and the monoamine
+oxidase inhibitor phenelzine, for which aged cheese is avoided. Three
+diet patterns are modelled: vegan, vegetarian and Jain. Dietary
+reference intakes and upper levels for six adult life stages follow the
+DRI tables~\cite{IOM2006DRI, NASEM2019SodiumPotassium}. Four meal slots
+are used with energy shares of 20--30\% (breakfast), 30--40\% (lunch),
+30--40\% (dinner) and 0--15\% (snack).
+
+\begin{table}[t]
+\centering
+\caption{Guideline rule base. Applicability conditions follow
+\cref{def:applicable}.}
+\label{tab:rulebase}
+\scriptsize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+ID & Owner & Rule & Basis & Applicability & Source (statement) \\
+\midrule
+R01 & T2DM & sodium $\le$ 2300 mg & per day & -- & ADA 2026, Rec.\ 5.20~\cite{ADA2026Sec5} \\
+R02 & T2DM & fibre $\ge$ 14 g & per 1000 kcal & -- & ADA 2026, Rec.\ 5.24~\cite{ADA2026Sec5} \\
+R03 & T2DM & protein $\ge$ 0.8 g & per kg & only if CKD3 & ADA 2026, \INSERT{statement}~\cite{ADA2026Sec5} \\
+R04 & HTN & sodium $\le$ 1500 mg & per day & -- & AHA/ACC 2025, \INSERT{statement}~\cite{Jones2025AHA} \\
+R05 & HTN & potassium $\ge$ 3500 mg & per day & except if CKD3 & ACC/AHA 2017, Class I~\cite{Whelton2018ACCAHA} \\
+R06 & CKD3 & protein $\le$ 0.6 g & per kg & except if T2DM & KDOQI 2020, 3.0.1~\cite{Ikizler2020KDOQI} \\
+R07 & CKD3 & 0.6 $\le$ protein $\le$ 0.8 g & per kg & only if T2DM & KDOQI 2020, 3.0.2~\cite{Ikizler2020KDOQI} \\
+R08 & CKD3 & sodium $\le$ 2300 mg & per day & -- & KDOQI 2020, 6.5.1~\cite{Ikizler2020KDOQI} \\
+R09 & Phenelzine & avoid aged cheese (high) & -- & -- & product label, \INSERT{label section} \\
+R10--R13 & T2DM, CKD3 & qualitative advice on saturated fat, sugars, potassium, phosphorus & -- & not compiled & ADA 2026; KDOQI 2020 \\
+R14 & Warfarin & vitamin K stable, \INSERT{range from source} & per day & -- & \INSERT{source replacing the current modelling assumption}~\cite{NIHODSVitaminK} \\
+\midrule
+D1--D3 & Diet & vegan: animal foods; vegetarian: meat, fish; Jain: meat, fish, egg, root vegetables & -- & -- & curated definitions \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Validation of the KG.}
+Fifteen competency questions specify what the KG must answer, for
+example ``Which foods must a person allergic to $X$ avoid, including
+subclasses of $X$?'' and ``Which rules of condition $C$ are suspended
+because the person also has $C'$?''. Each question is implemented as an
+automated test over the query layer and passes on both
+backends~\INSERT{confirm after the KG extension}.
+
+\subsection{Benchmark}
+\label{sec:s-bench}
+
+Patient profiles are generated in four tiers. Tier T1 contains nutrient
+targets only. Tier T2 contains one semantic rule (an allergy, diet
+pattern, drug or condition). Tier T3 contains two to four interacting
+rules, including combinations whose exceptions change the applicable
+bounds, such as hypertension with CKD and T2DM with CKD. Tier T4
+contains a patient target that contradicts a guideline rule, for
+example a protein floor above the CKD limit. In T2 and T3, profiles
+state preferences for foods that the profile's rules forbid or
+restrict, many of them reachable only through the hierarchy or an
+ingredient, so that a planner lacking the semantics has an incentive to
+select them. Age, sex, weight and the energy band are
+sampled from adult ranges, and the energy band is 200\,kcal wide.
+
+Infeasibility labels are computed from the gold constraints alone,
+without calling any solver, so that the labels cannot be biased by the
+system under test. Tier T4 is extended by an automatic generator that
+injects one contradicting patient target per profile and records the
+injected pair $C^{\mathrm{inj}}$ as the expected conflict. A further
+tier, T4-S, contains model-level conflicts in which no pair of bounds
+contradicts but the admissible foods cannot satisfy all rows; its
+expected correction sets are obtained by exhaustive enumeration over
+subsets of at most three rule groups, an algorithm independent of the
+repair model. The benchmark is generated with \INSERT{number} random
+seeds. \Cref{tab:benchmark} reports its composition.
+
+\begin{table}[t]
+\centering
+\caption{Benchmark composition per seed.}
+\label{tab:benchmark}
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Tier & Content & Profiles \\
+\midrule
+T1 & nutrient targets only & \INSERT{n} \\
+T2 & one allergy, diet, drug or condition rule & \INSERT{n} \\
+T3 & two to four interacting rules & \INSERT{n} \\
+T4 & injected patient--guideline bound conflict & \INSERT{n} \\
+T4-S & model-level conflict (no contradicting pair) & \INSERT{n} \\
+\midrule
+Total & & \INSERT{n} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Gold standard}
+\label{sec:s-gold}
+
+The gold standard is built from sources other than the compiled rule
+base, in three parts.
+
+\paragraph{Exclusions.}
+Gold exclusion sets are derived from the FoodOn class
+hierarchy~\cite{Dooley2018FoodOn} and from the ingredient lists of
+composite foods, not from the curated food-class and allergen tables of
+the KG. A food is gold-excluded for an allergy if it or one of its
+ingredients maps to a FoodOn class subsumed by the allergen's FoodOn
+class, and analogously for diet patterns.
+
+\paragraph{Quantitative rules.}
+Gold nutrient constraints depend only on the combination of conditions
+and on body weight. For each distinct combination of conditions in the
+benchmark, the applicable constraints were written directly from the
+guideline text, with the passage cited, in a format different from the
+KG rule table and without consulting it. The file was frozen under
+version control on \INSERT{date} before any baseline was run. A second,
+independent encoding was produced by an LLM given only the guideline
+excerpts and the combination of conditions; agreement between the two
+encodings is reported as percentage agreement and Cohen's
+$\kappa$~\cite{Cohen1960} over constraint tuples, and disagreements were
+adjudicated against the source text.
+
+\paragraph{Drug rules.}
+Gold drug constraints are taken from \INSERT{label or fact-sheet text
+for warfarin and phenelzine}.
+
+The checker applies these gold constraints to any plan, from any
+system, with its own code (\cref{fig:architecture}). Where the gold
+standard and the KG disagree, the difference is reported as a KG
+fidelity error (\cref{sec:r-fidelity}), not hidden.
+
+\subsection{Systems compared}
+\label{sec:s-systems}
+
+\Cref{tab:systems} lists the systems. All MILP-based systems use the
+same food pool, objective, solver and limits; only the knowledge
+compiled into the model changes. The ablations switch off one mapping
+behaviour each. The strict MILP removes the repair layer to measure how
+often hard constraints alone leave the user without a plan. The three
+LLM-based systems represent direct generation and the two hybrid
+patterns found in the literature: an LLM filter before a MILP, as in
+Alkeyeva et al.~\cite{Alkeyeva2026}, and KG retrieval before LLM
+portioning, in the spirit of KERL~\cite{KERL2025}. LLM-based systems use
+\INSERT{model name and version}, temperature \INSERT{value} and
+\INSERT{number} independent runs per profile; the prompts are given in
+\cref{app:prompts}.
+
+\begin{table}[t]
+\centering
+\caption{Systems compared.}
+\label{tab:systems}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X ccc@{}}
+\toprule
+System & Description & Hier. & Context & Exact portions \\
+\midrule
+\texttt{nutrient\_table} & DRI goals, energy band and direct allergen tags; no condition, diet or drug rules & \xmark & \xmark & \cmark \\
+\texttt{flat\_table} & all rules as a flat table; direct tags only; no \texttt{only\_if}/\texttt{except\_if} & \xmark & \xmark & \cmark \\
+\texttt{kg\_no\_hierarchy} & full method without \rel{SUBCLASS\_OF} and \rel{HAS\_INGREDIENT} closure & \xmark & \cmark & \cmark \\
+\texttt{kg\_no\_context} & full method with every rule active regardless of context & \cmark & \xmark & \cmark \\
+\texttt{strict\_milp} & full method without the repair layer & \cmark & \cmark & \cmark \\
+\texttt{llm\_only} & LLM writes the plan from the profile and the food list with nutrient values & -- & -- & \xmark \\
+\texttt{llm\_filter\_milp} & LLM selects admissible foods; MILP with DRI goals and energy band & -- & -- & \cmark \\
+\texttt{kg\_filter\_llm} & KG exclusions applied; LLM assigns servings & \cmark & -- & \xmark \\
+\texttt{kg\_full} (\sysname{}) & all mapping rules M1--M12 with repair & \cmark & \cmark & \cmark \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Metrics}
+\label{sec:s-metrics}
+
+\paragraph{Safety.}
+The \emph{semantic violation rate} (SVR) is the share of gold-feasible
+profiles whose plan breaks at least one gold semantic constraint
+(allergy, diet, drug or condition rule). The mean number of violations
+per plan and the distribution of violations by type are also reported.
+For compiler-based systems, \emph{rule-set precision, recall and F1}
+compare the set of semantic constraints a system compiled with the gold
+set. \emph{KG fidelity} is the same comparison for \texttt{kg\_full}
+alone and measures the accuracy of the rule base and taxonomy.
+
+\paragraph{Conflicts.}
+\emph{Detection accuracy} is the share of profiles for which the
+``infeasible'' flag matches the gold label. For T4 and T4-S profiles,
+\emph{exact-match rate} is the share of returned correction sets that
+are minimum-cardinality sets according to exhaustive enumeration,
+\emph{injected-conflict recall} is the share of returned sets that
+contain a member of $C^{\mathrm{inj}}$, and the mean size of
+$\mathcal{Q}^\star$ is reported.
+
+\paragraph{Quality and cost.}
+Nutritional adequacy is the mean normalised DRI shortfall
+\begin{equation}
+  \bar{d}_P = \frac{1}{|\mathcal{G}_P|}\sum_{n \in \mathcal{G}_P}
+  \frac{\max(0, \mathrm{RDA}_n - I_n)}{\mathrm{RDA}_n},
+\end{equation}
+reported together with the share of plans within the energy band and the number
+of upper-level violations. Plan cost, number of distinct foods, solve
+time, optimality gap and the share of profiles without any plan
+complete the picture.
+
+\subsection{Statistical analysis}
+\label{sec:s-stats}
+
+Per-profile violation indicators are compared between each system and
+\texttt{kg\_full} with the exact McNemar test~\cite{McNemar1947}, and
+$p$-values are adjusted for multiple comparisons with the Holm
+procedure~\cite{Holm1979}. Continuous metrics are compared with the
+Wilcoxon signed-rank test. Confidence intervals at the 95\% level are
+obtained by a profile-level bootstrap with 10{,}000
+resamples~\cite{Efron1994}. Results are reported as the mean over
+benchmark seeds with the across-seed standard deviation.
+
+\subsection{Implementation}
+\label{sec:s-impl}
+
+\sysname{} is implemented in Python~3.14 with Neo4j~5 as the graph
+store and PuLP~\cite{Mitchell2011PuLP} as the modelling layer. HiGHS is
+the default solver~\cite{Huangfu2018HiGHS}, with CBC used for the
+solver-robustness check. Unless stated otherwise, the relative MIP gap
+is 1\%, the time limit is \INSERT{seconds} per solve, each solve uses one
+thread, $\varepsilon = 0.005$, $K = 12$, at most two servings of a food
+per meal, $\lambda = 0.5$, and $\delta = $ \INSERT{value}. Experiments
+were run on \INSERT{hardware}. Code, data, benchmark generator, frozen
+gold files and run logs are available at \INSERT{repository URL or
+DOI}.
+
+% =====================================================================
+\section{Results}
+\label{sec:results}
+% =====================================================================
+
+% NOTE FOR AUTHORS: every sentence that states a finding below is a
+% template. Replace each \INSERT with the measured value and rewrite the
+% sentence if the direction of the result differs from the wording.
+
+Results are reported in the order of the research questions. All values
+are means over \INSERT{number} benchmark seeds unless stated otherwise.
+
+\subsection{Fidelity of the knowledge graph}
+\label{sec:r-fidelity}
+
+Before planners are compared, the compiled KG itself is compared with
+the independent gold standard. Agreement between the hand-written and
+the LLM-produced gold encodings of quantitative rules was
+\INSERT{percentage agreement} (Cohen's $\kappa$ = \INSERT{value}) over
+\INSERT{number} constraint tuples, and \INSERT{number} disagreements were
+resolved against the guideline text. Against the adjudicated gold
+standard, the constraint sets compiled by \texttt{kg\_full} reached a
+precision of \INSERT{value} and a recall of \INSERT{value}. For
+exclusions, the FoodOn-derived gold sets and the KG exclusion sets
+differed for \INSERT{number} of \INSERT{number} food--rule pairs;
+\INSERT{short description of the cause of each disagreement, e.g.\ a
+FoodOn class placement or a missing ingredient link}. These figures
+bound the safety that the method can deliver in practice, because
+\cref{prop:sound} guarantees compliance only with the KG as compiled.
+
+\subsection{Compliance (RQ1)}
+\label{sec:r-rq1}
+
+\Cref{tab:main} reports the main results, and \cref{fig:svr-tier}
+breaks the violation rate down by tier. Across gold-feasible profiles,
+the semantic violation rate of \texttt{kg\_full} was \INSERT{value,
+with 95\% CI}. The table-based baselines \texttt{nutrient\_table} and
+\texttt{flat\_table} reached \INSERT{values with CIs}
+(Holm-adjusted $p$ = \INSERT{values}). Among LLM-based systems,
+\texttt{llm\_only} reached \INSERT{value}, \texttt{llm\_filter\_milp}
+\INSERT{value} and \texttt{kg\_filter\_llm} \INSERT{value}.
+\INSERT{one or two sentences on which tier separates the systems most
+clearly, e.g.\ whether violations concentrate in T3}.
+
+\begin{table}[t]
+\centering
+\caption{Main results per system. SVR: semantic violation rate on
+gold-feasible profiles; F1: rule-set F1 against gold; Det.: detection
+accuracy; Short.: mean normalised DRI shortfall; No plan: profiles
+without any plan.}
+\label{tab:main}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+System & SVR (\%) & $p$ (Holm) & F1 & Det. (\%) & Short. (\%) & Cost & Foods & Time (ms) & No plan \\
+\midrule
+\texttt{nutrient\_table}  & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+\texttt{flat\_table}      & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+\texttt{kg\_no\_hierarchy}& \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+\texttt{kg\_no\_context}  & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+\texttt{strict\_milp}     & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+\texttt{llm\_only}        & \tbd & \tbd & -- & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+\texttt{llm\_filter\_milp}& \tbd & \tbd & -- & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+\texttt{kg\_filter\_llm}  & \tbd & \tbd & -- & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+\texttt{kg\_full}         & \tbd & -- & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\figplaceholder{5.5cm}{Grouped bar chart: semantic violation rate (\%, with
+95\% bootstrap CI) per system (bars) and tier T1, T2, T3 (groups).
+Source: runs.csv aggregated over seeds.}
+\caption{Semantic violation rate by system and tier.}
+\label{fig:svr-tier}
+\end{figure}
+
+\paragraph{Contribution of hierarchy and context.}
+The two ablations isolate the two semantic mechanisms. Without the
+\rel{SUBCLASS\_OF} and \rel{HAS\_INGREDIENT} closure,
+\texttt{kg\_no\_hierarchy} violated \INSERT{value} of profiles, all of
+them \INSERT{violation types, e.g.\ allergy and diet exclusions reached
+only through a subclass or an ingredient}. Without rule context,
+\texttt{kg\_no\_context} violated \INSERT{value}, with violations
+concentrated in \INSERT{condition combinations, e.g.\ T2DM with CKD,
+where the suspended protein limit is wrongly applied}, and it flagged
+\INSERT{number} feasible profiles as infeasible because inactive rules
+created spurious conflicts. \Cref{tab:violtypes} lists the violations by
+type.
+
+\begin{table}[t]
+\centering
+\caption{Gold-constraint violations by type and system (number of
+plans).}
+\label{tab:violtypes}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+System & Allergy & Diet pattern & Drug & Condition rule \\
+\midrule
+\texttt{nutrient\_table}   & \tbd & \tbd & \tbd & \tbd \\
+\texttt{flat\_table}       & \tbd & \tbd & \tbd & \tbd \\
+\texttt{kg\_no\_hierarchy} & \tbd & \tbd & \tbd & \tbd \\
+\texttt{kg\_no\_context}   & \tbd & \tbd & \tbd & \tbd \\
+\texttt{llm\_only}         & \tbd & \tbd & \tbd & \tbd \\
+\texttt{llm\_filter\_milp} & \tbd & \tbd & \tbd & \tbd \\
+\texttt{kg\_filter\_llm}   & \tbd & \tbd & \tbd & \tbd \\
+\texttt{kg\_full}          & \tbd & \tbd & \tbd & \tbd \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cost of compliance (RQ2)}
+\label{sec:r-rq2}
+
+Compliance removes foods and tightens bounds, so it can only weaken the
+optimum of an otherwise identical model. The size of this effect was
+\INSERT{difference in mean normalised shortfall between kg\_full and
+nutrient\_table, with Wilcoxon $p$}, and the mean daily cost changed by
+\INSERT{value}. All \texttt{kg\_full} plans stayed within the energy
+band \INSERT{confirm} and none exceeded a DRI upper level
+\INSERT{confirm}. For the LLM-based systems, \INSERT{energy adherence
+and shortfall of llm\_only and kg\_filter\_llm, compared with the
+MILP-based systems}. \Cref{fig:pareto} shows the trade-off between cost
+and shortfall for \INSERT{number} case profiles, traced with the
+$\varepsilon$-constraint method by bounding $\Phi_1$ at successive
+levels; \INSERT{one sentence describing the shape of the curves and
+where the default lexicographic plan lies}.
+
+\begin{figure}[t]
+\centering
+\figplaceholder{5cm}{Line chart: daily cost (y) against mean normalised
+DRI shortfall (x) for 2--3 case profiles, one curve per profile; marker
+for the lexicographic solution. Source: $\varepsilon$-constraint runs.}
+\caption{Cost--adequacy trade-off for selected case profiles.}
+\label{fig:pareto}
+\end{figure}
+
+\subsection{Conflict detection and explanation (RQ3)}
+\label{sec:r-rq3}
+
+Detection accuracy over all profiles is given in \cref{tab:main}.
+\Cref{tab:explain} reports the quality of the minimum correction sets.
+On T4 profiles, \texttt{kg\_full} detected \INSERT{number} of
+\INSERT{number} bound conflicts before solving, and the returned set
+contained a member of the injected conflict in \INSERT{value} of cases.
+On T4-S profiles, which have no contradicting pair of bounds, the
+repair returned a minimum-cardinality set in \INSERT{value} of cases
+according to exhaustive enumeration, with a mean set size of
+\INSERT{value}. \texttt{strict\_milp} returned no plan and no
+explanation for \INSERT{number} profiles. \INSERT{one sentence on any
+case where the repair chose a different but equally small set, and why
+the weights $\omega_g$ led to that choice}.
+
+\begin{table}[t]
+\centering
+\caption{Quality of conflict explanations on T4 and T4-S profiles.}
+\label{tab:explain}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Tier & Profiles & Detected (\%) & Exact match (\%) & Injected recall (\%) & Mean $|\mathcal{Q}^\star|$ \\
+\midrule
+T4   & \tbd & \tbd & \tbd & \tbd & \tbd \\
+T4-S & \tbd & \tbd & \tbd & -- & \tbd \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sensitivity, solver robustness and scalability (RQ4)}
+\label{sec:r-sens}
+\label{sec:r-scale}
+
+\paragraph{Preference strength.}
+Violations of baselines arise only when the objective favours a
+forbidden food, so the rate of such violations depends on how strongly preferences pull.
+\Cref{fig:sens} plots SVR against the adequacy tolerance $\delta$ of
+the lexicographic objective and, separately, against the preference
+weight $w \in \{0, 0.1, 0.25, 0.5, 1, 2\}$ of a weighted-sum
+scalarisation. \INSERT{description: at what pull strength the baseline
+violations appear, how steeply the rates rise, and that kg\_full stays at
+the same value across the range}. The share of profiles whose
+unconstrained optimum already contains a forbidden food was
+\INSERT{value}.
+
+\begin{figure}[t]
+\centering
+\figplaceholder{5cm}{Two panels. Left: SVR (y) against adequacy tolerance
+$\delta$ (x). Right: SVR (y) against weighted-sum preference weight $w$
+(x, log scale). One line per system, 95\% CI bands.}
+\caption{Sensitivity of the semantic violation rate to preference
+strength.}
+\label{fig:sens}
+\end{figure}
+
+\paragraph{Solver robustness.}
+\Cref{tab:solvers} compares HiGHS and CBC on the full benchmark. Both
+solvers produced \INSERT{identical / different} compliance outcomes,
+objective values agreed within \INSERT{value} on profiles solved to the
+1\% gap by both, and \INSERT{number} solves reached the time limit, with
+a maximum final gap of \INSERT{value}. Because exclusions and rules are
+hard constraints, plans returned at the time limit were compliant
+(\cref{prop:sound}).
+
+\begin{table}[t]
+\centering
+\caption{Solver comparison for \texttt{kg\_full}.}
+\label{tab:solvers}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Solver & SVR (\%) & Proven optimal (\%) & Max gap (\%) & Median time (ms) & Max time (ms) \\
+\midrule
+HiGHS & \tbd & \tbd & \tbd & \tbd & \tbd \\
+CBC   & \tbd & \tbd & \tbd & \tbd & \tbd \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Scalability.}
+\Cref{fig:scale} reports compilation and solve time as the food pool
+grows from 50 to \INSERT{maximum pool size} foods. Compilation took
+\INSERT{value} at the largest size. The KG exclusion step removed
+\INSERT{share} of the pool for T2 and T3 profiles, and the median solve
+time rose from \INSERT{value} to \INSERT{value}; \INSERT{number} solves
+reached the time limit at the largest size, with a maximum gap of
+\INSERT{value}.
+
+\begin{figure}[t]
+\centering
+\figplaceholder{5cm}{Log--log chart: median and 90th-percentile solve time
+(y) and compile time (y, second series) against food-pool size
+$|\mathcal{F}|\in\{50, 500, 2000, \text{all}\}$ (x); annotation of the
+share of solves stopped at the time limit.}
+\caption{Compile and solve time against food-pool size.}
+\label{fig:scale}
+\end{figure}
+
+\subsection{Case studies}
+\label{sec:r-cases}
+
+Two profiles illustrate the explanations. The first is a 55-year-old
+woman weighing 70\,kg with T2DM, hypertension and a tree-nut allergy,
+asking for 1800--1900\,kcal. The compiled model excludes
+\INSERT{number} foods through the tree-nut closure, merges the sodium
+limits of R01 and R04 into a binding limit of 1500\,mg/day from the
+hypertension guideline, adds the fibre ratio row of R02 and the
+potassium floor of R05, and suspends R03 because CKD is absent.
+\INSERT{the plan, its explanation text and the checker's verdict}.
+The second profile combines hypertension with CKD stage~3. Here R05 is
+suspended by its exception, the KDOQI advice on potassium is reported
+as qualitative guidance, and \INSERT{the plan or the repair report}.
+\INSERT{optional: one or two benchmark cases adapted from the
+multimorbidity decision-support cases of O'Sullivan et
+al.~\cite{OSullivan2021AMIA}, and how the method handled them}.
+
+% =====================================================================
+\section{Discussion}
+\label{sec:discussion}
+% =====================================================================
+
+\subsection{Principal findings}
+
+The study set out to test whether dietary knowledge should be compiled
+into the optimisation model rather than applied beside it.
+\Cref{prop:sound} settles the internal question: relative to its own
+KG, the compiled model cannot return a plan that includes an excluded
+food or breaks an applicable rule, whether or not the solver proves
+optimality. The empirical question is how much this matters in practice
+and how faithful the KG is. On the fidelity side, the KG agreed with the
+independent gold standard at \INSERT{precision and recall}, which places
+an upper bound on the safety that compilation can deliver. On the
+comparison side, \INSERT{one or two sentences summarising RQ1: which
+systems violated gold constraints, how often, and in which tiers}.
+\INSERT{one sentence summarising RQ2: the nutritional and cost price of
+compliance}. \INSERT{one sentence summarising RQ3: detection and the
+accuracy of minimum correction sets}.
+
+\subsection{Why compilation rather than filtering}
+
+The ablations separate two failure modes that a filter-based pipeline
+can exhibit. The first is \emph{incomplete expansion}: a rule stated at
+the level of a class or an allergen is applied only to foods tagged at
+that level, and items reached through a subclass or an ingredient slip
+through. The second is \emph{context blindness}: every rule fires for
+every patient who has the owning condition, so exceptions written into
+the guidelines are lost. The first mode produces unsafe plans; the
+second produces both unsafe plans and false alarms, because a suspended
+limit can contradict an active one and make a feasible patient look
+infeasible. Compilation removes both modes by construction, and the
+explicit applicability semantics of \cref{def:applicable} makes the
+treatment of exceptions inspectable rather than implicit in code.
+
+LLM-based filtering adds a third failure mode: the semantic decision is
+correct on average but not guaranteed, and it is not tied to a
+guideline statement. \INSERT{connect to the measured violation rates of
+llm\_filter\_milp and kg\_filter\_llm, and to the 12.1\% violation rate
+reported for NutriOrion~\cite{Wu2026NutriOrion}, noting that the
+settings differ}. A practical consequence is that an LLM remains useful
+at the edges of the pipeline, for parsing a patient's request into a
+specification or for rephrasing provenance-based explanations, but not
+in the step that decides admissibility.
+
+\subsection{Explanations as clinical artefacts}
+
+Infeasibility is informative in diet optimisation~\cite{Gazan2018}, but
+an infeasible model is usually reported as a solver status. Linking
+rows to rule groups changes the unit of explanation from a constraint
+to a guideline statement. The minimum correction set then answers the
+question a clinician would ask: which recommendation, or which patient
+request, must give way for any plan to exist? Because bound conflicts
+are independent of food data (\cref{prop:conflict}), such conflicts can be
+reported at the time the rule base is assembled, before any patient is
+planned for. The weights $\omega_g$ provide a simple and transparent
+place to encode priorities between guideline sources, which the present
+design leaves at a default that questions patient targets first.
+
+\subsection{Generality}
+
+None of the mapping rules is specific to the three conditions studied.
+Adding a condition requires adding rule edges with values, bases,
+applicability conditions and provenance; adding a food requires its
+composition, class and ingredients. The compiler, the MILP and the
+repair do not change. The rule format also covers drug ranges and
+patient targets, which suggests that other prescriptive sources, such
+as renal dietitian prescriptions or hospital diet orders, could be
+encoded the same way.
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+Several limitations qualify the findings. First, the rule base covers
+three conditions, two drugs and three diet patterns, and its rules were
+verified by \INSERT{author or dietitian}; a broader rule base would
+test the applicability semantics on more interactions. Second, the
+benchmark is synthetic. Profiles were generated to probe specific
+mechanisms, and the preference pull toward forbidden foods is a design
+choice whose effect is quantified in \cref{sec:r-sens} but cannot be
+eliminated. Third, part of the gold standard was written by the authors
+from guideline text; the frozen file, the second encoding and the
+FoodOn-derived exclusions reduce but do not remove this dependence.
+Fourth, plans cover one day, use whole servings of fixed size, and
+represent acceptability only through preferences, meal slots and
+substitutes; multi-day variety, cultural acceptability and sensory
+properties are not modelled. Fifth, nutrient values come from a 2018
+composition release, and imputed values are few but present. Sixth,
+results for LLM-based baselines depend on the model version and prompt
+and may change with future models. Finally, the study does not evaluate
+clinical outcomes, patient acceptance or dietitian judgement of the
+plans.
+
+\subsection{Threats to validity}
+
+\emph{Internal validity.} The checker re-implements the semantics with
+separate code, and gold constraints come from external sources, which
+limits the risk that the system grades itself. Labels for infeasibility
+are computed without a solver. \emph{Construct validity.} SVR counts a
+plan as unsafe if any gold constraint is broken, regardless of the size
+of the breach; the distribution of breach sizes is reported to
+complement it \INSERT{confirm in supplementary material}. \emph{External
+validity.} The food pool and rules reflect US sources; other
+composition tables and national guidelines would require re-encoding
+but no change to the method.
+
+\subsection{Future work}
+
+Three extensions follow directly. Multi-day planning with variety and
+repetition constraints would bring the model closer to practice. A
+natural-language front end that maps a request onto the validated
+specification would make the system usable by patients while keeping
+the semantic step in the KG. A study with dietitians would assess the
+plans and the correction sets as clinical artefacts. Comparison with
+constraint-programming and quadratic formulations, and the addition of
+environmental objectives, are further directions.
+
+% =====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% =====================================================================
+
+This paper presented \sysname{}, a method that compiles a food and
+clinical knowledge graph into a mixed-integer program for personalised
+diet planning in multimorbidity. Food-class hierarchies and ingredient
+links are compiled into exclusions that reach every subclass and
+composite food (C1). Guideline rules with applicability conditions and
+exceptions are resolved per patient into bounds and energy-relative
+rows, with a soundness guarantee for every feasible plan (C2). Every row
+of the model carries the guideline statement, KG path and patient
+attribute from which it was derived (C3). Bound conflicts are detected
+before solving, and a repair model returns the minimum set of guideline
+statements whose relaxation admits a plan (C4). An evaluation against
+ablated, table-based, strict-MILP and LLM-based planners, scored with a
+gold standard built independently of the rule base, showed that
+\INSERT{one-sentence summary of RQ1--RQ4 findings} (C5).
+
+The central design choice is that semantic reasoning decides which
+foods and bounds apply and why, while optimisation decides how much of
+each admissible food to eat. Keeping the semantic decision inside the
+model, rather than in a pre-filter, makes safety a property of the
+formulation and turns infeasibility into an explanation expressed in
+the language of guidelines. Extending the rule base, planning over
+several days and evaluating plans with dietitians are the next steps
+toward clinical use.
+
+% =====================================================================
+%  Declarations (Elsevier requires these sections; fill before submission)
+% =====================================================================
+\section*{Data and code availability}
+Code, the KG source tables, the benchmark generator, the frozen gold
+files and all run logs are available at \INSERT{repository URL or
+archive DOI}. USDA FoodData Central and FoodOn are public resources.
+
+\section*{CRediT authorship contribution statement}
+\INSERT{CRediT roles for each author}
+
+\section*{Declaration of competing interest}
+\INSERT{statement}
+
+\section*{Funding}
+\INSERT{funding sources, or a statement that no specific funding was received}
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+\INSERT{statement required by the journal on the use of generative AI
+tools during manuscript preparation, and the role of LLMs as baselines
+and as second gold annotator in the study}
+
+% =====================================================================
+\appendix
+% =====================================================================
+
+\section{Patient specification}
+\label{app:spec}
+
+A patient specification is a JSON object. Required fields are
+\texttt{id}, \texttt{age}, \texttt{sex}, \texttt{weight\_kg},
+\texttt{kcal\_min} and \texttt{kcal\_max}; optional fields are
+\texttt{conditions}, \texttt{allergies}, \texttt{drugs}, \texttt{diets},
+\texttt{nutrient\_bounds} (per nutrient, \texttt{min} and/or
+\texttt{max}), \texttt{max\_foods}, \texttt{preferred\_foods} and
+\texttt{objective}. Unknown fields are rejected. The validator maps
+every condition, allergen, drug, diet and food term to a KG node through
+identifiers, names and aliases, checks value ranges (age 1--120 years,
+weight 20--300\,kg, energy band 800--5000\,kcal), and assigns the DRI
+life stage. Any term that cannot be resolved stops processing with an
+error. The following specification corresponds to the first case study
+in \cref{sec:r-cases}.
+
+\begin{verbatim}
+{ "id": "p07_t2dm_htn_treenut", "tier": "T3",
+  "age": 55, "sex": "F", "weight_kg": 70,
+  "kcal_min": 1800, "kcal_max": 1900,
+  "conditions": ["type 2 diabetes", "hypertension"],
+  "allergies": ["tree nuts"] }
+\end{verbatim}
+
+\section{Benchmark generator}
+\label{app:bench}
+
+Profiles are sampled as follows. Sex is drawn uniformly; age is drawn
+uniformly from 25--75 years; body weight from 52--75\,kg for women and
+65--95\,kg for men; the lower end of the energy band is 1600\,kcal for
+women and 2000\,kcal for men plus a uniform draw from
+$\{0, 100, 200, 300\}$\,kcal, and the band is 200\,kcal wide. Preferences
+in T2 and T3 profiles name foods that the profile's rules forbid or
+restrict (for example almonds and walnuts for a tree-nut allergy, Greek
+yoghurt and eggs for a vegan diet, and kale and spinach, which are rich
+in vitamin~K, for warfarin). The objective flag alternates
+between nutrition-first and cost-first profiles. Infeasibility labels
+are computed from gold bounds only: a profile is labelled infeasible if
+the highest applicable lower bound on some nutrient exceeds the lowest
+applicable upper bound, with energy-relative floors evaluated at the
+lower end of the energy band. \INSERT{generator settings for automatic
+T4 injection and for T4-S, and the list of seeds}.
+
+\section{Prompts for LLM-based baselines}
+\label{app:prompts}
+
+\INSERT{verbatim prompts for llm\_only, llm\_filter\_milp and
+kg\_filter\_llm, the output JSON schema, the parsing rules for LLM
+output, and the treatment of malformed responses}.
+
+% =====================================================================
+\bibliographystyle{\BIBSTYLE}
+\bibliography{references}
+
+% =====================================================================
+%  DRAFTING NOTES -- remove before submission
+% =====================================================================
+\clearpage
+\section*{Drafting notes: pending tasks (remove before submission)}
+\addcontentsline{toc}{section}{Drafting notes: pending tasks}
+
+Status as of 29 November 2026. ``Code'' means the item needs a change in
+the \texttt{kg-milp-diet} repository; ``Run'' means it needs an
+experiment; ``Write'' means it needs text or a decision.
+
+\begingroup\small
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.03\textwidth}>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.55\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
+\toprule
+\# & Type & What needs to be done & Status \\
+\midrule
+\endfirsthead
+\toprule
+\# & Type & What needs to be done & Status \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{4}{@{}l}{\textbf{Method and code (needed before final runs)}}\\
+1 & Code & Replace the continuous elastic repair with the minimum correction set: one binary per rule group, minimise the number of relaxed groups, then the relaxation size (\cref{sec:m-repair}). Patient targets get a lower weight than guideline rules. & Not started. Current code uses penalised continuous slack. \\
+2 & Code & Replace the weighted-sum objective with the three-stage lexicographic objective (adequacy, then preferences, then cost) with tolerance $\delta$; keep the weighted sum as an option for the sensitivity study. & Not started. Current code uses fixed weights. \\
+3 & Code & Add a \texttt{strict\_milp} system: the full method with the repair switched off. & Not started; small change. \\
+4 & Code & Add composite foods with \rel{HAS\_INGREDIENT} edges and extend the exclusion queries to follow ingredients. Choose the source of ingredient lists (for example FNDDS ingredient tables) and record it. Keep \rel{CONTAINS} for nutrient values only. & Not started. \\
+5 & Code & Map every food class and allergen to a FoodOn class (\rel{EQUIVALENT\_TO}), and build the FoodOn-derived gold exclusion sets. & FoodOn is loaded in the separate FoodKG container; mapping not started. \\
+6 & Code & Build the three LLM baselines (\texttt{llm\_only}, \texttt{llm\_filter\_milp}, \texttt{kg\_filter\_llm}) with fixed prompts, a JSON output schema and handling of malformed answers. Choose the model, temperature and number of runs. & Not started. An optional LLM parser already exists. \\
+7 & Code & Generate T4 profiles automatically by injecting one contradicting patient target, and T4-S profiles with model-level conflicts. Write the exhaustive enumeration (subsets of up to three rule groups) that gives the expected correction sets. & Not started. Six hand-written T4 profiles exist. \\
+8 & Code & Rename \texttt{llmn\_like} to \texttt{nutrient\_table} in the code and outputs so the names match the paper. & Not started; trivial. \\
+9 & Code & Either implement the PROV-O export mentioned in \cref{sec:m-prov} or delete that sentence. & Decision needed. \\
+\multicolumn{4}{@{}l}{\textbf{Knowledge and gold standard}}\\
+10 & Write & Write the gold constraints for each distinct condition combination directly from the guideline text, with passages cited, in a separate file. Freeze it in git with a date before running any baseline. & Not started. \\
+11 & Run & Produce the second (LLM) encoding of the gold constraints, compute percentage agreement and Cohen's $\kappa$, and adjudicate disagreements. & Not started. \\
+12 & Write & Verify every rule in \cref{tab:rulebase} against its source: fill the missing statement numbers for R03, R04 and R09, replace the warfarin range in R14 (currently a modelling assumption) with a sourced value, and update the status column. Ask a dietitian for a one-hour audit if possible. & Partly done: quotes and URLs exist; status is ``unverified''. \\
+13 & Run & Re-run the 15 competency-question tests after the KG extension and confirm that all pass on both backends. & Pass on the current KG; re-check after items 4--5. \\
+\multicolumn{4}{@{}l}{\textbf{Experiments (all values in \cref{sec:results} are placeholders)}}\\
+14 & Run & Regenerate the benchmark with 3--5 seeds and fill \cref{tab:benchmark}. & Not started. Earlier pilot runs (v1, v2) used an older design and are not reported. \\
+15 & Run & Run all nine systems; fill \cref{tab:main,tab:violtypes} and \cref{fig:svr-tier}. Add bootstrap CIs, Holm-adjusted McNemar tests and Wilcoxon tests. & Not started. McNemar is already implemented. \\
+16 & Run & Compute KG fidelity against the gold standard (\cref{sec:r-fidelity}). & Not started; needs items 5, 10, 11. \\
+17 & Run & Evaluate conflict explanations on T4 and T4-S; fill \cref{tab:explain}. & Not started; needs items 1 and 7. \\
+18 & Run & Sensitivity sweep over $\delta$ and over the weighted-sum preference weight $w \in \{0, 0.1, 0.25, 0.5, 1, 2\}$; draw \cref{fig:sens}. & Not started. \\
+19 & Run & Run \texttt{kg\_full} with HiGHS and with CBC; fill \cref{tab:solvers}; report final gaps for solves stopped at the time limit. & Supported in code; runs not done. \\
+20 & Run & Scalability runs with pools of 50, 500, 2000 and all SR Legacy foods; draw \cref{fig:scale}. & Not started. SR Legacy files are in the repository. \\
+21 & Run & Trace cost against shortfall with the $\varepsilon$-constraint method for 2--3 case profiles; draw \cref{fig:pareto}. & Not started. \\
+22 & Run & Write up the two case studies in \cref{sec:r-cases} from actual outputs; optionally adapt one or two O'Sullivan et al.\ benchmark cases. & Not started. \\
+\multicolumn{4}{@{}l}{\textbf{Writing and submission}}\\
+23 & Write & Confirm the target journal. The draft assumes \emph{Journal of Biomedical Informatics} (Elsevier \texttt{elsarticle}); the file compiles with the plain \texttt{article} class when \texttt{elsarticle.cls} is missing. & Decision needed. \\
+24 & Write & Choose the system name (working name \sysname{}, set by the macro \texttt{\textbackslash sysname}). & Decision needed. \\
+25 & Write & Replace the five stub entries in \texttt{references.bib} (Baungaard2024, Choosri2015, Muhammad2026, Prajapati2025, MitPlan2019) with the verified entries from the earlier \texttt{.bib} files, and check every entry marked TODO-VERIFY. & Not started. \\
+26 & Write & Check every cell of \cref{tab:rw-compare} against the cited papers, and read the full Mandarapu and Kunkunuru preprint to confirm the positioning in \cref{sec:rw-position}. & Not started. \\
+27 & Write & Run the systematic gap search (Scopus, Web of Science, ACM DL) and record hit counts, so the novelty sentence in \cref{sec:rw-position} can stay. & Open since the related-work draft. \\
+28 & Write & Fill every \texttt{\textbackslash INSERT} placeholder (Abstract, Results, Discussion, Conclusion, Setup) once the runs are done, and rewrite any sentence whose wording no longer matches the measured direction. & Not started. \\
+29 & Write & Replace the four figure placeholders with charts generated from the run logs. & Not started. \\
+30 & Write & Add authors, affiliations, CRediT roles, funding, competing interests, data availability link and the generative-AI declaration. & Not started. \\
+31 & Write & Add the verbatim LLM prompts to \cref{app:prompts} and the T4/T4-S generator settings to \cref{app:bench}. & Not started; needs items 6 and 7. \\
+\end{longtable}
+\endgroup
+
+\end{document}

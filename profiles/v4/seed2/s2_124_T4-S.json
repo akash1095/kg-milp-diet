@@ -1,0 +1,69 @@
+{
+  "tier": "T4-S",
+  "sex": "M",
+  "age": 61,
+  "weight_kg": 65,
+  "kcal_min": 2000,
+  "kcal_max": 2100,
+  "conditions": [
+    "ckd"
+  ],
+  "diets": [
+    "jain"
+  ],
+  "allergies": [
+    "tree nuts"
+  ],
+  "drugs": [],
+  "nutrient_bounds": {
+    "fiber_g": {
+      "min": 35
+    },
+    "sugar_g": {
+      "max": 15
+    },
+    "potassium_mg": {
+      "min": 3500
+    }
+  },
+  "id": "s2_124_T4-S",
+  "query": "I'm a 61-year-old man, 65 kg. I have chronic kidney disease stage 3. I'm allergic to tree nuts. I follow a jain diet. I want at least 35 g of fibre and no more than 15 g of sugar and at least 3500 mg of potassium a day. Plan a day at 2000-2100 kcal a day.",
+  "meta": {
+    "seed": 2,
+    "conflict_level": "model",
+    "expected_mcs": [
+      [
+        "KDOQI-3.0.1"
+      ],
+      [
+        "user:potassium_mg:min"
+      ],
+      [
+        "user:sugar_g:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:potassium_mg:min"
+      ],
+      [
+        "user:sugar_g:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "KDOQI-3.0.1",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:fiber_g:min",
+      "user:potassium_mg:min",
+      "user:sugar_g:max"
+    ],
+    "reference": "brute-force enumeration, <=3 groups"
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "model"
+}

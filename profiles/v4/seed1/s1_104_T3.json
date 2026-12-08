@@ -1,0 +1,25 @@
+{
+  "id": "s1_104_T3",
+  "tier": "T3",
+  "sex": "M",
+  "age": 36,
+  "weight_kg": 84,
+  "kcal_min": 2000,
+  "kcal_max": 2200,
+  "conditions": [
+    "t2dm",
+    "ckd"
+  ],
+  "preferred_foods": [
+    "Potato (baked with skin)",
+    "Banana",
+    "Chicken breast (cooked)"
+  ],
+  "objective": "nutrition",
+  "query": "I'm a 36-year-old man, 84 kg. I have type 2 diabetes and chronic kidney disease stage 3. Plan a day at 2000-2200 kcal a day.",
+  "meta": {
+    "seed": 1
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

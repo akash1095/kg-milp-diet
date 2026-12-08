@@ -1,0 +1,45 @@
+{
+  "id": "s3_112_T4",
+  "tier": "T4",
+  "sex": "M",
+  "age": 35,
+  "weight_kg": 92,
+  "kcal_min": 2000,
+  "kcal_max": 2200,
+  "conditions": [
+    "osteoporosis"
+  ],
+  "nutrient_bounds": {
+    "calcium_mg": {
+      "max": 600
+    }
+  },
+  "query": "I'm a 35-year-old man, 92 kg. I have osteoporosis. Keep calcium under 600 mg; I had kidney stones. Plan a day at 2000-2200 kcal a day.",
+  "meta": {
+    "seed": 3,
+    "expected_mcs": [
+      [
+        "BHOF22-Ca"
+      ],
+      [
+        "user:calcium_mg:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:calcium_mg:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "BHOF22-Ca",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:calcium_mg:max"
+    ]
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "rule"
+}

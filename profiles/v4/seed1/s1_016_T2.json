@@ -1,0 +1,23 @@
+{
+  "id": "s1_016_T2",
+  "tier": "T2",
+  "sex": "F",
+  "age": 44,
+  "weight_kg": 74,
+  "kcal_min": 1900,
+  "kcal_max": 2100,
+  "allergies": [
+    "milk"
+  ],
+  "preferred_foods": [
+    "Greek yogurt (plain nonfat)",
+    "Cheddar cheese"
+  ],
+  "objective": "cost",
+  "query": "I'm a 44-year-old woman, 74 kg. I'm allergic to milk, but I love greek yogurt. Plan a day at 1900-2100 kcal a day.",
+  "meta": {
+    "seed": 1
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

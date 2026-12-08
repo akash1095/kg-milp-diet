@@ -1,0 +1,16 @@
+{
+  "id": "s3_007_T1",
+  "tier": "T1",
+  "sex": "M",
+  "age": 70,
+  "weight_kg": 90,
+  "kcal_min": 2300,
+  "kcal_max": 2500,
+  "objective": "cost",
+  "query": "I'm a 70-year-old man, 90 kg. I want a balanced day. Plan a day at 2300-2500 kcal a day.",
+  "meta": {
+    "seed": 3
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

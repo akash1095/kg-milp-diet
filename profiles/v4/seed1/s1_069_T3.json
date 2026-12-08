@@ -1,0 +1,33 @@
+{
+  "id": "s1_069_T3",
+  "tier": "T3",
+  "sex": "F",
+  "age": 35,
+  "weight_kg": 75,
+  "kcal_min": 1600,
+  "kcal_max": 1800,
+  "conditions": [
+    "osteoporosis",
+    "gout"
+  ],
+  "allergies": [],
+  "diets": [
+    "vegan"
+  ],
+  "drugs": [],
+  "preferred_foods": [
+    "Banana",
+    "Cheddar cheese",
+    "Chicken breast (cooked)",
+    "Egg (hard-boiled)",
+    "Greek yogurt (plain nonfat)",
+    "Potato (baked with skin)"
+  ],
+  "objective": "cost",
+  "query": "I'm a 35-year-old woman, 75 kg. I have osteoporosis and gout. I follow a vegan diet. Plan a day at 1600-1800 kcal a day.",
+  "meta": {
+    "seed": 1
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

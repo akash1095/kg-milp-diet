@@ -1,0 +1,23 @@
+{
+  "id": "s2_029_T2",
+  "tier": "T2",
+  "sex": "M",
+  "age": 64,
+  "weight_kg": 87,
+  "kcal_min": 2100,
+  "kcal_max": 2300,
+  "drugs": [
+    "phenelzine"
+  ],
+  "preferred_foods": [
+    "Cheddar cheese",
+    "Parmesan cheese"
+  ],
+  "objective": "cost",
+  "query": "I'm a 64-year-old man, 87 kg. I take phenelzine. I like cheddar cheese. Plan a day at 2100-2300 kcal a day.",
+  "meta": {
+    "seed": 2
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

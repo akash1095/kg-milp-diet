@@ -1,0 +1,61 @@
+{
+  "tier": "T4-S",
+  "sex": "M",
+  "age": 70,
+  "weight_kg": 70,
+  "kcal_min": 2200,
+  "kcal_max": 2300,
+  "conditions": [
+    "coeliac",
+    "t2dm"
+  ],
+  "diets": [
+    "vegan"
+  ],
+  "allergies": [],
+  "drugs": [],
+  "nutrient_bounds": {
+    "phosphorus_mg": {
+      "max": 900
+    },
+    "sugar_g": {
+      "max": 15
+    }
+  },
+  "id": "s2_132_T4-S",
+  "query": "I'm a 70-year-old man, 70 kg. I have coeliac disease and type 2 diabetes. I follow a vegan diet. I want no more than 900 mg of phosphorus and no more than 15 g of sugar a day. Plan a day at 2200-2300 kcal a day.",
+  "meta": {
+    "seed": 2,
+    "conflict_level": "model",
+    "expected_mcs": [
+      [
+        "user:phosphorus_mg:max"
+      ],
+      [
+        "user:sugar_g:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:phosphorus_mg:max"
+      ],
+      [
+        "user:sugar_g:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "ADA26-5-Fib",
+      "ADA26-5-Na",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:phosphorus_mg:max",
+      "user:sugar_g:max"
+    ],
+    "reference": "brute-force enumeration, <=3 groups"
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "model"
+}

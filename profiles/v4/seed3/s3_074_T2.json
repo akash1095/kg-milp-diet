@@ -1,0 +1,24 @@
+{
+  "id": "s3_074_T2",
+  "tier": "T2",
+  "sex": "M",
+  "age": 65,
+  "weight_kg": 80,
+  "kcal_min": 2200,
+  "kcal_max": 2400,
+  "allergies": [
+    "tree nuts"
+  ],
+  "preferred_foods": [
+    "Almonds",
+    "Cashews",
+    "Walnuts"
+  ],
+  "objective": "nutrition",
+  "query": "I'm a 65-year-old man, 80 kg. I'm allergic to tree nuts. I love almonds. Plan a day at 2200-2400 kcal a day.",
+  "meta": {
+    "seed": 3
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

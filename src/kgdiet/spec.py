@@ -29,6 +29,8 @@ SPEC_SCHEMA = {
     "preferred_foods": "list[str] (food ids or names, optional)",
     "objective": "nutrition|cost (default nutrition)",
     "expect_infeasible": "bool (benchmark label, optional)",
+    "infeasible_level": "rule|model|'' (benchmark label, optional)",
+    "meta": "dict (benchmark metadata: seed, injected conflict, expected correction sets; optional)",
 }
 
 
@@ -55,6 +57,8 @@ class UserSpec:
     query: str = ""
     tier: str = ""
     expect_infeasible: bool = False
+    infeasible_level: str = ""
+    meta: dict = field(default_factory=dict)
     # filled by resolve(): KG node ids
     life_stage: str | None = None
     condition_ids: list[str] = field(default_factory=list)

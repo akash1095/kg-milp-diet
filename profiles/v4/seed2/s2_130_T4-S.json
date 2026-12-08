@@ -1,0 +1,62 @@
+{
+  "tier": "T4-S",
+  "sex": "F",
+  "age": 30,
+  "weight_kg": 59,
+  "kcal_min": 1900,
+  "kcal_max": 2000,
+  "conditions": [
+    "ckd",
+    "coeliac"
+  ],
+  "diets": [],
+  "allergies": [
+    "fish",
+    "tree nuts"
+  ],
+  "drugs": [
+    "warfarin"
+  ],
+  "nutrient_bounds": {
+    "sugar_g": {
+      "max": 15
+    },
+    "fiber_g": {
+      "min": 45
+    },
+    "phosphorus_mg": {
+      "max": 700
+    }
+  },
+  "id": "s2_130_T4-S",
+  "query": "I'm a 30-year-old woman, 59 kg. I have chronic kidney disease stage 3 and coeliac disease. I'm allergic to fish and tree nuts. I take warfarin. I want no more than 15 g of sugar and at least 45 g of fibre and no more than 700 mg of phosphorus a day. Plan a day at 1900-2000 kcal a day.",
+  "meta": {
+    "seed": 2,
+    "conflict_level": "model",
+    "expected_mcs": [
+      [
+        "user:sugar_g:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:sugar_g:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "KDOQI-3.0.1",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:fiber_g:min",
+      "user:phosphorus_mg:max",
+      "user:sugar_g:max"
+    ],
+    "reference": "brute-force enumeration, <=3 groups"
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "model"
+}

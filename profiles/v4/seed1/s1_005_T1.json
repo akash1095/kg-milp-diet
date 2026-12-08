@@ -1,0 +1,16 @@
+{
+  "id": "s1_005_T1",
+  "tier": "T1",
+  "sex": "F",
+  "age": 45,
+  "weight_kg": 52,
+  "kcal_min": 1600,
+  "kcal_max": 1800,
+  "objective": "nutrition",
+  "query": "I'm a 45-year-old woman, 52 kg. I want a balanced day. Plan a day at 1600-1800 kcal a day.",
+  "meta": {
+    "seed": 1
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

@@ -1,0 +1,66 @@
+{
+  "tier": "T4-S",
+  "sex": "F",
+  "age": 74,
+  "weight_kg": 71,
+  "kcal_min": 1600,
+  "kcal_max": 1800,
+  "conditions": [
+    "coeliac",
+    "ckd",
+    "t2dm"
+  ],
+  "diets": [],
+  "allergies": [],
+  "drugs": [],
+  "nutrient_bounds": {
+    "iron_mg": {
+      "min": 18
+    },
+    "calcium_mg": {
+      "min": 1300
+    },
+    "phosphorus_mg": {
+      "max": 700
+    }
+  },
+  "id": "s3_130_T4-S",
+  "query": "I'm a 74-year-old woman, 71 kg. I have coeliac disease and chronic kidney disease stage 3 and type 2 diabetes. I want at least 18 mg of iron and at least 1300 mg of calcium and no more than 700 mg of phosphorus a day. Plan a day at 1600-1800 kcal a day.",
+  "meta": {
+    "seed": 3,
+    "conflict_level": "model",
+    "expected_mcs": [
+      [
+        "user:iron_mg:min"
+      ],
+      [
+        "user:phosphorus_mg:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:iron_mg:min"
+      ],
+      [
+        "user:phosphorus_mg:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "ADA26-5-Fib",
+      "ADA26-5-Na",
+      "KDOQI-3.0.2",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:calcium_mg:min",
+      "user:iron_mg:min",
+      "user:phosphorus_mg:max"
+    ],
+    "reference": "brute-force enumeration, <=3 groups"
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "model"
+}

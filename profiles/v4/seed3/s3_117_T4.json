@@ -1,0 +1,67 @@
+{
+  "tier": "T4",
+  "sex": "F",
+  "age": 45,
+  "weight_kg": 70,
+  "kcal_min": 1700,
+  "kcal_max": 1900,
+  "conditions": [
+    "osteoporosis"
+  ],
+  "preferred_foods": [
+    "Potato (baked with skin)",
+    "Banana"
+  ],
+  "objective": "nutrition",
+  "id": "s3_117_T4",
+  "nutrient_bounds": {
+    "calcium_mg": {
+      "max": 554
+    }
+  },
+  "query": "I'm a 45-year-old woman, 70 kg. I have osteoporosis. I want no more than 554 mg of calcium a day. Plan a day at 1700-1900 kcal a day.",
+  "meta": {
+    "seed": 3,
+    "derived_from": "s3_040_T2",
+    "injected_conflict": {
+      "group": "user:calcium_mg:max",
+      "nutrient": "calcium_mg",
+      "sense": "max",
+      "value": 554,
+      "contradicts": "gold[OST-Ca-young] calcium_mg min 1000 per_day"
+    },
+    "injected_conflicts": [
+      {
+        "group": "user:calcium_mg:max",
+        "nutrient": "calcium_mg",
+        "sense": "max",
+        "value": 554,
+        "contradicts": "gold[OST-Ca-young] calcium_mg min 1000 per_day"
+      }
+    ],
+    "expected_mcs": [
+      [
+        "BHOF22-Ca"
+      ],
+      [
+        "user:calcium_mg:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:calcium_mg:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "BHOF22-Ca",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:calcium_mg:max"
+    ]
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "rule"
+}

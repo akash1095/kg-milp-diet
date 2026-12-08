@@ -1,0 +1,91 @@
+{
+  "tier": "T4",
+  "sex": "M",
+  "age": 57,
+  "weight_kg": 65,
+  "kcal_min": 2000,
+  "kcal_max": 2200,
+  "conditions": [
+    "hypertension",
+    "ckd"
+  ],
+  "allergies": [
+    "fish"
+  ],
+  "diets": [],
+  "drugs": [],
+  "preferred_foods": [
+    "Cheddar cheese",
+    "Potato (baked with skin)",
+    "Salmon (cooked)",
+    "Tuna (canned in water)"
+  ],
+  "objective": "cost",
+  "id": "s2_120_T4",
+  "nutrient_bounds": {
+    "sodium_mg": {
+      "min": 3509
+    },
+    "protein_g": {
+      "min": 53
+    }
+  },
+  "query": "I'm a 57-year-old man, 65 kg. I have high blood pressure and chronic kidney disease stage 3. I'm allergic to fish. I want at least 3509 mg of sodium and at least 53 g of protein a day. Plan a day at 2000-2200 kcal a day.",
+  "meta": {
+    "seed": 2,
+    "derived_from": "s2_045_T3",
+    "injected_conflict": {
+      "group": "user:sodium_mg:min",
+      "nutrient": "sodium_mg",
+      "sense": "min",
+      "value": 3509,
+      "contradicts": "gold[HTN-Na] sodium_mg max 2300 per_day"
+    },
+    "injected_conflicts": [
+      {
+        "group": "user:sodium_mg:min",
+        "nutrient": "sodium_mg",
+        "sense": "min",
+        "value": 3509,
+        "contradicts": "gold[HTN-Na] sodium_mg max 2300 per_day"
+      },
+      {
+        "group": "user:protein_g:min",
+        "nutrient": "protein_g",
+        "sense": "min",
+        "value": 53,
+        "contradicts": "gold[CKD-Pro] protein_g range 0.55-0.60 per_kg"
+      }
+    ],
+    "expected_mcs": [
+      [
+        "KDOQI-3.0.1",
+        "user:sodium_mg:min"
+      ],
+      [
+        "user:protein_g:min",
+        "user:sodium_mg:min"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:protein_g:min",
+        "user:sodium_mg:min"
+      ]
+    ],
+    "mcs_size": 2,
+    "rule_groups": [
+      "AHA25-Na",
+      "KDOQI-3.0.1",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:protein_g:min",
+      "user:sodium_mg:min"
+    ]
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "rule"
+}

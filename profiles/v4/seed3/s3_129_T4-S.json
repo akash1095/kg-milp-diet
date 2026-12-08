@@ -1,0 +1,56 @@
+{
+  "tier": "T4-S",
+  "sex": "F",
+  "age": 68,
+  "weight_kg": 56,
+  "kcal_min": 1700,
+  "kcal_max": 1800,
+  "conditions": [
+    "ckd",
+    "coeliac",
+    "osteoporosis"
+  ],
+  "diets": [
+    "jain"
+  ],
+  "allergies": [
+    "tree nuts",
+    "fish"
+  ],
+  "drugs": [],
+  "nutrient_bounds": {
+    "iron_mg": {
+      "min": 18
+    }
+  },
+  "id": "s3_129_T4-S",
+  "query": "I'm a 68-year-old woman, 56 kg. I have chronic kidney disease stage 3 and coeliac disease and osteoporosis. I'm allergic to tree nuts and fish. I follow a jain diet. I want at least 18 mg of iron a day. Plan a day at 1700-1800 kcal a day.",
+  "meta": {
+    "seed": 3,
+    "conflict_level": "model",
+    "expected_mcs": [
+      [
+        "KDOQI-3.0.1"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "KDOQI-3.0.1"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "BHOF22-Ca",
+      "KDOQI-3.0.1",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:iron_mg:min"
+    ],
+    "reference": "brute-force enumeration, <=3 groups"
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "model"
+}

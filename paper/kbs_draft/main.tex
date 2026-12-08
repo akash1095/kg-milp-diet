@@ -1,0 +1,110 @@
+% =====================================================================
+%  main.tex -- exploratory draft for Knowledge-Based Systems (Elsevier),
+%  7 December 2026. Method first; diet planning is the case study.
+%
+%  Build:  latexmk -pdf main.tex   (elsarticle, elsarticle-num)
+%  Numbers in Results come from generated/*.tex, written by
+%  tools/make_tables.py from results/*/runs.csv; do not edit them by hand.
+%  \TODO{...} prints in red: an open item for the author.
+%  Language: British English.
+% =====================================================================
+\documentclass[preprint,12pt,a4paper]{elsarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,tabularx,longtable,multirow}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\crefformat{appendix}{#2#1#3}\Crefformat{appendix}{#2#1#3}
+\usepackage{lineno}
+
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\makeatletter\newcommand{\inputtab}[1]{\@@input #1 }\makeatother
+
+\newcommand{\rel}[1]{\textsf{\small #1}}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.75}\setcounter{topnumber}{3}\setcounter{totalnumber}{5}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\journal{Knowledge-Based Systems}
+\input{generated/numbers}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Compiling knowledge graphs into optimisation models: conditional
+rules, class closure and statement-level repair, with a case study in
+multimorbid diet planning}
+
+\author[aff1]{Author names (to be added)}
+\affiliation[aff1]{organization={Affiliation (to be added)},
+            country={Country}}
+
+\begin{abstract}
+\input{sections/00_abstract}
+\end{abstract}
+
+\begin{highlights}
+\item Rules in a knowledge graph decide which constraints each optimisation instance gets.
+\item Only-if and except-if conditions are evaluated before solving, so models stay linear.
+\item Without class and ingredient closure, 47\% of plans broke a cited rule; with it, none.
+\item Infeasible models are repaired by relaxing a minimum set of source statements.
+\item One compiled model runs unchanged on HiGHS, CBC and CP-SAT with the same safety.
+\end{highlights}
+
+\begin{keyword}
+knowledge graph \sep optimisation model compilation \sep conditional rules
+\sep provenance \sep minimal correction sets \sep mixed-integer programming
+\sep diet planning
+\end{keyword}
+
+\end{frontmatter}
+
+\linenumbers
+
+\input{sections/01_introduction}
+\input{sections/02_related}
+\input{sections/03_problem}
+\input{sections/04_method}
+\input{sections/05_case}
+\input{sections/06_results}
+\input{sections/07_discussion}
+\input{sections/08_conclusion}
+
+\section*{Data and code availability}
+Code, KG source tables, the gold reference, the benchmark generator,
+profiles, run logs and the scripts that produce every table and figure
+are in the repository \TODO{repository URL or archive DOI}. USDA
+FoodData Central and FoodOn are public resources.
+
+\section*{Declaration of competing interest}
+\TODO{statement}
+
+\section*{Declaration of generative AI use}
+\TODO{statement on the use of generative AI in preparing the manuscript
+and the code; no generative model is part of the method or the
+evaluation}
+
+\section*{CRediT authorship contribution statement}
+\TODO{roles}
+
+\appendix
+\input{sections/09_appendix}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

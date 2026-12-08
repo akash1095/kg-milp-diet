@@ -1,0 +1,78 @@
+{
+  "tier": "T4-S",
+  "sex": "F",
+  "age": 66,
+  "weight_kg": 60,
+  "kcal_min": 1800,
+  "kcal_max": 1900,
+  "conditions": [
+    "osteoporosis",
+    "coeliac",
+    "dyslipidaemia"
+  ],
+  "diets": [
+    "vegetarian"
+  ],
+  "allergies": [
+    "milk",
+    "tree nuts"
+  ],
+  "drugs": [],
+  "nutrient_bounds": {
+    "phosphorus_mg": {
+      "max": 700
+    },
+    "iron_mg": {
+      "min": 15
+    },
+    "potassium_mg": {
+      "min": 4000
+    }
+  },
+  "id": "s3_131_T4-S",
+  "query": "I'm a 66-year-old woman, 60 kg. I have osteoporosis and coeliac disease and high LDL cholesterol. I'm allergic to milk and tree nuts. I follow a vegetarian diet. I want no more than 700 mg of phosphorus and at least 15 mg of iron and at least 4000 mg of potassium a day. Plan a day at 1800-1900 kcal a day.",
+  "meta": {
+    "seed": 3,
+    "conflict_level": "model",
+    "expected_mcs": [
+      [
+        "BHOF22-Ca"
+      ],
+      [
+        "user:iron_mg:min"
+      ],
+      [
+        "user:phosphorus_mg:max"
+      ],
+      [
+        "user:potassium_mg:min"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:iron_mg:min"
+      ],
+      [
+        "user:phosphorus_mg:max"
+      ],
+      [
+        "user:potassium_mg:min"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "BHOF22-Ca",
+      "LIP13-SFA",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:iron_mg:min",
+      "user:phosphorus_mg:max",
+      "user:potassium_mg:min"
+    ],
+    "reference": "brute-force enumeration, <=3 groups"
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "model"
+}

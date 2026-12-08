@@ -1,0 +1,66 @@
+{
+  "tier": "T4-S",
+  "sex": "F",
+  "age": 27,
+  "weight_kg": 60,
+  "kcal_min": 1900,
+  "kcal_max": 2100,
+  "conditions": [
+    "dyslipidaemia",
+    "t2dm",
+    "coeliac"
+  ],
+  "diets": [
+    "jain"
+  ],
+  "allergies": [
+    "milk",
+    "egg"
+  ],
+  "drugs": [],
+  "nutrient_bounds": {
+    "sugar_g": {
+      "max": 25
+    },
+    "phosphorus_mg": {
+      "max": 700
+    }
+  },
+  "id": "s2_125_T4-S",
+  "query": "I'm a 27-year-old woman, 60 kg. I have high LDL cholesterol and type 2 diabetes and coeliac disease. I'm allergic to milk and egg. I follow a jain diet. I want no more than 25 g of sugar and no more than 700 mg of phosphorus a day. Plan a day at 1900-2100 kcal a day.",
+  "meta": {
+    "seed": 2,
+    "conflict_level": "model",
+    "expected_mcs": [
+      [
+        "user:phosphorus_mg:max"
+      ],
+      [
+        "user:sugar_g:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:phosphorus_mg:max"
+      ],
+      [
+        "user:sugar_g:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "ADA26-5-Fib",
+      "ADA26-5-Na",
+      "LIP13-SFA",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:phosphorus_mg:max",
+      "user:sugar_g:max"
+    ],
+    "reference": "brute-force enumeration, <=3 groups"
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "model"
+}

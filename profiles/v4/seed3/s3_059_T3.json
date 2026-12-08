@@ -1,0 +1,36 @@
+{
+  "id": "s3_059_T3",
+  "tier": "T3",
+  "sex": "F",
+  "age": 56,
+  "weight_kg": 72,
+  "kcal_min": 1900,
+  "kcal_max": 2100,
+  "conditions": [
+    "hypertension"
+  ],
+  "allergies": [
+    "tree nuts",
+    "peanut"
+  ],
+  "diets": [
+    "vegetarian"
+  ],
+  "drugs": [],
+  "preferred_foods": [
+    "Almonds",
+    "Cheddar cheese",
+    "Chicken breast (cooked)",
+    "Peanut butter",
+    "Potato (baked with skin)",
+    "Salmon (cooked)",
+    "Walnuts"
+  ],
+  "objective": "cost",
+  "query": "I'm a 56-year-old woman, 72 kg. I have high blood pressure. I'm allergic to tree nuts and peanut. I follow a vegetarian diet. Plan a day at 1900-2100 kcal a day.",
+  "meta": {
+    "seed": 3
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

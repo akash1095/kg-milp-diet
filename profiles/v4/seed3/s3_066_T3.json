@@ -1,0 +1,29 @@
+{
+  "id": "s3_066_T3",
+  "tier": "T3",
+  "sex": "M",
+  "age": 35,
+  "weight_kg": 75,
+  "kcal_min": 2000,
+  "kcal_max": 2200,
+  "conditions": [
+    "osteoporosis",
+    "ckd",
+    "hypertension"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [],
+  "preferred_foods": [
+    "Banana",
+    "Cheddar cheese",
+    "Potato (baked with skin)"
+  ],
+  "objective": "cost",
+  "query": "I'm a 35-year-old man, 75 kg. I have osteoporosis and chronic kidney disease stage 3 and high blood pressure. Plan a day at 2000-2200 kcal a day.",
+  "meta": {
+    "seed": 3
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

@@ -1,0 +1,81 @@
+{
+  "tier": "T4",
+  "sex": "M",
+  "age": 75,
+  "weight_kg": 69,
+  "kcal_min": 2100,
+  "kcal_max": 2300,
+  "conditions": [
+    "hypertension"
+  ],
+  "allergies": [
+    "tree nuts",
+    "peanut"
+  ],
+  "diets": [
+    "vegetarian"
+  ],
+  "drugs": [],
+  "preferred_foods": [
+    "Almonds",
+    "Cheddar cheese",
+    "Chicken breast (cooked)",
+    "Peanut butter",
+    "Potato (baked with skin)",
+    "Salmon (cooked)",
+    "Walnuts"
+  ],
+  "objective": "cost",
+  "id": "s1_116_T4",
+  "nutrient_bounds": {
+    "potassium_mg": {
+      "max": 2395
+    }
+  },
+  "query": "I'm a 75-year-old man, 69 kg. I have high blood pressure. I'm allergic to tree nuts and peanut. I follow a vegetarian diet. I want no more than 2395 mg of potassium a day. Plan a day at 2100-2300 kcal a day.",
+  "meta": {
+    "seed": 1,
+    "derived_from": "s1_060_T3",
+    "injected_conflict": {
+      "group": "user:potassium_mg:max",
+      "nutrient": "potassium_mg",
+      "sense": "max",
+      "value": 2395,
+      "contradicts": "gold[HTN-K] potassium_mg min 3500 per_day"
+    },
+    "injected_conflicts": [
+      {
+        "group": "user:potassium_mg:max",
+        "nutrient": "potassium_mg",
+        "sense": "max",
+        "value": 2395,
+        "contradicts": "gold[HTN-K] potassium_mg min 3500 per_day"
+      }
+    ],
+    "expected_mcs": [
+      [
+        "AHA17-K"
+      ],
+      [
+        "user:potassium_mg:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:potassium_mg:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "AHA17-K",
+      "AHA25-Na",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:potassium_mg:max"
+    ]
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "rule"
+}

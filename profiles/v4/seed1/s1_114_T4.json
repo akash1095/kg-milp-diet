@@ -1,0 +1,77 @@
+{
+  "tier": "T4",
+  "sex": "M",
+  "age": 32,
+  "weight_kg": 84,
+  "kcal_min": 2300,
+  "kcal_max": 2500,
+  "conditions": [
+    "ckd"
+  ],
+  "allergies": [
+    "egg"
+  ],
+  "diets": [],
+  "drugs": [
+    "phenelzine"
+  ],
+  "preferred_foods": [
+    "Cheddar cheese",
+    "Egg (hard-boiled)",
+    "Parmesan cheese",
+    "Potato (baked with skin)"
+  ],
+  "objective": "cost",
+  "id": "s1_114_T4",
+  "nutrient_bounds": {
+    "protein_g": {
+      "min": 69
+    }
+  },
+  "query": "I'm a 32-year-old man, 84 kg. I have chronic kidney disease stage 3. I'm allergic to egg. I take phenelzine. I want at least 69 g of protein a day. Plan a day at 2300-2500 kcal a day.",
+  "meta": {
+    "seed": 1,
+    "derived_from": "s1_061_T3",
+    "injected_conflict": {
+      "group": "user:protein_g:min",
+      "nutrient": "protein_g",
+      "sense": "min",
+      "value": 69,
+      "contradicts": "gold[CKD-Pro] protein_g range 0.55-0.60 per_kg"
+    },
+    "injected_conflicts": [
+      {
+        "group": "user:protein_g:min",
+        "nutrient": "protein_g",
+        "sense": "min",
+        "value": 69,
+        "contradicts": "gold[CKD-Pro] protein_g range 0.55-0.60 per_kg"
+      }
+    ],
+    "expected_mcs": [
+      [
+        "KDOQI-3.0.1"
+      ],
+      [
+        "user:protein_g:min"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:protein_g:min"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "KDOQI-3.0.1",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:protein_g:min"
+    ]
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "rule"
+}

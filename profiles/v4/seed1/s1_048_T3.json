@@ -1,0 +1,31 @@
+{
+  "id": "s1_048_T3",
+  "tier": "T3",
+  "sex": "M",
+  "age": 26,
+  "weight_kg": 70,
+  "kcal_min": 2100,
+  "kcal_max": 2300,
+  "conditions": [
+    "t2dm",
+    "hypertension"
+  ],
+  "allergies": [
+    "tree nuts"
+  ],
+  "diets": [],
+  "drugs": [],
+  "preferred_foods": [
+    "Almonds",
+    "Cheddar cheese",
+    "Potato (baked with skin)",
+    "Walnuts"
+  ],
+  "objective": "cost",
+  "query": "I'm a 26-year-old man, 70 kg. I have type 2 diabetes and high blood pressure. I'm allergic to tree nuts. Plan a day at 2100-2300 kcal a day.",
+  "meta": {
+    "seed": 1
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}

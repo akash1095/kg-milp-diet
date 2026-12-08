@@ -1,0 +1,46 @@
+{
+  "id": "s1_107_T4",
+  "tier": "T4",
+  "sex": "F",
+  "age": 40,
+  "weight_kg": 62,
+  "kcal_min": 1900,
+  "kcal_max": 2100,
+  "conditions": [
+    "ckd"
+  ],
+  "nutrient_bounds": {
+    "protein_g": {
+      "min": 120
+    }
+  },
+  "query": "I'm a 40-year-old woman, 62 kg. I have chronic kidney disease stage 3. I want 120 g of protein a day. Plan a day at 1900-2100 kcal a day.",
+  "meta": {
+    "seed": 1,
+    "expected_mcs": [
+      [
+        "KDOQI-3.0.1"
+      ],
+      [
+        "user:protein_g:min"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:protein_g:min"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "KDOQI-3.0.1",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "user:protein_g:min"
+    ]
+  },
+  "expect_infeasible": true,
+  "infeasible_level": "rule"
+}

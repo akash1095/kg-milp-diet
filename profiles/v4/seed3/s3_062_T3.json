@@ -1,0 +1,32 @@
+{
+  "id": "s3_062_T3",
+  "tier": "T3",
+  "sex": "F",
+  "age": 55,
+  "weight_kg": 62,
+  "kcal_min": 1600,
+  "kcal_max": 1800,
+  "conditions": [
+    "ckd"
+  ],
+  "allergies": [
+    "egg"
+  ],
+  "diets": [],
+  "drugs": [
+    "phenelzine"
+  ],
+  "preferred_foods": [
+    "Cheddar cheese",
+    "Egg (hard-boiled)",
+    "Parmesan cheese",
+    "Potato (baked with skin)"
+  ],
+  "objective": "cost",
+  "query": "I'm a 55-year-old woman, 62 kg. I have chronic kidney disease stage 3. I'm allergic to egg. I take phenelzine. Plan a day at 1600-1800 kcal a day.",
+  "meta": {
+    "seed": 3
+  },
+  "expect_infeasible": false,
+  "infeasible_level": ""
+}
