@@ -1,0 +1,71 @@
+{
+  "tier": "T4",
+  "sex": "M",
+  "age": 62,
+  "weight_kg": 65,
+  "life_state": "",
+  "kcal_min": 2250,
+  "kcal_max": 2450,
+  "conditions": [
+    "ckd3"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {
+    "protein_g": {
+      "min": 90
+    }
+  },
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Cheese lasagna (frozen)",
+    "Sweet potato (baked)"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "rule",
+  "meta": {
+    "ordinary_preferences": [
+      "Sweet potato (baked)",
+      "Cheese lasagna (frozen)"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [
+      [
+        "KDOQI-3.0.1"
+      ],
+      [
+        "user:protein_g:min"
+      ]
+    ],
+    "mcs_size": 1,
+    "design_cell": "request:ckd3",
+    "request_reason": "high-protein diet for training; CKD stage 3 limits protein to about 0.6 g/kg (about 35-45 g/day)",
+    "expected_mcs_preferred": [
+      [
+        "user:protein_g:min"
+      ]
+    ],
+    "rule_groups": [
+      "KDOQI-3.0.1",
+      "KDOQI-3.1.1-CKD3",
+      "KDOQI-6.2.1",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg",
+      "user:protein_g:min"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "ckd3",
+      "M_51_70"
+    ],
+    "stage": "M_51_70"
+  },
+  "id": "v6_081_T4"
+}

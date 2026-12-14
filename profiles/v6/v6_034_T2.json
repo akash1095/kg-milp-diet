@@ -1,0 +1,81 @@
+{
+  "tier": "T2",
+  "sex": "F",
+  "age": 45,
+  "weight_kg": 61,
+  "life_state": "",
+  "kcal_min": 2000,
+  "kcal_max": 2200,
+  "conditions": [],
+  "allergies": [],
+  "diets": [],
+  "drugs": [
+    "isoniazid"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Bean burrito",
+    "Shrimp and vegetables (Chinese)",
+    "Almond milk (unsweetened)",
+    "Pesto sauce (refrigerated)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Shrimp and vegetables (Chinese)",
+      "Almond milk (unsweetened)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Pesto sauce (refrigerated)",
+        "families": [
+          "drug"
+        ],
+        "reason": "class cheese (drug) via ingredient Parmesan cheese (F42)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:isoniazid",
+          "AVOID",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:aged_cheese",
+          "IS_A(inv)",
+          "Food:F42",
+          "HAS_INGREDIENT(inv)",
+          "Food:C02"
+        ]
+      },
+      {
+        "food": "Bean burrito",
+        "families": [
+          "drug"
+        ],
+        "reason": "class cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:isoniazid",
+          "AVOID",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:aged_cheese",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C16"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:isoniazid",
+    "covers": [
+      "isoniazid",
+      "F_19_50"
+    ],
+    "stage": "F_19_50"
+  },
+  "id": "v6_034_T2"
+}

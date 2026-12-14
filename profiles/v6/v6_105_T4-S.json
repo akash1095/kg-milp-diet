@@ -1,0 +1,104 @@
+{
+  "tier": "T4-S",
+  "sex": "F",
+  "age": 59,
+  "weight_kg": 68,
+  "life_state": "",
+  "kcal_min": 1900,
+  "kcal_max": 2100,
+  "conditions": [
+    "coeliac",
+    "heart_failure"
+  ],
+  "diets": [
+    "vegetarian"
+  ],
+  "allergies": [],
+  "drugs": [
+    "linezolid"
+  ],
+  "nutrient_bounds": {
+    "fat_g": {
+      "max": 40
+    },
+    "carbs_g": {
+      "max": 100
+    }
+  },
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Quinoa (cooked)",
+    "Scrambled eggs",
+    "Chili con carne with beans (canned)",
+    "Spanish rice"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "model",
+  "meta": {
+    "ordinary_preferences": [
+      "Spanish rice",
+      "Scrambled eggs",
+      "Quinoa (cooked)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Chili con carne with beans (canned)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class meat (diet) via ingredient Ground beef 85% lean (crumbles, cooked) (G231)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegetarian",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G231",
+          "HAS_INGREDIENT(inv)",
+          "Food:C26"
+        ]
+      }
+    ],
+    "design_cell": "model-infeasible",
+    "expected_mcs": [
+      [
+        "user:carbs_g:max"
+      ],
+      [
+        "user:fat_g:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:carbs_g:max"
+      ],
+      [
+        "user:fat_g:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg",
+      "user:carbs_g:max",
+      "user:fat_g:max"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "coeliac",
+      "heart_failure",
+      "vegetarian",
+      "linezolid",
+      "F_51_70"
+    ],
+    "stage": "F_51_70"
+  },
+  "id": "v6_105_T4-S"
+}

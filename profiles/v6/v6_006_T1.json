@@ -1,0 +1,41 @@
+{
+  "tier": "T1",
+  "sex": "M",
+  "age": 25,
+  "weight_kg": 77,
+  "life_state": "",
+  "kcal_min": 2900,
+  "kcal_max": 3100,
+  "conditions": [],
+  "allergies": [],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Tofu (firm)",
+    "Cucumber (raw)",
+    "Cottage cheese (low fat)",
+    "Scrambled eggs"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Cottage cheese (low fat)",
+      "Tofu (firm)",
+      "Cucumber (raw)",
+      "Scrambled eggs"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "stage:M_19_50",
+    "covers": [
+      "M_19_50"
+    ],
+    "stage": "M_19_50"
+  },
+  "id": "v6_006_T1"
+}

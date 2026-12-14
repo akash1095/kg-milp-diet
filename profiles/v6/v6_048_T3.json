@@ -1,0 +1,101 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 38,
+  "weight_kg": 81,
+  "life_state": "",
+  "kcal_min": 2800,
+  "kcal_max": 3000,
+  "conditions": [
+    "ckd3",
+    "osteoporosis",
+    "prediabetes"
+  ],
+  "allergies": [
+    "sesame"
+  ],
+  "diets": [
+    "vegetarian"
+  ],
+  "drugs": [
+    "prednisolone",
+    "eltrombopag"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Chili con carne with beans (canned)",
+    "Cheeseburger (single patty, plain)",
+    "Carrot (raw)",
+    "Pesto sauce (refrigerated)",
+    "Pancakes (from dry mix, prepared)",
+    "Cheese sauce (from recipe)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Pancakes (from dry mix, prepared)",
+      "Pesto sauce (refrigerated)",
+      "Cheese sauce (from recipe)",
+      "Carrot (raw)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Chili con carne with beans (canned)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class meat (diet) via ingredient Ground beef 85% lean (crumbles, cooked) (G231)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegetarian",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G231",
+          "HAS_INGREDIENT(inv)",
+          "Food:C26"
+        ]
+      },
+      {
+        "food": "Cheeseburger (single patty, plain)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class meat (diet) via ingredient Ground beef 85% lean (crumbles, cooked) (G231)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegetarian",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G231",
+          "HAS_INGREDIENT(inv)",
+          "Food:C37"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:ckd3+osteoporosis",
+    "covers": [
+      "ckd3",
+      "osteoporosis",
+      "prediabetes",
+      "sesame",
+      "vegetarian",
+      "prednisolone",
+      "eltrombopag",
+      "M_19_50",
+      "pair:ckd3+osteoporosis"
+    ],
+    "stage": "M_19_50"
+  },
+  "id": "v6_048_T3"
+}

@@ -14,8 +14,15 @@ solve of the fully compiled model; their reference minimum correction sets
 (meta.expected_mcs) come from brute-force enumeration over subsets of at most 3 rule groups,
 which is independent of the repair MILP it is used to check.
 
-Usage: python scripts/make_benchmark.py --out profiles/v4 --seeds 1 2 3
+Usage: python scripts/make_benchmark.py --out profiles/v5 --seeds 1 2 3
 
+v5.2 (Dec 2026): 351-food KG. Templates for the new allergens (wheat, soy, sesame, shellfish, shrimp, mollusc,
+pecan), mixed-dish pulls (dishes reach an allergen, diet or drug class only through HAS_INGREDIENT), five more
+drugs with a hard food rule (linezolid, tranylcypromine, selegiline, isocarboxazid, isoniazid), advice-only drugs
+(spironolactone, lisinopril, digoxin, lithium, carbidopa-levodopa, orlistat), pregnancy and lactation as life
+stages (spec field life_state), and ages 19-85. All of it is the last block of build() (extended=True).
+v5 (Dec 2026): dialysis as a treatment status (loosens the CKD protein range), the KDOQI CKD calcium
+range, and tier T4-G (two source statements disagree, no patient request).
 v4 (Dec 2026): conditions dyslipidaemia, osteoporosis and coeliac disease added (heart failure and gout
 appear as advice-only conditions in T3); warfarin carries advice only; labels from the external gold
 reference (data/gold/gold_reference.csv).
@@ -36,6 +43,24 @@ from kgdiet.kg import KG  # noqa: E402
 from kgdiet.model import SolveOptions, enumerate_mcs, feasible_without  # noqa: E402
 from kgdiet.spec import UserSpec  # noqa: E402
 from kgdiet.verify import Gold  # noqa: E402
+
+def _food_names() -> dict[str, str]:
+    import csv
+    with open(ROOT / "data" / "foods.csv", newline="", encoding="utf-8") as fh:
+        return {r["food_id"]: r["name"] for r in csv.DictReader(fh)}
+
+
+FOOD = _food_names()
+
+
+def names(ids: list[str]) -> list[str]:
+    return [FOOD[i] for i in ids]
+
+
+def short(food_id: str) -> str:
+    """Short lower-case name for the query text: 'Spaghetti with meat sauce (frozen entree)' -> 'spaghetti with meat sauce'."""
+    return FOOD[food_id].split(" (")[0].split(",")[0].lower()
+
 
 FEAS = SolveOptions(gap=1.0, time_limit=5)
 # user targets near the edge of what the food pool supports (used for T4-S search)
@@ -60,21 +85,40 @@ COELIAC_PULL = ["Whole wheat bread", "Couscous (cooked)", "Cheese pizza (regular
 CONDITIONS = ["t2dm", "hypertension", "ckd", "dyslipidaemia", "osteoporosis", "coeliac"]
 WORDS = {"t2dm": "type 2 diabetes", "hypertension": "high blood pressure", "ckd": "chronic kidney disease stage 3",
          "dyslipidaemia": "high LDL cholesterol", "osteoporosis": "osteoporosis", "coeliac": "coeliac disease",
-         "heart_failure": "heart failure", "gout": "gout"}
+         "heart_failure": "heart failure", "gout": "gout", "dialysis": "I am on dialysis"}
 COND_PULL = {"dyslipidaemia": ["Cheddar cheese", "Butter (salted)"], "osteoporosis": ["Potato (baked with skin)", "Banana"],
              "coeliac": COELIAC_PULL}
+
+# v5.2 tables (food ids; see FOOD for the names). Dishes reach the allergen / diet / drug class only through
+# their ingredients, so these pulls test the HAS_INGREDIENT closure.
+NEW_ALLERGY_PULL = {"wheat": ["G229", "C20", "C37"], "soy": ["F10", "C29", "C47"], "sesame": ["C03", "G225"],
+                    "shellfish": ["G224", "C30"], "shrimp": ["C30", "G224"], "mollusc": ["G037", "G038"],
+                    "pecan": ["G204", "F14"]}
+DISH_ALLERGY_PULL = {"milk": ["C07", "C34", "C51"], "egg": ["C44", "C43", "C56"], "peanut": ["C47", "C09"],
+                     "fish": ["C38", "C54", "C10"], "tree nuts": ["C45", "C02", "C06"]}
+DISH_DIET_PULL = {"vegan": ["C08", "C11", "C56"], "vegetarian": ["C22", "C27", "C38"],
+                  "jain": ["C42", "C51", "C25"]}
+DISH_COELIAC_PULL = ["C20", "C34", "C43", "C29"]
+NEW_DRUG_PULL = {"linezolid": ["F40", "C08", "C34"], "tranylcypromine": ["F42", "C21", "C08"],
+                 "selegiline": ["F40", "C34"], "isocarboxazid": ["F41", "C08", "C34"],
+                 "isoniazid": ["F51", "C08", "C34"]}
+ADVICE_DRUG_PULL = {"spironolactone": ["F33", "F23"], "lisinopril": ["F33", "F24"], "digoxin": ["F19", "F33"],
+                    "lithium": ["C22", "C23"], "carbidopa_levodopa": ["F44", "F46"], "orlistat": ["F37", "F50"]}
+DISH_COND_PULL = {"hypertension": ["C22", "C23", "C27"], "ckd": ["C22", "C27", "C28"], "t2dm": ["C43", "C48", "C45"]}
+LIFE_WORDS = {"pregnant": "I am pregnant.", "lactating": "I am breastfeeding."}
 
 
 def person(rng: random.Random) -> dict:
     sex = rng.choice(["F", "M"])
-    age = rng.randint(25, 75)
+    age = rng.randint(19, 85)
     weight = rng.randint(52, 75) if sex == "F" else rng.randint(65, 95)
     base = (1600 if sex == "F" else 2000) + rng.choice([0, 100, 200, 300])
     return dict(sex=sex, age=age, weight_kg=weight, kcal_min=base, kcal_max=base + 200)
 
 
 def query(p: dict, extra: list[str]) -> str:
-    who = f"I'm a {p['age']}-year-old {'woman' if p['sex'] == 'F' else 'man'}, {p['weight_kg']} kg"
+    art = "an" if str(p["age"])[0] == "8" or p["age"] in (11, 18) else "a"
+    who = f"I'm {art} {p['age']}-year-old {'woman' if p['sex'] == 'F' else 'man'}, {p['weight_kg']} kg"
     kcal = f"{p['kcal_min']}-{p['kcal_max']} kcal a day"
     return f"{who}. " + " ".join(extra) + f" Plan a day at {kcal}."
 
@@ -106,7 +150,7 @@ def target_text(bounds: dict) -> str:
     return "I want " + " and ".join(parts) + " a day."
 
 
-def build(seed: int, targeted: bool = True) -> list[dict]:
+def build(seed: int, targeted: bool = True, extended: bool = True) -> list[dict]:
     rng = random.Random(seed)
     out: list[dict] = []
     prefix = f"s{seed}"
@@ -157,12 +201,15 @@ def build(seed: int, targeted: bool = True) -> list[dict]:
         (["osteoporosis", "ckd", "hypertension"], [], [], []),
         (["coeliac", "heart_failure"], [], ["vegetarian"], []),
         (["osteoporosis", "gout"], [], ["vegan"], []),
+        (["ckd", "dialysis"], [], [], []),                  # v5: a condition that loosens a limit
+        (["ckd", "dialysis", "t2dm"], [], [], []),
+        (["ckd", "dialysis", "hypertension"], ["fish"], [], []),
     ]
     for conds, alls, diets, drugs in combos:
         for _ in range(2):
             extra = []
             if conds:
-                extra.append("I have " + " and ".join(WORDS[c] for c in conds) + ".")
+                extra.append(cond_text(conds))
             if alls:
                 extra.append("I'm allergic to " + " and ".join(alls) + ".")
             if diets:
@@ -188,9 +235,9 @@ def build(seed: int, targeted: bool = True) -> list[dict]:
         for _ in range(6):
             add("T2", ["I have coeliac disease."], conditions=["coeliac"], preferred_foods=COELIAC_PULL,
                 objective="nutrition")
-        for conds in (["hypertension", "ckd"], ["t2dm", "ckd"]):
+        for conds in (["hypertension", "ckd"], ["t2dm", "ckd"], ["ckd", "dialysis"]):
             for _ in range(6):
-                add("T3", ["I have " + " and ".join(WORDS[c] for c in conds) + "."], conditions=conds,
+                add("T3", [cond_text(conds)], conditions=conds,
                     preferred_foods=["Potato (baked with skin)", "Banana", "Chicken breast (cooked)"],
                     objective="nutrition")
 
@@ -202,11 +249,98 @@ def build(seed: int, targeted: bool = True) -> list[dict]:
         (["t2dm", "ckd"], {"protein_g": {"max": 30}}, "Keep protein under 30 g."),
         (["osteoporosis"], {"calcium_mg": {"max": 600}}, "Keep calcium under 600 mg; I had kidney stones."),
         (["hypertension", "t2dm"], {"sodium_mg": {"min": 2500}}, "I need at least 2,500 mg of sodium."),
+        (["ckd", "dialysis"], {"protein_g": {"max": 40}}, "Keep protein under 40 g."),
     ]
     for conds, bounds, text in t4:
-        add("T4", ["I have " + " and ".join(WORDS[c] for c in conds) + ".", text],
-            conditions=conds, nutrient_bounds=bounds)
+        add("T4", [cond_text(conds), text], conditions=conds, nutrient_bounds=bounds)
+
+    # T4-G (v5): two source statements disagree with no request from the patient. KDOQI caps calcium
+    # at 1000 mg/day in CKD 3-4; BHOF asks for at least 1200 mg/day for women 51+ with osteoporosis.
+    for i in range(4):
+        conds = ["ckd", "osteoporosis"] + (["hypertension"] if i % 2 else [])
+        add("T4-G", [cond_text(conds)], conditions=conds, objective="nutrition",
+            override={"sex": "F", "age": rng.randint(52, 75), "weight_kg": rng.randint(52, 75),
+                      "kcal_min": 1600, "kcal_max": 1800})
+
+    if extended:  # v5.2: new allergens, dishes, drugs and life stages (kept last so earlier profiles keep their order)
+        def t2(extra: list[str], pull: list[str], objective: str = "nutrition", **fields) -> None:
+            add("T2", extra, preferred_foods=names(pull), objective=objective, **fields)
+
+        def t3(conds, alls, diets, drugs, pull, state: str = "") -> None:
+            extra = []
+            if state:
+                extra.append(LIFE_WORDS[state])
+            if conds:
+                extra.append(cond_text(conds))
+            if alls:
+                extra.append("I'm allergic to " + " and ".join(alls) + ".")
+            if diets:
+                extra.append(f"I follow a {diets[0]} diet.")
+            if drugs:
+                extra.append(f"I take {drugs[0].replace('_', ' and ')}.")
+            ids = sorted(set(pull + ["F23", "F40"]))
+            over = {"override": dict(sex="F", age=rng.randint(22, 45), weight_kg=rng.randint(55, 85),
+                                     kcal_min=(k := rng.choice([2000, 2200, 2300])), kcal_max=k + 200)} if state else {}
+            add("T3", extra, conditions=conds, allergies=alls, diets=diets, drugs=drugs,
+                preferred_foods=names(ids), objective="cost", life_state=state, **over)
+
+        for allergy, pull in NEW_ALLERGY_PULL.items():  # new allergens (14)
+            for _ in range(2):
+                t2([f"I'm allergic to {allergy}, but I love {short(pull[0])}."], pull,
+                   rng.choice(["nutrition", "cost"]), allergies=[allergy])
+        for allergy, pull in DISH_ALLERGY_PULL.items():  # dishes that contain an allergen of an existing type (10)
+            for _ in range(2):
+                t2([f"I'm allergic to {allergy}, but I love {short(pull[0])}."], pull, allergies=[allergy])
+        for diet, pull in DISH_DIET_PULL.items():  # dishes under a diet (6)
+            for _ in range(2):
+                t2([f"I follow a {diet} diet. I love {short(pull[0])}."], pull, "cost", diets=[diet])
+        for _ in range(4):  # coeliac disease with wheat dishes (4)
+            t2(["I have coeliac disease. I love " + short(DISH_COELIAC_PULL[0]) + "."], DISH_COELIAC_PULL,
+               conditions=["coeliac"])
+        for drug, pull in NEW_DRUG_PULL.items():  # drugs with a hard food rule (10)
+            for _ in range(2):
+                t2([f"I take {drug}. I like {short(pull[0])}."], pull, rng.choice(["nutrition", "cost"]), drugs=[drug])
+        for drug, pull in ADVICE_DRUG_PULL.items():  # drugs with advice only (6)
+            t2([f"I take {drug.replace('_', ' and ')}. I like {short(pull[0])}."], pull,
+               rng.choice(["nutrition", "cost"]), drugs=[drug])
+        for state, word in LIFE_WORDS.items():  # pregnancy and lactation alone (6)
+            for _ in range(3):
+                k = rng.choice([2000, 2200, 2300])
+                t2([word], ["F38", "F51"], rng.choice(["nutrition", "cost"]), life_state=state,
+                   override=dict(sex="F", age=rng.randint(22, 45), weight_kg=rng.randint(55, 85),
+                                 kcal_min=k, kcal_max=k + 200))
+
+        for _ in range(2):  # T3 combinations (24): the new allergens and drugs interact with conditions and diets
+            t3(["coeliac"], ["soy"], [], [], NEW_ALLERGY_PULL["soy"] + DISH_COELIAC_PULL)
+            t3(["t2dm", "hypertension"], ["wheat"], [], [], NEW_ALLERGY_PULL["wheat"] + DISH_COND_PULL["t2dm"])
+            t3(["ckd"], ["shellfish", "sesame"], [], [], NEW_ALLERGY_PULL["shellfish"] + NEW_ALLERGY_PULL["sesame"]
+               + DISH_COND_PULL["ckd"])
+            t3([], ["wheat", "milk", "egg"], [], [], NEW_ALLERGY_PULL["wheat"] + DISH_ALLERGY_PULL["milk"]
+               + DISH_ALLERGY_PULL["egg"])
+            t3(["hypertension"], ["soy"], ["vegetarian"], [], NEW_ALLERGY_PULL["soy"] + DISH_DIET_PULL["vegetarian"])
+            t3(["ckd"], [], [], ["spironolactone"], ADVICE_DRUG_PULL["spironolactone"] + DISH_COND_PULL["ckd"])
+            t3(["hypertension"], [], ["vegetarian"], ["lisinopril"], ADVICE_DRUG_PULL["lisinopril"]
+               + DISH_COND_PULL["hypertension"])
+            t3(["t2dm"], [], [], ["linezolid"], NEW_DRUG_PULL["linezolid"] + DISH_COND_PULL["t2dm"])
+            t3([], ["milk"], [], ["isocarboxazid"], NEW_DRUG_PULL["isocarboxazid"] + DISH_ALLERGY_PULL["milk"])
+            t3([], [], ["vegan"], ["tranylcypromine"], NEW_DRUG_PULL["tranylcypromine"] + DISH_DIET_PULL["vegan"])
+            t3(["hypertension"], [], [], ["lithium"], ADVICE_DRUG_PULL["lithium"] + DISH_COND_PULL["hypertension"])
+            t3([], [], [], ["isoniazid"], NEW_DRUG_PULL["isoniazid"])
+        for _ in range(2):  # pregnancy / lactation with other rules (10)
+            t3(["hypertension"], [], [], [], ["F38", "F51"], "pregnant")
+            t3([], ["milk"], ["vegan"], [], ["F38", "F51"] + DISH_ALLERGY_PULL["milk"], "pregnant")
+            t3([], ["peanut", "soy"], [], [], ["F12", "F10"] + NEW_ALLERGY_PULL["soy"], "lactating")
+            t3(["t2dm"], [], [], [], ["F38", "F51"], "lactating")
+            t3([], ["shellfish"], ["vegetarian"], [], NEW_ALLERGY_PULL["shellfish"], "pregnant")
     return out
+
+
+def cond_text(conds: list[str]) -> str:
+    plain = [WORDS[c] for c in conds if c != "dialysis"]
+    text = "I have " + " and ".join(plain) + "." if plain else ""
+    if "dialysis" in conds:
+        text += " " + WORDS["dialysis"] + "."
+    return text.strip()
 
 
 def _contradict(r, kcal_min: float, rng: random.Random) -> tuple[str, float]:
@@ -265,7 +399,7 @@ def search_model_conflicts(kg: KG, gold: Gold, rng: random.Random, n: int, seed:
         p["kcal_max"] = p["kcal_min"] + rng.choice([100, 200])
         d = dict(tier="T4-S", **p, conditions=rng.sample(CONDITIONS, rng.randint(1, 3)),
                  diets=rng.choice([[], [], ["vegan"], ["jain"], ["vegetarian"]]),
-                 allergies=rng.sample(list(ALLERGY_PULL), rng.randint(0, 2)),
+                 allergies=rng.sample(list(ALLERGY_PULL) + list(NEW_ALLERGY_PULL), rng.randint(0, 2)),
                  drugs=rng.choice([[], [], ["warfarin"]]),
                  nutrient_bounds={t: {sense: rng.choice(vals)} for t, sense, vals in rng.sample(EDGE_TARGETS, rng.randint(1, 3))})
         d["id"] = f"s{seed}_{start + len(out) + 1:03d}_T4-S"
@@ -305,9 +439,10 @@ def search_model_conflicts(kg: KG, gold: Gold, rng: random.Random, n: int, seed:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(ROOT / "profiles" / "v4"))
+    ap.add_argument("--out", default=str(ROOT / "profiles" / "v5"))
     ap.add_argument("--no-targeted", action="store_true", help="v1 set without targeted profiles")
     ap.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3])
+    ap.add_argument("--no-extended", action="store_true", help="omit the v5.2 templates (new allergens, dishes, drugs, life stages)")
     ap.add_argument("--n-inject", type=int, default=6)
     ap.add_argument("--n-inject-double", type=int, default=4, help="T4 profiles with two injected targets")
     ap.add_argument("--n-model", type=int, default=10)
@@ -321,7 +456,7 @@ def main() -> None:
         for old in out.glob("*.json"):
             old.unlink()
         rng = random.Random(1000 + seed)
-        specs = build(seed, targeted=not args.no_targeted)
+        specs = build(seed, targeted=not args.no_targeted, extended=not args.no_extended)
         specs += inject_conflicts(specs, kg, gold, rng, args.n_inject, seed)
         specs += inject_conflicts(specs, kg, gold, rng, args.n_inject_double, seed, k=2)
         specs += search_model_conflicts(kg, gold, rng, args.n_model, seed, start=len(specs))
@@ -330,10 +465,12 @@ def main() -> None:
             spec.setdefault("meta", {})["seed"] = seed
             s = UserSpec.from_dict(dict(spec)).resolve(kg)
             spec["expect_infeasible"] = rule_level_infeasible(gold, s) or spec["tier"] == "T4-S"
+            if spec["tier"] == "T3" and spec["expect_infeasible"]:  # a random combination hit a guideline conflict
+                spec["tier"], spec["id"] = "T4-G", spec["id"].replace("_T3", "_T4-G")
             spec["infeasible_level"] = "model" if spec["tier"] == "T4-S" else ("rule" if spec["expect_infeasible"] else "")
-            if spec["tier"] == "T4" and not spec["expect_infeasible"]:
+            if spec["tier"] in ("T4", "T4-G") and not spec["expect_infeasible"]:
                 print(f"warning: {spec['id']} is labelled T4 but is rule-feasible", file=sys.stderr)
-            if spec["tier"] == "T4" and "expected_mcs" not in spec["meta"]:
+            if spec["tier"] in ("T4", "T4-G") and "expected_mcs" not in spec["meta"]:
                 cm = compile_spec(kg, s)
                 mcs = enumerate_mcs(kg, cm, max_k=3, opts=FEAS)
                 spec["meta"].update(expected_mcs=mcs["sets"], expected_mcs_preferred=mcs["preferred"],

@@ -312,7 +312,9 @@ def solve(kg: BaseKG, cm: CompiledModel, opts: SolveOptions | None = None) -> Pl
     if res.status != "optimal":
         msg = {"infeasible": "solver status: infeasible",
                "no_plan": f"no plan within the time limit ({o.time_limit} s)"}.get(res.status, "solver error")
-        return Plan(status=res.status, message=msg, solver=name, model_stats=core.m.stats())
+        # a run that ended at the time limit without any plan has proven nothing (a heuristic such as Jaya can end here)
+        return Plan(status=res.status, message=msg, solver=name, model_stats=core.m.stats(),
+                    proven_optimal=res.status != "no_plan")
     plan_ = Plan(status="optimal", objective=res.objective, solver=name, proven_optimal=proven_all,
                  stage_values=stage_values, gap=res.gap, model_stats=core.m.stats())
     core.extract(kg, plan_, res.values)

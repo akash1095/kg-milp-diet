@@ -1,0 +1,89 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 51,
+  "weight_kg": 59,
+  "life_state": "",
+  "kcal_min": 1900,
+  "kcal_max": 2100,
+  "conditions": [
+    "hypertension",
+    "t2dm",
+    "gout"
+  ],
+  "allergies": [],
+  "diets": [
+    "vegetarian"
+  ],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Whole wheat bread",
+    "Cheeseburger (single patty, plain)",
+    "Peanut butter cookies",
+    "Chili con carne with beans (canned)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Whole wheat bread",
+      "Peanut butter cookies"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Chili con carne with beans (canned)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class meat (diet) via ingredient Ground beef 85% lean (crumbles, cooked) (G231)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegetarian",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G231",
+          "HAS_INGREDIENT(inv)",
+          "Food:C26"
+        ]
+      },
+      {
+        "food": "Cheeseburger (single patty, plain)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class meat (diet) via ingredient Ground beef 85% lean (crumbles, cooked) (G231)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegetarian",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G231",
+          "HAS_INGREDIENT(inv)",
+          "Food:C37"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:hypertension+t2dm",
+    "covers": [
+      "hypertension",
+      "t2dm",
+      "gout",
+      "vegetarian",
+      "F_51_70",
+      "pair:hypertension+t2dm"
+    ],
+    "stage": "F_51_70"
+  },
+  "id": "v6_049_T3"
+}

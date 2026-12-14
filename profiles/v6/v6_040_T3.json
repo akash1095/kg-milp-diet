@@ -1,0 +1,107 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 81,
+  "weight_kg": 79,
+  "life_state": "",
+  "kcal_min": 2200,
+  "kcal_max": 2400,
+  "conditions": [
+    "ckd3",
+    "dialysis",
+    "hypertension"
+  ],
+  "allergies": [
+    "fish"
+  ],
+  "diets": [
+    "vegan"
+  ],
+  "drugs": [
+    "lithium",
+    "alendronate"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Whole wheat bread",
+    "Walnuts",
+    "Pesto sauce (refrigerated)",
+    "Red bell pepper (raw)",
+    "Tomato soup (condensed, prepared)",
+    "Onion (raw)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Onion (raw)",
+      "Red bell pepper (raw)",
+      "Walnuts",
+      "Whole wheat bread"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Tomato soup (condensed, prepared)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class animal_food (diet) via ingredient Milk (2% fat) (F38)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegan",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:dairy",
+          "IS_A(inv)",
+          "Food:F38",
+          "HAS_INGREDIENT(inv)",
+          "Food:C23"
+        ]
+      },
+      {
+        "food": "Pesto sauce (refrigerated)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class animal_food (diet) via ingredient Parmesan cheese (F42)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegan",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:dairy",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:cheese",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:aged_cheese",
+          "IS_A(inv)",
+          "Food:F42",
+          "HAS_INGREDIENT(inv)",
+          "Food:C02"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:ckd3+dialysis+hypertension",
+    "covers": [
+      "ckd3",
+      "dialysis",
+      "hypertension",
+      "fish",
+      "vegan",
+      "lithium",
+      "alendronate",
+      "M_71_plus",
+      "pair:ckd3+dialysis",
+      "pair:ckd3+hypertension",
+      "pair:dialysis+hypertension"
+    ],
+    "stage": "M_71_plus"
+  },
+  "id": "v6_040_T3"
+}

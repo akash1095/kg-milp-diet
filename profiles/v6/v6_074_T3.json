@@ -1,0 +1,94 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 71,
+  "weight_kg": 65,
+  "life_state": "",
+  "kcal_min": 1800,
+  "kcal_max": 2000,
+  "conditions": [
+    "coeliac"
+  ],
+  "allergies": [
+    "peanut",
+    "soy"
+  ],
+  "diets": [
+    "jain"
+  ],
+  "drugs": [
+    "lithium",
+    "cyclosporine"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Milk (2% fat)",
+    "Mozzarella cheese (whole milk)",
+    "Tomato soup (condensed, prepared)",
+    "Cheese enchilada"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Milk (2% fat)",
+      "Mozzarella cheese (whole milk)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Tomato soup (condensed, prepared)",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C23"
+        ]
+      },
+      {
+        "food": "Cheese enchilada",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Flour tortilla (G229)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G229",
+          "HAS_INGREDIENT(inv)",
+          "Food:C36"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "fill",
+    "covers": [
+      "coeliac",
+      "peanut",
+      "soy",
+      "jain",
+      "lithium",
+      "cyclosporine",
+      "F_71_plus"
+    ],
+    "stage": "F_71_plus"
+  },
+  "id": "v6_074_T3"
+}

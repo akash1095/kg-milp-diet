@@ -1,0 +1,102 @@
+{
+  "tier": "T4-G",
+  "sex": "F",
+  "age": 66,
+  "weight_kg": 64,
+  "life_state": "",
+  "kcal_min": 1800,
+  "kcal_max": 2000,
+  "conditions": [
+    "ckd3",
+    "gout",
+    "osteoporosis"
+  ],
+  "allergies": [
+    "egg"
+  ],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Chicken pot pie (frozen)",
+    "Apple",
+    "Fried rice (no meat)"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "rule",
+  "meta": {
+    "ordinary_preferences": [
+      "Apple",
+      "Chicken pot pie (frozen)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Fried rice (no meat)",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen egg (allergy) via ingredient Egg (hard-boiled) (F43)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:egg",
+          "HAS_ALLERGEN(inv)",
+          "Food:F43",
+          "HAS_INGREDIENT(inv)",
+          "Food:C29"
+        ]
+      }
+    ],
+    "expected_mcs": [
+      [
+        "BHOF22-Ca"
+      ],
+      [
+        "KDOQI-6.2.1"
+      ]
+    ],
+    "mcs_size": 1,
+    "design_cell": "gold-disagreement:ckd3+gout+osteoporosis",
+    "disagreements": [
+      [
+        "calcium_mg",
+        "gold[OST-Ca-F51] calcium_mg min 1200 per_day",
+        "gold[CKD-Ca] calcium_mg range 800-1000 per_day"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "BHOF22-Ca"
+      ],
+      [
+        "KDOQI-6.2.1"
+      ]
+    ],
+    "rule_groups": [
+      "BHOF22-Ca",
+      "KDOQI-3.0.1",
+      "KDOQI-3.1.1-CKD3",
+      "KDOQI-6.2.1",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "ckd3",
+      "gout",
+      "osteoporosis",
+      "egg",
+      "F_51_70",
+      "pair:ckd3+osteoporosis"
+    ],
+    "stage": "F_51_70"
+  },
+  "id": "v6_100_T4-G"
+}

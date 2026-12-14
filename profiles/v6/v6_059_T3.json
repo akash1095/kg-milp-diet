@@ -1,0 +1,93 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 78,
+  "weight_kg": 76,
+  "life_state": "",
+  "kcal_min": 2250,
+  "kcal_max": 2450,
+  "conditions": [
+    "ckd3",
+    "prediabetes"
+  ],
+  "allergies": [
+    "milk"
+  ],
+  "diets": [],
+  "drugs": [
+    "selegiline",
+    "omadacycline"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Chili con carne with beans (canned)",
+    "Rye bread",
+    "Almonds",
+    "Strawberries",
+    "Chicken quesadilla",
+    "Spaghetti with tomato sauce (no meat)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Almonds",
+      "Chili con carne with beans (canned)",
+      "Rye bread",
+      "Strawberries"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Chicken quesadilla",
+        "families": [
+          "allergy",
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:selegiline",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C35"
+        ]
+      },
+      {
+        "food": "Spaghetti with tomato sauce (no meat)",
+        "families": [
+          "allergy",
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Parmesan cheese (F42)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:selegiline",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F42",
+          "HAS_INGREDIENT(inv)",
+          "Food:C21"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:selegiline+allergy:milk+condition:ckd3",
+    "covers": [
+      "ckd3",
+      "prediabetes",
+      "milk",
+      "selegiline",
+      "omadacycline",
+      "M_71_plus"
+    ],
+    "stage": "M_71_plus"
+  },
+  "id": "v6_059_T3"
+}

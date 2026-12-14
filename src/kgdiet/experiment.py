@@ -6,6 +6,8 @@ Systems (only the knowledge used changes; the solver and objective are fixed):
   flat_table       All rules, as a flat table: no hierarchy, no only_if / except_if.
   kg_no_hierarchy  Full KG rules, SUBCLASS_OF and HAS_INGREDIENT not followed.
   kg_no_context    Full KG with hierarchy, applicability (only_if / except_if) ignored.
+  name_filter      kg_full's numeric rules, but foods are excluded only when their name contains a keyword of a
+                   forbidden class or allergen (data/name_keywords.csv). No closure over ingredients or subclasses.
   kg_full          The proposed method: all mapping rules M1-M12, with repair.
   strict_milp      kg_full without repair: an infeasible model returns no plan.
 
@@ -24,6 +26,7 @@ from pathlib import Path
 from .compiler import CompileOptions, compile_spec, semantic_rule_set
 from .kg import open_kg
 from .model import SolveOptions, plan
+from .progress import progress
 from .spec import UserSpec
 from .stats import bootstrap_ci, fmt_ci, fmt_p, holm, mcnemar_exact, wilcoxon
 from .verify import Gold, rule_f1
@@ -34,6 +37,7 @@ SYSTEMS: dict[str, CompileOptions] = {
     "flat_table": CompileOptions(hierarchy=False, rule_context=False),
     "kg_no_hierarchy": CompileOptions(hierarchy=False),
     "kg_no_context": CompileOptions(rule_context=False),
+    "name_filter": CompileOptions(name_filter=True),
     "kg_full": CompileOptions(),
 }
 LADDER = list(SYSTEMS) + ["strict_milp"]
@@ -145,14 +149,17 @@ def run(profiles_dir: str | Path, out_dir: str | Path, systems: list[str] | None
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     rows: list[dict] = []
+    bar = progress(len(tasks), f"{tag} runs")
     if jobs > 1:
         with ProcessPoolExecutor(max_workers=jobs) as ex:
-            for i, row in enumerate(ex.map(_one, tasks, chunksize=2), 1):
+            for row in ex.map(_one, tasks, chunksize=2):
                 rows.append(row)
-                if i % 50 == 0:
-                    print(f"  {i}/{len(tasks)} runs done", flush=True)
+                bar.update(1)
     else:
-        rows = [_one(t) for t in tasks]
+        for t in tasks:
+            rows.append(_one(t))
+            bar.update(1)
+    bar.close()
     write_csv(rows, out / f"{tag}.csv")
     return rows
 
@@ -243,7 +250,7 @@ def summarize_conflicts(rows: list[dict]) -> str:
     out = ["| System | Tier | n | Flagged | Planned (relaxed) | Q* minimum | Q* exact | Q* preferred | Injected recall | mean |Q*| |",
            "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for s in [x for x in LADDER if any(r["system"] == x for r in rows)]:
-        for t in ("T4", "T4-S"):
+        for t in ("T4", "T4-G", "T4-S"):
             rs = [r for r in rows if r["system"] == s and r["tier"] == t]
             if not rs:
                 continue

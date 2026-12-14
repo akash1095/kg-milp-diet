@@ -24,8 +24,10 @@ Combining procedure (implemented in `Gold.resolve_reference` and `Gold._referenc
 (equal-rank disagreement, recorded and flagged) and `none` are never checked. `applies` holds tests on
 sex and age (`sex=F;age>=51`; `not(...)` negates a group).
 
-`verified`: `yes` (checked against the full source text), `partly`, `secondary`, `abstract`,
-`press-release`, `no`. Runs report, per profile, the applied gold rows that are not `yes`
+`verified`: `yes` (checked against the full source text, quote verbatim), `values-confirmed`
+(value, unit, basis and population confirmed from the source or a trusted summary; statement number
+and exact quote still to check), `partly`, `secondary`, `abstract`, `press-release`, `no`, `derived`
+(computed from other rows, e.g. the CKD + osteoporosis calcium conflict). Runs report, per profile, the applied gold rows that are not `yes`
 (`unverified_gold_rows` in `runs.csv`).
 
 ## Before the final runs

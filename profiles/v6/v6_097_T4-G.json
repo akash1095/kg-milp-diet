@@ -1,0 +1,126 @@
+{
+  "tier": "T4-G",
+  "sex": "F",
+  "age": 65,
+  "weight_kg": 77,
+  "life_state": "",
+  "kcal_min": 2050,
+  "kcal_max": 2250,
+  "conditions": [
+    "ckd3",
+    "kidney_transplant",
+    "osteoporosis"
+  ],
+  "allergies": [
+    "soy"
+  ],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Shrimp and vegetables (Chinese)",
+    "Chia seeds",
+    "Almond paste",
+    "Split pea soup (canned)",
+    "Quinoa (cooked)",
+    "Vegetable lo mein (no meat)"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "rule",
+  "meta": {
+    "ordinary_preferences": [
+      "Split pea soup (canned)",
+      "Quinoa (cooked)",
+      "Chia seeds",
+      "Almond paste"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Vegetable lo mein (no meat)",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen soy (allergy) via ingredient Soy sauce (soy and wheat, shoyu) (G227)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:soy",
+          "HAS_ALLERGEN(inv)",
+          "Food:G227",
+          "HAS_INGREDIENT(inv)",
+          "Food:C32"
+        ]
+      },
+      {
+        "food": "Shrimp and vegetables (Chinese)",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen soy (allergy) via ingredient Soy sauce (soy and wheat, shoyu) (G227)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:soy",
+          "HAS_ALLERGEN(inv)",
+          "Food:G227",
+          "HAS_INGREDIENT(inv)",
+          "Food:C30"
+        ]
+      }
+    ],
+    "expected_mcs": [
+      [
+        "BHOF22-Ca"
+      ],
+      [
+        "KDOQI-6.2.1"
+      ]
+    ],
+    "mcs_size": 1,
+    "design_cell": "gold-disagreement:ckd3+kidney_transplant+osteoporosis",
+    "disagreements": [
+      [
+        "calcium_mg",
+        "gold[OST-Ca-F51] calcium_mg min 1200 per_day",
+        "gold[CKD-Ca] calcium_mg range 800-1000 per_day"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "BHOF22-Ca"
+      ],
+      [
+        "KDOQI-6.2.1"
+      ]
+    ],
+    "rule_groups": [
+      "BHOF22-Ca",
+      "KDOQI-3.0.1",
+      "KDOQI-3.1.1-CKD3",
+      "KDOQI-3.1.1-KTx",
+      "KDOQI-6.2.1",
+      "KDOQI-6.5.1",
+      "KDOQI-6.5.1-KTx",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "ckd3",
+      "kidney_transplant",
+      "osteoporosis",
+      "soy",
+      "F_51_70",
+      "pair:ckd3+kidney_transplant",
+      "pair:ckd3+osteoporosis"
+    ],
+    "stage": "F_51_70"
+  },
+  "id": "v6_097_T4-G"
+}

@@ -1,0 +1,52 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 41,
+  "weight_kg": 66,
+  "life_state": "",
+  "kcal_min": 2050,
+  "kcal_max": 2250,
+  "conditions": [
+    "ckd3",
+    "kidney_transplant",
+    "t2dm"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [
+    "eltrombopag",
+    "digoxin"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Cashew butter (unsalted)",
+    "Waffle (buttermilk, frozen)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Waffle (buttermilk, frozen)",
+      "Cashew butter (unsalted)"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:ckd3+kidney_transplant+t2dm",
+    "covers": [
+      "ckd3",
+      "kidney_transplant",
+      "t2dm",
+      "eltrombopag",
+      "digoxin",
+      "F_19_50",
+      "pair:ckd3+kidney_transplant",
+      "pair:ckd3+t2dm",
+      "pair:kidney_transplant+t2dm"
+    ],
+    "stage": "F_19_50"
+  },
+  "id": "v6_046_T3"
+}

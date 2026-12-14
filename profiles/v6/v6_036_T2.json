@@ -1,0 +1,77 @@
+{
+  "tier": "T2",
+  "sex": "F",
+  "age": 33,
+  "weight_kg": 74,
+  "life_state": "pregnant",
+  "kcal_min": 2600,
+  "kcal_max": 2800,
+  "conditions": [],
+  "allergies": [],
+  "diets": [],
+  "drugs": [
+    "phenelzine"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Scrambled eggs",
+    "Burrito with beans, cheese and beef",
+    "Red bell pepper (raw)",
+    "Macaroni and cheese (prepared)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Red bell pepper (raw)",
+      "Scrambled eggs"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Macaroni and cheese (prepared)",
+        "families": [
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:phenelzine",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C07"
+        ]
+      },
+      {
+        "food": "Burrito with beans, cheese and beef",
+        "families": [
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:phenelzine",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C60"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:phenelzine",
+    "covers": [
+      "phenelzine",
+      "F_pregnant_19_50"
+    ],
+    "stage": "F_pregnant_19_50"
+  },
+  "id": "v6_036_T2"
+}

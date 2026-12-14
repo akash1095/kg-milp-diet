@@ -1,0 +1,96 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 51,
+  "weight_kg": 62,
+  "life_state": "",
+  "kcal_min": 2300,
+  "kcal_max": 2500,
+  "conditions": [
+    "coeliac"
+  ],
+  "allergies": [
+    "milk"
+  ],
+  "diets": [
+    "vegetarian"
+  ],
+  "drugs": [
+    "dolutegravir",
+    "tetracycline"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Trail mix (regular, unsalted)",
+    "Quinoa (cooked)",
+    "Chili con carne with beans (canned)",
+    "Tomato (raw)",
+    "Vegetable lo mein (no meat)",
+    "Almonds"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Almonds",
+      "Quinoa (cooked)",
+      "Tomato (raw)",
+      "Trail mix (regular, unsalted)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Vegetable lo mein (no meat)",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Pasta, cooked, enriched, with added salt (G214)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G214",
+          "HAS_INGREDIENT(inv)",
+          "Food:C32"
+        ]
+      },
+      {
+        "food": "Chili con carne with beans (canned)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class meat (diet) via ingredient Ground beef 85% lean (crumbles, cooked) (G231)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegetarian",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G231",
+          "HAS_INGREDIENT(inv)",
+          "Food:C26"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "fill",
+    "covers": [
+      "coeliac",
+      "milk",
+      "vegetarian",
+      "dolutegravir",
+      "tetracycline",
+      "M_51_70"
+    ],
+    "stage": "M_51_70"
+  },
+  "id": "v6_079_T3"
+}

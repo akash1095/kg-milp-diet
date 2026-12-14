@@ -1,0 +1,85 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 85,
+  "weight_kg": 70,
+  "life_state": "",
+  "kcal_min": 1800,
+  "kcal_max": 2000,
+  "conditions": [
+    "heart_failure"
+  ],
+  "allergies": [
+    "soy"
+  ],
+  "diets": [],
+  "drugs": [
+    "dolutegravir",
+    "phenelzine"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Rye crackers with cheese filling",
+    "Raisins (seedless)",
+    "Peanut butter",
+    "Sausage, egg and cheese breakfast biscuit"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Peanut butter",
+      "Raisins (seedless)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Sausage, egg and cheese breakfast biscuit",
+        "families": [
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:phenelzine",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C49"
+        ]
+      },
+      {
+        "food": "Rye crackers with cheese filling",
+        "families": [
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:phenelzine",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C19"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "fill",
+    "covers": [
+      "heart_failure",
+      "soy",
+      "dolutegravir",
+      "phenelzine",
+      "F_71_plus"
+    ],
+    "stage": "F_71_plus"
+  },
+  "id": "v6_080_T3"
+}

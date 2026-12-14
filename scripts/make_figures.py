@@ -88,7 +88,7 @@ def pref_used(rows: list[dict]) -> dict[str, float]:
     from kgdiet.spec import UserSpec
     kg = KG.load()
     pref = {p["id"]: {f.split(":", 1)[1] for f in UserSpec.from_dict(p).resolve(kg).preferred_ids}
-            for p in load_profiles(ROOT / "profiles" / "v4" / "seed1") if p.get("preferred_foods")}
+            for p in load_profiles(ROOT / "profiles" / "v5" / "seed1") if p.get("preferred_foods")}
     out: dict[str, list[int]] = {}
     for r in rows:
         if r["planned"]:

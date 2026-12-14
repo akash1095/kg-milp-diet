@@ -25,12 +25,22 @@ from kgdiet.experiment import (LADDER, SYSTEMS, load_profiles, paired_continuous
                                summarize, summarize_conflicts, write_csv)
 from kgdiet.kg import KG  # noqa: E402
 from kgdiet.model import SolveOptions, pareto_cost_adequacy, plan  # noqa: E402
+from kgdiet.progress import progress  # noqa: E402
 from kgdiet.spec import UserSpec  # noqa: E402
 
-PROFILES = ROOT / "profiles" / "v4"
+PROFILES = ROOT / "profiles" / "v5"      # --profiles overrides (v6: profiles/v6, a flat folder)
 SOLVERS = ("highs", "cbc", "cpsat", "jaya")
-RESULTS = ROOT / "results"
-BASE = SolveOptions(time_limit=10, stage3_time_limit=3, threads=1)
+RESULTS = ROOT / "results"             # --results overrides, so a new benchmark never overwrites the old results
+# Per-stage limits, raised from 10 s / 3 s after a stage-level probe (HiGHS, 14 unproven kg_full profiles, 12 of
+# which reached a proven gap): the cost stage needed 7-64 s on T3/T4 profiles and 3 s left 30 % of kg_full runs
+# unproven; stages 1-2 are mostly under 10 s but one needed 76 s. A run stops as soon as its gap is proven, so the
+# limit only costs time where needed. Two profiles stayed unproven at 100 s and remain reported as such.
+BASE = SolveOptions(time_limit=90, stage3_time_limit=120, threads=1)
+
+
+def one_seed() -> Path:
+    """The seed-1 slice of a v5-style benchmark; a flat benchmark (v6) is used whole."""
+    return PROFILES / "seed1" if (PROFILES / "seed1").is_dir() else PROFILES
 
 
 def log(msg: str) -> None:
@@ -45,7 +55,7 @@ def ladder(jobs: int) -> None:
     # strict_milp is kg_full with repair off. Where kg_full solved the strict model (status optimal, no
     # conflict) both run the identical model, so the row is copied; elsewhere strict_milp is run.
     full = {(r["seed"], r["profile"]): r for r in rows if r["system"] == "kg_full"}
-    need = [p for p in profs if full[(p["meta"]["seed"], p["id"])]["status"] != "optimal"]
+    need = [p for p in profs if full[(p["meta"].get("seed", ""), p["id"])]["status"] != "optimal"]
     strict = run(None, out, systems=["strict_milp"], opts=BASE, jobs=jobs, profiles=need, tag="runs_strict_run")
     for k, r in full.items():
         if r["status"] == "optimal":
@@ -86,9 +96,9 @@ def patch(jobs: int) -> None:
     from kgdiet.model import compute_intake
     out = RESULTS / "ladder"
     rows = read_csv(out / "runs.csv")
-    profs = {(p["meta"]["seed"], p["id"]): p for p in load_profiles(PROFILES)}
+    profs = {(p["meta"].get("seed", ""), p["id"]): p for p in load_profiles(PROFILES)}
     rerun_keys = sorted({(r["seed"], r["profile"]) for r in rows
-                         if r["tier"] in ("T4", "T4-S") or r["status"] in ("infeasible_relaxed", "infeasible")})
+                         if r["tier"] in ("T4", "T4-G", "T4-S") or r["status"] in ("infeasible_relaxed", "infeasible")})
     log(f"patch: rerunning {len(rerun_keys)} profiles, rescoring the rest")
     new = run(None, out, systems=list(SYSTEMS), opts=BASE, jobs=jobs, profiles=[profs[k] for k in rerun_keys],
               tag="runs_patch")
@@ -188,7 +198,7 @@ def rescore(_jobs: int) -> None:
     from kgdiet.model import compute_intake
     kg = KG.load()
     gl, ge = _gold(None)
-    profs = {(p["meta"]["seed"], p["id"]): p for p in load_profiles(PROFILES)}
+    profs = {(p["meta"].get("seed", ""), p["id"]): p for p in load_profiles(PROFILES)}
     cache: dict = {}
     for part in ("ladder", "sensitivity", "solvers"):
         path = RESULTS / part / "runs.csv"
@@ -217,7 +227,7 @@ def rescore(_jobs: int) -> None:
 
 def sensitivity(jobs: int) -> None:
     out = RESULTS / "sensitivity"
-    profs = [p for p in load_profiles(PROFILES / "seed1") if p.get("preferred_foods") and not p["expect_infeasible"]]
+    profs = [p for p in load_profiles(one_seed()) if p.get("preferred_foods") and not p["expect_infeasible"]]
     settings = [("weighted", 0.0, w) for w in (0.0, 0.1, 0.25, 0.5, 1.0, 2.0)] + [("lex", d, 0.5) for d in (0.0, 0.05, 0.25)]
     rows = []
     for obj, delta, w in settings:
@@ -232,13 +242,13 @@ def sensitivity(jobs: int) -> None:
 
 def solvers(jobs: int) -> None:
     out = RESULTS / "solvers"
-    profs = load_profiles(PROFILES / "seed1")
+    profs = load_profiles(one_seed())
     rows = []
     for solver in SOLVERS:
         log(f"solvers: {solver}")
-        o = replace(BASE, solver=solver, stage3_time_limit=10)
+        o = replace(BASE, solver=solver)          # same budget for every back end, Jaya included
         if solver == "jaya":
-            o = replace(o, time_limit=10, seed=1)
+            o = replace(o, seed=1)
         rows += run(None, out, systems=["kg_full"], opts=o, jobs=jobs, profiles=profs, tag=f"runs_{solver}")
     write_solvers(rows, out)
     log("solvers done")
@@ -247,9 +257,10 @@ def solvers(jobs: int) -> None:
 def scale(_jobs: int) -> None:
     out = RESULTS / "scale"
     out.mkdir(parents=True, exist_ok=True)
-    base = [p for p in load_profiles(PROFILES / "seed1") if p["tier"] in ("T2", "T3") and not p["expect_infeasible"]]
+    base = [p for p in load_profiles(one_seed()) if p["tier"] in ("T2", "T3") and not p["expect_infeasible"]]
     pick = base[::max(1, len(base) // 8)][:8]
     rows = []
+    bar = progress(8 * len(pick), "scale runs", every=8)
     for pool, solver in [(p_, s_) for p_ in ("n50", "n500", "n2000", "all") for s_ in ("highs", "cpsat")]:
         t0 = time.perf_counter()
         kg = KG.load(ROOT / "data_scale" / pool)
@@ -269,6 +280,8 @@ def scale(_jobs: int) -> None:
                          "phi1": p.stage_values.get("phi1"), "solve_ms": p.solve_ms})
             log(f"scale {pool} {solver} {s.id}: {p.status} {p.solve_ms:.0f} ms")
             write_csv(rows, out / "runs.csv")
+            bar.update(1)
+    bar.close()
     write_scale(rows, out)
     log("scale done")
 
@@ -292,13 +305,23 @@ def pareto(_jobs: int) -> None:
     out.mkdir(parents=True, exist_ok=True)
     kg = KG.load()
     rows = []
-    for name in ("p04_t2dm", "p08_jain_ckd3", "p10_htn_ckd3_conflict"):
-        s = UserSpec.from_file(ROOT / "profiles" / f"{name}.json").resolve(kg)
-        pts = pareto_cost_adequacy(kg, compile_spec(kg, s), n_points=10, opts=replace(BASE, time_limit=20))
+    ids_file = PROFILES / "frontier_ids.txt"          # v6: four profiles chosen after the review sample is approved
+    if ids_file.exists():
+        names = [x.strip() for x in ids_file.read_text(encoding="utf-8").split() if x.strip()]
+        paths = {n: PROFILES / f"{n}.json" for n in names}
+    else:                                             # v5: the three hand-written profiles
+        names = ["p04_t2dm", "p08_jain_ckd3", "p10_htn_ckd3_conflict"]
+        paths = {n: ROOT / "profiles" / f"{n}.json" for n in names}
+    bar = progress(len(names), "frontier profiles", unit="profile", every=1)
+    for name in names:
+        s = UserSpec.from_file(paths[name]).resolve(kg)
+        pts = pareto_cost_adequacy(kg, compile_spec(kg, s), n_points=15 if ids_file.exists() else 10, opts=replace(BASE, time_limit=20))
         for pnt in pts:
             rows.append({"profile": name, **{k: v for k, v in pnt.items() if k != "shortfall"},
                          "shortfall_detail": json.dumps(pnt["shortfall"])})
         log(f"pareto {name}: {len(pts)} points")
+        bar.update(1)
+    bar.close()
     write_csv(rows, out / "frontier.csv")
     log("pareto done")
 
@@ -307,7 +330,14 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("parts", nargs="+", choices=["ladder", "patch", "rescore", "sensitivity", "solvers", "scale", "pareto"])
     ap.add_argument("--jobs", type=int, default=2)
+    ap.add_argument("--profiles", default=None, help="profile folder (default profiles\v5)")
+    ap.add_argument("--results", default=None, help="results folder (default results)")
     args = ap.parse_args()
+    global PROFILES, RESULTS
+    if args.profiles:
+        PROFILES = (ROOT / args.profiles).resolve()
+    if args.results:
+        RESULTS = (ROOT / args.results).resolve()
     for part in args.parts:
         globals()[part](args.jobs)
 

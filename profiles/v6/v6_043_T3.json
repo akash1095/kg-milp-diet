@@ -1,0 +1,73 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 50,
+  "weight_kg": 70,
+  "life_state": "pregnant",
+  "kcal_min": 2400,
+  "kcal_max": 2600,
+  "conditions": [
+    "ckd3",
+    "kidney_transplant",
+    "hypertension"
+  ],
+  "allergies": [
+    "egg"
+  ],
+  "diets": [],
+  "drugs": [
+    "cyclosporine",
+    "hydrochlorothiazide"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Peanut butter cookies",
+    "Onion (raw)",
+    "White rice (cooked)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Onion (raw)",
+      "White rice (cooked)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Peanut butter cookies",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen egg (allergy) via ingredient Egg (hard-boiled) (F43)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:egg",
+          "HAS_ALLERGEN(inv)",
+          "Food:F43",
+          "HAS_INGREDIENT(inv)",
+          "Food:C09"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:ckd3+kidney_transplant+hypertension",
+    "covers": [
+      "ckd3",
+      "kidney_transplant",
+      "hypertension",
+      "egg",
+      "cyclosporine",
+      "hydrochlorothiazide",
+      "F_pregnant_19_50",
+      "pair:ckd3+hypertension",
+      "pair:ckd3+kidney_transplant",
+      "pair:hypertension+kidney_transplant"
+    ],
+    "stage": "F_pregnant_19_50"
+  },
+  "id": "v6_043_T3"
+}

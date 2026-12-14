@@ -1,0 +1,100 @@
+{
+  "tier": "T4",
+  "sex": "M",
+  "age": 81,
+  "weight_kg": 79,
+  "life_state": "",
+  "kcal_min": 2200,
+  "kcal_max": 2400,
+  "conditions": [
+    "ckd3",
+    "dialysis",
+    "hypertension"
+  ],
+  "allergies": [
+    "fish"
+  ],
+  "diets": [
+    "vegan"
+  ],
+  "drugs": [
+    "lithium",
+    "alendronate"
+  ],
+  "nutrient_bounds": {
+    "protein_g": {
+      "max": 42
+    }
+  },
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Onion (raw)",
+    "Red bell pepper (raw)",
+    "Walnuts",
+    "Whole wheat bread"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "rule",
+  "meta": {
+    "design_cell": "injected:pair:ckd3+dialysis+hypertension",
+    "derived_from": "v6_040_T3",
+    "injected_conflict": {
+      "group": "user:protein_g:max",
+      "nutrient": "protein_g",
+      "sense": "max",
+      "value": 42,
+      "contradicts": "gold[CKD+DIAL-Pro] protein_g range 1.0-1.2 per_kg"
+    },
+    "ordinary_preferences": [
+      "Onion (raw)",
+      "Red bell pepper (raw)",
+      "Walnuts",
+      "Whole wheat bread"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [
+      [
+        "KDOQI-3.0.3-3.0.4"
+      ],
+      [
+        "user:protein_g:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "expected_mcs_preferred": [
+      [
+        "user:protein_g:max"
+      ]
+    ],
+    "rule_groups": [
+      "AHA25-5.1-Na",
+      "KDOQI-3.0.3-3.0.4",
+      "KDOQI-3.1.1-5D",
+      "KDOQI-6.5.1-5D",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg",
+      "user:protein_g:max"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "ckd3",
+      "dialysis",
+      "hypertension",
+      "fish",
+      "vegan",
+      "lithium",
+      "alendronate",
+      "M_71_plus",
+      "pair:ckd3+dialysis",
+      "pair:ckd3+hypertension",
+      "pair:dialysis+hypertension"
+    ],
+    "stage": "M_71_plus"
+  },
+  "id": "v6_089_T4"
+}

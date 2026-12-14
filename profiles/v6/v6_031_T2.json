@@ -1,0 +1,79 @@
+{
+  "tier": "T2",
+  "sex": "F",
+  "age": 50,
+  "weight_kg": 60,
+  "life_state": "lactating",
+  "kcal_min": 2350,
+  "kcal_max": 2550,
+  "conditions": [],
+  "allergies": [
+    "tree_nut"
+  ],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Baked beans (home prepared)",
+    "Pesto sauce (refrigerated)",
+    "Fried rice (no meat)",
+    "Yogurt parfait with fruit and granola"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Fried rice (no meat)",
+      "Baked beans (home prepared)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Yogurt parfait with fruit and granola",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen tree_nut (allergy) via ingredient Almonds (F14)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:tree_nut",
+          "SUBCLASS_OF(inv)",
+          "Allergen:almond",
+          "HAS_ALLERGEN(inv)",
+          "Food:F14",
+          "HAS_INGREDIENT(inv)",
+          "Food:C45"
+        ]
+      },
+      {
+        "food": "Pesto sauce (refrigerated)",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen tree_nut (allergy) via ingredient Pine nuts (dried) (F52)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:tree_nut",
+          "SUBCLASS_OF(inv)",
+          "Allergen:pine_nut",
+          "HAS_ALLERGEN(inv)",
+          "Food:F52",
+          "HAS_INGREDIENT(inv)",
+          "Food:C02"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "allergen:tree_nut",
+    "covers": [
+      "tree_nut",
+      "F_lactating_19_50"
+    ],
+    "stage": "F_lactating_19_50"
+  },
+  "id": "v6_031_T2"
+}

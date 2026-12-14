@@ -1,0 +1,92 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 76,
+  "weight_kg": 61,
+  "life_state": "",
+  "kcal_min": 1700,
+  "kcal_max": 1900,
+  "conditions": [
+    "coeliac"
+  ],
+  "allergies": [
+    "soy"
+  ],
+  "diets": [],
+  "drugs": [
+    "tetracycline",
+    "selegiline"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Chicken fillet sandwich",
+    "Broccoli (raw)",
+    "Cheese enchilada",
+    "Carrot (raw)",
+    "Blueberries"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Broccoli (raw)",
+      "Blueberries",
+      "Carrot (raw)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Chicken fillet sandwich",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C40"
+        ]
+      },
+      {
+        "food": "Cheese enchilada",
+        "families": [
+          "condition",
+          "drug"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Flour tortilla (G229)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G229",
+          "HAS_INGREDIENT(inv)",
+          "Food:C36"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "fill",
+    "covers": [
+      "coeliac",
+      "soy",
+      "tetracycline",
+      "selegiline",
+      "F_71_plus"
+    ],
+    "stage": "F_71_plus"
+  },
+  "id": "v6_076_T3"
+}

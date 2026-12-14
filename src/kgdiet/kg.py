@@ -10,6 +10,7 @@ provenance). Use ``open_kg()`` to get the configured backend.
 from __future__ import annotations
 
 import csv
+import re
 from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -51,6 +52,12 @@ class BaseKG:
 
     def __init__(self) -> None:
         self.nodes: dict[str, dict] = {}
+        self.name_keywords: dict[tuple, list[str]] = {}    # (target_type, target_id) -> words (data/name_keywords.csv)
+
+    def name_hit(self, target: tuple, food_name: str) -> bool:
+        """True if the food name starts a word with a keyword of the class or allergen (name_filter baseline, and v6 profiles)."""
+        n = food_name.lower()
+        return any(re.search(r"\b" + re.escape(k), n) for k in self.name_keywords.get(target, []))
 
     def out(self, nid: str, etype: str) -> list[Edge]:
         raise NotImplementedError
@@ -100,10 +107,12 @@ class BaseKG:
                 out.append({**r, "food": chain[-1], "ingredient": r["food"], "path": r["path"] + hops})
         return out
 
-    def q_life_stage(self, sex: str, age: int) -> str | None:
+    def q_life_stage(self, sex: str, age: int, state: str = "") -> str | None:
+        """DRI group for sex, age and physiological state ("" | "pregnant" | "lactating")."""
         for nid in self.ids("LifeStage"):
             n = self.nodes[nid]
-            if n["sex"] == sex.upper()[0] and n["age_min"] <= age <= n["age_max"]:
+            if (n["sex"] == sex.upper()[0] and n["age_min"] <= age <= n["age_max"]
+                    and (n.get("state") or "") == (state or "")):
                 return nid
         return None
 
@@ -176,7 +185,7 @@ class KG(BaseKG):
                         similarity=float(r["similarity"]))
         for r in _read(d / "life_stages.csv"):
             kg.add_node("LifeStage", r["stage_id"], name=_stage_name(r), sex=r["sex"],
-                        age_min=int(r["age_min"]), age_max=int(r["age_max"]))
+                        age_min=int(r["age_min"]), age_max=int(r["age_max"]), state=r.get("state", ""))
         for r in _read(d / "dri.csv"):
             kg.add_edge("DRI", f"LifeStage:{r['stage_id']}", f"Nutrient:{r['nutrient_id']}",
                         rda=_num(r["rda"]), ul=_num(r["ul"]), source=r["source"],
@@ -217,7 +226,14 @@ class KG(BaseKG):
                 kg.add_edge("AVOID", f"Drug:{r['drug_id']}", f"FoodClass:{r['target']}",
                             severity=r["severity"] or "high", **common)
             elif r["rule_type"] == "ADVISES":   # qualitative: kept as advice, never compiled
-                kg.add_edge("ADVISES", f"Drug:{r['drug_id']}", f"Nutrient:{r['target']}", **common)
+                if f"Nutrient:{r['target']}" in kg.nodes:
+                    kg.add_edge("ADVISES", f"Drug:{r['drug_id']}", f"Nutrient:{r['target']}", **common)
+                else:   # timing advice about a food class (e.g. "take on an empty stomach"): not a food exclusion
+                    kg.add_edge("ADVISES_TIMING", f"Drug:{r['drug_id']}", f"FoodClass:{r['target']}",
+                                lo=_num(r["lo"]), hi=_num(r["hi"]), unit=r["unit"], **common)
+        if (d / "name_keywords.csv").exists():
+            for r in _read(d / "name_keywords.csv"):
+                kg.name_keywords.setdefault((r["target_type"], r["target_id"]), []).append(r["keyword"].lower())
         for r in _read(d / "diets.csv"):
             kg.add_node("DietPattern", r["diet_id"], name=r["label"], aliases=_aliases(r))
         for r in _read(d / "diet_rules.csv"):
@@ -440,7 +456,8 @@ def open_kg(backend: str | None = None, data_dir: str | Path | None = None, **ne
 def _stage_name(r: dict) -> str:
     who = "women" if r["sex"] == "F" else "men"
     top = "+" if int(r["age_max"]) >= 120 else f"-{r['age_max']}"
-    return f"DRI group ({who} {r['age_min']}{top})"
+    state = f", {r['state']}" if r.get("state") else ""
+    return f"DRI group ({who} {r['age_min']}{top}{state})"
 
 
 def _norm(text: str) -> str:

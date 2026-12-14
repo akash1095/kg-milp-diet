@@ -6,13 +6,29 @@ allergy_cashew,allergy,cashew,FOODON_00001688,,cashew nut food product
 allergy_walnut,allergy,walnut,FOODON_00002338,,walnut food product
 allergy_pine_nut,allergy,pine_nut,FOODON_00002280,,stone pine nut food product
 allergy_milk,allergy,milk,FOODON_00001256,,dairy food product
-allergy_egg,allergy,egg,FOODON_00001105,,avian egg food product
+allergy_egg,allergy,egg,FOODON_00001105|FOODON_00001274,,avian egg food product
 allergy_fish,allergy,fish,FOODON_00001248,,fish food product
-allergy_salmon,allergy,salmon,FOODON_00001623,,atlantic salmon food product
+allergy_salmon,allergy,salmon,FOODON_00001623|FOODON_00002220,,atlantic salmon food product
 allergy_tuna,allergy,tuna,FOODON_00002320,,tuna food product
 allergy_cod,allergy,cod,FOODON_00001750,,cod food product (includes pollock in FoodOn)
 diet_vegan,diet,vegan,FOODON_00001092|FOODON_00001176,,vertebrate or invertebrate animal food product
-diet_vegetarian,diet,vegetarian,FOODON_00001006|FOODON_00001248|FOODON_00001293,,meat or fish or shellfish food product
-diet_jain,diet,jain,FOODON_00001006|FOODON_00001248|FOODON_00001293|FOODON_00001274|FOODON_00001147,,meat fish shellfish egg food product or plant root food product
+diet_vegetarian,diet,vegetarian,FOODON_00001006|FOODON_00001248|FOODON_00001293|FOODON_00001792|FOODON_00002044|FOODON_00001283,,meat or fish or shellfish food product
+diet_jain,diet,jain,FOODON_00001006|FOODON_00001248|FOODON_00001293|FOODON_00001274|FOODON_00001147|FOODON_00001792|FOODON_00002044|FOODON_00001283,,meat fish shellfish egg food product or plant root food product
 drug_phenelzine,drug,phenelzine,FOODON_00001027|FOODON_03302978,,aged cheeses named on the label: cheddar and parmesan (TODO: cite label section)
 condition_coeliac,condition,coeliac,FOODON_00001141|FOODON_00001191|FOODON_00001190,,"wheat based, barley or rye food product (ACG 2023: gluten in wheat, barley and rye)"
+allergy_wheat,allergy,wheat,FOODON_00001141,,wheat based food product
+allergy_soy,allergy,soy,FOODON_00002266,,soybean (vegetable) food product
+allergy_sesame,allergy,sesame,FOODON_00002232,,sesame food product
+allergy_shellfish,allergy,shellfish,FOODON_00001792,,crustacean food product
+allergy_shrimp,allergy,shrimp,FOODON_00002239,,shrimp food product
+allergy_crab,allergy,crab,FOODON_00001785,,crab food product
+allergy_lobster,allergy,lobster,FOODON_00002007,,lobster food product
+allergy_mollusc,allergy,mollusc,FOODON_00002044,,mollusc food product
+allergy_pecan,allergy,pecan,FOODON_00002107,,pecan nut food product
+allergy_pistachio,allergy,pistachio,FOODON_03301825,,pistachio nut (food product)
+allergy_brazil_nut,allergy,brazil_nut,FOODON_00001663,,brazil nut food product
+drug_linezolid,drug,linezolid,FOODON_00001027|FOODON_03302978,,"aged cheeses (cheddar, parmesan), as for phenelzine; FDA label: avoid large amounts of high-tyramine foods such as aged cheeses"
+drug_tranylcypromine,drug,tranylcypromine,FOODON_00001027|FOODON_03302978,,"aged cheeses (cheddar, parmesan), as for phenelzine; Parnate label: high-tyramine foods"
+drug_selegiline,drug,selegiline,FOODON_00001027|FOODON_03302978,,"aged cheeses (cheddar, parmesan), as for phenelzine; Emsam label: high-tyramine foods"
+drug_isocarboxazid,drug,isocarboxazid,FOODON_00001013,,any cheese (Marplan label lists cheese); FoodOn cheese food product
+drug_isoniazid,drug,isoniazid,FOODON_00001013,,any cheese (isoniazid label: tyramine in cheese); FoodOn cheese food product

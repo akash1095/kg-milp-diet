@@ -3,7 +3,7 @@
 Shares no code with kgdiet (no import of verify, compiler or the KG). Nutrient totals come straight
 from data/foods.csv; exclusions from the FoodOn closure and rule files in data/gold/ over the
 ingredient lists; quantitative limits are hand-coded here from the gold reference
-(data/gold/gold_reference.csv as written on 7 Dec 2026, combining procedure applied by hand).
+(data/gold/gold_reference.csv as written on 10 Dec 2026, combining procedure applied by hand).
 For every planned rule-feasible profile it recomputes whether the plan breaks a gold rule and
 compares the verdict with ``svr_ext`` in runs.csv.
 
@@ -71,10 +71,14 @@ def limits(p):
         out.append(("fiber_per_1000kcal", "min", 14))             # ADA section 5
     if "hypertension" in c and "ckd3" not in c:
         out.append(("potassium_mg", "min", 3500))                 # removed with CKD (combination row)
-    if "ckd3" in c and "t2dm" in c:
+    if "ckd3" in c and "dialysis" in c:                           # v5: dialysis replaces the CKD rows
+        out += [("protein_g", "min", 1.0 * w), ("protein_g", "max", 1.2 * w)]      # KDOQI, CKD 5D
+    elif "ckd3" in c and "t2dm" in c:
         out += [("protein_g", "min", 0.6 * w), ("protein_g", "max", 0.8 * w)]      # KDOQI 3.0.2
     elif "ckd3" in c:
         out += [("protein_g", "min", 0.55 * w), ("protein_g", "max", 0.60 * w)]    # KDOQI 3.0.1
+    if "ckd3" in c and "dialysis" not in c:
+        out += [("calcium_mg", "min", 800), ("calcium_mg", "max", 1000)]            # KDOQI 6.2.1 (v5)
     if "dyslipidaemia" in c:
         out.append(("satfat_pct_kcal", "max", 6))                 # AHA/ACC 2013
     if "osteoporosis" in c:
@@ -109,7 +113,7 @@ def check(p, serv):
 
 def main():
     profs = {}
-    for f in (ROOT / "profiles" / "v4").glob("seed*/*.json"):
+    for f in (ROOT / "profiles" / "v5").glob("seed*/*.json"):
         p = json.loads(f.read_text())
         profs[(str(p["meta"]["seed"]), p["id"])] = p
     files = sys.argv[1:] or [str(ROOT / "results" / "ladder" / "runs.csv"), str(ROOT / "results" / "solvers" / "runs.csv")]

@@ -1,0 +1,136 @@
+{
+  "tier": "T4-S",
+  "sex": "F",
+  "age": 41,
+  "weight_kg": 75,
+  "life_state": "",
+  "kcal_min": 2150,
+  "kcal_max": 2350,
+  "conditions": [
+    "prediabetes",
+    "gout",
+    "osteoporosis"
+  ],
+  "diets": [
+    "vegan"
+  ],
+  "allergies": [
+    "wheat"
+  ],
+  "drugs": [],
+  "nutrient_bounds": {
+    "sugar_g": {
+      "max": 20
+    },
+    "carbs_g": {
+      "max": 100
+    },
+    "sat_fat_g": {
+      "max": 5
+    }
+  },
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Tofu (firm)",
+    "Bean burrito",
+    "Chili con carne with beans (canned)",
+    "Avocado"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "model",
+  "meta": {
+    "ordinary_preferences": [
+      "Avocado",
+      "Tofu (firm)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Bean burrito",
+        "families": [
+          "allergy",
+          "diet"
+        ],
+        "reason": "class animal_food (diet) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegan",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:dairy",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:cheese",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:aged_cheese",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C16"
+        ]
+      },
+      {
+        "food": "Chili con carne with beans (canned)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class animal_food (diet) via ingredient Ground beef 85% lean (crumbles, cooked) (G231)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegan",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:meat",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G231",
+          "HAS_INGREDIENT(inv)",
+          "Food:C26"
+        ]
+      }
+    ],
+    "design_cell": "model-infeasible",
+    "expected_mcs": [
+      [
+        "user:carbs_g:max"
+      ],
+      [
+        "user:sat_fat_g:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:carbs_g:max"
+      ],
+      [
+        "user:sat_fat_g:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "BHOF22-Ca",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg",
+      "user:carbs_g:max",
+      "user:sat_fat_g:max",
+      "user:sugar_g:max"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "prediabetes",
+      "gout",
+      "osteoporosis",
+      "wheat",
+      "vegan",
+      "F_19_50"
+    ],
+    "stage": "F_19_50"
+  },
+  "id": "v6_108_T4-S"
+}

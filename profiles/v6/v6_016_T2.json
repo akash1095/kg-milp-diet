@@ -1,0 +1,40 @@
+{
+  "tier": "T2",
+  "sex": "F",
+  "age": 82,
+  "weight_kg": 63,
+  "life_state": "",
+  "kcal_min": 1700,
+  "kcal_max": 1900,
+  "conditions": [
+    "kidney_transplant"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Egg roll (vegetable)",
+    "Fried rice (no meat)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Fried rice (no meat)",
+      "Egg roll (vegetable)"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "condition:kidney_transplant",
+    "covers": [
+      "kidney_transplant",
+      "F_71_plus"
+    ],
+    "stage": "F_71_plus"
+  },
+  "id": "v6_016_T2"
+}

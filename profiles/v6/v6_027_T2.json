@@ -1,0 +1,62 @@
+{
+  "tier": "T2",
+  "sex": "F",
+  "age": 56,
+  "weight_kg": 53,
+  "life_state": "",
+  "kcal_min": 1750,
+  "kcal_max": 1950,
+  "conditions": [],
+  "allergies": [
+    "peanut"
+  ],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Trail mix (regular, unsalted)",
+    "Quinoa (cooked)",
+    "Chicken quesadilla",
+    "Cottage cheese (low fat)",
+    "Apple"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Cottage cheese (low fat)",
+      "Chicken quesadilla",
+      "Apple",
+      "Quinoa (cooked)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Trail mix (regular, unsalted)",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen peanut (allergy) via ingredient Peanuts (dry roasted) (F11)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:peanut",
+          "HAS_ALLERGEN(inv)",
+          "Food:F11",
+          "HAS_INGREDIENT(inv)",
+          "Food:C01"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "allergen:peanut",
+    "covers": [
+      "peanut",
+      "F_51_70"
+    ],
+    "stage": "F_51_70"
+  },
+  "id": "v6_027_T2"
+}

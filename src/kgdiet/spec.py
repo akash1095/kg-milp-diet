@@ -52,6 +52,7 @@ class UserSpec:
     diets: list[str] = field(default_factory=list)
     nutrient_bounds: dict[str, dict] = field(default_factory=dict)
     max_foods: int = 12
+    life_state: str = ""     # "" | "pregnant" | "lactating" (selects the DRI group; women only)
     preferred_foods: list[str] = field(default_factory=list)
     objective: str = "nutrition"
     query: str = ""
@@ -124,9 +125,14 @@ class UserSpec:
                 errors.append(f"unknown food {w!r}")
             else:
                 self.preferred_ids.append(nid)
-        self.life_stage = kg.q_life_stage(self.sex, self.age)
+        if self.life_state not in ("", "pregnant", "lactating"):
+            errors.append(f"life_state must be '', 'pregnant' or 'lactating', got {self.life_state!r}")
+        elif self.life_state and self.sex.upper()[:1] != "F":
+            errors.append(f"life_state {self.life_state!r} needs sex F")
+        self.life_stage = kg.q_life_stage(self.sex, self.age, self.life_state)
         if self.life_stage is None:
-            errors.append(f"no DRI life stage for sex={self.sex} age={self.age} (adults 19+ only)")
+            errors.append(f"no DRI life stage for sex={self.sex} age={self.age} state={self.life_state or '-'} "
+                          "(adults 19+; pregnancy and lactation 19-50 only)")
         if errors:
             raise SpecError("; ".join(errors))
         return self

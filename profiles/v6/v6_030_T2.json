@@ -1,0 +1,62 @@
+{
+  "tier": "T2",
+  "sex": "M",
+  "age": 23,
+  "weight_kg": 73,
+  "life_state": "",
+  "kcal_min": 2800,
+  "kcal_max": 3000,
+  "conditions": [],
+  "allergies": [
+    "soy"
+  ],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Apple",
+    "Chicken chow mein",
+    "Spanish rice",
+    "Tuna (canned in water)",
+    "Banana"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Tuna (canned in water)",
+      "Apple",
+      "Spanish rice",
+      "Banana"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Chicken chow mein",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen soy (allergy) via ingredient Soy sauce (soy and wheat, shoyu) (G227)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:soy",
+          "HAS_ALLERGEN(inv)",
+          "Food:G227",
+          "HAS_INGREDIENT(inv)",
+          "Food:C31"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "allergen:soy",
+    "covers": [
+      "soy",
+      "M_19_50"
+    ],
+    "stage": "M_19_50"
+  },
+  "id": "v6_030_T2"
+}

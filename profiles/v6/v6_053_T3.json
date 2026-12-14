@@ -1,0 +1,95 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 72,
+  "weight_kg": 74,
+  "life_state": "",
+  "kcal_min": 2000,
+  "kcal_max": 2200,
+  "conditions": [
+    "ckd3",
+    "gout"
+  ],
+  "allergies": [
+    "milk"
+  ],
+  "diets": [],
+  "drugs": [
+    "isoniazid",
+    "ciprofloxacin"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Fish sticks (frozen, prepared)",
+    "Peanuts (dry roasted)",
+    "Bean burrito",
+    "Pesto sauce (refrigerated)",
+    "Tuna salad"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Fish sticks (frozen, prepared)",
+      "Peanuts (dry roasted)",
+      "Tuna salad"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Pesto sauce (refrigerated)",
+        "families": [
+          "allergy",
+          "drug"
+        ],
+        "reason": "class cheese (drug) via ingredient Parmesan cheese (F42)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:isoniazid",
+          "AVOID",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:aged_cheese",
+          "IS_A(inv)",
+          "Food:F42",
+          "HAS_INGREDIENT(inv)",
+          "Food:C02"
+        ]
+      },
+      {
+        "food": "Bean burrito",
+        "families": [
+          "allergy",
+          "drug"
+        ],
+        "reason": "class cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:isoniazid",
+          "AVOID",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:aged_cheese",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C16"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:isoniazid+allergy:milk+condition:ckd3",
+    "covers": [
+      "ckd3",
+      "gout",
+      "milk",
+      "isoniazid",
+      "ciprofloxacin",
+      "F_71_plus"
+    ],
+    "stage": "F_71_plus"
+  },
+  "id": "v6_053_T3"
+}

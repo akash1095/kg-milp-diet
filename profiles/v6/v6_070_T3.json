@@ -1,0 +1,52 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 39,
+  "weight_kg": 71,
+  "life_state": "lactating",
+  "kcal_min": 2550,
+  "kcal_max": 2750,
+  "conditions": [
+    "t2dm"
+  ],
+  "allergies": [
+    "mollusc"
+  ],
+  "diets": [],
+  "drugs": [
+    "atorvastatin",
+    "dolutegravir"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Soy milk (unsweetened)",
+    "Chickpeas (cooked)",
+    "Cheese sauce (from recipe)",
+    "Orange"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Soy milk (unsweetened)",
+      "Cheese sauce (from recipe)",
+      "Orange",
+      "Chickpeas (cooked)"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "lactating+t2dm",
+    "covers": [
+      "t2dm",
+      "mollusc",
+      "atorvastatin",
+      "dolutegravir",
+      "F_lactating_19_50"
+    ],
+    "stage": "F_lactating_19_50"
+  },
+  "id": "v6_070_T3"
+}

@@ -1,0 +1,91 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 77,
+  "weight_kg": 74,
+  "life_state": "",
+  "kcal_min": 2150,
+  "kcal_max": 2350,
+  "conditions": [
+    "ckd3",
+    "dialysis",
+    "hypertension"
+  ],
+  "allergies": [
+    "tree_nut"
+  ],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Peanut butter",
+    "Greek yogurt (plain nonfat)",
+    "Trail mix (regular, unsalted)",
+    "Tuna (canned in water)",
+    "Yogurt parfait with fruit and granola"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Peanut butter",
+      "Tuna (canned in water)",
+      "Greek yogurt (plain nonfat)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Trail mix (regular, unsalted)",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen tree_nut (allergy) via ingredient Almonds (F14)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:tree_nut",
+          "SUBCLASS_OF(inv)",
+          "Allergen:almond",
+          "HAS_ALLERGEN(inv)",
+          "Food:F14",
+          "HAS_INGREDIENT(inv)",
+          "Food:C01"
+        ]
+      },
+      {
+        "food": "Yogurt parfait with fruit and granola",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen tree_nut (allergy) via ingredient Almonds (F14)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:tree_nut",
+          "SUBCLASS_OF(inv)",
+          "Allergen:almond",
+          "HAS_ALLERGEN(inv)",
+          "Food:F14",
+          "HAS_INGREDIENT(inv)",
+          "Food:C45"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:ckd3+dialysis+hypertension",
+    "covers": [
+      "ckd3",
+      "dialysis",
+      "hypertension",
+      "tree_nut",
+      "M_71_plus",
+      "pair:ckd3+dialysis",
+      "pair:ckd3+hypertension",
+      "pair:dialysis+hypertension"
+    ],
+    "stage": "M_71_plus"
+  },
+  "id": "v6_039_T3"
+}

@@ -1,0 +1,71 @@
+{
+  "tier": "T4",
+  "sex": "M",
+  "age": 39,
+  "weight_kg": 78,
+  "life_state": "",
+  "kcal_min": 2750,
+  "kcal_max": 2950,
+  "conditions": [
+    "hypertension"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {
+    "sodium_mg": {
+      "min": 2600
+    }
+  },
+  "objective": "cost",
+  "preferred_foods": [
+    "Egg (hard-boiled)",
+    "Mozzarella cheese (whole milk)",
+    "White rice (cooked)",
+    "Couscous (cooked)"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "rule",
+  "meta": {
+    "ordinary_preferences": [
+      "Egg (hard-boiled)",
+      "Mozzarella cheese (whole milk)",
+      "White rice (cooked)",
+      "Couscous (cooked)"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [
+      [
+        "user:sodium_mg:min"
+      ]
+    ],
+    "mcs_size": 1,
+    "design_cell": "request:hypertension",
+    "request_reason": "salt loading for endurance training; the guideline limit is 2,300 mg/day",
+    "expected_mcs_preferred": [
+      [
+        "user:sodium_mg:min"
+      ]
+    ],
+    "rule_groups": [
+      "AHA25-5.1-K",
+      "AHA25-5.1-K-Max",
+      "AHA25-5.1-Na",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg",
+      "user:sodium_mg:min"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "hypertension",
+      "M_19_50"
+    ],
+    "stage": "M_19_50"
+  },
+  "id": "v6_082_T4"
+}

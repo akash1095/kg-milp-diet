@@ -1,0 +1,87 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 54,
+  "weight_kg": 58,
+  "life_state": "",
+  "kcal_min": 1900,
+  "kcal_max": 2100,
+  "conditions": [
+    "ckd3"
+  ],
+  "allergies": [
+    "milk"
+  ],
+  "diets": [],
+  "drugs": [
+    "tranylcypromine",
+    "dolutegravir"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Chicken quesadilla",
+    "Lentils (cooked)",
+    "Hummus (home prepared)",
+    "Pesto sauce (refrigerated)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Lentils (cooked)",
+      "Hummus (home prepared)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Chicken quesadilla",
+        "families": [
+          "allergy",
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:tranylcypromine",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C35"
+        ]
+      },
+      {
+        "food": "Pesto sauce (refrigerated)",
+        "families": [
+          "allergy",
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Parmesan cheese (F42)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:tranylcypromine",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F42",
+          "HAS_INGREDIENT(inv)",
+          "Food:C02"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:tranylcypromine+allergy:milk+condition:ckd3",
+    "covers": [
+      "ckd3",
+      "milk",
+      "tranylcypromine",
+      "dolutegravir",
+      "F_51_70"
+    ],
+    "stage": "F_51_70"
+  },
+  "id": "v6_061_T3"
+}

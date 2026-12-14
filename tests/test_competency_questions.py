@@ -22,7 +22,9 @@ def test_cq01_allergy_foods_through_subclasses(kg):
     """CQ1: Which foods must someone allergic to X avoid, including subclasses of X?"""
     rows = kg.q_allergen_foods(["Allergen:tree_nut"])
     direct = {kg.name(r["food"]) for r in rows if "ingredient" not in r}
-    assert direct == {"Almonds", "Cashews", "Walnuts", "Pine nuts (dried)"}
+    # the four hand-picked tree nuts, plus the tree nuts added in the 300-food extension
+    assert {"Almonds", "Cashews", "Walnuts", "Pine nuts (dried)"} <= direct
+    assert any("pecan" in n.lower() for n in direct)   # a subclass added with the extended allergens
 
 
 def test_cq02_diet_forbidden_foods(kg):
@@ -35,14 +37,16 @@ def test_cq03_drug_food_avoidance(kg):
     """CQ3: Which foods must someone taking drug D avoid, and how severe is it?"""
     rows = kg.q_drug_avoid_foods(["Drug:phenelzine"])
     direct = {kg.name(r["food"]) for r in rows if "ingredient" not in r}
-    assert direct == {"Cheddar cheese", "Parmesan cheese"}
+    assert {"Cheddar cheese", "Parmesan cheese"} <= direct   # plus the aged cheeses added in the 300-food extension
     assert {r["severity"] for r in rows} == {"high"}
 
 
 def test_cq04_numeric_limits_for_condition(kg):
     """CQ4: Which numeric limits apply to condition C, and on what basis?"""
     rows = [r for r in kg.q_condition_rules(["Condition:ckd3"]) if r["active"] and r["rule_type"] != "ADVISES"]
-    assert {(r["nutrient"], r["basis"]) for r in rows} == {("Nutrient:protein_g", "per_kg"), ("Nutrient:sodium_mg", "per_day")}
+    assert {(r["nutrient"], r["basis"]) for r in rows} == {("Nutrient:protein_g", "per_kg"), ("Nutrient:sodium_mg", "per_day"),
+                                                        ("Nutrient:calcium_mg", "per_day"),
+                                                        ("Nutrient:energy_kcal", "per_kg")}   # KDOQI 3.1.1: 25-35 kcal/kg
     rows = [r for r in kg.q_condition_rules(["Condition:osteoporosis"]) if r["active"] and r["rule_type"] != "ADVISES"]
     assert {(r["nutrient"], r["basis"]) for r in rows} == {("Nutrient:calcium_mg", "per_rda")}
 
@@ -50,7 +54,8 @@ def test_cq04_numeric_limits_for_condition(kg):
 def test_cq05_rules_suspended_by_another_condition(kg):
     """CQ5: Which rules of C are suspended because the person also has C2?"""
     rows = kg.q_condition_rules(["Condition:hypertension", "Condition:ckd3"])
-    assert {r["rule_id"] for r in rows if r["blocked"]} == {"R05"}
+    # R05 (potassium floor) and R34 (potassium ceiling, same AHA statement) both carry except_if ckd3
+    assert {r["rule_id"] for r in rows if r["blocked"]} == {"R05", "R34"}
     rows = kg.q_condition_rules(["Condition:t2dm", "Condition:ckd3"])
     assert {r["rule_id"] for r in rows if r["blocked"]} == {"R06a", "R06b"}
 
@@ -64,21 +69,23 @@ def test_cq06_rules_that_need_another_condition(kg):
 def test_cq07_guideline_behind_a_rule(kg):
     """CQ7: Which guideline, statement and quote support a rule?"""
     row = next(r for r in kg.q_condition_rules(["Condition:ckd3"]) if r["rule_id"] == "R08")
-    assert row["source"].startswith("KDOQI") and row["statement"] == "Guideline 6.5.1" and "2.3 g/d" in row["quote"]
+    assert row["source"].startswith("KDOQI") and row["statement"] == "Guideline 6.5.1 (1B)" and "2.3 g/d" in row["quote"]
     assert row["statement_id"] == "KDOQI-6.5.1"
 
 
 def test_cq08_qualitative_recommendations(kg):
     """CQ8: Which recommendations for C are qualitative only (not compiled)?"""
     rows = [r for r in kg.q_condition_rules(["Condition:t2dm"]) if r["rule_type"] == "ADVISES"]
-    assert {r["rule_id"] for r in rows} == {"R10", "R11"}
+    # ADA 2026: saturated fat (R10), sugar-sweetened drinks (R11), carbohydrate education (R37), protein (R38)
+    assert {r["rule_id"] for r in rows} == {"R10", "R11", "R37", "R38"}
 
 
 def test_cq09_drug_advice_and_ranges(kg):
     """CQ9: What must someone taking drug D do about nutrient N (numeric range or advice only)?"""
     assert kg.q_drug_stable(["Drug:warfarin"]) == []          # no numeric range by decision
     (row,) = kg.q_drug_advice(["Drug:warfarin"])
-    assert row["nutrient"] == "Nutrient:vitamin_k_ug" and "consistent" in row["quote"]
+    assert row["nutrient"] == "Nutrient:vitamin_k_ug" and "vitamin K" in row["quote"]
+    assert "consistent" in row["statement"]       # the label asks for a consistent intake, not a number
 
 
 def test_cq09b_two_sided_range_from_one_statement(kg):

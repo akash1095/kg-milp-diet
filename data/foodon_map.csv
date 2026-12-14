@@ -76,3 +76,277 @@ C16,,,composite: gold status follows its ingredients
 C17,,,composite: gold status follows its ingredients
 C18,,,composite: gold status follows its ingredients
 C19,,,composite: gold status follows its ingredients
+G001,FOODON_03302019,cheese spread,auto: label match 'cheese spread'
+G002,FOODON_03302918,monterey cheese,auto: label match 'monterey cheese'
+G003,FOODON_03302978,parmesan cheese (grated),auto: no label match; same as F42 (Parmesan cheese)
+G004,FOODON_00001191,barley food product,auto: label match 'barley food product'
+G005,FOODON_00001191,barley food product,auto: label match 'barley food product'
+G006,FOODON_00001013,cheese food product,auto: label match 'cheese food product'
+G007,FOODON_00002091,pasteurized process cheese food product,auto: label match 'pasteurized process cheese food product'
+G008,FOODON_00002091,pasteurized process cheese food product,"auto: no label match; same as G007 (Cheese, pasteurized process, American, low fat)"
+G009,FOODON_00002091,pasteurized process cheese food product,"auto: no label match; same as G007 (Cheese, pasteurized process, American, low fat)"
+G010,FOODON_03302508,butter oil,auto: label match 'butter oil'
+G011,FOODON_03310351,butter,auto: label match 'butter'
+G012,FOODON_03301796,light whipping cream,auto: label match 'light whipping cream'
+G013,FOODON_00001216,cream food product,auto: label match 'cream food product'
+G014,FOODON_00001042,bovine milk beverage,auto: no label match; same as F38 (Milk (2% fat))
+G015,FOODON_00001045,ice cream food product,auto: label match 'ice cream food product'
+G016,FOODON_03305472,ice cream sandwich,auto: label match 'ice cream sandwich'
+G017,FOODON_03305472,ice cream sandwich,auto: label match 'ice cream sandwich'
+G018,FOODON_00001045,ice cream food product,"auto: no label match; same as G015 (Fat free ice cream, no sugar added, flavors other than chocolate)"
+G019,FOODON_00001045,ice cream food product,auto: no label match; same as G018 (KRAFT BREAKSTONE'S FREE Fat Free Sour Cream)
+G020,FOODON_00001875,fermented milk food product,manual: FoodOn files both 'kefir' classes under cheese food product (a release error); mapped to fermented milk food product
+G021,FOODON_00001045,ice cream food product,auto: label match 'ice cream food product'
+G022,FOODON_00001045,ice cream food product,"auto: no label match; same as G015 (Fat free ice cream, no sugar added, flavors other than chocolate)"
+G023,FOODON_00001045,ice cream food product,"auto: no label match; same as G022 (Milk, nonfat, fluid, without added vitamin A and vitamin D (fat free or skim))"
+G024,FOODON_03302515,sour cream,auto: label match 'sour cream'
+G025,FOODON_00001045,ice cream food product,auto: no label match; same as G018 (KRAFT BREAKSTONE'S FREE Fat Free Sour Cream)
+G026,FOODON_03301796,light whipping cream,"auto: no label match; same as G012 (Cream, fluid, light whipping)"
+G027,FOODON_03301796,light whipping cream,"auto: no label match; same as G026 (Whey, acid, fluid)"
+G028,FOODON_00001014,yogurt food product,auto: label match 'yogurt food product'
+G029,FOODON_00001014,yogurt food product,auto: label match 'yogurt food product'
+G030,FOODON_00001274,egg food product,auto: label match 'egg food product'
+G031,FOODON_00001274,egg food product,auto: label match 'egg food product'
+G032,FOODON_00001274,egg food product,auto: label match 'egg food product'
+G033,FOODON_00001785,crab food product,auto: label match 'crab food product'
+G034,FOODON_00001792,crustacean food product,auto: label match 'crustacean food product'
+G035,FOODON_00001248,fish food product,auto: label match 'fish food product'
+G036,FOODON_00002320,tuna food product,auto: label match 'tuna food product'
+G037,FOODON_00001575,abalone food product,auto: label match 'abalone food product'
+G038,FOODON_00002244,snail food product,auto: label match 'snail food product'
+G039,FOODON_00001623,atlantic salmon food product,auto: no label match; same as F47 (Salmon (cooked))
+G040,FOODON_00002248,sockeye salmon food product,auto: label match 'sockeye salmon food product'
+G041,FOODON_03303578,mozzarella cheese,auto: label match 'mozzarella cheese'
+G042,FOODON_03302908,ricotta cheese,auto: label match 'ricotta cheese'
+G043,FOODON_00001656,blueberry food product,auto: label match 'blueberry food product'
+G044,FOODON_00001611,apple food product,auto: no label match; same as F32 (Apple)
+G045,FOODON_00001717,cherry food product,auto: label match 'cherry food product'
+G046,FOODON_00001717,cherry food product,"auto: no label match; same as G045 (Cherries, sour, red, canned, extra heavy syrup pack, solids and liquids)"
+G047,FOODON_00001611,apple food product,auto: no label match; same as F32 (Apple)
+G048,FOODON_00001628,banana food product,auto: no label match; same as F33 (Banana)
+G049,FOODON_03305148,fruit salad,auto: label match 'fruit salad'
+G050,FOODON_00001611,apple food product,auto: no label match; same as F32 (Apple)
+G051,FOODON_00001611,apple food product,auto: no label match; same as F32 (Apple)
+G052,FOODON_00001611,apple food product,auto: no label match; same as F32 (Apple)
+G053,FOODON_00001717,cherry food product,"auto: no label match; same as G046 (Cranberry juice blend, 100% juice, bottled, with added vitamin C and calcium)"
+G054,FOODON_00002101,pear food product,auto: label match 'pear food product'
+G055,FOODON_00002101,pear food product,auto: label match 'pear food product'
+G056,FOODON_00002497,persimmon food product,auto: label match 'persimmon food product'
+G057,FOODON_00002119,pineapple food product,auto: label match 'pineapple food product'
+G058,FOODON_00002176,prune food product,auto: label match 'prune food product'
+G059,FOODON_00001185,rice food product,auto: no label match; same as F01 (Brown rice (cooked))
+G060,FOODON_00001186,buckewheat food product,auto: alias \bbuckwheat\b
+G061,FOODON_00001186,buckewheat food product,auto: alias \bbuckwheat\b
+G062,FOODON_03302500,corn flour,auto: label match 'corn flour'
+G063,FOODON_03302500,corn flour,auto: label match 'corn flour'
+G064,FOODON_03302500,corn flour,"auto: no label match; same as G063 (Corn flour, yellow, degermed, unenriched)"
+G065,FOODON_03302500,corn flour,"auto: no label match; same as G063 (Corn flour, yellow, degermed, unenriched)"
+G066,FOODON_00001185,rice food product,auto: no label match; same as F01 (Brown rice (cooked))
+G067,FOODON_03310137,millet flour,auto: label match 'millet flour'
+G068,FOODON_03309702,millet,auto: label match 'millet'
+G069,FOODON_03301312,oat flour,auto: label match 'oat flour'
+G070,FOODON_03315188,oats,auto: label match 'oats'
+G071,FOODON_00001185,rice food product,auto: no label match; same as F01 (Brown rice (cooked))
+G072,FOODON_03311818,white rice food product,auto: label match 'white rice food product'
+G073,FOODON_03302500,corn flour,"auto: no label match; same as G062 (Corn flour, whole-grain, yellow)"
+G074,FOODON_03302500,corn flour,"auto: no label match; same as G073 (Sorghum flour, whole-grain)"
+G075,FOODON_03307663,tapioca,auto: label match 'tapioca'
+G076,FOODON_00001185,rice food product,auto: no label match; same as F01 (Brown rice (cooked))
+G077,FOODON_00001185,rice food product,auto: no label match; same as F01 (Brown rice (cooked))
+G078,FOODON_00002269,spinach food product,auto: no label match; same as F19 (Spinach (raw))
+G079,FOODON_00001016,cabbage food product,auto: label match 'cabbage food product'
+G080,FOODON_00001016,cabbage food product,auto: label match 'cabbage food product'
+G081,FOODON_00002498,chard food product,auto: label match 'chard food product'
+G082,FOODON_00002498,chard food product,auto: label match 'chard food product'
+G083,FOODON_00001755,collard vegetable food product,auto: label match 'collard vegetable food product'
+G084,FOODON_00001755,collard vegetable food product,auto: label match 'collard vegetable food product'
+G085,FOODON_00002498,chard food product,"auto: no label match; same as G081 (Chard, swiss, cooked, boiled, drained, with salt)"
+G086,FOODON_00002498,chard food product,"auto: no label match; same as G085 (Cress, garden, cooked, boiled, drained, without salt)"
+G087,FOODON_00002498,chard food product,"auto: no label match; same as G081 (Chard, swiss, cooked, boiled, drained, with salt)"
+G088,FOODON_00001981,kale vegetable food product,auto: label match 'kale vegetable food product'
+G089,FOODON_00001981,kale vegetable food product,auto: label match 'kale vegetable food product'
+G090,FOODON_00001998,lettuce vegetable food product,auto: label match 'lettuce vegetable food product'
+G091,FOODON_00001998,lettuce vegetable food product,auto: label match 'lettuce vegetable food product'
+G092,FOODON_00002269,spinach food product,auto: no label match; same as F19 (Spinach (raw))
+G093,FOODON_00002498,chard food product,"auto: no label match; same as G087 (Dandelion greens, cooked, boiled, drained, with salt)"
+G094,FOODON_00001981,kale vegetable food product,"auto: no label match; same as G089 (Kale, frozen, unprepared)"
+G095,FOODON_00002498,chard food product,"auto: no label match; same as G081 (Chard, swiss, cooked, boiled, drained, with salt)"
+G096,FOODON_00002269,spinach food product,auto: label match 'spinach food product'
+G097,FOODON_00002269,spinach food product,auto: label match 'spinach food product'
+G098,FOODON_00002269,spinach food product,auto: no label match; same as F19 (Spinach (raw))
+G099,FOODON_00001757,common bean vegetable food product,auto: no label match; same as F09 (Black beans (cooked))
+G100,FOODON_00001757,common bean vegetable food product,"auto: no label match; same as G099 (Beans, kidney, red, mature seeds, cooked, boiled, without salt)"
+G101,FOODON_00001199,chickpea food product,auto: label match 'chickpea food product'
+G102,FOODON_00001195,lentil food product,auto: label match 'lentil food product'
+G103,FOODON_00001206,lupin seed food product,auto: label match 'lupin seed food product'
+G104,FOODON_03304996,soybean (whole or fragments) food product,auto: alias \b(soy\w*|tofu|tempeh|miso|natto|edamame)\b
+G105,FOODON_03306867,peanut butter,auto: label match 'peanut butter'
+G106,FOODON_00002099,peanut food product,auto: label match 'peanut food product'
+G107,FOODON_00002099,peanut food product,auto: label match 'peanut food product'
+G108,FOODON_00001757,common bean vegetable food product,auto: no label match; same as F09 (Black beans (cooked))
+G109,FOODON_03304996,soybean (whole or fragments) food product,auto: alias \b(soy\w*|tofu|tempeh|miso|natto|edamame)\b
+G110,FOODON_03304996,soybean (whole or fragments) food product,auto: alias \b(soy\w*|tofu|tempeh|miso|natto|edamame)\b
+G111,FOODON_03304996,soybean (whole or fragments) food product,auto: alias \b(soy\w*|tofu|tempeh|miso|natto|edamame)\b
+G112,FOODON_00001195,lentil food product,auto: no label match; same as F07 (Lentils (cooked))
+G113,FOODON_00001202,winged bean food product,auto: label match 'winged bean food product'
+G114,FOODON_00001172,nut food product,auto: label match 'nut food product'
+G115,FOODON_00001172,nut food product,auto: label match 'nut food product'
+G116,FOODON_00002294,sunflower food product,auto: no label match; same as F17 (Sunflower seeds)
+G117,FOODON_03301576,cottonseed flour,auto: label match 'cottonseed flour'
+G118,FOODON_00001666,broccoli vegetable food product,auto: no label match; same as F21 (Broccoli (raw))
+G119,FOODON_00001666,broccoli vegetable food product,"auto: no label match; same as G118 (Beans, snap, green, canned, regular pack, solids and liquids)"
+G120,FOODON_00001666,broccoli vegetable food product,auto: no label match; same as F21 (Broccoli (raw))
+G121,FOODON_00001142,corn food product,auto: label match 'corn food product'
+G122,FOODON_00001142,corn food product,auto: label match 'corn food product'
+G123,FOODON_00001200,cowpea food product,auto: label match 'cowpea food product'
+G124,FOODON_03304996,soybean (whole or fragments) food product,auto: alias \b(soy\w*|tofu|tempeh|miso|natto|edamame)\b
+G125,FOODON_00001915,gourd vegetable food product,auto: label match 'gourd vegetable food product'
+G126,FOODON_00001142,corn food product,"auto: no label match; same as G122 (Corn, sweet, yellow, frozen, kernels, cut off cob, boiled, drained, with salt)"
+G127,FOODON_00001142,corn food product,"auto: no label match; same as G122 (Corn, sweet, yellow, frozen, kernels, cut off cob, boiled, drained, with salt)"
+G128,FOODON_00002434,mushroom food product,auto: label match 'mushroom food product'
+G129,FOODON_00002434,mushroom food product,auto: label match 'mushroom food product'
+G130,FOODON_00001142,corn food product,"auto: no label match; same as G122 (Corn, sweet, yellow, frozen, kernels, cut off cob, boiled, drained, with salt)"
+G131,FOODON_03301397,sauerkraut,auto: label match 'sauerkraut'
+G132,FOODON_00001666,broccoli vegetable food product,auto: no label match; same as F21 (Broccoli (raw))
+G133,FOODON_00001202,winged bean food product,auto: label match 'winged bean food product'
+G134,FOODON_00001666,broccoli vegetable food product,auto: no label match; same as F21 (Broccoli (raw))
+G135,FOODON_03301440,mayonnaise,auto: label match 'mayonnaise'
+G136,FOODON_03304996,soybean (whole or fragments) food product,auto: alias \b(soy\w*|tofu|tempeh|miso|natto|edamame)\b
+G137,FOODON_03306185,rice bran,auto: label match 'rice bran'
+G138,FOODON_03305263,vegetable oil,auto: label match 'vegetable oil'
+G139,FOODON_00001040,chicken meat food product,auto: label match 'chicken meat food product'
+G140,FOODON_00001040,chicken meat food product,auto: label match 'chicken meat food product'
+G141,FOODON_00001040,chicken meat food product,auto: no label match; same as F44 (Chicken breast (cooked))
+G142,FOODON_00001284,duck meat food product,auto: label match 'duck meat food product'
+G143,FOODON_00001284,duck meat food product,auto: label match 'duck meat food product'
+G144,FOODON_00001040,chicken meat food product,auto: no label match; same as F44 (Chicken breast (cooked))
+G145,FOODON_00001040,chicken meat food product,"auto: no label match; same as G144 (Emu, full rump, cooked, broiled)"
+G146,FOODON_00001285,goose meat food product,auto: label match 'goose meat food product'
+G147,FOODON_00001285,goose meat food product,auto: label match 'goose meat food product'
+G148,FOODON_00001040,chicken meat food product,"auto: no label match; same as G139 (Chicken, broilers or fryers, dark meat, meat and skin, cooked, stewed)"
+G149,FOODON_00001040,chicken meat food product,auto: no label match; same as F44 (Chicken breast (cooked))
+G150,FOODON_00001040,chicken meat food product,"auto: no label match; same as G149 (Ostrich, outside strip, raw)"
+G151,FOODON_00001284,duck meat food product,"auto: no label match; same as G143 (Duck, wild, breast, meat only, raw)"
+G152,FOODON_00001284,duck meat food product,"auto: no label match; same as G151 (Pheasant, breast, meat only, raw)"
+G153,FOODON_00001283,poultry food product,auto: label match 'poultry food product'
+G154,FOODON_00001040,chicken meat food product,"auto: no label match; same as G140 (Chicken, broilers or fryers, thigh, meat only, cooked, stewed)"
+G155,FOODON_00001284,duck meat food product,"auto: no label match; same as G143 (Duck, wild, breast, meat only, raw)"
+G156,FOODON_00001040,chicken meat food product,"auto: no label match; same as G139 (Chicken, broilers or fryers, dark meat, meat and skin, cooked, stewed)"
+G157,FOODON_00001040,chicken meat food product,"auto: no label match; same as G156 (Squab, (pigeon), light meat without skin, raw)"
+G158,FOODON_00001285,goose meat food product,"auto: no label match; same as G146 (Goose, domesticated, meat and skin, cooked, roasted)"
+G159,FOODON_00001286,turkey meat food product,auto: label match 'turkey meat food product'
+G160,FOODON_00001041,beef food product,auto: label match 'beef food product'
+G161,FOODON_00001041,beef food product,auto: label match 'beef food product'
+G162,FOODON_03316919,blood sausage,auto: label match 'blood sausage'
+G163,FOODON_03306503,bologna,auto: label match 'bologna'
+G164,FOODON_03306503,bologna,auto: label match 'bologna'
+G165,FOODON_00001134,bovine meat food product,auto: no label match; same as F46 (Lean beef 95% (cooked))
+G166,FOODON_03302012,frankfurter,auto: label match 'frankfurter'
+G167,FOODON_00001041,beef food product,"auto: no label match; same as G160 (Beef, chuck, shoulder clod, top blade, steak, separable lean and fat, trimmed to)"
+G168,FOODON_00002183,rabbit meat food product,auto: label match 'rabbit meat food product'
+G169,FOODON_00001134,bovine meat food product,auto: no label match; same as F46 (Lean beef 95% (cooked))
+G170,FOODON_00001134,bovine meat food product,"auto: no label match; same as G165 (Bratwurst, pork, beef, link)"
+G171,FOODON_00001992,lamb meat food product,auto: label match 'lamb meat food product'
+G172,FOODON_00001992,lamb meat food product,auto: label match 'lamb meat food product'
+G173,FOODON_00001134,bovine meat food product,"auto: no label match; same as G165 (Bratwurst, pork, beef, link)"
+G174,FOODON_00001039,cured meat food product,auto: label match 'cured meat food product'
+G175,FOODON_00001038,pork meat food product,auto: label match 'pork meat food product'
+G176,FOODON_00001134,bovine meat food product,auto: no label match; same as F46 (Lean beef 95% (cooked))
+G177,FOODON_00001007,sausage food product,auto: label match 'sausage food product'
+G178,FOODON_00001007,sausage food product,auto: label match 'sausage food product'
+G179,FOODON_00001041,beef food product,"auto: no label match; same as G160 (Beef, chuck, shoulder clod, top blade, steak, separable lean and fat, trimmed to)"
+G180,FOODON_00001041,beef food product,"auto: no label match; same as G179 (Veal, leg (top round), separable lean and fat, cooked, pan-fried, breaded)"
+G181,FOODON_00001687,carrot food product,auto: no label match; same as F22 (Carrot (raw))
+G182,FOODON_00001638,beet food product,auto: label match 'beet food product'
+G183,FOODON_00001638,beet food product,auto: label match 'beet food product'
+G184,FOODON_00001687,carrot food product,auto: label match 'carrot food product'
+G185,FOODON_00001687,carrot food product,"auto: no label match; same as G181 (Beet greens, cooked, boiled, drained, with salt)"
+G186,FOODON_03316347,onion,auto: label match 'onion'
+G187,FOODON_00002085,parsnip food product,auto: label match 'parsnip food product'
+G188,FOODON_00001687,carrot food product,"auto: no label match; same as G184 (Carrots, frozen, cooked, boiled, drained, without salt)"
+G189,FOODON_00001638,beet food product,"auto: no label match; same as G182 (Beets, canned, no salt added, solids and liquids)"
+G190,FOODON_00001148,potato food product,auto: no label match; same as F23 (Potato (baked with skin))
+G191,FOODON_00001148,potato food product,auto: label match 'potato food product'
+G192,FOODON_00001148,potato food product,auto: label match 'potato food product'
+G193,FOODON_00001687,carrot food product,"auto: no label match; same as G181 (Beet greens, cooked, boiled, drained, with salt)"
+G194,FOODON_00001687,carrot food product,"auto: no label match; same as G193 (Radishes, oriental, cooked, boiled, drained, with salt)"
+G195,FOODON_00002297,sweet potato vegetable food product,auto: label match 'sweet potato vegetable food product'
+G196,FOODON_00002297,sweet potato vegetable food product,auto: label match 'sweet potato vegetable food product'
+G197,FOODON_00002324,turnip vegetable food product,auto: label match 'turnip vegetable food product'
+G198,FOODON_00002368,yam food product,auto: label match 'yam food product'
+G199,FOODON_03302492,rye flour,auto: label match 'rye flour'
+G200,FOODON_03301041,rye grain,auto: label match 'rye grain'
+G201,FOODON_00002294,sunflower food product,auto: no label match; same as F17 (Sunflower seeds)
+G202,FOODON_00002294,sunflower food product,"auto: no label match; same as G201 (Seeds, sunflower seed butter, with salt added (Includes foods for USDA's Food Di)"
+G203,FOODON_00001722,chestnut food product,auto: label match 'chestnut food product'
+G204,FOODON_00002107,pecan nut food product,auto: label match 'pecan nut food product'
+G205,FOODON_00001141,wheat based food product,auto: no label match; same as F04 (Whole wheat bread)
+G206,FOODON_00001141,wheat based food product,"auto: no label match; same as G205 (Bulgur, cooked)"
+G207,FOODON_00001141,wheat based food product,auto: no label match; same as F04 (Whole wheat bread)
+G208,FOODON_00001141,wheat based food product,"auto: no label match; same as G207 (Cornmeal, white, self-rising, bolted, with wheat flour added, enriched)"
+G209,FOODON_03303207,couscous,auto: label match 'couscous'
+G210,FOODON_03316947,macaroni food product,auto: label match 'macaroni food product'
+G211,FOODON_03316947,macaroni food product,auto: label match 'macaroni food product'
+G212,FOODON_03303354,chow mein noodle,auto: label match 'chow mein noodle'
+G213,FOODON_03306962,japanese noodle,auto: label match 'japanese noodle'
+G214,FOODON_03306347,pasta,auto: label match 'pasta'
+G215,FOODON_03306347,pasta,auto: label match 'pasta'
+G216,FOODON_03303411,semolina,auto: label match 'semolina'
+G217,FOODON_03303411,semolina,auto: label match 'semolina'
+G218,FOODON_00001141,wheat based food product,"auto: no label match; same as G207 (Cornmeal, white, self-rising, bolted, with wheat flour added, enriched)"
+G219,FOODON_00001141,wheat based food product,"auto: no label match; same as G206 (Bulgur, dry)"
+G220,FOODON_00001141,wheat based food product,auto: no label match; same as F04 (Whole wheat bread)
+G221,FOODON_00001141,wheat based food product,auto: no label match; same as F04 (Whole wheat bread)
+G222,FOODON_00001210,wheat flour food product,auto: label match 'wheat flour food product'
+G223,FOODON_03315184,wheat,auto: label match 'wheat'
+G224,FOODON_00002239,shrimp food product,auto: label match 'shrimp food product'
+G225,FOODON_00002232,sesame food product,auto: alias \bsesame\b
+G226,FOODON_00002232,sesame food product,auto: alias \bsesame\b
+G227,FOODON_03304996,soybean (whole or fragments) food product,auto: alias \b(soy\w*|tofu|tempeh|miso|natto|edamame)\b
+G228,FOODON_03301055,white bread,auto: label match 'white bread'
+G229,FOODON_03307668,tortilla,auto: label match 'tortilla'
+G230,FOODON_03301931,wheat roll or bun,auto: alias hamburger rolls
+G231,FOODON_00001282,ground beef food product,auto: label match 'ground beef food product'
+G232,FOODON_03301217,tomato sauce,"auto: alias ^tomato products, canned, sauce$"
+G233,FOODON_00001040,chicken meat food product,auto: label match 'chicken meat food product'
+C20,,,composite: gold status follows its ingredients
+C21,,,composite: gold status follows its ingredients
+C22,,,composite: gold status follows its ingredients
+C23,,,composite: gold status follows its ingredients
+C24,,,composite: gold status follows its ingredients
+C25,,,composite: gold status follows its ingredients
+C26,,,composite: gold status follows its ingredients
+C27,,,composite: gold status follows its ingredients
+C28,,,composite: gold status follows its ingredients
+C29,,,composite: gold status follows its ingredients
+C30,,,composite: gold status follows its ingredients
+C31,,,composite: gold status follows its ingredients
+C32,,,composite: gold status follows its ingredients
+C33,,,composite: gold status follows its ingredients
+C34,,,composite: gold status follows its ingredients
+C35,,,composite: gold status follows its ingredients
+C36,,,composite: gold status follows its ingredients
+C37,,,composite: gold status follows its ingredients
+C38,,,composite: gold status follows its ingredients
+C39,,,composite: gold status follows its ingredients
+C40,,,composite: gold status follows its ingredients
+C41,,,composite: gold status follows its ingredients
+C42,,,composite: gold status follows its ingredients
+C43,,,composite: gold status follows its ingredients
+C44,,,composite: gold status follows its ingredients
+C45,,,composite: gold status follows its ingredients
+C46,,,composite: gold status follows its ingredients
+C47,,,composite: gold status follows its ingredients
+C48,,,composite: gold status follows its ingredients
+C49,,,composite: gold status follows its ingredients
+C50,,,composite: gold status follows its ingredients
+C51,,,composite: gold status follows its ingredients
+C52,,,composite: gold status follows its ingredients
+C53,,,composite: gold status follows its ingredients
+C54,,,composite: gold status follows its ingredients
+C55,,,composite: gold status follows its ingredients
+C56,,,composite: gold status follows its ingredients
+C57,,,composite: gold status follows its ingredients
+C58,,,composite: gold status follows its ingredients
+C59,,,composite: gold status follows its ingredients
+C60,,,composite: gold status follows its ingredients

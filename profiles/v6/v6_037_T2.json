@@ -1,0 +1,79 @@
+{
+  "tier": "T2",
+  "sex": "M",
+  "age": 25,
+  "weight_kg": 93,
+  "life_state": "",
+  "kcal_min": 3100,
+  "kcal_max": 3300,
+  "conditions": [],
+  "allergies": [],
+  "diets": [],
+  "drugs": [
+    "selegiline"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Bean burrito",
+    "Cheeseburger (single patty, plain)",
+    "Turkey breast (roasted)",
+    "Tofu (firm)",
+    "Avocado"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Avocado",
+      "Tofu (firm)",
+      "Turkey breast (roasted)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Bean burrito",
+        "families": [
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:selegiline",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C16"
+        ]
+      },
+      {
+        "food": "Cheeseburger (single patty, plain)",
+        "families": [
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:selegiline",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C37"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:selegiline",
+    "covers": [
+      "selegiline",
+      "M_19_50"
+    ],
+    "stage": "M_19_50"
+  },
+  "id": "v6_037_T2"
+}

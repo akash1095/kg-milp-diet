@@ -1,0 +1,94 @@
+{
+  "tier": "T4",
+  "sex": "M",
+  "age": 61,
+  "weight_kg": 71,
+  "life_state": "",
+  "kcal_min": 2350,
+  "kcal_max": 2550,
+  "conditions": [
+    "ckd3",
+    "osteoporosis",
+    "dyslipidaemia"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [
+    "furosemide",
+    "levothyroxine"
+  ],
+  "nutrient_bounds": {
+    "protein_g": {
+      "min": 63
+    }
+  },
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Cucumber (raw)",
+    "Green peas (cooked)",
+    "Omelet (whole egg)",
+    "Beef barley soup (ready to serve)"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "rule",
+  "meta": {
+    "design_cell": "injected:pair:ckd3+osteoporosis",
+    "derived_from": "v6_047_T3",
+    "injected_conflict": {
+      "group": "user:protein_g:min",
+      "nutrient": "protein_g",
+      "sense": "min",
+      "value": 63,
+      "contradicts": "gold[CKD-Pro] protein_g range 0.55-0.60 per_kg"
+    },
+    "ordinary_preferences": [
+      "Cucumber (raw)",
+      "Green peas (cooked)",
+      "Omelet (whole egg)",
+      "Beef barley soup (ready to serve)"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [
+      [
+        "KDOQI-3.0.1"
+      ],
+      [
+        "user:protein_g:min"
+      ]
+    ],
+    "mcs_size": 1,
+    "expected_mcs_preferred": [
+      [
+        "user:protein_g:min"
+      ]
+    ],
+    "rule_groups": [
+      "AHA13-SFA",
+      "BHOF22-Ca",
+      "KDOQI-3.0.1",
+      "KDOQI-3.1.1-CKD3",
+      "KDOQI-6.2.1",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg",
+      "user:protein_g:min"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "ckd3",
+      "osteoporosis",
+      "dyslipidaemia",
+      "furosemide",
+      "levothyroxine",
+      "M_51_70",
+      "pair:ckd3+osteoporosis"
+    ],
+    "stage": "M_51_70"
+  },
+  "id": "v6_088_T4"
+}

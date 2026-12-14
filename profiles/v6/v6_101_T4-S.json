@@ -1,0 +1,147 @@
+{
+  "tier": "T4-S",
+  "sex": "M",
+  "age": 37,
+  "weight_kg": 96,
+  "life_state": "",
+  "kcal_min": 3050,
+  "kcal_max": 3250,
+  "conditions": [
+    "ckd3",
+    "hypertension"
+  ],
+  "diets": [
+    "jain"
+  ],
+  "allergies": [
+    "wheat"
+  ],
+  "drugs": [],
+  "nutrient_bounds": {
+    "phosphorus_mg": {
+      "max": 600
+    },
+    "fiber_g": {
+      "min": 55
+    },
+    "carbs_g": {
+      "max": 130
+    }
+  },
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Kale (raw)",
+    "Yogurt parfait with fruit and granola",
+    "Chili con carne with beans (canned)",
+    "Tofu (firm)",
+    "Butter (salted)",
+    "Vegetable lo mein (no meat)"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "model",
+  "meta": {
+    "ordinary_preferences": [
+      "Butter (salted)",
+      "Tofu (firm)",
+      "Yogurt parfait with fruit and granola",
+      "Kale (raw)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Vegetable lo mein (no meat)",
+        "families": [
+          "allergy",
+          "diet"
+        ],
+        "reason": "class root_vegetable (diet) via ingredient Carrot (raw) (F22)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:jain",
+          "FORBIDS",
+          "IS_A(inv)",
+          "Food:F22",
+          "HAS_INGREDIENT(inv)",
+          "Food:C32"
+        ]
+      },
+      {
+        "food": "Chili con carne with beans (canned)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class meat (diet) via ingredient Ground beef 85% lean (crumbles, cooked) (G231)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:jain",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G231",
+          "HAS_INGREDIENT(inv)",
+          "Food:C26"
+        ]
+      }
+    ],
+    "design_cell": "model-infeasible",
+    "expected_mcs": [
+      [
+        "KDOQI-3.0.1"
+      ],
+      [
+        "KDOQI-6.2.1"
+      ],
+      [
+        "user:carbs_g:max"
+      ],
+      [
+        "user:fiber_g:min"
+      ],
+      [
+        "user:phosphorus_mg:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:carbs_g:max"
+      ],
+      [
+        "user:fiber_g:min"
+      ],
+      [
+        "user:phosphorus_mg:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "AHA25-5.1-Na",
+      "KDOQI-3.0.1",
+      "KDOQI-3.1.1-CKD3",
+      "KDOQI-6.2.1",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg",
+      "user:carbs_g:max",
+      "user:fiber_g:min",
+      "user:phosphorus_mg:max"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "ckd3",
+      "hypertension",
+      "wheat",
+      "jain",
+      "M_19_50",
+      "pair:ckd3+hypertension"
+    ],
+    "stage": "M_19_50"
+  },
+  "id": "v6_101_T4-S"
+}

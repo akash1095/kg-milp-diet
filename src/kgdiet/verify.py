@@ -252,7 +252,8 @@ class Gold:
         combos = [r for r in self.reference if r["rank"] == "combination"
                   and set(r["scope"].split("+")) <= conds]
         dropped = {o for r in combos for o in filter(None, r["overrides"].split("|"))}
-        active = [r for r in active if r["gold_id"] not in dropped] + combos
+        # an override may also replace another combination row (dialysis replaces the CKD + diabetes range)
+        active = [r for r in active if r["gold_id"] not in dropped] + [r for r in combos if r["gold_id"] not in dropped]
         return [r for r in active if self._applies(r.get("applies", ""), spec)]
 
     def _reference_rules(self, spec: UserSpec, conds: set[str]) -> list[GoldRule]:

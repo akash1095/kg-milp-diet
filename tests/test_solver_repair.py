@@ -15,7 +15,7 @@ from kgdiet.stats import bootstrap_ci, holm, mcnemar_exact
 from kgdiet.verify import Gold
 
 ROOT = Path(__file__).resolve().parents[1]
-FAST = SolveOptions(time_limit=10, stage3_time_limit=2)
+FAST = SolveOptions(time_limit=10, stage3_time_limit=5)   # 2 s was enough for 77 foods; 351 foods need about 5 s for a first cost incumbent
 
 
 @pytest.fixture(scope="module")

@@ -8,13 +8,17 @@ authors = [
 readme = "README.md"
 requires-python = ">=3.14,<3.15"
 dependencies = [
-    "pulp>=2.8,<4.0",
+    "pulp>=2.8,<3.0",      # PuLP 2.x ships the CBC binary; PuLP 3 does not (needed for --solver cbc)
     "highspy>=1.7",
     "neo4j>=5.20",
+    "ortools>=9.10",       # CP-SAT back end
+    "scipy>=1.11",         # exact McNemar, Wilcoxon (src/kgdiet/stats.py)
+    "matplotlib>=3.8",     # scripts/make_figures.py
 ]
 
 [project.optional-dependencies]
 llm = ["anthropic"]
+data = ["rdflib>=7"]       # only to rebuild data/gold/foodon_closure.csv from the FoodOn OWL file
 
 [project.scripts]
 kgdiet = "kgdiet.cli:main"

@@ -1,0 +1,52 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 49,
+  "weight_kg": 83,
+  "life_state": "lactating",
+  "kcal_min": 2650,
+  "kcal_max": 2850,
+  "conditions": [
+    "ckd3",
+    "dialysis",
+    "t2dm"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [
+    "cyclosporine",
+    "warfarin"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Yogurt parfait with fruit and granola",
+    "Chia seeds"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Chia seeds",
+      "Yogurt parfait with fruit and granola"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:ckd3+dialysis+t2dm",
+    "covers": [
+      "ckd3",
+      "dialysis",
+      "t2dm",
+      "cyclosporine",
+      "warfarin",
+      "F_lactating_19_50",
+      "pair:ckd3+dialysis",
+      "pair:ckd3+t2dm",
+      "pair:dialysis+t2dm"
+    ],
+    "stage": "F_lactating_19_50"
+  },
+  "id": "v6_042_T3"
+}

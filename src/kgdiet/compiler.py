@@ -38,6 +38,7 @@ class CompileOptions:
     allergy_rules: bool = True    # HAS_ALLERGY (M2)
     dri: bool = True              # DRI goals and upper limits (M9, M10)
     meals: bool = True            # meal slots and shares (M11)
+    name_filter: bool = False     # baseline: exclude by food-name keywords only (no SUBCLASS_OF, no HAS_INGREDIENT, no tags)
 
 
 @dataclass
@@ -112,6 +113,7 @@ class CompiledModel:
     max_foods: int = 12
     suspended: list[dict] = field(default_factory=list)   # rules not applied, with the reason
     advice: list[dict] = field(default_factory=list)      # qualitative rules (not compiled)
+    capped: list[dict] = field(default_factory=list)      # goals lowered to a hard upper bound
 
     @property
     def allowed_foods(self) -> list[str]:
@@ -170,14 +172,17 @@ def compile_spec(kg: BaseKG, spec: UserSpec, options: CompileOptions | None = No
             else:
                 cm.exclusions.setdefault(r["food"], []).append(prov)
 
-    if opts.allergy_rules:
-        _exclude(kg.q_allergen_foods(spec.allergy_ids, opts.hierarchy), "M2")
-    if opts.diet_rules:
-        _exclude(kg.q_diet_forbidden_foods(spec.diet_ids, opts.hierarchy), "M3")
-    if opts.drug_rules:
-        _exclude(kg.q_drug_avoid_foods(spec.drug_ids, opts.hierarchy), "M4")
-    if opts.clinical_rules and hasattr(kg, "q_condition_forbidden_foods"):
-        _exclude(kg.q_condition_forbidden_foods(spec.condition_ids, opts.hierarchy), "M3")
+    if opts.name_filter:
+        _exclude(_name_filter_rows(kg, spec), "M2")
+    else:
+        if opts.allergy_rules:
+            _exclude(kg.q_allergen_foods(spec.allergy_ids, opts.hierarchy), "M2")
+        if opts.diet_rules:
+            _exclude(kg.q_diet_forbidden_foods(spec.diet_ids, opts.hierarchy), "M3")
+        if opts.drug_rules:
+            _exclude(kg.q_drug_avoid_foods(spec.drug_ids, opts.hierarchy), "M4")
+        if opts.clinical_rules and hasattr(kg, "q_condition_forbidden_foods"):
+            _exclude(kg.q_condition_forbidden_foods(spec.condition_ids, opts.hierarchy), "M3")
 
     # reference values of the instance's DRI group (used by per_rda rules)
     rda_of = {_key(r["nutrient"]): r["rda"] for r in kg.q_dri(spec.life_stage) if r.get("rda") is not None}
@@ -235,7 +240,47 @@ def compile_spec(kg: BaseKG, spec: UserSpec, options: CompileOptions | None = No
 
     _label_ranges(cm)
     _merge(cm)
+    _cap_goals(cm)
     return cm
+
+
+def _name_filter_rows(kg: BaseKG, spec: UserSpec) -> list[dict]:
+    """Name-filter baseline: a food is excluded when its name contains a keyword of a forbidden allergen or class.
+
+    The forbidden allergens are the user's own (no subclasses), the forbidden classes are those named directly by the
+    diet, condition or drug rule (no subclasses). Ingredients and tags are not followed. The numeric rules stay as in kg_full.
+    """
+    if not getattr(kg, "name_keywords", None):
+        raise CompileError("name_filter needs data/name_keywords.csv (and the in-memory backend)")
+    owners = [("allergy", "allergen", a, a) for a in spec.allergy_ids]
+    for kind, ids in (("diet", spec.diet_ids), ("condition", spec.condition_ids)):
+        owners += [(kind, "class", e.dst.split(":", 1)[1], o) for o in ids for e in kg.out(o, "FORBIDS")]
+    owners += [("drug", "class", e.dst.split(":", 1)[1], o) for o in spec.drug_ids for e in kg.out(o, "AVOID")
+               if e.props.get("severity", "high") == "high"]
+    rows = []
+    for fid in kg.ids("Food"):
+        name = kg.nodes[fid]["name"]
+        for kind, ttype, key, owner in owners:
+            tkey = owner.split(":", 1)[1] if ttype == "allergen" else key
+            if kg.name_hit((ttype, tkey), name):
+                rows.append({"food": fid, "reason": owner, "via": f"name keyword of {tkey}",
+                             "path": ["User", kind, owner, "name_filter", fid], "source": "name keywords (data/name_keywords.csv)"})
+    return rows
+
+
+def _cap_goals(cm: CompiledModel) -> None:
+    """A soft goal never asks for more than a hard upper bound allows.
+
+    Example: the protein RDA (56 g) is a goal for everyone, but in CKD the hard ceiling of
+    0.6 g/kg may lie below it. Without the cap, every such plan carries a shortfall that no
+    plan can remove. The cap uses the merged (tightest) per-day ceiling; ratio rows are not used.
+    """
+    for g in cm.goals:
+        hi = cm.merged.get(g.nutrient, {}).get("hi")
+        if hi and hi["value"] < g.target - 1e-9:
+            cm.capped.append({"nutrient": g.nutrient, "goal": g.target, "cap": hi["value"],
+                              "goal_rule": g.prov.rule, "by": [b.prov.as_dict() for b in hi["binding"]]})
+            g.target = hi["value"]
 
 
 def _label_ranges(cm: CompiledModel) -> None:
@@ -311,9 +356,17 @@ SEMANTIC_RULES = {"M5", "M6", "M7", "M8"}
 def semantic_rule_set(cm: CompiledModel) -> set[tuple]:
     """Canonical set of semantic constraints a system applied (for rule-level F1 vs gold)."""
     out: set[tuple] = {("exclude", f.split(":", 1)[1]) for f in cm.exclusions}
+    # only the binding bound per (sense, nutrient) counts, as in step 4 of the gold procedure:
+    # a CKD calcium floor of 800 mg next to an osteoporosis floor of 1000 mg is one constraint, not two
+    best: dict[tuple, float] = {}
     for b in cm.bounds:
         if b.rule in SEMANTIC_RULES:
-            out.add((b.sense, b.nutrient, round(b.value, 3)))
+            k = (b.sense, b.nutrient)
+            v = best.get(k)
+            if v is None or (b.value < v if b.sense == "max" else b.value > v):
+                best[k] = b.value
+    for (sense, n), v in best.items():
+        out.add((sense, n, round(v, 3)))
     for r in cm.ratios:
         kind = "pct_kcal" if r.rule == "M6" else "per_1000kcal"
         scale = 100 if r.rule == "M6" else 1000
