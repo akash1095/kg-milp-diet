@@ -1,0 +1,116 @@
+% =====================================================================
+% Draft text for the v5 rerun (dialysis, CKD calcium, goal cap, tier T4-G).
+% Not \input by main.tex. Each block names the place it replaces or extends.
+% Numbers that depend on the rerun use \r... macros from generated/numbers.tex.
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% [04_method.tex] after the sentence that ends "... and its applicable targets."
+% (paragraph following eq:goals)
+% ---------------------------------------------------------------------
+A goal never asks for more than a hard ceiling allows: when the merged
+upper bound $u_n$ of \cref{eq:merge} lies below the target $t_g$ of a
+goal on the same nutrient, the compiler lowers the target to $u_n$ and
+records the cap with the provenance of the binding bound. Without the
+cap, an instance with CKD would carry a shortfall against the protein
+recommended intake of the general population that no plan can remove,
+and that fixed part would hide the shortfall the plan does control.
+
+% ---------------------------------------------------------------------
+% [05_case.tex] replaces the opening of the paragraph "The rule base covers ..."
+% ---------------------------------------------------------------------
+The rule base covers eight conditions, one treatment status
+(maintenance dialysis), two drugs and three diet patterns
+(\cref{tab:rulebase}).
+
+% ---------------------------------------------------------------------
+% [05_case.tex] replaces the paragraph "Three decisions shape the rule base. ..."
+% ---------------------------------------------------------------------
+Four decisions shape the rule base. Sodium is capped at 2300\,mg/day
+for every instance; the ideal of 1500\,mg/day for hypertension is
+recorded as advice because added salt is not modelled. KDOQI separates
+protein advice for CKD stages 3 to 5 without dialysis from advice for
+people on maintenance dialysis, so dialysis is recorded as a treatment
+status that occurs together with CKD. The CKD protein ranges carry
+\emph{except if dialysis}, and dialysis owns its own range of 1.0 to
+1.2\,g/kg. Diabetes also widens the CKD protein range, but the two
+ranges overlap; the dialysis range does not overlap the range it
+replaces, so a planner that ignores the exception has no feasible
+plan. For CKD with type~2
+diabetes, protein is held in the KDOQI range of 0.6 to 0.8\,g/kg as a
+hard two-sided bound, and the diabetes standards' target of 0.8\,g/kg
+enters as a soft goal. Total calcium in CKD is held between 800 and
+1000\,mg/day, the KDOQI range for stages 3 and 4, which dialysis again
+lifts. For a woman over 50 or a man over 70 with osteoporosis, this ceiling
+lies below the osteoporosis floor of 1200\,mg/day, so the two sources disagree
+and no plan can satisfy both; the benchmark keeps such profiles as a
+tier of their own. Warfarin carries advice only, to keep vitamin~K
+intake consistent, because no source gives a numeric range; heart
+failure and gout carry advice only for the same reason. Coeliac
+disease forbids the class of gluten-containing cereals (wheat, barley
+and rye products), which exercises the class and composition closure,
+and osteoporosis sets a calcium floor equal to the recommended intake
+of the instance's group, which exercises the reference-relative basis
+of \cref{eq:daily-bound}.
+
+% ---------------------------------------------------------------------
+% [05_case.tex, tab:rulebase] replace rows R06 and R07, add R22 and R23 after R08
+% ---------------------------------------------------------------------
+R06 & CKD & 0.55 $\le$ protein $\le$ 0.60\,g (per kg) & M8 & except if diabetes or dialysis & KDOQI 2020, 3.0.1 \\
+R07 & CKD & 0.6 $\le$ protein $\le$ 0.8\,g (per kg) & M8 & only if diabetes; except if dialysis & KDOQI 2020, 3.0.2 \\
+R22 & CKD & 800 $\le$ calcium $\le$ 1000\,mg (day) & M8 & except if dialysis & KDOQI 2020, 6.2.1 \\
+R23 & dialysis & 1.0 $\le$ protein $\le$ 1.2\,g (per kg) & M8 & -- & KDOQI 2020, protein on dialysis \\
+% and R03: "only if CKD" -> "only if CKD; except if dialysis"
+
+% ---------------------------------------------------------------------
+% [05_case.tex, sec:c-gold] add after the description of combination overrides
+% ---------------------------------------------------------------------
+Two combination rows matter for the new rules. Dialysis with CKD
+overrides the CKD protein ranges, the diabetes target and the CKD
+calcium range, and replaces them with the dialysis protein range. CKD
+with osteoporosis has no combined calcium value: the two disease rows
+have equal rank, so the procedure records the disagreement, labels the
+profiles in which the floor exceeds the ceiling as infeasible, and
+accepts the relaxation of either statement.
+
+% ---------------------------------------------------------------------
+% [05_case.tex, sec:c-bench] replaces the paragraph "Synthetic profiles fall into five tiers. ..."
+% ---------------------------------------------------------------------
+Synthetic profiles fall into six tiers. T1 has nutrient targets
+only; T2 adds one allergy, diet pattern, drug or condition; T3 has two
+to four interacting attributes, including combinations whose
+exceptions change the applicable bounds, such as hypertension with CKD,
+diabetes with CKD and CKD with dialysis; T4 adds a request of the
+instance that contradicts a gold rule, for example a protein floor
+above the CKD range; T4-G contains profiles in which two source
+statements disagree without any request of the instance, here the CKD
+calcium ceiling and the osteoporosis floor; T4-S is feasible at the
+level of bounds, but no plan exists over the food pool. In T2 and T3,
+profiles prefer foods that the profile's own rules forbid, many of them
+reachable only through a subclass or an ingredient, so that a planner
+without the semantics has a reason to choose them. Eight T4 profiles
+per seed are written by hand, and ten are derived from T2 and T3
+profiles by injecting one (six profiles) or two (four profiles)
+contradicting requests. Four T4-G profiles per seed are written by
+hand, and random T3 combinations that hit the same disagreement are
+moved to T4-G. T4-S profiles come from a random search over attribute
+combinations and demanding requests that keeps only rule-feasible
+profiles whose strict model has no solution. Reference correction sets
+for every T4, T4-G and T4-S profile come from exhaustive enumeration
+over subsets of up to three statement groups, an algorithm that shares
+only the model rows with the repair. Infeasibility labels for T1 to
+T4-G are computed from the gold reference without any solver call.
+Each of three seeds gives 150 profiles: 10 in T1, 56 in T2, 51 in T3,
+18 in T4, 5 in T4-G and 10 in T4-S, so the benchmark holds 450
+profiles, 351 of them rule-feasible.
+
+% ---------------------------------------------------------------------
+% [07_discussion_tail.tex, Limitations] delete the sentences on the
+% unencoded KDOQI calcium recommendation and on the uncapped protein goal;
+% add after "...the full source text so far.":
+% ---------------------------------------------------------------------
+The KDOQI statement numbers for the calcium range and for protein on
+dialysis are taken from secondary sources and await a check against
+the full guideline. The calcium range applies only without active
+vitamin~D analogues, which the KG does not model, and dialysis is
+treated as metabolically stable maintenance dialysis of either kind.

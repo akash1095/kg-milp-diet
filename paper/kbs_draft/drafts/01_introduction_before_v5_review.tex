@@ -1,0 +1,105 @@
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+% =====================================================================
+
+Many decision problems are solved by optimisation models whose
+constraint set is not fixed but depends on the case at hand, and the
+knowledge that decides which constraints exist is usually richer than
+the model that receives it. A diet plan for a patient with type~2
+diabetes and chronic kidney disease (CKD) is a clear example. The
+plan must keep sodium, protein and fibre within daily limits, yet the
+protein limit that applies depends on whether both conditions are
+present. An allergy to tree nuts must remove every nut and every
+composite dish that contains one, and each limit has to be traceable
+to the guideline statement that imposes it. Clinical
+guidelines are written one disease at a time and rarely address
+comorbidity~\citep{Lugtenberg2011}, so the combination is left to
+whoever builds the model. When the knowledge is maintained by hand
+inside the model, every new combination of conditions becomes a new
+model, and an infeasible model reports conflicting rows rather than
+the statements that produced them.
+
+Three families of methods each address part of this problem, and each
+does so under an assumption that fails when constraints depend on
+conditional knowledge. Mathematical programming for diet design
+assumes that a modeller has already translated the guidance into a
+fixed constraint set~\citep{Gazan2018,vanDooren2018}; only two of 56
+reviewed diet-optimisation studies departed from the standard linear
+formulation~\citep{Donkor2023}, and clinical requirements enter as
+scenarios written for each population~\citep{Alaofe2024,Bekele2023}.
+Graph-grounded optimisation moves the data of a model into a property
+graph and reads coefficients and aggregates through Cypher queries,
+either at every evaluation or once before
+solving~\citep{Mandarapu2026GGO}; the graph supplies data, while the
+structure of each problem is still written by the modeller.
+Knowledge-based meal planners use ontologies and rules to decide which
+foods or meals are admissible and then pass the survivors to a
+heuristic or an optimiser~\citep{Stefanidis2022PROTEIN,Amiri2023}.
+Because admissibility is settled item by item before quantities are
+chosen, the rules filter the input instead of becoming constraints,
+daily totals are checked against ranges fixed per user group, and the
+link between a constraint and its source is lost. Work on
+computer-interpretable guidelines does detect and mitigate
+interactions between recommendations~\citep{Zamborlini2016,MitPlan2021},
+but it reasons about therapies and alerts rather than nutrient
+quantities, while infeasibility analysis in optimisation explains rows
+rather than the statements behind them~\citep{Chinneck2008,Junker2004}.
+
+This paper treats the knowledge graph (KG) as a knowledge base whose
+rules decide which constraints exist for each instance, and compiles
+the result into an optimisation model. The method rests on one
+observation: in the target class of problems, whether a rule applies
+depends only on attributes of the instance (the patient's conditions,
+allergies, drugs and body weight) and never on the decision
+variables. All KG reasoning, including class and ingredient closure,
+the evaluation of \emph{only if} and \emph{except if} conditions and
+the merging of bounds, can therefore run before any solver call, and
+the compiled model stays linear and small. Pre-evaluating graph
+queries before solving corresponds to the pre-materialised pattern of
+graph-grounded optimisation~\citep{Mandarapu2026GGO}; what changes is
+the content of the queries, which return constraints derived from
+rules rather than coefficients read from data. Because every row of
+the compiled model is emitted from a rule, it carries the rule's
+provenance, and an infeasible model can be repaired by relaxing the
+smallest set of source statements instead of the smallest set of
+rows.
+
+The paper makes four contributions, each tested by a named experiment
+in a case study on multimorbid diet planning.
+\begin{enumerate}[leftmargin=*,label=(\roman*)]
+  \item An applicability semantics for rules with \emph{only if} and
+  \emph{except if} conditions and a compiler from KG patterns to
+  linear constraints, with a soundness guarantee
+  (\cref{sec:problem,sec:m-rules,sec:m-props}). It is tested by the
+  agreement of the compiled rule sets with a cited gold reference and
+  by an ablation that ignores the conditions (\cref{sec:r-rq1}).
+  \item A compilation of class hierarchies and ingredient composition
+  into exclusion constraints (\cref{sec:m-excl}), tested by an
+  ablation without the closure (\cref{sec:r-rq1}).
+  \item Constraint-level provenance and a repair model that returns a
+  minimum set of source statements whose relaxation admits a solution
+  (\cref{sec:m-repair}), tested on injected and model-level conflicts
+  against exhaustive enumeration (\cref{sec:r-rq3}).
+  \item A solver-neutral compiled model that runs unchanged on two
+  mixed-integer linear programming (MILP) solvers, a constraint
+  programming solver with conservative integer scaling and a
+  population heuristic (\cref{sec:m-solvers}), tested by agreement on
+  status, correction sets and objective values, by solve time and by
+  food-pool size (\cref{sec:r-rq4}).
+\end{enumerate}
+The gold reference rule set used in the evaluation, built from cited
+United States sources by a stated combining procedure, is released
+with the code.
+
+The claims concern one domain, one-day plans and synthetic profiles.
+The case study tests whether the compiled models are faithful to a
+cited reference and whether each KG mechanism changes the result. It
+does not test clinical validity, acceptance by patients or the
+judgement of dietitians, and building optimisation models from a KG
+is not claimed as new. \Cref{sec:related} reviews
+related work, \cref{sec:problem} states the problem in domain-free
+terms, \cref{sec:method} describes the method, \cref{sec:case}
+instantiates it for diet planning, \cref{sec:results} reports the
+results and \cref{sec:discussion} discusses them before
+\cref{sec:conclusion} concludes.

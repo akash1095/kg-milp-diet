@@ -1,3 +1,49 @@
+# Notes for the v5 rerun (10 Dec 2026)
+
+Everything below "v4 notes" is the earlier overnight note. Read this part first.
+
+## What changed in v5
+- **Dialysis** is now a treatment-status condition that occurs together with CKD. The CKD protein rules
+  (R06, R07) and the ADA target (R03) carry *except if dialysis*. R23 sets dialysis protein at 1.0–1.2 g/kg.
+- **CKD calcium** (R22, KDOQI 6.2.1) is 800–1000 mg, with *except if dialysis*. With osteoporosis
+  (≥1200 mg for women 51+ and men 71+) this is a real conflict between two guidelines, which gives the new
+  tier **T4-G** (5 per seed).
+- **Goals are capped** at the merged hard ceiling (`compiler._cap_goals`). The protein goal no longer
+  exceeds the CKD ceiling.
+- **Rule-set F1** now counts only the binding bound per (sense, nutrient), as gold step 4 does
+  (`compiler.semantic_rule_set`). Without this, CKD + osteoporosis showed a false F1 below 1.
+- Gold: `CKD-Ca` is now enforced, plus new rows `CKD+DIAL-Pro` (override) and `CKD+OST-Ca`
+  (recorded conflict). `verify.resolve_reference` now lets an override also replace another combination
+  row. `scripts/recheck.py` knows about dialysis and CKD calcium.
+- Benchmark `profiles/v5`: 450 profiles (150 per seed), 351 rule-feasible.
+
+## v5 headline results (external gold, all seeds)
+- kg_full: 0 violations out of 349 plans. F1 = 1.000. Recheck agrees on 2539 of 2539 plans.
+- No closure: 44.4%. Flat table: 54.1%. Nutrient table: 81.5%.
+- **No conditions: 10.4%.** All 36 are dialysis profiles. The system wrongly flags them infeasible, then the
+  repair relaxes the *dialysis* statement and returns too little protein. Contribution (i) now has a safety
+  result, not just a precision one. Extra bounds that do not apply: 111 of 345 profiles.
+- Conflicts: T4 54/54, T4-G 15/15, T4-S 29/30 (one hit the time limit). Every correction set was minimum
+  and preferred. In T4-G the repair relaxed the osteoporosis floor 11 times and the CKD ceiling 4 times
+  (both have equal weight; the slack stage breaks the tie).
+- Solvers (seed 1): HiGHS, CBC and CP-SAT give 0 violations. One CP-SAT T4-S correction set was
+  non-minimum because the repair hit its time limit.
+- Frontier: the hypertension + CKD profile now reaches zero shortfall, because the protein goal is capped.
+  The Jain + CKD profile keeps a vitamin D shortfall.
+
+## What I changed in the paper (cloud copy; merged on sync)
+Sections 04 (goal cap), 05 (rule base, rule table, gold, benchmark with six tiers), 06 (all v5 numbers;
+new paragraphs on the conditions ablation, T4-G, timeouts and solvers), 07 (principal findings,
+limitations), 08, 00 and appendix (T4-G generator text). `drafts/v5_changes.tex` holds the same text as
+separate blocks.
+
+## Still open
+- KDOQI statement numbers for calcium (6.2.1?) and dialysis protein need checking in the full text.
+- Price source: the paper says "USDA" with a TODO. Please name the exact dataset and year.
+- The sensitivity paragraph still has typed-in numbers (updated to v5).
+
+# v4 notes (7 Dec 2026)
+
 # Morning notes: overnight run and exploratory KBS draft
 
 Branch `method-experiment`, nothing committed. Every change is in this repo.

@@ -30,6 +30,8 @@
 \makeatletter\newcommand{\inputtab}[1]{\@@input #1 }\makeatother
 
 \newcommand{\rel}[1]{\textsf{\small #1}}
+\newif\ifshowpids \showpidstrue
+\newcommand{\pid}[1]{\ifshowpids{\color{gray}\scriptsize[#1]}\enspace\fi}
 \setlength{\emergencystretch}{2em}
 \renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.75}\setcounter{topnumber}{3}\setcounter{totalnumber}{5}
 
@@ -60,7 +62,7 @@ multimorbid diet planning}
 \begin{highlights}
 \item Rules in a knowledge graph decide which constraints each optimisation instance gets.
 \item Only-if and except-if conditions are evaluated before solving, so models stay linear.
-\item Without class and ingredient closure, 47\% of plans broke a cited rule; with it, none.
+\item Without class and ingredient closure, 44\% of plans broke a cited rule; with it, none.
 \item Infeasible models are repaired by relaxing a minimum set of source statements.
 \item One compiled model runs unchanged on HiGHS, CBC and CP-SAT with the same safety.
 \end{highlights}

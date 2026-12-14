@@ -20,7 +20,7 @@ WATCH = re.compile(r"\b(crucial|robust|comprehensive|nuanced|multifaceted|holist
 ABBR = re.compile(r"\b([A-Z]{2,}[A-Za-z0-9-]*)\b")
 ALLOWED = {"USDA", "SR", "ID", "HTN", "CP-SAT", "CBC", "HiGHS", "FoodOn", "PuLP", "JSON", "CSV", "OR",
            "PROV-O", "CPU", "GHz", "RAM", "II", "III", "IV", "URL", "DOI", "LaTeX", "SAT", "AND", "NOT",
-           "RQ1", "RQ2", "RQ3", "RQ4", "T1", "T2", "T3", "T4", "T4-S", "M1", "M2", "M3", "M4", "M5", "M6",
+           "RQ1", "RQ2", "RQ3", "RQ4", "T1", "T2", "T3", "T4", "T4-G", "T4-S", "M1", "M2", "M3", "M4", "M5", "M6",
            "M7", "M8", "M9", "M10", "M11", "M12", "IU", "COR", "B-NR", "KDIGO", "RDA", "UL", "CDRR",
            "OWL", "RDF", "SWRL", "TOPSIS", "PROTEIN", "AI", "ACG", "BHOF", "NASEM", "IOM", "AHA", "ACC",
            "HFSA", "ACR", "KDOQI", "ADA", "FDA", "NIH", "ODS", "GOAL", "APOC"}

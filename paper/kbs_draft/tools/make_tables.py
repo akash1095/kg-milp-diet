@@ -155,7 +155,7 @@ def ladder() -> None:
     # conflicts
     cl = []
     for s in ("kg_full", "flat_table", "kg_no_context", "strict_milp"):
-        for t in ("T4", "T4-S"):
+        for t in ("T4", "T4-G", "T4-S"):
             rs = [r for r in rows if r["system"] == s and r["tier"] == t]
             if not rs:
                 continue
@@ -200,6 +200,20 @@ def ladder() -> None:
     ts_ = [r for r in rows if r["system"] == "flat_table" and r["tier"] == "T4-S" and r["status"] == "optimal"]
     m("tsPlannedFlat", len(ts_))
     m("tsViolFlat", sum(1 for r in ts_ if r["viol_ext"]))
+    for s_ in ORDER:
+        fe_ = [r for r in rows if r["system"] == s_ and not r["expect_infeasible"]]
+        m(f"falseAlarm{MAC[s_]}", sum(bool(r["flagged_infeasible"]) for r in fe_))
+    import json as _json
+    dial_ids = {(_p.parent.name.replace("seed", ""), _p.stem) for _p in (ROOT / "profiles" / "v5").glob("seed*/*.json")
+                if "dialysis" in _json.loads(_p.read_text(encoding="utf-8")).get("conditions", [])}
+    def _isdial(r):
+        return (str(r["seed"]), r["profile"]) in dial_ids
+    m("nDialysis", sum(1 for r in rows if r["system"] == "kg_full" and not r["expect_infeasible"] and _isdial(r)))
+    for s_ in ORDER:
+        rs_ = [r for r in rows if r["system"] == s_ and not r["expect_infeasible"] and _isdial(r)]
+        m(f"dialFlag{MAC[s_]}", sum(bool(r["flagged_infeasible"]) for r in rs_))
+        m(f"dialViol{MAC[s_]}", sum(1 for r in rs_ if r["planned"] and r["svr_ext"]))
+        m(f"dialPlanned{MAC[s_]}", sum(1 for r in rs_ if r["planned"]))
     m("nAll", len([r for r in rows if r["system"] == "kg_full"]))
     m("unverifiedProfiles", sum(1 for r in full if r.get("unverified_gold_rows")))
     m("medVars", med([r["n_vars"] for r in full if r.get("n_vars")]))
@@ -307,7 +321,7 @@ def sensitivity() -> None:
     from kgdiet.spec import UserSpec
     kg = KG.load()
     pref = {p["id"]: {f.split(":", 1)[1] for f in UserSpec.from_dict(p).resolve(kg).preferred_ids}
-            for p in load_profiles(ROOT / "profiles" / "v4" / "seed1") if p.get("preferred_foods")}
+            for p in load_profiles(ROOT / "profiles" / "v5" / "seed1") if p.get("preferred_foods")}
     out = []
     for st in dict.fromkeys(r["setting"] for r in rows):
         rs = [r for r in rows if r["setting"] == st and r["planned"]]
@@ -316,6 +330,10 @@ def sensitivity() -> None:
         lab = (f"weighted, $w={w[2:]}$" if obj == "weighted" else f"lexicographic, $\\delta={d[2:]}$")
         out.append(f"{lab} & {len(rs)} & {sum(r['svr_ext'] for r in rs)} & {pct(sum(r['shortfall'] for r in rs) / len(rs), 2)}"
                    f" & {used:.2f} & {sum(r['cost'] for r in rs) / len(rs):.2f} \\\\")
+        key = ("W" + w[2:] if obj == "weighted" else "Lex" + d[2:]).replace(".", "p")
+        m(f"sens{key}Short", pct(sum(r['shortfall'] for r in rs) / len(rs), 2))
+        m(f"sens{key}Pref", f"{used:.2f}")
+        m(f"sens{key}Cost", f"{sum(r['cost'] for r in rs) / len(rs):.2f}")
     m("sensN", len([r for r in rows if r["setting"] == rows[0]["setting"]]))
     (GEN / "tab_sensitivity.tex").write_text("\n".join(out) + "\n", encoding="utf-8")
 
@@ -348,6 +366,7 @@ def gold() -> None:
     rows = list(csv.DictReader(open(ROOT / "data" / "gold" / "gold_reference.csv", encoding="utf-8")))
     m("goldRows", len(rows))
     m("goldVerified", sum(r["verified"] == "yes" for r in rows))
+    m("goldValues", sum(r["verified"] == "values-confirmed" for r in rows))
     m("goldNumeric", sum(r["sense"] in ("min", "max", "range") for r in rows))
 
 

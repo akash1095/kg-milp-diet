@@ -1,24 +1,11 @@
-Optimisation models for personalised decisions often draw constraints
-from bodies of guidance that interact: a rule may apply
-only to some instances, may be overridden in others, may name a class
-rather than the items it covers, and may conflict with another rule.
-Using a knowledge graph as a data store, or filtering items with
-ontology rules, leaves these interactions to problem-specific code. This paper presents a compiler in
-which rules held in a knowledge graph decide which constraints each
-instance receives. Applicability is evaluated before solving, so the
-model stays linear. Class and ingredient closure turns one rule into
-all the exclusions it implies. Each row keeps its source statement, so
-an infeasible model is repaired by relaxing a minimum set of
-statements.
-The compiled model is solver-neutral. In a case study on diet
-planning with eight chronic conditions, three dietary patterns and two
-drugs, \rNProfiles{} synthetic profiles were scored against a gold
-reference built from cited guidelines. Compiled plans broke no gold
-rule on \rNFull{} rule-feasible profiles, against \rSvrNoClos{}\% without
-closure and \rSvrNut{}\% with nutrient targets alone; ignoring the
-applicability conditions broke no rule but imposed bounds that did not
-apply in a quarter of the profiles. The repair returned a minimum
-correction set in all \rNConflict{} conflict profiles. Two mixed-integer
-solvers and a constraint-programming solver agreed on safety and on the
-size of the correction sets. The evidence concerns faithful compilation
-of cited rules, not clinical benefit.
+Optimisation models for personalised decisions often draw constraints from bodies of guidance that interact: a rule may apply only to some instances, may be suspended in others, may name a class instead of the items it covers, and may conflict with another rule.
+Using a knowledge graph as a data store, or filtering items with ontology rules, leaves these interactions to problem-specific code.
+This paper presents a compiler in which rules held in a knowledge graph decide which constraints each instance receives.
+Applicability is evaluated before solving, so the model stays linear and solver-neutral.
+Class and ingredient closure turns one rule into all the exclusions it implies, and each row keeps its source statement, so an infeasible model is repaired by relaxing a minimum set of statements.
+In a diet-planning case study with eight chronic conditions, dialysis, three dietary patterns and two drugs, \rNProfiles{} synthetic profiles were scored against a gold reference built from cited guidelines.
+Compiled plans broke no gold rule on the \rNFull{} planned rule-feasible profiles, against \rSvrNoClos{}\% without closure and \rSvrNut{}\% with nutrient targets alone.
+Ignoring the applicability conditions broke rules in \rSvrNoCond{}\% of plans, all on dialysis: the missing exception produced a false conflict, which the repair resolved by relaxing the dialysis range.
+The repair returned a minimum correction set for every conflict it decided, including conflicts between two guidelines.
+Two mixed-integer solvers and a constraint-programming solver gave plans of the same safety.
+The evidence concerns faithful compilation of cited rules, not clinical benefit.

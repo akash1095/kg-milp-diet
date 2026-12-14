@@ -65,25 +65,22 @@ give different protein and sodium figures for CKD. An encoding by a
 dietitian blind to the KG, with an agreement statistic, would address
 the first two points.
 
-The rule base is small: eight conditions, two drugs and three diet
-patterns, with twelve rules that carry numbers. It is also
-incomplete. Checking the gold rows brought to light a KDOQI
-recommendation of 800 to 1000\,mg of total calcium per day in CKD,
-which neither the KG nor the gold reference encodes. Together
-with the osteoporosis floor of 1200\,mg for women over 50, it would
-create a genuine conflict between two source statements, which is the
-kind of case the repair is designed for but which the benchmark does
-not yet contain. Plans cover one day, use whole servings of fixed
+The rule base is small: eight conditions, one treatment status, two
+drugs and three diet patterns, with sixteen rules that carry numbers
+from twelve source statements. The KDOQI statement numbers for the
+calcium range and for protein on dialysis are taken from secondary
+sources and await a check against the full guideline. The calcium
+range applies only without active vitamin~D analogues, which the KG
+does not model, and dialysis is treated as metabolically stable
+maintenance dialysis of either kind. Plans cover one day, use whole servings of fixed
 size, and represent acceptability only through preferences, slots and
 substitutes. The food pool has 77 items; 32 nutrient values are
 imputed, and the ingredient lists of the composite foods and the
 FoodOn mappings were written for this study and await verification.
-Food prices come from a table without a dated survey source, so cost
+Food prices come from USDA data whose release is still to be
+documented \TODO{exact USDA price source and year}, so cost
 figures compare systems with each other but say nothing about the
-price of a real diet. The recommended protein intake remains a goal
-in CKD profiles although the CKD protein ceiling lies below it, which
-adds a fixed, unremovable part to the shortfall of these profiles; capping the goal at
-the ceiling would be the cleaner choice. Added salt is not modelled, so
+price of a real diet. Added salt is not modelled, so
 food-based sodium understates real intake, and vitamin~D adequacy is assessed from food alone although
 the osteoporosis guideline expects supplements.
 
@@ -102,7 +99,7 @@ inspectable knowledge structure, compiling it before solving, and
 treating the solver as a replaceable component. Because bound
 conflicts do not depend on the data (\cref{prop:conflict}), a rule base can be
 checked for them when it is assembled, before any instance is solved.
-Three extensions follow directly: the missing calcium rule and the
-other open readings of the gold reference, a second domain with its own
+Three extensions follow directly: the open readings of the gold
+reference, a second domain with its own
 reference, and planning over several days, where variety constraints
 couple the days and some rules may depend on the plan itself.
