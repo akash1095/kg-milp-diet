@@ -14,6 +14,8 @@ dependencies = [
     "ortools>=9.10",       # CP-SAT back end
     "scipy>=1.11",         # exact McNemar, Wilcoxon (src/kgdiet/stats.py)
     "matplotlib>=3.8",     # scripts/make_figures.py
+    "rdflib (>=7.6.0,<8.0.0)",
+    "tqdm (>=4.70.1,<5.0.0)",
 ]
 
 [project.optional-dependencies]
