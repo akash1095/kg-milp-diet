@@ -39,15 +39,36 @@ BASE = SolveOptions(time_limit=90, stage3_time_limit=120, threads=1)
 
 
 def one_seed() -> Path:
-    """The seed-1 slice of a v5-style benchmark; a flat benchmark (v6) is used whole."""
+    """Resolve the seed-1 profile folder used by single-seed experiments.
+
+    Returns:
+        Path: ``PROFILES / "seed1"`` for a v5-style benchmark with per-seed
+        subfolders, or ``PROFILES`` itself when it is a flat v6-style folder.
+    """
     return PROFILES / "seed1" if (PROFILES / "seed1").is_dir() else PROFILES
 
 
 def log(msg: str) -> None:
+    """Print a timestamped, immediately-flushed progress line.
+
+    Args:
+        msg: Message to print, prefixed with an ``HH:MM:SS`` timestamp.
+    """
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
 
 
 def ladder(jobs: int) -> None:
+    """Run the knowledge-ladder experiment over every profile and write the main results.
+
+    Runs all profiles against every system in ``SYSTEMS``, then re-runs
+    ``strict_milp`` (repair disabled) on the profiles where ``kg_full`` did
+    not reach an optimal status, copying the row over where ``kg_full``
+    already solved the strict model. Writes ``results/ladder/runs.csv`` and
+    ``results/ladder/summary.md``.
+
+    Args:
+        jobs: Number of worker processes to use for parallel runs.
+    """
     out = RESULTS / "ladder"
     profs = load_profiles(PROFILES)
     log(f"ladder: {len(profs)} profiles x {len(SYSTEMS)} systems")
@@ -66,6 +87,17 @@ def ladder(jobs: int) -> None:
 
 
 def write_ladder(rows: list[dict], out: Path) -> None:
+    """Write the ladder's raw results and summary report.
+
+    Writes ``out/runs.csv`` and builds ``out/summary.md`` with: SVR against
+    legacy and external gold, the conflict-profiles table, paired
+    continuous-outcome comparisons against ``kg_full`` (Wilcoxon signed-rank),
+    and a per-seed breakdown of ``kg_full`` against external gold.
+
+    Args:
+        rows: Run records, one per (profile, system) task.
+        out: Output directory to write ``runs.csv`` and ``summary.md`` into.
+    """
     write_csv(rows, out / "runs.csv")
     text = ("# Knowledge ladder\n\n## Legacy gold (consistency check: same sources as the KG)\n\n"
             + summarize(rows, gold="leg") + "\n## External gold\n\n" + summarize(rows, gold="ext")
@@ -90,7 +122,11 @@ def write_ladder(rows: list[dict], out: Path) -> None:
 
 
 def patch(jobs: int) -> None:
-    """Rerun conflict rows and rescore the rest after the rounding / repair-gap fix (see CHANGES in summary)."""
+    """Rerun conflict rows and rescore the rest after the rounding / repair-gap fix (see CHANGES in summary).
+
+    Args:
+        jobs: Number of worker processes to use for the reruns.
+    """
     from kgdiet.compiler import semantic_rule_set
     from kgdiet.experiment import _gold, score
     from kgdiet.model import compute_intake
@@ -122,6 +158,18 @@ def patch(jobs: int) -> None:
 
 
 def write_sensitivity(rows: list[dict], out: Path, profs: list[dict]) -> None:
+    """Write the objective-sensitivity raw results and summary table.
+
+    Writes ``out/runs.csv`` and a markdown table in ``out/summary.md`` with
+    one row per objective setting, reporting SVR (external gold), mean DRI
+    shortfall, mean preferred foods used, mean cost, and mean food count.
+
+    Args:
+        rows: Run records, one per (profile, objective setting) task.
+        out: Output directory to write ``runs.csv`` and ``summary.md`` into.
+        profs: Profiles used in the sweep, for resolving each profile's
+            preferred-food set.
+    """
     write_csv(rows, out / "runs.csv")
     kg = KG.load()
     lines = ["| Setting | n | SVR (ext) | DRI shortfall % | preferred foods used (mean) | cost | foods |",
@@ -141,6 +189,17 @@ def write_sensitivity(rows: list[dict], out: Path, profs: list[dict]) -> None:
 
 
 def write_solvers(rows: list[dict], out: Path) -> None:
+    """Write the solver-comparison raw results and summary table.
+
+    Writes ``out/runs.csv`` and a markdown table in ``out/summary.md``
+    comparing every back end in ``SOLVERS`` against HiGHS as the reference:
+    planned/infeasible-detection agreement, correction-set and Phi1
+    agreement, solve-time percentiles, and mean cost.
+
+    Args:
+        rows: Run records, one per (profile, solver) task.
+        out: Output directory to write ``runs.csv`` and ``summary.md`` into.
+    """
     write_csv(rows, out / "runs.csv")
     by = {sv: {r["profile"]: r for r in rows if r["solver"] == sv} for sv in SOLVERS}
     ref = by["highs"]
@@ -192,7 +251,11 @@ def write_solvers(rows: list[dict], out: Path) -> None:
 
 
 def rescore(_jobs: int) -> None:
-    """Recompute every score from the saved servings (plans unchanged), then rebuild the summaries."""
+    """Recompute every score from the saved servings (plans unchanged), then rebuild the summaries.
+
+    Args:
+        _jobs: Unused; kept for a uniform per-part call signature in ``main``.
+    """
     from kgdiet.compiler import semantic_rule_set
     from kgdiet.experiment import _gold, score
     from kgdiet.model import compute_intake
@@ -226,6 +289,16 @@ def rescore(_jobs: int) -> None:
 
 
 def sensitivity(jobs: int) -> None:
+    """Run the objective-sensitivity sweep and write its results.
+
+    Runs ``kg_full`` on seed-1, rule-feasible profiles that have food
+    preferences, once per weighted ``pref_weight`` setting and once per
+    lexicographic ``delta`` setting, to measure how the cost / adequacy /
+    preference trade-off moves as the objective changes.
+
+    Args:
+        jobs: Number of worker processes to use for parallel runs.
+    """
     out = RESULTS / "sensitivity"
     profs = [p for p in load_profiles(one_seed()) if p.get("preferred_foods") and not p["expect_infeasible"]]
     settings = [("weighted", 0.0, w) for w in (0.0, 0.1, 0.25, 0.5, 1.0, 2.0)] + [("lex", d, 0.5) for d in (0.0, 0.05, 0.25)]
@@ -241,6 +314,16 @@ def sensitivity(jobs: int) -> None:
 
 
 def solvers(jobs: int) -> None:
+    """Run the solver-comparison experiment and write its results.
+
+    Solves the same compiled ``kg_full`` model with every back end in
+    ``SOLVERS`` (HiGHS, CBC, CP-SAT, Jaya) over the seed-1 profile set, to
+    check that solution quality is solver-independent and compare solve
+    times.
+
+    Args:
+        jobs: Number of worker processes to use for parallel runs.
+    """
     out = RESULTS / "solvers"
     profs = load_profiles(one_seed())
     rows = []
@@ -255,6 +338,16 @@ def solvers(jobs: int) -> None:
 
 
 def scale(_jobs: int) -> None:
+    """Run the scalability experiment and write its results.
+
+    Compiles and solves 8 representative, feasible T2/T3 seed-1 profiles
+    (preferences stripped) against SR Legacy food pools of increasing size
+    (50, 500, 2000, all) on HiGHS and CP-SAT, recording load/compile/solve
+    time and model size at each pool size.
+
+    Args:
+        _jobs: Unused; kept for a uniform per-part call signature in ``main``.
+    """
     out = RESULTS / "scale"
     out.mkdir(parents=True, exist_ok=True)
     base = [p for p in load_profiles(one_seed()) if p["tier"] in ("T2", "T3") and not p["expect_infeasible"]]
@@ -287,6 +380,16 @@ def scale(_jobs: int) -> None:
 
 
 def write_scale(rows: list[dict], out: Path) -> None:
+    """Write the scalability summary table.
+
+    Writes a markdown table in ``out/summary.md``, grouped by pool size and
+    solver, reporting median compile time, median exclusion/variable counts,
+    median and max solve time, and proven/planned counts.
+
+    Args:
+        rows: Run records, one per (pool, solver, profile) task.
+        out: Output directory to write ``summary.md`` into.
+    """
     lines = ["| Pool | Solver | Foods | Compile ms (median) | Exclusions (median) | Variables (median) | Solve s (median) | Solve s (max) | proven | planned |",
              "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for pool, solver in dict.fromkeys((r["pool"], r.get("solver", "highs")) for r in rows):
@@ -301,6 +404,15 @@ def write_scale(rows: list[dict], out: Path) -> None:
 
 
 def pareto(_jobs: int) -> None:
+    """Run the cost-adequacy Pareto frontier experiment and write its results.
+
+    For a small set of hand-picked, clinically interesting profiles, sweeps
+    an epsilon-constraint on nutrient shortfall to trace the cost-vs-adequacy
+    frontier. Writes ``results/pareto/frontier.csv``.
+
+    Args:
+        _jobs: Unused; kept for a uniform per-part call signature in ``main``.
+    """
     out = RESULTS / "pareto"
     out.mkdir(parents=True, exist_ok=True)
     kg = KG.load()
@@ -327,6 +439,12 @@ def pareto(_jobs: int) -> None:
 
 
 def main() -> None:
+    """Parse CLI arguments and run each requested experiment part in order.
+
+    Supported parts: ``ladder``, ``patch``, ``rescore``, ``sensitivity``,
+    ``solvers``, ``scale``, ``pareto``. ``--profiles`` and ``--results``
+    override the default ``profiles/v5`` and ``results`` folders.
+    """
     ap = argparse.ArgumentParser()
     ap.add_argument("parts", nargs="+", choices=["ladder", "patch", "rescore", "sensitivity", "solvers", "scale", "pareto"])
     ap.add_argument("--jobs", type=int, default=2)
