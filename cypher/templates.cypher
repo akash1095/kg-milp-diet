@@ -61,10 +61,10 @@ UNWIND $owners AS oid
 MATCH (:Drug {id: oid})-[r:STABLE]->(n:Nutrient)
 RETURN oid AS owner, n.id AS nutrient, properties(r) AS props, r.seq AS seq;
 
-// [q_drug_advice] qualitative drug-nutrient advice (recorded, never compiled)
+// [q_drug_advice] drug advice on a nutrient or a food class (recorded, never compiled)
 UNWIND $owners AS oid
-MATCH (:Drug {id: oid})-[r:ADVISES]->(n:Nutrient)
-RETURN oid AS owner, n.id AS nutrient, properties(r) AS props, r.seq AS seq;
+MATCH (:Drug {id: oid})-[r:ADVISES|ADVISES_TIMING]->(n)
+RETURN oid AS owner, type(r) AS rule_type, head(labels(n)) AS label, n.id AS nutrient, properties(r) AS props, r.seq AS seq;
 
 // [q_dri] M9/M10 DRI goals and upper limits for one life stage
 MATCH (:LifeStage {id: $stage})-[r:DRI]->(n:Nutrient)

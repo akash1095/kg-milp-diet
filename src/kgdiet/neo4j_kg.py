@@ -233,9 +233,9 @@ class Neo4jKG(BaseKG):
                                                             "FoodClass")], hierarchy)
 
     def q_drug_advice(self, drugs: list[str]) -> list[dict]:
-        return [{"owner": f"Drug:{r['owner']}", "nutrient": f"Nutrient:{r['nutrient']}",
-                 **self._eprops("ADVISES", r["props"]),
-                 "path": ["User", "TAKES", f"Drug:{r['owner']}", "ADVISES", f"Nutrient:{r['nutrient']}"]}
+        return [{"owner": f"Drug:{r['owner']}", "nutrient": f"{r['label']}:{r['nutrient']}",
+                 **self._eprops(r["rule_type"], r["props"]),
+                 "path": ["User", "TAKES", f"Drug:{r['owner']}", r["rule_type"], f"{r['label']}:{r['nutrient']}"]}
                 for r in self._owner_rows("q_drug_advice", drugs)]
 
     def _owner_rows(self, name: str, owners: list[str]) -> list:

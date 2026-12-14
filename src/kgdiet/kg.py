@@ -332,9 +332,13 @@ class KG(BaseKG):
         return self.with_composites(rows, hierarchy)
 
     def q_drug_advice(self, drugs: list[str]) -> list[dict]:
-        """(u)-[:TAKES]->(d)-[r:ADVISES]->(n): qualitative advice, recorded, never compiled."""
-        return [{"owner": d, "nutrient": e.dst, **e.props, "path": ["User", "TAKES", d, "ADVISES", e.dst]}
-                for d in drugs for e in self.out(d, "ADVISES")]
+        """(u)-[:TAKES]->(d)-[r:ADVISES|ADVISES_TIMING]->(n): advice, recorded, never compiled.
+
+        ``nutrient`` holds the target node: a nutrient, or a food class for timing advice.
+        """
+        return [{"owner": d, "nutrient": e.dst, **e.props, "path": ["User", "TAKES", d, e.type, e.dst]}
+                for d in drugs
+                for e in sorted([*self.out(d, "ADVISES"), *self.out(d, "ADVISES_TIMING")], key=lambda e: e.seq)]
 
     def q_condition_rules(self, conditions: list[str], context: bool = True) -> list[dict]:
         """M5-M7: (u)-[:HAS_CONDITION]->(c)-[r:LIMITS|REQUIRES|ADVISES]->(n).

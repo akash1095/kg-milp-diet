@@ -276,7 +276,7 @@ poetry run python scripts\build_scale_pools.py          # -> data_scale\n50, n50
 Run the next commands only after you edit the data:
 
 ```powershell
-poetry run python scripts\build_composites.py           # foods.csv, food_ingredients.csv, foodon_map.csv
+poetry run python scripts\check_nutrients.py            # nutrient values against USDA; changes nothing
 poetry run python scripts\build_foodon_closure.py       # data\gold\foodon_closure.csv (needs -E data)
 poetry run python scripts\make_benchmark.py --out profiles\v5 --seeds 1 2 3   # about 4 minutes
 ```
@@ -402,7 +402,8 @@ Compare-Object (Get-Content results_claude\ladder\summary.md) (Get-Content resul
 | `scripts\recheck.py` | Independent check of every saved plan against hand-typed gold limits |
 | `scripts\make_benchmark.py` | Generates the benchmark profiles (tiers T1, T2, T3, T4, T4-G, T4-S; 3 seeds) |
 | `scripts\make_figures.py` | Figures from `results\` |
-| `scripts\build_composites.py`, `build_foodon_closure.py`, `build_scale_pools.py` | Data build |
+| `scripts\build_foodon_closure.py`, `build_scale_pools.py` | Data build (the food files themselves are edited by hand) |
+| `scripts\check_nutrients.py`, `audit_tags.py` | Data checks: nutrients against USDA; system exclusions against the FoodOn reference |
 | `paper\kbs_draft\tools\make_tables.py`, `gold_table.py` | Numbers and tables for the paper |
 | `paper\kbs_draft\tools\check_style.py` | Writing checks (pronouns, banned phrases, undefined abbreviations) |
 
