@@ -317,80 +317,79 @@ files = [
 
 [[package]]
 name = "highspy"
-version = "1.15.1"
+version = "1.12.0"
 description = "A thin set of pybind11 wrappers to HiGHS"
 optional = false
-python-versions = ">=3.9"
+python-versions = ">=3.8"
 groups = ["main"]
 files = [
-    {file = "highspy-1.15.1-cp310-cp310-macosx_10_9_x86_64.whl", hash = "sha256:ede82b16a610b07ab16a1ac361d68f924b86f634d0f0d27bd6c94aa9df05732b"},
-    {file = "highspy-1.15.1-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:064f4778ee2a0a22e11220dfc6e6237c332c3062708616391372b86553679d80"},
-    {file = "highspy-1.15.1-cp310-cp310-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:3b5ea8e1bd0b1768f779231e6b54612f0a889bb9eef897844e649f7180e1b15e"},
-    {file = "highspy-1.15.1-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:aa3a97459f9350335b6448b8e83bf73467ab5a80b32f207a52c8fd9c928116bb"},
-    {file = "highspy-1.15.1-cp310-cp310-manylinux_2_26_i686.manylinux_2_28_i686.whl", hash = "sha256:ff1fcca9cbef41de4c506774a7ac77c8bb5289d2ab268c4ad980262553397ff7"},
-    {file = "highspy-1.15.1-cp310-cp310-musllinux_1_2_aarch64.whl", hash = "sha256:bb0d891973210511b6cc369ed9440fda12c58b0ab60a95972d348504cc6f9cf0"},
-    {file = "highspy-1.15.1-cp310-cp310-musllinux_1_2_i686.whl", hash = "sha256:41e52e62366fc56086c45840ecbf31c530f46d0fdd722eec87d39cf9df9215fe"},
-    {file = "highspy-1.15.1-cp310-cp310-musllinux_1_2_x86_64.whl", hash = "sha256:3aedd87892b39e070e011ba30fcdf6cf3724652430d72d33fd05a421b5dce4c6"},
-    {file = "highspy-1.15.1-cp310-cp310-win32.whl", hash = "sha256:3cd22d9cf5affcc414782f3a30e564cdfadfe140a0d55e2f58542b1f2172ae5a"},
-    {file = "highspy-1.15.1-cp310-cp310-win_amd64.whl", hash = "sha256:62785dd5bb0df337c150ba7b53e555ee21a29fdad6d86f72aabaa1615fdd7874"},
-    {file = "highspy-1.15.1-cp311-cp311-macosx_10_9_x86_64.whl", hash = "sha256:45eb9f022f9083ef2e56d66f972d5fd40e6634f4497194b1f3f215ca0e8ea958"},
-    {file = "highspy-1.15.1-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:4b4c7e7af8d7927ed77836e9b869cbae55d6a74b85bb90d04776440b5e14c32b"},
-    {file = "highspy-1.15.1-cp311-cp311-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:070c1ce9238b9e8b4c273253647ab0dbafc1839c195a52c7ef1eeb7ef6976f05"},
-    {file = "highspy-1.15.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a24329c328942b37a6a318ecf163d07dd387974f071b98b4498725eaea80f06f"},
-    {file = "highspy-1.15.1-cp311-cp311-manylinux_2_26_i686.manylinux_2_28_i686.whl", hash = "sha256:138506088c7f6106cbb58d1cd0ef14793dfb47477fd83a7ae0db5b104d1cf969"},
-    {file = "highspy-1.15.1-cp311-cp311-musllinux_1_2_aarch64.whl", hash = "sha256:00e1c13912501e96893136a1805b56b74cb4868fa04c1c2eacc5c0454304e08e"},
-    {file = "highspy-1.15.1-cp311-cp311-musllinux_1_2_i686.whl", hash = "sha256:0b5be1c777d0b57b6dc26e1d9754923e642a17c6313bcdf5186473644b214f0b"},
-    {file = "highspy-1.15.1-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:5de2dddc554442f3572bb4a36116278bee79568fbd726a697251d2606b79a5a1"},
-    {file = "highspy-1.15.1-cp311-cp311-win32.whl", hash = "sha256:605d3204e41a465f9ce2f254571a90e8781605451a5e6a548f6b4be8988afb4f"},
-    {file = "highspy-1.15.1-cp311-cp311-win_amd64.whl", hash = "sha256:4715fcfbcff50fdbcc288499116f7e5722a9f9d2647087d54317febb94ec2b32"},
-    {file = "highspy-1.15.1-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:a781dc8432568ea990fcdcc8d6e4365e67aa4848ca1f99275db096645b27cae3"},
-    {file = "highspy-1.15.1-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:9499d631edeb9642fc08dee59ca6c5815be1764c13a336c58ab7ba063011aa24"},
-    {file = "highspy-1.15.1-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:ef048fa722cdeb80062d271b8ba211cd6650ab73419762d80da7642bbd4a8420"},
-    {file = "highspy-1.15.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:9730647160a6481426729f46d9989a0507d05f3cf96f9fb180f4ab9891bea67b"},
-    {file = "highspy-1.15.1-cp312-cp312-manylinux_2_26_i686.manylinux_2_28_i686.whl", hash = "sha256:6a6a2f21ee31a9205a928fbbc3f8c054893c1aec34f6a7c56588317e2800e673"},
-    {file = "highspy-1.15.1-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:9a6760962b3e813814dc5e88301890d7cce975de5ce97cc3aed589cfdd461811"},
-    {file = "highspy-1.15.1-cp312-cp312-musllinux_1_2_i686.whl", hash = "sha256:787c92d5ff274256ba8848ab174cfc65d5af696f51bffe87423c85b2ea25c3fe"},
-    {file = "highspy-1.15.1-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:dd9ee8e139e7260ec1306a48e30f1bd7937d9cfb8cb201d25da10e1099e5129b"},
-    {file = "highspy-1.15.1-cp312-cp312-win32.whl", hash = "sha256:01c6585e83938ecf4139248b074b2ee736816d63716a20dc608b1d2fc9637b66"},
-    {file = "highspy-1.15.1-cp312-cp312-win_amd64.whl", hash = "sha256:8c548165270608a40147a7ea6d985fd62a65fabf0f075b3c0c59ea910b724223"},
-    {file = "highspy-1.15.1-cp313-cp313-macosx_10_13_x86_64.whl", hash = "sha256:4db297486a7a42a18656d1cc0ea9e1596fe45b8f7f75669a0c55b9081531ee0a"},
-    {file = "highspy-1.15.1-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:818256db731339605a7b2c31cabfcbf820fe50402ff5e9b7aa8410ead06e8735"},
-    {file = "highspy-1.15.1-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:383cd3f28cce0753dec8e949719b10864e068c53a485624fcab4c6b585496dd7"},
-    {file = "highspy-1.15.1-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:238b2ee88b974b21c7e9ef198139502a7d87451939cae143dce789bbda121182"},
-    {file = "highspy-1.15.1-cp313-cp313-manylinux_2_26_i686.manylinux_2_28_i686.whl", hash = "sha256:b6dcc545235c0765b48fc736122b105e174d907622d20986ac653c5b2a04911f"},
-    {file = "highspy-1.15.1-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:6e1f8a21a0f48aedb129a5a60d4cad9ee0767de271cd7450de16192440671b38"},
-    {file = "highspy-1.15.1-cp313-cp313-musllinux_1_2_i686.whl", hash = "sha256:9ea683af80e4fb7c9d712b5df4bae34c63fa9e6afc78d750ba2d9f5e6f3203e0"},
-    {file = "highspy-1.15.1-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:565cf6a6e7c84e36c101b118a3c5fd09bc14aeece599bba12625e79b5ab0cecb"},
-    {file = "highspy-1.15.1-cp313-cp313-win32.whl", hash = "sha256:6cc7008b82094b2a2377338398b38f5b6c306397bd23282e55dec46a101a2dac"},
-    {file = "highspy-1.15.1-cp313-cp313-win_amd64.whl", hash = "sha256:46fe314b918257361c54170852bc561c78d0f84d94e2ad263859d818127e6e76"},
-    {file = "highspy-1.15.1-cp314-cp314-macosx_10_15_x86_64.whl", hash = "sha256:a7b11dc80781052a6e7c163b5c2696fe9e06c72927cfdb48f67f7e8c77096f4f"},
-    {file = "highspy-1.15.1-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:9a00e1278ea46a426b1eaa0aea69df9d72ed1d75b18227cad992384ebbdc0c74"},
-    {file = "highspy-1.15.1-cp314-cp314-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:193b9751d3705bc948552b138800af0ad8af17a5b801d5940d7db7ff1ffc4f10"},
-    {file = "highspy-1.15.1-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:6298b6ef691e83544d395d45fa4e856874c44b32936d85c36564f7697d27bb0b"},
-    {file = "highspy-1.15.1-cp314-cp314-manylinux_2_26_i686.manylinux_2_28_i686.whl", hash = "sha256:9d436b5f8d50b01497d494606695746147e15b8e22eec6ae475a60cb8b22c1d7"},
-    {file = "highspy-1.15.1-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:bbb22b7ceed298c0b75237186eb4671915b1c41c07f966e527643af10493671e"},
-    {file = "highspy-1.15.1-cp314-cp314-musllinux_1_2_i686.whl", hash = "sha256:74c1eb71d3c0fa0c190492d9c0c67266d1dd6b4244c93b53e95a687504db309d"},
-    {file = "highspy-1.15.1-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:cb8b8298a74786e1cbc1a9e102b7749e2bbd9c41826ffd4a1d7ba738232646ff"},
-    {file = "highspy-1.15.1-cp314-cp314-win32.whl", hash = "sha256:780c021441f548711818833d3a986fcb253849734aa00c3bf83d342c38b03629"},
-    {file = "highspy-1.15.1-cp314-cp314-win_amd64.whl", hash = "sha256:864258c59aeaea9d3bd7ccdd10c03258e2be764e2cf1e21f829fd1f8d8c15d57"},
-    {file = "highspy-1.15.1-cp39-cp39-macosx_10_9_x86_64.whl", hash = "sha256:81c869e9c1245e1930d7aa0cb726a3ed27367afe528655235033d461bd75f5b4"},
-    {file = "highspy-1.15.1-cp39-cp39-macosx_11_0_arm64.whl", hash = "sha256:e11bcf5efdd15447e5490d7b1830043c754e26445ab896b8aae23ae7ff047437"},
-    {file = "highspy-1.15.1-cp39-cp39-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:fc6997138d0cffe3ffb5c81dc750b9f272e301a1c6e9d284e212a90e4c188dfe"},
-    {file = "highspy-1.15.1-cp39-cp39-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:cdb93d7a8dfce49b0661b87cc113d5efd9b63b2c2abf7877b7ff508038f317c0"},
-    {file = "highspy-1.15.1-cp39-cp39-manylinux_2_26_i686.manylinux_2_28_i686.whl", hash = "sha256:8a2f1f95baa6151c10c59d838044c138fc485210fad70e6c51cc43332f728f8c"},
-    {file = "highspy-1.15.1-cp39-cp39-musllinux_1_2_aarch64.whl", hash = "sha256:78bd23d371f633056a31e88da13d40606837db46d634626a8fcab6a1168a7370"},
-    {file = "highspy-1.15.1-cp39-cp39-musllinux_1_2_i686.whl", hash = "sha256:3797f2046caa212cfc6b095b057cb6d63e847f4ec6acd9c8e1f791a81f01fa15"},
-    {file = "highspy-1.15.1-cp39-cp39-musllinux_1_2_x86_64.whl", hash = "sha256:b72d0e7b43a623404d2ba49075110883285f3174845eceff209c501f9b21b0db"},
-    {file = "highspy-1.15.1-cp39-cp39-win32.whl", hash = "sha256:16688ab89afba436d2178d30b49bf4bf1620427d57f7cbfed914a3474e010db9"},
-    {file = "highspy-1.15.1-cp39-cp39-win_amd64.whl", hash = "sha256:b517da9c7ee97773b55ff6a23148152be5a9366d2fe2628243e571233821b752"},
-    {file = "highspy-1.15.1.tar.gz", hash = "sha256:20ed2fbf1cb64bf3044ee6632364b7e2653d93e6901e2b19fd3d5df10702e8c5"},
+    {file = "highspy-1.12.0-cp310-cp310-macosx_10_9_x86_64.whl", hash = "sha256:058df1df21e6cde9aa077d5df980912a61b6a0039568872863fdb4f5ee5b2461"},
+    {file = "highspy-1.12.0-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:a938ff413973b958db9ba03d238c38eff43cd7bf306fb5899b30dba9f276ecff"},
+    {file = "highspy-1.12.0-cp310-cp310-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:54bfa28a4e66f11a86667d7e4244b31332a742a56d467eeb2515c0f92a5ca9c8"},
+    {file = "highspy-1.12.0-cp310-cp310-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:76911b672892a87db323cfffe28b15f8023390af20dce7a4b41a4452fabcfda3"},
+    {file = "highspy-1.12.0-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:569ff5c2b23e1ecf6e47c180944aa40b6975001665d1ff3f90dbe3f9ce8c49c0"},
+    {file = "highspy-1.12.0-cp310-cp310-musllinux_1_2_aarch64.whl", hash = "sha256:7ab01b89ae1f4dd19706902b02ea853571832608d4f936127d7fc0f1a7e528fe"},
+    {file = "highspy-1.12.0-cp310-cp310-musllinux_1_2_i686.whl", hash = "sha256:5dae7a5146aee7fe6fd2ca2d49c895ee1a2f90fc772d40613a8213b81e7724da"},
+    {file = "highspy-1.12.0-cp310-cp310-musllinux_1_2_x86_64.whl", hash = "sha256:d042e6777d2985140f02d0d364c3d549dbcf77a955318343cfefe4da0c3d4dac"},
+    {file = "highspy-1.12.0-cp310-cp310-win32.whl", hash = "sha256:d1395231fdfc78e714e4f7610aecb4aca258679504300a8e006e8a2beabc3bbb"},
+    {file = "highspy-1.12.0-cp310-cp310-win_amd64.whl", hash = "sha256:c35f4a64e3d776caa45e77e1fea18006a7ae400f436fbac7b22442f8003824ec"},
+    {file = "highspy-1.12.0-cp311-cp311-macosx_10_9_x86_64.whl", hash = "sha256:8e9a31864c2921fe625d61df8bfe042ea693748cacf6d81b0ec78e46b3f40c95"},
+    {file = "highspy-1.12.0-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:d2ce9eddf5de0c5301bb0997ad3772df0074f100444f334c3d84d984d5fa1d45"},
+    {file = "highspy-1.12.0-cp311-cp311-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:6011bd9696fe41942d3d854a2eb661289dbb28d2964ff6e3d29282fea2c703ce"},
+    {file = "highspy-1.12.0-cp311-cp311-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:dcfe92716545e71ec2c9b23360df7c6bcf0a108d0035d708efbe5d8a9c2e9750"},
+    {file = "highspy-1.12.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:0e60360f2ef725571712ed408594165e50f503d2986552cd94dc0ab6a1b264e7"},
+    {file = "highspy-1.12.0-cp311-cp311-musllinux_1_2_aarch64.whl", hash = "sha256:38813111ce7f80cd350a396bb43947db4b9d90dddd6af50fa381ac07a7985392"},
+    {file = "highspy-1.12.0-cp311-cp311-musllinux_1_2_i686.whl", hash = "sha256:4e56be011cd493a873b8e478407d2e723fa963edaa46b03df5f0b9b694f35c1d"},
+    {file = "highspy-1.12.0-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:fbaf2cdc501539c06393df84b13bdedf987c4aa02588e50f57d23ba3739d2c6f"},
+    {file = "highspy-1.12.0-cp311-cp311-win32.whl", hash = "sha256:aff2a46b477593911aa16aefae8518e3fea31bf474a93ba6367f0c7c515e942b"},
+    {file = "highspy-1.12.0-cp311-cp311-win_amd64.whl", hash = "sha256:13be9cd5d17904d6a5ae02da84cd0bb115ce390e43f3c15d433d169d415a8c77"},
+    {file = "highspy-1.12.0-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:8c8b098a57b4035d5bdbffa2a80a96232c99e4d085aa822e283e98c50a1438b8"},
+    {file = "highspy-1.12.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:3db2958b934d46c0e112e8f9fdba96bb1fb84cfc6f70ddd4492ea62da890fe56"},
+    {file = "highspy-1.12.0-cp312-cp312-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:ecc5bdee740118e18ce928feaf9e309eb4a4a076f27a6780b8b363f1446801b5"},
+    {file = "highspy-1.12.0-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:f6045d1d49627e1dc2f649cda4190c57c823f0cf71bec9d466363f00abbc65a7"},
+    {file = "highspy-1.12.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:f3a72ecea18c0b2cd041e87599d2e0bf6f96cea7133aba838f0128608089e92f"},
+    {file = "highspy-1.12.0-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:1df858cfc71fafef789fe87793e331a17768065f9e9505df1ff10239e4fa6a8d"},
+    {file = "highspy-1.12.0-cp312-cp312-musllinux_1_2_i686.whl", hash = "sha256:455b8688d93124b714e93f0787fb17040fcb5b1b90c59684bd44f66b3b947dbc"},
+    {file = "highspy-1.12.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:948db9f948c79a52f5faafeb71cd8990a84b462245bb2c493d3e16938f038782"},
+    {file = "highspy-1.12.0-cp312-cp312-win32.whl", hash = "sha256:869bdcedd7c309647efef2d4968dc05609815b537f8ccd8144ec2b81c0801a8b"},
+    {file = "highspy-1.12.0-cp312-cp312-win_amd64.whl", hash = "sha256:90c3f9d575a93f0e08490f101b72b8597c7d1ad801d429f31b6ae962a1492a56"},
+    {file = "highspy-1.12.0-cp313-cp313-macosx_10_13_x86_64.whl", hash = "sha256:79a346e811e330fb757a96e3a234b71b5d58ace44e1eba9611b13c2b6efaf0e9"},
+    {file = "highspy-1.12.0-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:57512dc19e18e2daa572acc0ea9561a5c4050d592d21f6db3f8367dd38e50362"},
+    {file = "highspy-1.12.0-cp313-cp313-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:a856e6e33d6d20d177fdc1a6eb34b3b58385a6c757a05695c4b214a5c377e044"},
+    {file = "highspy-1.12.0-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:550ddee715934937da6cfe58f7adceca86b0847e5f8ebd7429cc275218179b95"},
+    {file = "highspy-1.12.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:8a5c58dbd6170073f4ba1bd31e0c7b276404d1456080cb190ed51b4c817629d6"},
+    {file = "highspy-1.12.0-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:a112865dbaace2c9b7e2234bd4415dd6f2b31cb53b53d007d3e53fc3ebfdd387"},
+    {file = "highspy-1.12.0-cp313-cp313-musllinux_1_2_i686.whl", hash = "sha256:32f970c5d35fb6f92ef40a21b27faa9f348783a1de119facd0ee8dbfa52ef478"},
+    {file = "highspy-1.12.0-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:aa040786e1a321e2703834dd5bedf23d6998d6b42984c4b14e157036da655fd0"},
+    {file = "highspy-1.12.0-cp313-cp313-win32.whl", hash = "sha256:adb1735c625e164d1cc114a74f0628cea944b5f4a346ba0726386edbaa838479"},
+    {file = "highspy-1.12.0-cp313-cp313-win_amd64.whl", hash = "sha256:dd826ca82035d125ad3f59ed62878ca2676db1c66870e2b55e025adfa9f9e785"},
+    {file = "highspy-1.12.0-cp38-cp38-macosx_10_9_x86_64.whl", hash = "sha256:f2da34ef9dba7ff6ff39da865e682bc78aa061e59e4783874449aadfa56547d6"},
+    {file = "highspy-1.12.0-cp38-cp38-macosx_11_0_arm64.whl", hash = "sha256:5d8df2ef3761b715d28e7660fcf5f5c27f2bf4d21692b8fbab9623397dc9130c"},
+    {file = "highspy-1.12.0-cp38-cp38-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:7b873d9103435dd668189c44ef362be6350d459a07346948fa186a87509d245b"},
+    {file = "highspy-1.12.0-cp38-cp38-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:059eb26782a4823e0b5448e0fa7416846024ab87f90ed321562ac0751219c42e"},
+    {file = "highspy-1.12.0-cp38-cp38-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a9ac4a8eb96bbaaf445ea9424b5ce4e78ed517498096094ff357cfdc600296f3"},
+    {file = "highspy-1.12.0-cp38-cp38-musllinux_1_2_aarch64.whl", hash = "sha256:ffe3abe6e98871ff227205c59223943d023dbb5982f6501062e73c6b3f1e72bf"},
+    {file = "highspy-1.12.0-cp38-cp38-musllinux_1_2_i686.whl", hash = "sha256:c8b08938e8d1c697aa696619e6e153cf491eeca2004e1bc6d8d89eff0cd459ef"},
+    {file = "highspy-1.12.0-cp38-cp38-musllinux_1_2_x86_64.whl", hash = "sha256:4f5e888d9ebd1105e933c564d08a657a249141181785256af69c0b6ca1841b83"},
+    {file = "highspy-1.12.0-cp38-cp38-win32.whl", hash = "sha256:5be538ee90c2ace60e038486e467d989a7238afc683c1e68b2ba626e315c10fc"},
+    {file = "highspy-1.12.0-cp38-cp38-win_amd64.whl", hash = "sha256:b7c45c288fc5293e3cd06b882e8f4288c1eaebed29e79fdcecf847a7400002b6"},
+    {file = "highspy-1.12.0-cp39-cp39-macosx_10_9_x86_64.whl", hash = "sha256:d3d6a785d38a8b51fe17e927fb5066952c56700377dbaaf4b702f9fc83a1a5b5"},
+    {file = "highspy-1.12.0-cp39-cp39-macosx_11_0_arm64.whl", hash = "sha256:51d186d90db98f3bf43d6279428e897201d91af90a406027ce3b933480075124"},
+    {file = "highspy-1.12.0-cp39-cp39-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:4d5bd7d2017e137d0899ddaf997caa1b0d21ec88dfaa762ad45763822d1e9147"},
+    {file = "highspy-1.12.0-cp39-cp39-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:8d6e08b0998e5770f9e7623d2887ee3e54cd48ec4cd4e954fca63f864e82539c"},
+    {file = "highspy-1.12.0-cp39-cp39-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a0ad5550268479616b9c6a4dd149ed84d4f60d85bb760467b71a97d48f96dc54"},
+    {file = "highspy-1.12.0-cp39-cp39-musllinux_1_2_aarch64.whl", hash = "sha256:d4580c4393763b6c66d149e027c109d1758db3f7b71c4daed6efb5431dbac495"},
+    {file = "highspy-1.12.0-cp39-cp39-musllinux_1_2_i686.whl", hash = "sha256:e4b3edf0a229d767c0fb888839dd4c57393dabc4048ae05b91dc61b5c379238a"},
+    {file = "highspy-1.12.0-cp39-cp39-musllinux_1_2_x86_64.whl", hash = "sha256:54cf7ca62d86666c3d31fca497881908beda84c4a71565f3dee6084ab2ad79ae"},
+    {file = "highspy-1.12.0-cp39-cp39-win32.whl", hash = "sha256:72978df416ce404db9557daa18c5de9afb8bedcd36ff3769d8a89e222381afc1"},
+    {file = "highspy-1.12.0-cp39-cp39-win_amd64.whl", hash = "sha256:5670548a33a40b865d916ebf9e182cd6549900bf759bd93132b60519c0d3d12b"},
+    {file = "highspy-1.12.0.tar.gz", hash = "sha256:91a2da2c090597e34cd2cb57a751816ca6857c8cca8b09ae4d33960fb89ad42c"},
 ]
 
 [package.dependencies]
 numpy = "*"
 
 [package.extras]
-extras = ["highspy-extras (==1.15.1)"]
 test = ["numpy", "pytest"]
 
 [[package]]
@@ -1081,7 +1080,7 @@ files = [
 ]
 
 [package.dependencies]
-numpy = {version = ">=2.3.3", markers = "python_version >= \"3.14\""}
+numpy = {version = ">=2.0.2", markers = "python_version < \"3.14\""}
 python-dateutil = ">=2.9.0"
 tzdata = {version = "*", markers = "sys_platform == \"win32\" or sys_platform == \"emscripten\""}
 
@@ -1692,5 +1691,5 @@ llm = ["anthropic"]
 
 [metadata]
 lock-version = "2.1"
-python-versions = ">=3.14,<3.15"
-content-hash = "c57c3060eb4dc9f9f4bf3577a15bfee3801fe86b22491572b9b47cfa9b0bd124"
+python-versions = ">=3.13,<3.14"
+content-hash = "3902d58bbcce01e25d29410bc2ea0ab8316cce2474ee9d0dc5de8ef7c6fb127a"
