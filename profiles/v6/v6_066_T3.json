@@ -1,0 +1,69 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 35,
+  "weight_kg": 61,
+  "life_state": "",
+  "kcal_min": 2050,
+  "kcal_max": 2250,
+  "conditions": [],
+  "allergies": [
+    "fish"
+  ],
+  "diets": [
+    "vegetarian"
+  ],
+  "drugs": [
+    "hydrochlorothiazide",
+    "warfarin"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Barley (pearled, cooked)",
+    "Cheeseburger (single patty, plain)",
+    "Almond milk (unsweetened)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Almond milk (unsweetened)",
+      "Barley (pearled, cooked)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Cheeseburger (single patty, plain)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class meat (diet) via ingredient Ground beef 85% lean (crumbles, cooked) (G231)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegetarian",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G231",
+          "HAS_INGREDIENT(inv)",
+          "Food:C37"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "overlap:vegetarian+fish allergy",
+    "covers": [
+      "fish",
+      "vegetarian",
+      "hydrochlorothiazide",
+      "warfarin",
+      "F_19_50"
+    ],
+    "stage": "F_19_50"
+  },
+  "id": "v6_066_T3"
+}

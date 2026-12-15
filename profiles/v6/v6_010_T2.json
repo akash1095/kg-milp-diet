@@ -1,0 +1,85 @@
+{
+  "tier": "T2",
+  "sex": "F",
+  "age": 30,
+  "weight_kg": 67,
+  "life_state": "",
+  "kcal_min": 2100,
+  "kcal_max": 2300,
+  "conditions": [
+    "coeliac"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Tomato (raw)",
+    "Burrito with beans, cheese and beef",
+    "Salisbury steak with gravy (frozen)",
+    "Falafel (home prepared)",
+    "Milk (2% fat)",
+    "Mashed potatoes (whole milk and butter)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Mashed potatoes (whole milk and butter)",
+      "Falafel (home prepared)",
+      "Tomato (raw)",
+      "Milk (2% fat)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Burrito with beans, cheese and beef",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C60"
+        ]
+      },
+      {
+        "food": "Salisbury steak with gravy (frozen)",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C58"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "condition:coeliac",
+    "covers": [
+      "coeliac",
+      "F_19_50"
+    ],
+    "stage": "F_19_50"
+  },
+  "id": "v6_010_T2"
+}

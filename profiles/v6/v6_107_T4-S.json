@@ -1,0 +1,115 @@
+{
+  "tier": "T4-S",
+  "sex": "F",
+  "age": 76,
+  "weight_kg": 72,
+  "life_state": "",
+  "kcal_min": 1950,
+  "kcal_max": 2150,
+  "conditions": [
+    "t2dm",
+    "osteoporosis",
+    "heart_failure"
+  ],
+  "diets": [
+    "vegetarian"
+  ],
+  "allergies": [
+    "mollusc",
+    "wheat"
+  ],
+  "drugs": [],
+  "nutrient_bounds": {
+    "phosphorus_mg": {
+      "max": 700
+    },
+    "protein_g": {
+      "min": 140
+    },
+    "iron_mg": {
+      "min": 25
+    }
+  },
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Baked beans (home prepared)",
+    "Cashew butter (unsalted)",
+    "Cheddar cheese",
+    "Kale (raw)"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "model",
+  "meta": {
+    "ordinary_preferences": [
+      "Cashew butter (unsalted)",
+      "Kale (raw)",
+      "Cheddar cheese"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Baked beans (home prepared)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class meat (diet) via ingredient Pork, cured, salt pork, raw (G174)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegetarian",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G174",
+          "HAS_INGREDIENT(inv)",
+          "Food:C52"
+        ]
+      }
+    ],
+    "design_cell": "model-infeasible",
+    "expected_mcs": [
+      [
+        "user:phosphorus_mg:max"
+      ],
+      [
+        "user:protein_g:min"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:phosphorus_mg:max"
+      ],
+      [
+        "user:protein_g:min"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "ADA26-5-Fib",
+      "ADA26-5-Na",
+      "BHOF22-Ca",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg",
+      "user:iron_mg:min",
+      "user:phosphorus_mg:max",
+      "user:protein_g:min"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "t2dm",
+      "osteoporosis",
+      "heart_failure",
+      "mollusc",
+      "wheat",
+      "vegetarian",
+      "F_71_plus"
+    ],
+    "stage": "F_71_plus"
+  },
+  "id": "v6_107_T4-S"
+}

@@ -1,0 +1,75 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 33,
+  "weight_kg": 64,
+  "life_state": "",
+  "kcal_min": 2150,
+  "kcal_max": 2350,
+  "conditions": [
+    "ckd3",
+    "dialysis",
+    "t2dm"
+  ],
+  "allergies": [
+    "peanut"
+  ],
+  "diets": [],
+  "drugs": [
+    "warfarin",
+    "carbidopa_levodopa"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Avocado",
+    "Trail mix (regular, unsalted)",
+    "Tomato (raw)",
+    "Soft taco with ground beef, cheese and lettuce"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Tomato (raw)",
+      "Soft taco with ground beef, cheese and lettuce",
+      "Avocado"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Trail mix (regular, unsalted)",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen peanut (allergy) via ingredient Peanuts (dry roasted) (F11)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:peanut",
+          "HAS_ALLERGEN(inv)",
+          "Food:F11",
+          "HAS_INGREDIENT(inv)",
+          "Food:C01"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:ckd3+dialysis+t2dm",
+    "covers": [
+      "ckd3",
+      "dialysis",
+      "t2dm",
+      "peanut",
+      "warfarin",
+      "carbidopa_levodopa",
+      "F_19_50",
+      "pair:ckd3+dialysis",
+      "pair:ckd3+t2dm",
+      "pair:dialysis+t2dm"
+    ],
+    "stage": "F_19_50"
+  },
+  "id": "v6_041_T3"
+}

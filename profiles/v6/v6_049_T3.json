@@ -1,0 +1,98 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 73,
+  "weight_kg": 64,
+  "life_state": "",
+  "kcal_min": 1850,
+  "kcal_max": 2050,
+  "conditions": [
+    "hypertension",
+    "t2dm",
+    "coeliac"
+  ],
+  "allergies": [
+    "wheat"
+  ],
+  "diets": [],
+  "drugs": [
+    "alendronate",
+    "rifampin"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Cheese enchilada",
+    "Soft taco with ground beef, cheese and lettuce",
+    "Olive oil",
+    "Falafel (home prepared)",
+    "Cashew butter (unsalted)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Falafel (home prepared)",
+      "Cashew butter (unsalted)",
+      "Olive oil"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Cheese enchilada",
+        "families": [
+          "allergy",
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C36"
+        ]
+      },
+      {
+        "food": "Soft taco with ground beef, cheese and lettuce",
+        "families": [
+          "allergy",
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C33"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:hypertension+t2dm",
+    "covers": [
+      "hypertension",
+      "t2dm",
+      "coeliac",
+      "wheat",
+      "alendronate",
+      "rifampin",
+      "F_71_plus",
+      "pair:hypertension+t2dm"
+    ],
+    "stage": "F_71_plus"
+  },
+  "id": "v6_049_T3"
+}

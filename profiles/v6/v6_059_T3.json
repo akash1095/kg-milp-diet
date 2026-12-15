@@ -1,0 +1,91 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 33,
+  "weight_kg": 72,
+  "life_state": "pregnant",
+  "kcal_min": 2350,
+  "kcal_max": 2550,
+  "conditions": [
+    "ckd3"
+  ],
+  "allergies": [
+    "milk"
+  ],
+  "diets": [],
+  "drugs": [
+    "selegiline",
+    "rifampin"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Sunflower seeds",
+    "Strawberries",
+    "Pesto sauce (refrigerated)",
+    "Tuna salad",
+    "Turkey breast (roasted)",
+    "Bean burrito"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Strawberries",
+      "Sunflower seeds",
+      "Tuna salad",
+      "Turkey breast (roasted)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Pesto sauce (refrigerated)",
+        "families": [
+          "allergy",
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Parmesan cheese (F42)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:selegiline",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F42",
+          "HAS_INGREDIENT(inv)",
+          "Food:C02"
+        ]
+      },
+      {
+        "food": "Bean burrito",
+        "families": [
+          "allergy",
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:selegiline",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C16"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:selegiline+allergy:milk+condition:ckd3",
+    "covers": [
+      "ckd3",
+      "milk",
+      "selegiline",
+      "rifampin",
+      "F_pregnant_19_50"
+    ],
+    "stage": "F_pregnant_19_50"
+  },
+  "id": "v6_059_T3"
+}

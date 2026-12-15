@@ -1,0 +1,102 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 46,
+  "weight_kg": 78,
+  "life_state": "",
+  "kcal_min": 2600,
+  "kcal_max": 2800,
+  "conditions": [
+    "ckd3",
+    "kidney_transplant",
+    "t2dm"
+  ],
+  "allergies": [],
+  "diets": [
+    "vegan"
+  ],
+  "drugs": [
+    "dolutegravir",
+    "prednisolone"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Coleslaw",
+    "Blueberries",
+    "Split pea soup (canned)",
+    "Olive oil",
+    "Strawberries",
+    "Chili con carne with beans (canned)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Olive oil",
+      "Strawberries",
+      "Split pea soup (canned)",
+      "Blueberries"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Chili con carne with beans (canned)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class animal_food (diet) via ingredient Ground beef 85% lean (crumbles, cooked) (G231)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegan",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:meat",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G231",
+          "HAS_INGREDIENT(inv)",
+          "Food:C26"
+        ]
+      },
+      {
+        "food": "Coleslaw",
+        "families": [
+          "diet"
+        ],
+        "reason": "class animal_food (diet) via ingredient Egg (hard-boiled) (F43)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegan",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:egg_product",
+          "IS_A(inv)",
+          "Food:F43",
+          "HAS_INGREDIENT(inv)",
+          "Food:C53"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:ckd3+kidney_transplant+t2dm",
+    "covers": [
+      "ckd3",
+      "kidney_transplant",
+      "t2dm",
+      "vegan",
+      "dolutegravir",
+      "prednisolone",
+      "M_19_50",
+      "pair:ckd3+kidney_transplant",
+      "pair:ckd3+t2dm",
+      "pair:kidney_transplant+t2dm"
+    ],
+    "stage": "M_19_50"
+  },
+  "id": "v6_046_T3"
+}

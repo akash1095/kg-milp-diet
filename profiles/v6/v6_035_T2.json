@@ -1,0 +1,59 @@
+{
+  "tier": "T2",
+  "sex": "F",
+  "age": 43,
+  "weight_kg": 70,
+  "life_state": "lactating",
+  "kcal_min": 2500,
+  "kcal_max": 2700,
+  "conditions": [],
+  "allergies": [],
+  "diets": [],
+  "drugs": [
+    "linezolid"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Lentils (cooked)",
+    "Coleslaw",
+    "Pesto sauce (refrigerated)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Lentils (cooked)",
+      "Coleslaw"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Pesto sauce (refrigerated)",
+        "families": [
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Parmesan cheese (F42)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:linezolid",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F42",
+          "HAS_INGREDIENT(inv)",
+          "Food:C02"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:linezolid",
+    "covers": [
+      "linezolid",
+      "F_lactating_19_50"
+    ],
+    "stage": "F_lactating_19_50"
+  },
+  "id": "v6_035_T2"
+}

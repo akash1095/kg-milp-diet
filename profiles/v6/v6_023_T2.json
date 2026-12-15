@@ -1,0 +1,77 @@
+{
+  "tier": "T2",
+  "sex": "M",
+  "age": 59,
+  "weight_kg": 82,
+  "life_state": "",
+  "kcal_min": 2450,
+  "kcal_max": 2650,
+  "conditions": [],
+  "allergies": [
+    "egg"
+  ],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Chili con carne with beans (canned)",
+    "Peanuts (dry roasted)",
+    "Blueberries",
+    "Coleslaw",
+    "French toast (made with 2% milk)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Blueberries",
+      "Peanuts (dry roasted)",
+      "Chili con carne with beans (canned)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "French toast (made with 2% milk)",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen egg (allergy) via ingredient Egg (hard-boiled) (F43)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:egg",
+          "HAS_ALLERGEN(inv)",
+          "Food:F43",
+          "HAS_INGREDIENT(inv)",
+          "Food:C44"
+        ]
+      },
+      {
+        "food": "Coleslaw",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen egg (allergy) via ingredient Egg (hard-boiled) (F43)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:egg",
+          "HAS_ALLERGEN(inv)",
+          "Food:F43",
+          "HAS_INGREDIENT(inv)",
+          "Food:C53"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "allergen:egg",
+    "covers": [
+      "egg",
+      "M_51_70"
+    ],
+    "stage": "M_51_70"
+  },
+  "id": "v6_023_T2"
+}

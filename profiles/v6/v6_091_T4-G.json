@@ -1,0 +1,85 @@
+{
+  "tier": "T4-G",
+  "sex": "F",
+  "age": 62,
+  "weight_kg": 58,
+  "life_state": "",
+  "kcal_min": 1800,
+  "kcal_max": 2000,
+  "conditions": [
+    "ckd3",
+    "osteoporosis",
+    "prediabetes"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Tuna submarine sandwich (white bread)",
+    "Chicken tenders (breaded)",
+    "Avocado",
+    "Strawberries"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "rule",
+  "meta": {
+    "ordinary_preferences": [
+      "Strawberries",
+      "Avocado",
+      "Tuna submarine sandwich (white bread)",
+      "Chicken tenders (breaded)"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [
+      [
+        "BHOF22-Ca"
+      ],
+      [
+        "KDOQI-6.2.1"
+      ]
+    ],
+    "mcs_size": 1,
+    "design_cell": "gold-disagreement:ckd3+osteoporosis+prediabetes",
+    "disagreements": [
+      [
+        "calcium_mg",
+        "gold[OST-Ca-F51] calcium_mg min 1200 per_day",
+        "gold[CKD-Ca] calcium_mg range 800-1000 per_day"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "BHOF22-Ca"
+      ],
+      [
+        "KDOQI-6.2.1"
+      ]
+    ],
+    "rule_groups": [
+      "BHOF22-Ca",
+      "KDOQI-3.0.1",
+      "KDOQI-3.1.1-CKD3",
+      "KDOQI-6.2.1",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "ckd3",
+      "osteoporosis",
+      "prediabetes",
+      "F_51_70",
+      "pair:ckd3+osteoporosis"
+    ],
+    "stage": "F_51_70"
+  },
+  "id": "v6_091_T4-G"
+}

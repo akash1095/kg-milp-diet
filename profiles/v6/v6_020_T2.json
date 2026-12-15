@@ -1,0 +1,79 @@
+{
+  "tier": "T2",
+  "sex": "M",
+  "age": 26,
+  "weight_kg": 91,
+  "life_state": "",
+  "kcal_min": 3100,
+  "kcal_max": 3300,
+  "conditions": [],
+  "allergies": [],
+  "diets": [
+    "jain"
+  ],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Spanish rice",
+    "Soy milk (unsweetened)",
+    "Baked beans (home prepared)",
+    "Black beans (cooked)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Soy milk (unsweetened)",
+      "Black beans (cooked)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Spanish rice",
+        "families": [
+          "diet"
+        ],
+        "reason": "class root_vegetable (diet) via ingredient Onion (raw) (F25)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:jain",
+          "FORBIDS",
+          "IS_A(inv)",
+          "Food:F25",
+          "HAS_INGREDIENT(inv)",
+          "Food:C59"
+        ]
+      },
+      {
+        "food": "Baked beans (home prepared)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class meat (diet) via ingredient Pork, cured, salt pork, raw (G174)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:jain",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G174",
+          "HAS_INGREDIENT(inv)",
+          "Food:C52"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "diet:jain",
+    "covers": [
+      "jain",
+      "M_19_50"
+    ],
+    "stage": "M_19_50"
+  },
+  "id": "v6_020_T2"
+}

@@ -1,0 +1,142 @@
+{
+  "tier": "T4-S",
+  "sex": "F",
+  "age": 69,
+  "weight_kg": 61,
+  "life_state": "",
+  "kcal_min": 1800,
+  "kcal_max": 2000,
+  "conditions": [
+    "ckd3",
+    "hypertension",
+    "t2dm"
+  ],
+  "diets": [
+    "vegan"
+  ],
+  "allergies": [
+    "shellfish"
+  ],
+  "drugs": [
+    "isoniazid"
+  ],
+  "nutrient_bounds": {
+    "fat_g": {
+      "max": 50
+    },
+    "carbs_g": {
+      "max": 130
+    }
+  },
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Bean burrito",
+    "Blueberries",
+    "Pesto sauce (refrigerated)",
+    "Mushroom barley soup (prepared)"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "model",
+  "meta": {
+    "ordinary_preferences": [
+      "Blueberries",
+      "Mushroom barley soup (prepared)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Bean burrito",
+        "families": [
+          "diet",
+          "drug"
+        ],
+        "reason": "class cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:isoniazid",
+          "AVOID",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:aged_cheese",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C16"
+        ]
+      },
+      {
+        "food": "Pesto sauce (refrigerated)",
+        "families": [
+          "diet",
+          "drug"
+        ],
+        "reason": "class cheese (drug) via ingredient Parmesan cheese (F42)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:isoniazid",
+          "AVOID",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:aged_cheese",
+          "IS_A(inv)",
+          "Food:F42",
+          "HAS_INGREDIENT(inv)",
+          "Food:C02"
+        ]
+      }
+    ],
+    "design_cell": "model-infeasible",
+    "expected_mcs": [
+      [
+        "KDOQI-3.0.2"
+      ],
+      [
+        "user:carbs_g:max"
+      ],
+      [
+        "user:fat_g:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:carbs_g:max"
+      ],
+      [
+        "user:fat_g:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "ADA26-5-Fib",
+      "ADA26-5-Na",
+      "AHA25-5.1-Na",
+      "KDOQI-3.0.2",
+      "KDOQI-3.1.1-CKD3",
+      "KDOQI-6.2.1",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg",
+      "user:carbs_g:max",
+      "user:fat_g:max"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "ckd3",
+      "hypertension",
+      "t2dm",
+      "shellfish",
+      "vegan",
+      "isoniazid",
+      "F_51_70",
+      "pair:ckd3+hypertension",
+      "pair:ckd3+t2dm",
+      "pair:hypertension+t2dm"
+    ],
+    "stage": "F_51_70"
+  },
+  "id": "v6_108_T4-S"
+}

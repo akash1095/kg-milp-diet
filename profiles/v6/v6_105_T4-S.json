@@ -1,0 +1,123 @@
+{
+  "tier": "T4-S",
+  "sex": "F",
+  "age": 59,
+  "weight_kg": 68,
+  "life_state": "",
+  "kcal_min": 1900,
+  "kcal_max": 2100,
+  "conditions": [
+    "coeliac",
+    "heart_failure"
+  ],
+  "diets": [
+    "vegetarian"
+  ],
+  "allergies": [],
+  "drugs": [
+    "linezolid"
+  ],
+  "nutrient_bounds": {
+    "fat_g": {
+      "max": 40
+    },
+    "carbs_g": {
+      "max": 100
+    }
+  },
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Olive oil",
+    "Cheese sauce (from recipe)",
+    "Cheeseburger (single patty, plain)",
+    "Brown rice (cooked)",
+    "Scrambled eggs"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "model",
+  "meta": {
+    "ordinary_preferences": [
+      "Brown rice (cooked)",
+      "Scrambled eggs",
+      "Olive oil"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Cheese sauce (from recipe)",
+        "families": [
+          "condition",
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:linezolid",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C46"
+        ]
+      },
+      {
+        "food": "Cheeseburger (single patty, plain)",
+        "families": [
+          "condition",
+          "diet",
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:linezolid",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C37"
+        ]
+      }
+    ],
+    "design_cell": "model-infeasible",
+    "expected_mcs": [
+      [
+        "user:carbs_g:max"
+      ],
+      [
+        "user:fat_g:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:carbs_g:max"
+      ],
+      [
+        "user:fat_g:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg",
+      "user:carbs_g:max",
+      "user:fat_g:max"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "coeliac",
+      "heart_failure",
+      "vegetarian",
+      "linezolid",
+      "F_51_70"
+    ],
+    "stage": "F_51_70"
+  },
+  "id": "v6_105_T4-S"
+}

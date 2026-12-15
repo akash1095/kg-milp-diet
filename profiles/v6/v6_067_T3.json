@@ -1,0 +1,68 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 33,
+  "weight_kg": 55,
+  "life_state": "pregnant",
+  "kcal_min": 2300,
+  "kcal_max": 2500,
+  "conditions": [
+    "t2dm",
+    "coeliac"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [
+    "nilotinib",
+    "levothyroxine"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Chicken quesadilla",
+    "Avocado",
+    "Trail mix (regular, unsalted)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Avocado",
+      "Trail mix (regular, unsalted)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Chicken quesadilla",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C35"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pregnant+t2dm",
+    "covers": [
+      "t2dm",
+      "coeliac",
+      "nilotinib",
+      "levothyroxine",
+      "F_pregnant_19_50"
+    ],
+    "stage": "F_pregnant_19_50"
+  },
+  "id": "v6_067_T3"
+}

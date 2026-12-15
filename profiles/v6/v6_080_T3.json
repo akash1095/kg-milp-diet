@@ -1,0 +1,96 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 31,
+  "weight_kg": 81,
+  "life_state": "",
+  "kcal_min": 2800,
+  "kcal_max": 3000,
+  "conditions": [
+    "kidney_transplant",
+    "osteoporosis",
+    "dyslipidaemia"
+  ],
+  "allergies": [
+    "sesame"
+  ],
+  "diets": [
+    "jain"
+  ],
+  "drugs": [
+    "rifampin",
+    "spironolactone"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Orange",
+    "Chili con carne with beans (canned)",
+    "Macaroni and cheese (prepared)",
+    "Cheese sauce (from recipe)",
+    "Lentil soup (French lentil)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Cheese sauce (from recipe)",
+      "Orange",
+      "Macaroni and cheese (prepared)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Lentil soup (French lentil)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class root_vegetable (diet) via ingredient Carrot (raw) (F22)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:jain",
+          "FORBIDS",
+          "IS_A(inv)",
+          "Food:F22",
+          "HAS_INGREDIENT(inv)",
+          "Food:C25"
+        ]
+      },
+      {
+        "food": "Chili con carne with beans (canned)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class meat (diet) via ingredient Ground beef 85% lean (crumbles, cooked) (G231)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:jain",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G231",
+          "HAS_INGREDIENT(inv)",
+          "Food:C26"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "fill",
+    "covers": [
+      "kidney_transplant",
+      "osteoporosis",
+      "dyslipidaemia",
+      "sesame",
+      "jain",
+      "rifampin",
+      "spironolactone",
+      "M_19_50"
+    ],
+    "stage": "M_19_50"
+  },
+  "id": "v6_080_T3"
+}

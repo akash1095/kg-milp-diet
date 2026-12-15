@@ -1,0 +1,96 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 49,
+  "weight_kg": 54,
+  "life_state": "",
+  "kcal_min": 1850,
+  "kcal_max": 2050,
+  "conditions": [
+    "ckd3",
+    "dialysis",
+    "hypertension"
+  ],
+  "allergies": [
+    "egg"
+  ],
+  "diets": [],
+  "drugs": [
+    "selegiline",
+    "baloxavir"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Whole wheat pasta (cooked)",
+    "Macaroni and cheese (prepared)",
+    "Avocado",
+    "Pesto sauce (refrigerated)",
+    "Black beans (cooked)",
+    "Cashew butter (unsalted)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Whole wheat pasta (cooked)",
+      "Black beans (cooked)",
+      "Cashew butter (unsalted)",
+      "Avocado"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Macaroni and cheese (prepared)",
+        "families": [
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:selegiline",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C07"
+        ]
+      },
+      {
+        "food": "Pesto sauce (refrigerated)",
+        "families": [
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Parmesan cheese (F42)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:selegiline",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F42",
+          "HAS_INGREDIENT(inv)",
+          "Food:C02"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:ckd3+dialysis+hypertension",
+    "covers": [
+      "ckd3",
+      "dialysis",
+      "hypertension",
+      "egg",
+      "selegiline",
+      "baloxavir",
+      "F_19_50",
+      "pair:ckd3+dialysis",
+      "pair:ckd3+hypertension",
+      "pair:dialysis+hypertension"
+    ],
+    "stage": "F_19_50"
+  },
+  "id": "v6_040_T3"
+}

@@ -1,0 +1,101 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 29,
+  "weight_kg": 76,
+  "life_state": "pregnant",
+  "kcal_min": 2450,
+  "kcal_max": 2650,
+  "conditions": [
+    "ckd3",
+    "kidney_transplant",
+    "hypertension"
+  ],
+  "allergies": [
+    "sesame"
+  ],
+  "diets": [
+    "jain"
+  ],
+  "drugs": [
+    "lithium",
+    "isoniazid"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Chili con carne with beans (canned)",
+    "Tofu (firm)",
+    "Peanut sauce (peanut butter and soy sauce)",
+    "Garden vegetable soup (canned)",
+    "Barley (pearled, cooked)",
+    "Chia seeds"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Barley (pearled, cooked)",
+      "Peanut sauce (peanut butter and soy sauce)",
+      "Chia seeds",
+      "Tofu (firm)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Chili con carne with beans (canned)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class meat (diet) via ingredient Ground beef 85% lean (crumbles, cooked) (G231)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:jain",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G231",
+          "HAS_INGREDIENT(inv)",
+          "Food:C26"
+        ]
+      },
+      {
+        "food": "Garden vegetable soup (canned)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class root_vegetable (diet) via ingredient Carrot (raw) (F22)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:jain",
+          "FORBIDS",
+          "IS_A(inv)",
+          "Food:F22",
+          "HAS_INGREDIENT(inv)",
+          "Food:C50"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:ckd3+kidney_transplant+hypertension",
+    "covers": [
+      "ckd3",
+      "kidney_transplant",
+      "hypertension",
+      "sesame",
+      "jain",
+      "lithium",
+      "isoniazid",
+      "F_pregnant_19_50",
+      "pair:ckd3+hypertension",
+      "pair:ckd3+kidney_transplant",
+      "pair:hypertension+kidney_transplant"
+    ],
+    "stage": "F_pregnant_19_50"
+  },
+  "id": "v6_043_T3"
+}

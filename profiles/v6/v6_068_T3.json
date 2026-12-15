@@ -1,0 +1,45 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 41,
+  "weight_kg": 65,
+  "life_state": "pregnant",
+  "kcal_min": 2400,
+  "kcal_max": 2600,
+  "conditions": [
+    "hypertension"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [
+    "furosemide",
+    "phenytoin"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Walnuts",
+    "Kale (raw)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Kale (raw)",
+      "Walnuts"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pregnant+hypertension",
+    "covers": [
+      "hypertension",
+      "furosemide",
+      "phenytoin",
+      "F_pregnant_19_50"
+    ],
+    "stage": "F_pregnant_19_50"
+  },
+  "id": "v6_068_T3"
+}

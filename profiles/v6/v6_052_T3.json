@@ -1,0 +1,73 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 48,
+  "weight_kg": 58,
+  "life_state": "pregnant",
+  "kcal_min": 2300,
+  "kcal_max": 2500,
+  "conditions": [
+    "osteoporosis",
+    "coeliac"
+  ],
+  "allergies": [],
+  "diets": [
+    "vegan"
+  ],
+  "drugs": [
+    "isocarboxazid",
+    "cyclosporine"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Brown rice (cooked)",
+    "Quinoa (cooked)",
+    "Tofu (firm)",
+    "Tomato soup (condensed, prepared)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Quinoa (cooked)",
+      "Tofu (firm)",
+      "Brown rice (cooked)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Tomato soup (condensed, prepared)",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C23"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:isocarboxazid+diet:vegan+condition:osteoporosis",
+    "covers": [
+      "osteoporosis",
+      "coeliac",
+      "vegan",
+      "isocarboxazid",
+      "cyclosporine",
+      "F_pregnant_19_50"
+    ],
+    "stage": "F_pregnant_19_50"
+  },
+  "id": "v6_052_T3"
+}

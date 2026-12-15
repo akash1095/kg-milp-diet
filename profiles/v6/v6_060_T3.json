@@ -1,0 +1,100 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 82,
+  "weight_kg": 63,
+  "life_state": "",
+  "kcal_min": 1900,
+  "kcal_max": 2100,
+  "conditions": [
+    "osteoporosis"
+  ],
+  "allergies": [],
+  "diets": [
+    "vegan"
+  ],
+  "drugs": [
+    "selegiline",
+    "furosemide"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Chia seeds",
+    "Pesto sauce (refrigerated)",
+    "Baked beans (home prepared)",
+    "Split pea soup (canned)",
+    "Avocado",
+    "Lentils (cooked)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Chia seeds",
+      "Split pea soup (canned)",
+      "Lentils (cooked)",
+      "Avocado"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Baked beans (home prepared)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class animal_food (diet) via ingredient Pork, cured, salt pork, raw (G174)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegan",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:meat",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G174",
+          "HAS_INGREDIENT(inv)",
+          "Food:C52"
+        ]
+      },
+      {
+        "food": "Pesto sauce (refrigerated)",
+        "families": [
+          "diet",
+          "drug"
+        ],
+        "reason": "class animal_food (diet) via ingredient Parmesan cheese (F42)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegan",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:dairy",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:cheese",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:aged_cheese",
+          "IS_A(inv)",
+          "Food:F42",
+          "HAS_INGREDIENT(inv)",
+          "Food:C02"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:selegiline+diet:vegan+condition:osteoporosis",
+    "covers": [
+      "osteoporosis",
+      "vegan",
+      "selegiline",
+      "furosemide",
+      "M_71_plus"
+    ],
+    "stage": "M_71_plus"
+  },
+  "id": "v6_060_T3"
+}

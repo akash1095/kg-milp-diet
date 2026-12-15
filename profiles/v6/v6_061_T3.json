@@ -1,0 +1,89 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 66,
+  "weight_kg": 76,
+  "life_state": "",
+  "kcal_min": 2000,
+  "kcal_max": 2200,
+  "conditions": [
+    "ckd3",
+    "gout"
+  ],
+  "allergies": [
+    "milk"
+  ],
+  "diets": [],
+  "drugs": [
+    "tranylcypromine",
+    "esomeprazole"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Whole wheat pasta (cooked)",
+    "Orange",
+    "Chicken quesadilla",
+    "Bean burrito"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Orange",
+      "Whole wheat pasta (cooked)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Chicken quesadilla",
+        "families": [
+          "allergy",
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:tranylcypromine",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C35"
+        ]
+      },
+      {
+        "food": "Bean burrito",
+        "families": [
+          "allergy",
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:tranylcypromine",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C16"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:tranylcypromine+allergy:milk+condition:ckd3",
+    "covers": [
+      "ckd3",
+      "gout",
+      "milk",
+      "tranylcypromine",
+      "esomeprazole",
+      "F_51_70"
+    ],
+    "stage": "F_51_70"
+  },
+  "id": "v6_061_T3"
+}

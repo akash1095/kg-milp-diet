@@ -1,0 +1,58 @@
+{
+  "tier": "T2",
+  "sex": "M",
+  "age": 72,
+  "weight_kg": 93,
+  "life_state": "",
+  "kcal_min": 2600,
+  "kcal_max": 2800,
+  "conditions": [],
+  "allergies": [
+    "wheat"
+  ],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Burrito with beans, cheese and beef",
+    "Cucumber (raw)",
+    "Chia seeds"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Cucumber (raw)",
+      "Chia seeds"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Burrito with beans, cheese and beef",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen wheat (allergy) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:wheat",
+          "HAS_ALLERGEN(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C60"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "allergen:wheat",
+    "covers": [
+      "wheat",
+      "M_71_plus"
+    ],
+    "stage": "M_71_plus"
+  },
+  "id": "v6_032_T2"
+}

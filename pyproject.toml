@@ -35,6 +35,10 @@ packages = [{ include = "kgdiet", from = "src" }]
 [tool.poetry.group.dev.dependencies]
 pytest = "*"
 
+
+[tool.poetry.group.paper.dependencies]
+matplotlib = "^3.11.2"
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]

@@ -1,0 +1,40 @@
+{
+  "tier": "T2",
+  "sex": "F",
+  "age": 73,
+  "weight_kg": 58,
+  "life_state": "",
+  "kcal_min": 1750,
+  "kcal_max": 1950,
+  "conditions": [
+    "prediabetes"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Mozzarella cheese (whole milk)",
+    "Waffle (buttermilk, frozen)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Waffle (buttermilk, frozen)",
+      "Mozzarella cheese (whole milk)"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "condition:prediabetes",
+    "covers": [
+      "prediabetes",
+      "F_71_plus"
+    ],
+    "stage": "F_71_plus"
+  },
+  "id": "v6_018_T2"
+}

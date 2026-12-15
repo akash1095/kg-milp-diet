@@ -1,0 +1,95 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 73,
+  "weight_kg": 73,
+  "life_state": "",
+  "kcal_min": 1950,
+  "kcal_max": 2150,
+  "conditions": [
+    "ckd3",
+    "coeliac"
+  ],
+  "allergies": [
+    "milk"
+  ],
+  "diets": [],
+  "drugs": [
+    "phenelzine",
+    "tetracycline"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Chicken quesadilla",
+    "Fried rice (no meat)",
+    "Pine nuts (dried)",
+    "Fish sandwich with tartar sauce",
+    "Olive oil"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Pine nuts (dried)",
+      "Fried rice (no meat)",
+      "Olive oil"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Chicken quesadilla",
+        "families": [
+          "allergy",
+          "condition",
+          "drug"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C35"
+        ]
+      },
+      {
+        "food": "Fish sandwich with tartar sauce",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Hamburger roll (G230)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G230",
+          "HAS_INGREDIENT(inv)",
+          "Food:C38"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:phenelzine+allergy:milk+condition:ckd3",
+    "covers": [
+      "ckd3",
+      "coeliac",
+      "milk",
+      "phenelzine",
+      "tetracycline",
+      "F_71_plus"
+    ],
+    "stage": "F_71_plus"
+  },
+  "id": "v6_057_T3"
+}

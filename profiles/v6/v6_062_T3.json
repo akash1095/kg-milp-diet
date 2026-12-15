@@ -1,0 +1,95 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 76,
+  "weight_kg": 75,
+  "life_state": "",
+  "kcal_min": 1950,
+  "kcal_max": 2150,
+  "conditions": [
+    "osteoporosis"
+  ],
+  "allergies": [],
+  "diets": [
+    "vegan"
+  ],
+  "drugs": [
+    "tranylcypromine",
+    "cyclosporine"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Pancakes (from dry mix, prepared)",
+    "Tofu (firm)",
+    "Blueberries",
+    "Whole wheat pasta (cooked)",
+    "Baked beans (home prepared)",
+    "Carrot (raw)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Blueberries",
+      "Carrot (raw)",
+      "Whole wheat pasta (cooked)",
+      "Tofu (firm)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Baked beans (home prepared)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class animal_food (diet) via ingredient Pork, cured, salt pork, raw (G174)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegan",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:meat",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G174",
+          "HAS_INGREDIENT(inv)",
+          "Food:C52"
+        ]
+      },
+      {
+        "food": "Pancakes (from dry mix, prepared)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class animal_food (diet) via ingredient Milk (2% fat) (F38)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegan",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:dairy",
+          "IS_A(inv)",
+          "Food:F38",
+          "HAS_INGREDIENT(inv)",
+          "Food:C43"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:tranylcypromine+diet:vegan+condition:osteoporosis",
+    "covers": [
+      "osteoporosis",
+      "vegan",
+      "tranylcypromine",
+      "cyclosporine",
+      "F_71_plus"
+    ],
+    "stage": "F_71_plus"
+  },
+  "id": "v6_062_T3"
+}

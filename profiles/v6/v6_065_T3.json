@@ -1,0 +1,99 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 70,
+  "weight_kg": 61,
+  "life_state": "",
+  "kcal_min": 1850,
+  "kcal_max": 2050,
+  "conditions": [],
+  "allergies": [
+    "egg"
+  ],
+  "diets": [
+    "vegan"
+  ],
+  "drugs": [
+    "digoxin",
+    "spironolactone"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Sunflower seeds",
+    "Baked beans (home prepared)",
+    "Bean burrito",
+    "Raisins (seedless)",
+    "Falafel (home prepared)",
+    "Broccoli (raw)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Sunflower seeds",
+      "Raisins (seedless)",
+      "Falafel (home prepared)",
+      "Broccoli (raw)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Bean burrito",
+        "families": [
+          "diet"
+        ],
+        "reason": "class animal_food (diet) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegan",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:dairy",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:cheese",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:aged_cheese",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C16"
+        ]
+      },
+      {
+        "food": "Baked beans (home prepared)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class animal_food (diet) via ingredient Pork, cured, salt pork, raw (G174)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegan",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:meat",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G174",
+          "HAS_INGREDIENT(inv)",
+          "Food:C52"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "overlap:vegan+egg allergy",
+    "covers": [
+      "egg",
+      "vegan",
+      "digoxin",
+      "spironolactone",
+      "F_51_70"
+    ],
+    "stage": "F_51_70"
+  },
+  "id": "v6_065_T3"
+}

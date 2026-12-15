@@ -1,0 +1,101 @@
+{
+  "tier": "T4",
+  "sex": "F",
+  "age": 67,
+  "weight_kg": 81,
+  "life_state": "",
+  "kcal_min": 2050,
+  "kcal_max": 2250,
+  "conditions": [
+    "ckd3",
+    "kidney_transplant",
+    "t2dm"
+  ],
+  "allergies": [
+    "mollusc"
+  ],
+  "diets": [],
+  "drugs": [
+    "ciprofloxacin",
+    "nilotinib"
+  ],
+  "nutrient_bounds": {
+    "fiber_g": {
+      "max": 20
+    }
+  },
+  "objective": "cost",
+  "preferred_foods": [
+    "Peanut butter",
+    "Peanut butter cookies",
+    "Spinach (raw)",
+    "Cheese pizza (regular crust)"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "rule",
+  "meta": {
+    "design_cell": "injected:pair:ckd3+kidney_transplant+t2dm",
+    "derived_from": "v6_045_T3",
+    "injected_conflict": {
+      "group": "user:fiber_g:max",
+      "nutrient": "fiber_g",
+      "sense": "max",
+      "value": 20,
+      "contradicts": "gold[T2D-Fib] fiber_g min 14 per_1000kcal"
+    },
+    "ordinary_preferences": [
+      "Peanut butter",
+      "Peanut butter cookies",
+      "Spinach (raw)",
+      "Cheese pizza (regular crust)"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [
+      [
+        "ADA26-5-Fib"
+      ],
+      [
+        "user:fiber_g:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "expected_mcs_preferred": [
+      [
+        "user:fiber_g:max"
+      ]
+    ],
+    "rule_groups": [
+      "ADA26-5-Fib",
+      "ADA26-5-Na",
+      "KDOQI-3.0.2",
+      "KDOQI-3.1.1-CKD3",
+      "KDOQI-3.1.1-KTx",
+      "KDOQI-6.2.1",
+      "KDOQI-6.5.1",
+      "KDOQI-6.5.1-KTx",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg",
+      "user:fiber_g:max"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "ckd3",
+      "kidney_transplant",
+      "t2dm",
+      "mollusc",
+      "ciprofloxacin",
+      "nilotinib",
+      "F_51_70",
+      "pair:ckd3+kidney_transplant",
+      "pair:ckd3+t2dm",
+      "pair:kidney_transplant+t2dm"
+    ],
+    "stage": "F_51_70"
+  },
+  "id": "v6_089_T4"
+}

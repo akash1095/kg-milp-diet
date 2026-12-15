@@ -1,0 +1,70 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 62,
+  "weight_kg": 59,
+  "life_state": "",
+  "kcal_min": 1800,
+  "kcal_max": 2000,
+  "conditions": [
+    "ckd3"
+  ],
+  "allergies": [
+    "milk"
+  ],
+  "diets": [],
+  "drugs": [
+    "isocarboxazid"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Egg roll (vegetable)",
+    "Potato salad with egg",
+    "Walnuts",
+    "Pesto sauce (refrigerated)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Potato salad with egg",
+      "Walnuts",
+      "Egg roll (vegetable)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Pesto sauce (refrigerated)",
+        "families": [
+          "allergy",
+          "drug"
+        ],
+        "reason": "class cheese (drug) via ingredient Parmesan cheese (F42)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:isocarboxazid",
+          "AVOID",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:aged_cheese",
+          "IS_A(inv)",
+          "Food:F42",
+          "HAS_INGREDIENT(inv)",
+          "Food:C02"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:isocarboxazid+allergy:milk+condition:ckd3",
+    "covers": [
+      "ckd3",
+      "milk",
+      "isocarboxazid",
+      "F_51_70"
+    ],
+    "stage": "F_51_70"
+  },
+  "id": "v6_051_T3"
+}

@@ -1,0 +1,92 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 59,
+  "weight_kg": 71,
+  "life_state": "",
+  "kcal_min": 2300,
+  "kcal_max": 2500,
+  "conditions": [
+    "ckd3",
+    "osteoporosis",
+    "gout"
+  ],
+  "allergies": [
+    "soy"
+  ],
+  "diets": [],
+  "drugs": [
+    "ciprofloxacin",
+    "spironolactone"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Chicken pot pie (frozen)",
+    "Falafel (home prepared)",
+    "Carrot (raw)",
+    "Fried rice (no meat)",
+    "Granola bar (hard, almond)",
+    "Shrimp and vegetables (Chinese)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Carrot (raw)",
+      "Chicken pot pie (frozen)",
+      "Granola bar (hard, almond)",
+      "Falafel (home prepared)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Shrimp and vegetables (Chinese)",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen soy (allergy) via ingredient Soy sauce (soy and wheat, shoyu) (G227)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:soy",
+          "HAS_ALLERGEN(inv)",
+          "Food:G227",
+          "HAS_INGREDIENT(inv)",
+          "Food:C30"
+        ]
+      },
+      {
+        "food": "Fried rice (no meat)",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen soy (allergy) via ingredient Soy sauce (soy and wheat, shoyu) (G227)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:soy",
+          "HAS_ALLERGEN(inv)",
+          "Food:G227",
+          "HAS_INGREDIENT(inv)",
+          "Food:C29"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:ckd3+osteoporosis",
+    "covers": [
+      "ckd3",
+      "osteoporosis",
+      "gout",
+      "soy",
+      "ciprofloxacin",
+      "spironolactone",
+      "M_51_70",
+      "pair:ckd3+osteoporosis"
+    ],
+    "stage": "M_51_70"
+  },
+  "id": "v6_047_T3"
+}

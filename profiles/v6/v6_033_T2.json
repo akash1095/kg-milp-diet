@@ -1,0 +1,85 @@
+{
+  "tier": "T2",
+  "sex": "F",
+  "age": 64,
+  "weight_kg": 70,
+  "life_state": "",
+  "kcal_min": 1900,
+  "kcal_max": 2100,
+  "conditions": [],
+  "allergies": [],
+  "diets": [],
+  "drugs": [
+    "isocarboxazid"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Chicken quesadilla",
+    "Olive oil",
+    "Greek yogurt (plain nonfat)",
+    "Bean burrito",
+    "Spanish rice",
+    "Raisins (seedless)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Greek yogurt (plain nonfat)",
+      "Olive oil",
+      "Raisins (seedless)",
+      "Spanish rice"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Chicken quesadilla",
+        "families": [
+          "drug"
+        ],
+        "reason": "class cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:isocarboxazid",
+          "AVOID",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:aged_cheese",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C35"
+        ]
+      },
+      {
+        "food": "Bean burrito",
+        "families": [
+          "drug"
+        ],
+        "reason": "class cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:isocarboxazid",
+          "AVOID",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:aged_cheese",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C16"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:isocarboxazid",
+    "covers": [
+      "isocarboxazid",
+      "F_51_70"
+    ],
+    "stage": "F_51_70"
+  },
+  "id": "v6_033_T2"
+}

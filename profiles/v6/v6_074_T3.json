@@ -1,0 +1,70 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 28,
+  "weight_kg": 68,
+  "life_state": "",
+  "kcal_min": 2150,
+  "kcal_max": 2350,
+  "conditions": [
+    "prediabetes"
+  ],
+  "allergies": [
+    "peanut"
+  ],
+  "diets": [],
+  "drugs": [
+    "orlistat",
+    "tetracycline"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Cashews",
+    "Couscous (cooked)",
+    "Avocado",
+    "Barley (pearled, cooked)",
+    "Trail mix (regular, unsalted)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Barley (pearled, cooked)",
+      "Couscous (cooked)",
+      "Avocado",
+      "Cashews"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Trail mix (regular, unsalted)",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen peanut (allergy) via ingredient Peanuts (dry roasted) (F11)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:peanut",
+          "HAS_ALLERGEN(inv)",
+          "Food:F11",
+          "HAS_INGREDIENT(inv)",
+          "Food:C01"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "fill",
+    "covers": [
+      "prediabetes",
+      "peanut",
+      "orlistat",
+      "tetracycline",
+      "F_19_50"
+    ],
+    "stage": "F_19_50"
+  },
+  "id": "v6_074_T3"
+}

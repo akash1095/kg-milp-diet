@@ -1,0 +1,149 @@
+{
+  "tier": "T4-S",
+  "sex": "M",
+  "age": 77,
+  "weight_kg": 75,
+  "life_state": "",
+  "kcal_min": 2200,
+  "kcal_max": 2400,
+  "conditions": [
+    "hypertension",
+    "heart_failure",
+    "ckd3"
+  ],
+  "diets": [
+    "vegan"
+  ],
+  "allergies": [
+    "egg",
+    "soy"
+  ],
+  "drugs": [],
+  "nutrient_bounds": {
+    "carbs_g": {
+      "max": 130
+    },
+    "sat_fat_g": {
+      "max": 8
+    },
+    "sodium_mg": {
+      "max": 800
+    }
+  },
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Pesto sauce (refrigerated)",
+    "Avocado",
+    "Chickpeas (cooked)",
+    "Baked beans (home prepared)",
+    "Tomato (raw)",
+    "Orange"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "model",
+  "meta": {
+    "ordinary_preferences": [
+      "Tomato (raw)",
+      "Chickpeas (cooked)",
+      "Avocado",
+      "Orange"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Baked beans (home prepared)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class animal_food (diet) via ingredient Pork, cured, salt pork, raw (G174)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegan",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:meat",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G174",
+          "HAS_INGREDIENT(inv)",
+          "Food:C52"
+        ]
+      },
+      {
+        "food": "Pesto sauce (refrigerated)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class animal_food (diet) via ingredient Parmesan cheese (F42)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegan",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:dairy",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:cheese",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:aged_cheese",
+          "IS_A(inv)",
+          "Food:F42",
+          "HAS_INGREDIENT(inv)",
+          "Food:C02"
+        ]
+      }
+    ],
+    "design_cell": "model-infeasible",
+    "expected_mcs": [
+      [
+        "KDOQI-3.0.1"
+      ],
+      [
+        "user:carbs_g:max"
+      ],
+      [
+        "user:sat_fat_g:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:carbs_g:max"
+      ],
+      [
+        "user:sat_fat_g:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "AHA25-5.1-Na",
+      "KDOQI-3.0.1",
+      "KDOQI-3.1.1-CKD3",
+      "KDOQI-6.2.1",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg",
+      "user:carbs_g:max",
+      "user:sat_fat_g:max",
+      "user:sodium_mg:max"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "hypertension",
+      "heart_failure",
+      "ckd3",
+      "egg",
+      "soy",
+      "vegan",
+      "M_71_plus",
+      "pair:ckd3+hypertension"
+    ],
+    "stage": "M_71_plus"
+  },
+  "id": "v6_110_T4-S"
+}

@@ -1,0 +1,47 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 44,
+  "weight_kg": 56,
+  "life_state": "lactating",
+  "kcal_min": 2300,
+  "kcal_max": 2500,
+  "conditions": [
+    "hypertension"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [
+    "lisinopril",
+    "tetracycline"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Bean burrito",
+    "Lentil soup (French lentil)",
+    "Blueberries"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Blueberries",
+      "Bean burrito",
+      "Lentil soup (French lentil)"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "lactating+hypertension",
+    "covers": [
+      "hypertension",
+      "lisinopril",
+      "tetracycline",
+      "F_lactating_19_50"
+    ],
+    "stage": "F_lactating_19_50"
+  },
+  "id": "v6_071_T3"
+}

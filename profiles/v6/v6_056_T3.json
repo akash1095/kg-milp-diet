@@ -1,0 +1,95 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 63,
+  "weight_kg": 79,
+  "life_state": "",
+  "kcal_min": 2350,
+  "kcal_max": 2550,
+  "conditions": [
+    "osteoporosis",
+    "heart_failure"
+  ],
+  "allergies": [],
+  "diets": [
+    "vegan"
+  ],
+  "drugs": [
+    "linezolid",
+    "atorvastatin"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Coleslaw",
+    "Chili con carne with beans (canned)",
+    "Whole wheat bread",
+    "Apple",
+    "Lentils (cooked)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Whole wheat bread",
+      "Lentils (cooked)",
+      "Apple"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Coleslaw",
+        "families": [
+          "diet"
+        ],
+        "reason": "class animal_food (diet) via ingredient Egg (hard-boiled) (F43)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegan",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:egg_product",
+          "IS_A(inv)",
+          "Food:F43",
+          "HAS_INGREDIENT(inv)",
+          "Food:C53"
+        ]
+      },
+      {
+        "food": "Chili con carne with beans (canned)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class animal_food (diet) via ingredient Ground beef 85% lean (crumbles, cooked) (G231)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegan",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:meat",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G231",
+          "HAS_INGREDIENT(inv)",
+          "Food:C26"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:linezolid+diet:vegan+condition:osteoporosis",
+    "covers": [
+      "osteoporosis",
+      "heart_failure",
+      "vegan",
+      "linezolid",
+      "atorvastatin",
+      "M_51_70"
+    ],
+    "stage": "M_51_70"
+  },
+  "id": "v6_056_T3"
+}

@@ -1,0 +1,96 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 69,
+  "weight_kg": 76,
+  "life_state": "",
+  "kcal_min": 2000,
+  "kcal_max": 2200,
+  "conditions": [
+    "coeliac",
+    "t2dm",
+    "ckd3"
+  ],
+  "allergies": [
+    "tree_nut",
+    "sesame"
+  ],
+  "diets": [],
+  "drugs": [
+    "nilotinib",
+    "omadacycline"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Minestrone soup (chunky)",
+    "Cheese enchilada",
+    "Red bell pepper (raw)",
+    "Fried rice (no meat)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Fried rice (no meat)",
+      "Red bell pepper (raw)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Minestrone soup (chunky)",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Pasta, cooked, enriched, with added salt (G214)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G214",
+          "HAS_INGREDIENT(inv)",
+          "Food:C15"
+        ]
+      },
+      {
+        "food": "Cheese enchilada",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C36"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "fill",
+    "covers": [
+      "coeliac",
+      "t2dm",
+      "ckd3",
+      "tree_nut",
+      "sesame",
+      "nilotinib",
+      "omadacycline",
+      "F_51_70",
+      "pair:ckd3+t2dm"
+    ],
+    "stage": "F_51_70"
+  },
+  "id": "v6_078_T3"
+}

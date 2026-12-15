@@ -1,0 +1,95 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 27,
+  "weight_kg": 79,
+  "life_state": "lactating",
+  "kcal_min": 2750,
+  "kcal_max": 2950,
+  "conditions": [
+    "coeliac",
+    "prediabetes"
+  ],
+  "allergies": [],
+  "diets": [
+    "jain"
+  ],
+  "drugs": [
+    "orlistat",
+    "phenytoin"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Parmesan cheese",
+    "Almonds",
+    "Vegetable lo mein (no meat)",
+    "Bean burrito",
+    "Strawberries"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Almonds",
+      "Strawberries",
+      "Parmesan cheese"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Vegetable lo mein (no meat)",
+        "families": [
+          "condition",
+          "diet"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Pasta, cooked, enriched, with added salt (G214)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G214",
+          "HAS_INGREDIENT(inv)",
+          "Food:C32"
+        ]
+      },
+      {
+        "food": "Bean burrito",
+        "families": [
+          "condition",
+          "diet"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C16"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "lactating+coeliac",
+    "covers": [
+      "coeliac",
+      "prediabetes",
+      "jain",
+      "orlistat",
+      "phenytoin",
+      "F_lactating_19_50"
+    ],
+    "stage": "F_lactating_19_50"
+  },
+  "id": "v6_072_T3"
+}

@@ -1,0 +1,78 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 76,
+  "weight_kg": 78,
+  "life_state": "",
+  "kcal_min": 1950,
+  "kcal_max": 2150,
+  "conditions": [
+    "coeliac",
+    "prediabetes",
+    "heart_failure"
+  ],
+  "allergies": [
+    "shellfish"
+  ],
+  "diets": [
+    "vegan"
+  ],
+  "drugs": [
+    "linezolid"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Bean burrito",
+    "Pine nuts (dried)",
+    "Walnuts",
+    "Split pea soup (canned)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Walnuts",
+      "Pine nuts (dried)",
+      "Split pea soup (canned)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Bean burrito",
+        "families": [
+          "condition",
+          "diet",
+          "drug"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C16"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "fill",
+    "covers": [
+      "coeliac",
+      "prediabetes",
+      "heart_failure",
+      "shellfish",
+      "vegan",
+      "linezolid",
+      "F_71_plus"
+    ],
+    "stage": "F_71_plus"
+  },
+  "id": "v6_075_T3"
+}

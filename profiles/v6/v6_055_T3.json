@@ -1,0 +1,89 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 47,
+  "weight_kg": 73,
+  "life_state": "",
+  "kcal_min": 2500,
+  "kcal_max": 2700,
+  "conditions": [
+    "ckd3",
+    "prediabetes"
+  ],
+  "allergies": [
+    "milk"
+  ],
+  "diets": [],
+  "drugs": [
+    "linezolid",
+    "alendronate"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Blueberries",
+    "Chicken quesadilla",
+    "Pesto sauce (refrigerated)",
+    "Black beans (cooked)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Black beans (cooked)",
+      "Blueberries"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Pesto sauce (refrigerated)",
+        "families": [
+          "allergy",
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Parmesan cheese (F42)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:linezolid",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F42",
+          "HAS_INGREDIENT(inv)",
+          "Food:C02"
+        ]
+      },
+      {
+        "food": "Chicken quesadilla",
+        "families": [
+          "allergy",
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:linezolid",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C35"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:linezolid+allergy:milk+condition:ckd3",
+    "covers": [
+      "ckd3",
+      "prediabetes",
+      "milk",
+      "linezolid",
+      "alendronate",
+      "M_19_50"
+    ],
+    "stage": "M_19_50"
+  },
+  "id": "v6_055_T3"
+}

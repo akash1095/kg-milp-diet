@@ -1,0 +1,61 @@
+{
+  "tier": "T2",
+  "sex": "M",
+  "age": 33,
+  "weight_kg": 77,
+  "life_state": "",
+  "kcal_min": 2750,
+  "kcal_max": 2950,
+  "conditions": [],
+  "allergies": [],
+  "diets": [],
+  "drugs": [
+    "tranylcypromine"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Roast beef submarine sandwich (white bread)",
+    "Burrito with beans, cheese and beef",
+    "Peanut butter",
+    "Tomato (raw)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Tomato (raw)",
+      "Roast beef submarine sandwich (white bread)",
+      "Peanut butter"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Burrito with beans, cheese and beef",
+        "families": [
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:tranylcypromine",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C60"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:tranylcypromine",
+    "covers": [
+      "tranylcypromine",
+      "M_19_50"
+    ],
+    "stage": "M_19_50"
+  },
+  "id": "v6_038_T2"
+}

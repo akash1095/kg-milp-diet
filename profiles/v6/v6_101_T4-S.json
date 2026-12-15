@@ -1,0 +1,90 @@
+{
+  "tier": "T4-S",
+  "sex": "F",
+  "age": 27,
+  "weight_kg": 67,
+  "life_state": "",
+  "kcal_min": 2100,
+  "kcal_max": 2300,
+  "conditions": [
+    "dyslipidaemia",
+    "t2dm",
+    "ckd3"
+  ],
+  "diets": [],
+  "allergies": [],
+  "drugs": [],
+  "nutrient_bounds": {
+    "carbs_g": {
+      "max": 130
+    },
+    "sat_fat_g": {
+      "max": 5
+    },
+    "iron_mg": {
+      "min": 35
+    }
+  },
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Yogurt parfait with fruit and granola",
+    "Black beans (cooked)",
+    "Almond milk (unsweetened)",
+    "Barley (pearled, cooked)"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "model",
+  "meta": {
+    "ordinary_preferences": [
+      "Barley (pearled, cooked)",
+      "Yogurt parfait with fruit and granola",
+      "Almond milk (unsweetened)",
+      "Black beans (cooked)"
+    ],
+    "hidden_preferences": [],
+    "design_cell": "model-infeasible",
+    "expected_mcs": [
+      [
+        "KDOQI-3.0.2"
+      ],
+      [
+        "user:carbs_g:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:carbs_g:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "ADA26-5-Fib",
+      "ADA26-5-Na",
+      "AHA13-SFA",
+      "KDOQI-3.0.2",
+      "KDOQI-3.1.1-CKD3",
+      "KDOQI-6.2.1",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg",
+      "user:carbs_g:max",
+      "user:iron_mg:min",
+      "user:sat_fat_g:max"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "dyslipidaemia",
+      "t2dm",
+      "ckd3",
+      "F_19_50",
+      "pair:ckd3+t2dm"
+    ],
+    "stage": "F_19_50"
+  },
+  "id": "v6_101_T4-S"
+}

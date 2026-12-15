@@ -1,0 +1,61 @@
+{
+  "tier": "T2",
+  "sex": "F",
+  "age": 25,
+  "weight_kg": 79,
+  "life_state": "pregnant",
+  "kcal_min": 2600,
+  "kcal_max": 2800,
+  "conditions": [],
+  "allergies": [],
+  "diets": [],
+  "drugs": [
+    "selegiline"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Salmon (cooked)",
+    "Falafel (home prepared)",
+    "Cheeseburger (single patty, plain)",
+    "Tomato (raw)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Tomato (raw)",
+      "Salmon (cooked)",
+      "Falafel (home prepared)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Cheeseburger (single patty, plain)",
+        "families": [
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:selegiline",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C37"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:selegiline",
+    "covers": [
+      "selegiline",
+      "F_pregnant_19_50"
+    ],
+    "stage": "F_pregnant_19_50"
+  },
+  "id": "v6_037_T2"
+}

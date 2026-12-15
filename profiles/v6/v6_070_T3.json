@@ -1,0 +1,92 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 39,
+  "weight_kg": 73,
+  "life_state": "lactating",
+  "kcal_min": 2600,
+  "kcal_max": 2800,
+  "conditions": [
+    "t2dm",
+    "coeliac"
+  ],
+  "allergies": [],
+  "diets": [
+    "vegetarian"
+  ],
+  "drugs": [
+    "digoxin",
+    "eltrombopag"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Tofu (firm)",
+    "Cheese enchilada",
+    "Cheddar cheese",
+    "Cheeseburger (single patty, plain)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Tofu (firm)",
+      "Cheddar cheese"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Cheese enchilada",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C36"
+        ]
+      },
+      {
+        "food": "Cheeseburger (single patty, plain)",
+        "families": [
+          "condition",
+          "diet"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Hamburger roll (G230)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G230",
+          "HAS_INGREDIENT(inv)",
+          "Food:C37"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "lactating+t2dm",
+    "covers": [
+      "t2dm",
+      "coeliac",
+      "vegetarian",
+      "digoxin",
+      "eltrombopag",
+      "F_lactating_19_50"
+    ],
+    "stage": "F_lactating_19_50"
+  },
+  "id": "v6_070_T3"
+}

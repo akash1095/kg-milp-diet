@@ -1,0 +1,78 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 21,
+  "weight_kg": 95,
+  "life_state": "",
+  "kcal_min": 3200,
+  "kcal_max": 3400,
+  "conditions": [
+    "dyslipidaemia",
+    "coeliac",
+    "gout"
+  ],
+  "allergies": [
+    "milk"
+  ],
+  "diets": [
+    "vegetarian"
+  ],
+  "drugs": [
+    "ciprofloxacin"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Tomato soup (condensed, prepared)",
+    "Almond paste",
+    "Walnuts",
+    "Split pea soup (canned)",
+    "Potato salad with egg"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Split pea soup (canned)",
+      "Almond paste",
+      "Walnuts",
+      "Potato salad with egg"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Tomato soup (condensed, prepared)",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C23"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "fill",
+    "covers": [
+      "dyslipidaemia",
+      "coeliac",
+      "gout",
+      "milk",
+      "vegetarian",
+      "ciprofloxacin",
+      "M_19_50"
+    ],
+    "stage": "M_19_50"
+  },
+  "id": "v6_073_T3"
+}

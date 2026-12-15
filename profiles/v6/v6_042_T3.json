@@ -1,0 +1,103 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 57,
+  "weight_kg": 84,
+  "life_state": "",
+  "kcal_min": 2550,
+  "kcal_max": 2750,
+  "conditions": [
+    "ckd3",
+    "dialysis",
+    "t2dm"
+  ],
+  "allergies": [
+    "shellfish"
+  ],
+  "diets": [
+    "vegetarian"
+  ],
+  "drugs": [
+    "baloxavir",
+    "omadacycline"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Raisins (seedless)",
+    "Baked beans (home prepared)",
+    "Pesto sauce (refrigerated)",
+    "Peanut butter",
+    "Chili con carne with beans (canned)",
+    "Mozzarella cheese (whole milk)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Peanut butter",
+      "Mozzarella cheese (whole milk)",
+      "Raisins (seedless)",
+      "Pesto sauce (refrigerated)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Chili con carne with beans (canned)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class meat (diet) via ingredient Ground beef 85% lean (crumbles, cooked) (G231)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegetarian",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G231",
+          "HAS_INGREDIENT(inv)",
+          "Food:C26"
+        ]
+      },
+      {
+        "food": "Baked beans (home prepared)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class meat (diet) via ingredient Pork, cured, salt pork, raw (G174)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegetarian",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G174",
+          "HAS_INGREDIENT(inv)",
+          "Food:C52"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:ckd3+dialysis+t2dm",
+    "covers": [
+      "ckd3",
+      "dialysis",
+      "t2dm",
+      "shellfish",
+      "vegetarian",
+      "baloxavir",
+      "omadacycline",
+      "M_51_70",
+      "pair:ckd3+dialysis",
+      "pair:ckd3+t2dm",
+      "pair:dialysis+t2dm"
+    ],
+    "stage": "M_51_70"
+  },
+  "id": "v6_042_T3"
+}

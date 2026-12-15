@@ -1,0 +1,73 @@
+{
+  "tier": "T4",
+  "sex": "F",
+  "age": 80,
+  "weight_kg": 51,
+  "life_state": "",
+  "kcal_min": 1600,
+  "kcal_max": 1800,
+  "conditions": [
+    "ckd3",
+    "dialysis"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {
+    "protein_g": {
+      "max": 40
+    }
+  },
+  "objective": "cost",
+  "preferred_foods": [
+    "Lentil soup (French lentil)",
+    "Soy milk (unsweetened)"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "rule",
+  "meta": {
+    "ordinary_preferences": [
+      "Lentil soup (French lentil)",
+      "Soy milk (unsweetened)"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [
+      [
+        "KDOQI-3.0.3-3.0.4"
+      ],
+      [
+        "user:protein_g:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "design_cell": "request:ckd3+dialysis",
+    "request_reason": "protein restriction carried over from pre-dialysis CKD; on dialysis the floor is 1.0 g/kg",
+    "expected_mcs_preferred": [
+      [
+        "user:protein_g:max"
+      ]
+    ],
+    "rule_groups": [
+      "KDOQI-3.0.3-3.0.4",
+      "KDOQI-3.1.1-5D",
+      "KDOQI-6.5.1-5D",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg",
+      "user:protein_g:max"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "ckd3",
+      "dialysis",
+      "F_71_plus",
+      "pair:ckd3+dialysis"
+    ],
+    "stage": "F_71_plus"
+  },
+  "id": "v6_086_T4"
+}

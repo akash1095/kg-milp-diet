@@ -1,0 +1,55 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 73,
+  "weight_kg": 64,
+  "life_state": "",
+  "kcal_min": 2100,
+  "kcal_max": 2300,
+  "conditions": [
+    "ckd3",
+    "kidney_transplant",
+    "hypertension"
+  ],
+  "allergies": [
+    "mollusc"
+  ],
+  "diets": [],
+  "drugs": [
+    "omadacycline",
+    "lithium"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Coleslaw",
+    "Lean beef 95% (cooked)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Lean beef 95% (cooked)",
+      "Coleslaw"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:ckd3+kidney_transplant+hypertension",
+    "covers": [
+      "ckd3",
+      "kidney_transplant",
+      "hypertension",
+      "mollusc",
+      "omadacycline",
+      "lithium",
+      "M_71_plus",
+      "pair:ckd3+hypertension",
+      "pair:ckd3+kidney_transplant",
+      "pair:hypertension+kidney_transplant"
+    ],
+    "stage": "M_71_plus"
+  },
+  "id": "v6_044_T3"
+}

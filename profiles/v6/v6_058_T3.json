@@ -1,0 +1,78 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 51,
+  "weight_kg": 81,
+  "life_state": "",
+  "kcal_min": 2200,
+  "kcal_max": 2400,
+  "conditions": [
+    "osteoporosis",
+    "heart_failure"
+  ],
+  "allergies": [],
+  "diets": [
+    "vegan"
+  ],
+  "drugs": [
+    "phenelzine",
+    "phenytoin"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Pesto sauce (refrigerated)",
+    "Onion (raw)",
+    "Banana",
+    "Potato (baked with skin)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Banana",
+      "Onion (raw)",
+      "Potato (baked with skin)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Pesto sauce (refrigerated)",
+        "families": [
+          "diet",
+          "drug"
+        ],
+        "reason": "class animal_food (diet) via ingredient Parmesan cheese (F42)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegan",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:dairy",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:cheese",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:aged_cheese",
+          "IS_A(inv)",
+          "Food:F42",
+          "HAS_INGREDIENT(inv)",
+          "Food:C02"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:phenelzine+diet:vegan+condition:osteoporosis",
+    "covers": [
+      "osteoporosis",
+      "heart_failure",
+      "vegan",
+      "phenelzine",
+      "phenytoin",
+      "F_51_70"
+    ],
+    "stage": "F_51_70"
+  },
+  "id": "v6_058_T3"
+}

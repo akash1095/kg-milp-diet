@@ -1,0 +1,73 @@
+{
+  "tier": "T4",
+  "sex": "F",
+  "age": 36,
+  "weight_kg": 61,
+  "life_state": "pregnant",
+  "kcal_min": 2350,
+  "kcal_max": 2550,
+  "conditions": [
+    "t2dm"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {
+    "fiber_g": {
+      "max": 10
+    }
+  },
+  "objective": "cost",
+  "preferred_foods": [
+    "Milk (2% fat)",
+    "Split pea soup (canned)",
+    "Macaroni and cheese (prepared)",
+    "Tofu (firm)"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "rule",
+  "meta": {
+    "ordinary_preferences": [
+      "Split pea soup (canned)",
+      "Milk (2% fat)",
+      "Tofu (firm)",
+      "Macaroni and cheese (prepared)"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [
+      [
+        "ADA26-5-Fib"
+      ],
+      [
+        "user:fiber_g:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "design_cell": "request:t2dm",
+    "request_reason": "low-fibre request for bloating; ADA asks for at least 14 g per 1,000 kcal",
+    "expected_mcs_preferred": [
+      [
+        "user:fiber_g:max"
+      ]
+    ],
+    "rule_groups": [
+      "ADA26-5-Fib",
+      "ADA26-5-Na",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg",
+      "user:fiber_g:max"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "t2dm",
+      "F_pregnant_19_50"
+    ],
+    "stage": "F_pregnant_19_50"
+  },
+  "id": "v6_083_T4"
+}

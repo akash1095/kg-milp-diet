@@ -1,0 +1,105 @@
+{
+  "tier": "T4-G",
+  "sex": "F",
+  "age": 82,
+  "weight_kg": 71,
+  "life_state": "",
+  "kcal_min": 1850,
+  "kcal_max": 2050,
+  "conditions": [
+    "ckd3",
+    "coeliac",
+    "osteoporosis"
+  ],
+  "allergies": [
+    "shellfish"
+  ],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Raisins (seedless)",
+    "Carrot (raw)",
+    "Fish sandwich with tartar sauce"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "rule",
+  "meta": {
+    "ordinary_preferences": [
+      "Raisins (seedless)",
+      "Carrot (raw)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Fish sandwich with tartar sauce",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Hamburger roll (G230)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G230",
+          "HAS_INGREDIENT(inv)",
+          "Food:C38"
+        ]
+      }
+    ],
+    "expected_mcs": [
+      [
+        "BHOF22-Ca"
+      ],
+      [
+        "KDOQI-6.2.1"
+      ]
+    ],
+    "mcs_size": 1,
+    "design_cell": "gold-disagreement:ckd3+coeliac+osteoporosis",
+    "disagreements": [
+      [
+        "calcium_mg",
+        "gold[OST-Ca-F51] calcium_mg min 1200 per_day",
+        "gold[CKD-Ca] calcium_mg range 800-1000 per_day"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "BHOF22-Ca"
+      ],
+      [
+        "KDOQI-6.2.1"
+      ]
+    ],
+    "rule_groups": [
+      "BHOF22-Ca",
+      "KDOQI-3.0.1",
+      "KDOQI-3.1.1-CKD3",
+      "KDOQI-6.2.1",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "ckd3",
+      "coeliac",
+      "osteoporosis",
+      "shellfish",
+      "F_71_plus",
+      "pair:ckd3+osteoporosis"
+    ],
+    "stage": "F_71_plus"
+  },
+  "id": "v6_094_T4-G"
+}

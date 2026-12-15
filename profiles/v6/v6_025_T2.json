@@ -1,0 +1,79 @@
+{
+  "tier": "T2",
+  "sex": "F",
+  "age": 30,
+  "weight_kg": 64,
+  "life_state": "pregnant",
+  "kcal_min": 2450,
+  "kcal_max": 2650,
+  "conditions": [],
+  "allergies": [
+    "milk"
+  ],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Bean burrito",
+    "Almonds",
+    "Falafel (home prepared)",
+    "Black beans (cooked)",
+    "Salisbury steak with gravy (frozen)",
+    "Spaghetti with meat sauce (frozen entree)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Almonds",
+      "Falafel (home prepared)",
+      "Spaghetti with meat sauce (frozen entree)",
+      "Black beans (cooked)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Salisbury steak with gravy (frozen)",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen milk (allergy) via ingredient Butter (salted) (F54)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:milk",
+          "HAS_ALLERGEN(inv)",
+          "Food:F54",
+          "HAS_INGREDIENT(inv)",
+          "Food:C58"
+        ]
+      },
+      {
+        "food": "Bean burrito",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen milk (allergy) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:milk",
+          "HAS_ALLERGEN(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C16"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "allergen:milk",
+    "covers": [
+      "milk",
+      "F_pregnant_19_50"
+    ],
+    "stage": "F_pregnant_19_50"
+  },
+  "id": "v6_025_T2"
+}

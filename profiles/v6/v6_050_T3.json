@@ -1,0 +1,54 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 23,
+  "weight_kg": 55,
+  "life_state": "lactating",
+  "kcal_min": 2400,
+  "kcal_max": 2600,
+  "conditions": [
+    "hypertension",
+    "t2dm",
+    "heart_failure"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [
+    "esomeprazole",
+    "carbidopa_levodopa"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Chicken chow mein",
+    "Waffle (buttermilk, frozen)",
+    "Beef stew (canned)",
+    "Chia seeds"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Chicken chow mein",
+      "Waffle (buttermilk, frozen)",
+      "Beef stew (canned)",
+      "Chia seeds"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:hypertension+t2dm",
+    "covers": [
+      "hypertension",
+      "t2dm",
+      "heart_failure",
+      "esomeprazole",
+      "carbidopa_levodopa",
+      "F_lactating_19_50",
+      "pair:hypertension+t2dm"
+    ],
+    "stage": "F_lactating_19_50"
+  },
+  "id": "v6_050_T3"
+}

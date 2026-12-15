@@ -1,0 +1,72 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 83,
+  "weight_kg": 80,
+  "life_state": "",
+  "kcal_min": 2300,
+  "kcal_max": 2500,
+  "conditions": [
+    "ckd3"
+  ],
+  "allergies": [
+    "milk"
+  ],
+  "diets": [],
+  "drugs": [
+    "isoniazid",
+    "dolutegravir"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Spaghetti with tomato sauce (no meat)",
+    "Orange",
+    "Raisins (seedless)",
+    "Pesto sauce (refrigerated)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Spaghetti with tomato sauce (no meat)",
+      "Orange",
+      "Raisins (seedless)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Pesto sauce (refrigerated)",
+        "families": [
+          "allergy",
+          "drug"
+        ],
+        "reason": "class cheese (drug) via ingredient Parmesan cheese (F42)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:isoniazid",
+          "AVOID",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:aged_cheese",
+          "IS_A(inv)",
+          "Food:F42",
+          "HAS_INGREDIENT(inv)",
+          "Food:C02"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:isoniazid+allergy:milk+condition:ckd3",
+    "covers": [
+      "ckd3",
+      "milk",
+      "isoniazid",
+      "dolutegravir",
+      "M_71_plus"
+    ],
+    "stage": "M_71_plus"
+  },
+  "id": "v6_053_T3"
+}
