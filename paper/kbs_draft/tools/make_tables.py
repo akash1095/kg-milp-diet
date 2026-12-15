@@ -18,7 +18,9 @@ from kgdiet.stats import bootstrap_ci, holm, mcnemar_exact, wilcoxon  # noqa: E4
 
 GEN = Path(__file__).resolve().parents[1] / "generated"
 GEN.mkdir(exist_ok=True)
-RES = ROOT / "results"
+# v6 results (results_v6/) are the current, complete run; results/ is the stale v5 output.
+RES = ROOT / "results_v6"
+PROFILES = ROOT / "profiles" / "v6"
 ORDER = ["nutrient_table", "flat_table", "kg_no_hierarchy", "kg_no_context", "kg_full", "strict_milp"]
 NAME = {"nutrient_table": "\\texttt{nutrient\\_table}", "flat_table": "\\texttt{flat\\_table}",
         "kg_no_hierarchy": "\\texttt{kg\\_no\\_closure}", "kg_no_context": "\\texttt{kg\\_no\\_conditions}",
@@ -204,10 +206,11 @@ def ladder() -> None:
         fe_ = [r for r in rows if r["system"] == s_ and not r["expect_infeasible"]]
         m(f"falseAlarm{MAC[s_]}", sum(bool(r["flagged_infeasible"]) for r in fe_))
     import json as _json
-    dial_ids = {(_p.parent.name.replace("seed", ""), _p.stem) for _p in (ROOT / "profiles" / "v5").glob("seed*/*.json")
+    # v6 profiles are a flat folder (single implicit seed), unlike v5's seed1/seed2/seed3 layout.
+    dial_ids = {_p.stem for _p in PROFILES.glob("*.json")
                 if "dialysis" in _json.loads(_p.read_text(encoding="utf-8")).get("conditions", [])}
     def _isdial(r):
-        return (str(r["seed"]), r["profile"]) in dial_ids
+        return r["profile"] in dial_ids
     m("nDialysis", sum(1 for r in rows if r["system"] == "kg_full" and not r["expect_infeasible"] and _isdial(r)))
     for s_ in ORDER:
         rs_ = [r for r in rows if r["system"] == s_ and not r["expect_infeasible"] and _isdial(r)]
@@ -321,7 +324,7 @@ def sensitivity() -> None:
     from kgdiet.spec import UserSpec
     kg = KG.load()
     pref = {p["id"]: {f.split(":", 1)[1] for f in UserSpec.from_dict(p).resolve(kg).preferred_ids}
-            for p in load_profiles(ROOT / "profiles" / "v5" / "seed1") if p.get("preferred_foods")}
+            for p in load_profiles(PROFILES) if p.get("preferred_foods")}
     out = []
     for st in dict.fromkeys(r["setting"] for r in rows):
         rs = [r for r in rows if r["setting"] == st and r["planned"]]

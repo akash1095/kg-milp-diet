@@ -21,9 +21,13 @@ from kgdiet.stats import bootstrap_ci  # noqa: E402
 
 S1, S2, S3, S4 = "#257de0", "#f47230", "#00b894", "#f2a600"
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
-OUT = ROOT / "results" / "figures"
+# v6 results (results_v6/) are the current, complete run; results/ is the stale v5 output.
+RES = ROOT / "results_v6"
+PROFILES = ROOT / "profiles" / "v6"
+OUT = RES / "figures"
 LABEL = {"nutrient_table": "Nutrient table", "flat_table": "Flat rule table", "kg_no_hierarchy": "KG, no closure",
-         "kg_no_context": "KG, no conditions", "kg_full": "KG (full)", "strict_milp": "KG, strict (no repair)"}
+         "kg_no_context": "KG, no conditions", "kg_full": "KG (full)", "strict_milp": "KG, strict (no repair)",
+         "name_filter": "Name filter"}
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": INK2, "axes.labelcolor": INK,
                      "xtick.color": INK2, "ytick.color": INK2, "axes.spines.top": False, "axes.spines.right": False,
@@ -88,7 +92,7 @@ def pref_used(rows: list[dict]) -> dict[str, float]:
     from kgdiet.spec import UserSpec
     kg = KG.load()
     pref = {p["id"]: {f.split(":", 1)[1] for f in UserSpec.from_dict(p).resolve(kg).preferred_ids}
-            for p in load_profiles(ROOT / "profiles" / "v5" / "seed1") if p.get("preferred_foods")}
+            for p in load_profiles(PROFILES) if p.get("preferred_foods")}
     out: dict[str, list[int]] = {}
     for r in rows:
         if r["planned"]:
@@ -148,9 +152,9 @@ def fig_scale(rows: list[dict]) -> None:
 
 def fig_pareto(rows: list[dict]) -> None:
     fig, ax = plt.subplots(figsize=(3.8, 2.6))
-    names = {"p04_t2dm": "Diabetes", "p08_jain_ckd3": "Jain diet + kidney disease",
-             "p10_htn_ckd3_conflict": "Hypertension + kidney disease"}
-    for (pid, lab), color in zip(names.items(), (S1, S2, S3)):
+    names = {"v6_frontier_t2dm_ckd3": "Diabetes + kidney disease", "v6_011_T2": "Kidney disease + dialysis",
+             "v6_056_T3": "Vegan diet + osteoporosis", "v6_005_T1": "Pregnancy (no condition)"}
+    for (pid, lab), color in zip(names.items(), (S1, S2, S3, S4)):
         pts = sorted((r["cost"], r["phi1"]) for r in rows if r["profile"] == pid)
         if pts:
             ax.plot([p[0] for p in pts], [p[1] for p in pts], "-o", color=color, lw=2, ms=4, mec="white", mew=1, label=lab)
@@ -183,7 +187,7 @@ def fig_solvers(rows: list[dict]) -> None:
 
 
 def main() -> None:
-    res = ROOT / "results"
+    res = RES
     if (res / "ladder" / "runs.csv").exists():
         rows = read_csv(res / "ladder" / "runs.csv")
         fig_svr(rows)
