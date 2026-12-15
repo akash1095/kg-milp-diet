@@ -31,9 +31,9 @@ Multimorbid diet planning is the case study, not the contribution.
 | v6 profiles | `profiles/v6/`: 110 profiles (T1 8, T2 30, T3 42, T4 10, T4-G 10, T4-S 10). `coverage_report.md`: every requirement PASS, every self-check 0 (no obviously forbidden preferences; 108 hidden preferences in 66 profiles). `review_sample.md` exists; the author's approval is **not recorded**. |
 | Frontier profiles | `profiles/v6_frontier/` (4 profiles) |
 | `name_filter` baseline | Written (`CompileOptions.name_filter`); checked on 5 small profiles only; no unit test |
-| v6 run (13–14 Dec) | **Failed. No v6 results exist.** The ladder stopped at 500/660 runs with exit 1 and wrote nothing to `results_v6/ladder/`. Solvers, sensitivity and scale ended at once with exit -1073741205 (0xC000026B: Windows was shutting down). Cause of the ladder failure: unknown; look for a traceback before rerunning. |
+| v6 run (13–14 Dec) | **Failed. No v6 results exist.** The ladder stopped at 500/660 runs with exit 1 and wrote nothing to `../results_v6_v1`. Solvers, sensitivity and scale ended at once with exit -1073741205 (0xC000026B: Windows was shutting down). Cause of the ladder failure: unknown; look for a traceback before rerunning. |
 | v6 run on the second machine | The user reports that ladder, sensitivity, solvers, scale and pareto ran. **Outputs not yet checked.** |
-| Frontier result | `results_v6/pareto/frontier.csv` exists but is **cost-based**, so it is obsolete (decision D6) |
+| Frontier result | `../results_v6_v1` exists but is **cost-based**, so it is obsolete (decision D6) |
 | Paper | Text, tables and figures still describe **v5**. Working source: `paper/kbs_draft/sections/`. Submission copy (CAS template): `D:\Research\Work\DIet Optimisation\my work\els-cas-templates\`, exported with `tools/export_cas.py` |
 | Untracked new tool | `paper/kbs_draft/tools/check_numbers.py` (typed-number scanner) and `number_constants.txt` |
 
