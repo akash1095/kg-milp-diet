@@ -195,6 +195,10 @@ def ladder() -> None:
     for s_ in ORDER:
         rs_ = [r for r in rows if r["system"] == s_]
         m(f"proven{MAC[s_]}", sum(bool(r["proven_optimal"]) for r in rs_))
+        for st_ in ("1", "2", "3"):   # per-stage proof (runs from 15 Dec 2026 on)
+            v_ = [r.get(f"proven{st_}") for r in rs_ if r["status"] in ("optimal", "infeasible_relaxed")]
+            if any(x is not None and x != "" for x in v_):
+                m(f"proven{MAC[s_]}Stage{st_}", sum(bool(x) for x in v_))
         m(f"pninety{MAC[s_]}", f"{sorted(r['solve_ms'] for r in rs_)[int(0.9 * len(rs_))] / 1000:.1f}")
         m(f"maxMs{MAC[s_]}", f"{max(r['solve_ms'] for r in rs_) / 1000:.1f}")
     nc_ = [r for r in rows if r["system"] == "kg_no_context" and not r["expect_infeasible"] and r["planned"]]
@@ -255,7 +259,9 @@ def solvers() -> None:
                 and d[k]["phi1"] is not None and ref[k]["phi1"] is not None]
         eq = sum(abs(d[k]["phi1"] - ref[k]["phi1"]) <= 1e-3 + 0.01 * abs(ref[k]["phi1"]) for k in both)
         dphi = (sum(d[k]["phi1"] - ref[k]["phi1"] for k in both) / len(both)) if both else float("nan")
-        proven = sum(bool(d[k]["proven_optimal"]) for k in keys if k in d)
+        # a heuristic proves nothing: only plans of an exact back end count (Jaya's "infeasible" is not a proof)
+        proven = sum(bool(d[k]["proven_optimal"]) for k in keys
+                     if k in d and d[k]["status"] in ("optimal", "infeasible_relaxed") and sv != "jaya")
         tms = sorted(d[k]["solve_ms"] / 1000 for k in keys if k in d)
         p90 = tms[int(0.9 * (len(tms) - 1))] if tms else float("nan")
         cost = sum(d[k]["cost"] for k in planned) / len(planned) if planned else float("nan")
@@ -283,6 +289,33 @@ def solvers() -> None:
         out.append(f"{labels[sv]} & {len(planned)}/{len(feas)} & {viol} & {flag}/{len(inf)} & {same}/{len(keys)} & "
                    f"{mcs}/{len(rel)} & {sameq}/{len(rel)} & {eq}/{len(both)} & " + (f"{dphi:.3f}" if not math.isnan(dphi) else "--") +
                    f" & {proven} & {med(tms):.1f} & {p90:.1f} & {cost:.2f} \\\\")
+    # agreement where both runs are proven, and proof per stage (proven1-3 exist for runs from 15 Dec 2026 on)
+    stage_cols = all(f"proven{i}" in rows[0] for i in (1, 2, 3))
+
+    def prov(r):
+        if stage_cols:
+            return bool(r["proven1"]) and (bool(r["proven2"]) or r["proven2"] is None)
+        return bool(r["proven_optimal"])
+    pl = []
+    for sv in svs:
+        d = by[sv]
+        both = [k for k in keys if k in d and d[k]["status"] == ref[k]["status"] == "optimal" and sv != "jaya"
+                and d[k]["phi1"] is not None and ref[k]["phi1"] is not None and prov(d[k]) and prov(ref[k])]
+        eq = sum(abs(d[k]["phi1"] - ref[k]["phi1"]) <= 1e-3 + 0.01 * abs(ref[k]["phi1"]) for k in both)
+        mac = labels[sv].replace("-", "")
+        m(f"sv{mac}PhiEqProven", eq)
+        m(f"sv{mac}PhiNProven", len(both))
+        cells = []
+        for st in ("1", "2", "3"):
+            if stage_cols and sv != "jaya":
+                runs = [d[k] for k in keys if k in d and d[k]["status"] in ("optimal", "infeasible_relaxed")]
+                n_ok = sum(bool(r[f"proven{st}"]) for r in runs)
+                m(f"sv{mac}ProvenStage{st}", n_ok)
+                cells.append(f"{n_ok}/{len(runs)}")
+            else:
+                cells.append("--")
+        pl.append(f"{labels[sv]} & " + " & ".join(cells) + (f" & {eq}/{len(both)}" if sv != "jaya" else " & --") + " \\\\")
+    (GEN / "tab_solvers_proof.tex").write_text("\n".join(pl) + "\n", encoding="utf-8")
     m("svProfiles", len(keys))
     m("svFeasible", len(feas))
     m("svRelaxed", len(rel))
@@ -346,9 +379,12 @@ def pareto() -> None:
     if not path.exists():
         return
     rows = read_csv(path)
-    for pid, tag in (("p04_t2dm", "Dm"), ("p08_jain_ckd3", "Jain"), ("p10_htn_ckd3_conflict", "HtnCkd")):
+    for pid, tag in (("v6_frontier_t2dm_ckd3", "DmCkd"), ("v6_011_T2", "Dial"), ("v6_056_T3", "Vegan"),
+                     ("v6_005_T1", "Preg")):
         rs = sorted((r for r in rows if r["profile"] == pid), key=lambda r: r["cost"])
         if rs:
+            m(f"par{tag}Points", len(rs))
+            m(f"par{tag}Proven", sum(bool(r["proven"]) for r in rs))
             m(f"par{tag}CostLo", f"{rs[0]['cost']:.2f}")
             m(f"par{tag}CostHi", f"{rs[-1]['cost']:.2f}")
             m(f"par{tag}PhiLo", f"{rs[0]['phi1']:.2f}")
@@ -370,6 +406,8 @@ def gold() -> None:
     m("goldRows", len(rows))
     m("goldVerified", sum(r["verified"] == "yes" for r in rows))
     m("goldValues", sum(r["verified"] == "values-confirmed" for r in rows))
+    m("goldSecondary", sum(r["verified"] == "secondary" for r in rows))
+    m("goldDerived", sum(r["verified"] == "derived" for r in rows))
     m("goldNumeric", sum(r["sense"] in ("min", "max", "range") for r in rows))
 
 

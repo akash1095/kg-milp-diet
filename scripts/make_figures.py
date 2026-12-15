@@ -25,6 +25,7 @@ INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 RES = ROOT / "results_v6"
 PROFILES = ROOT / "profiles" / "v6"
 OUT = RES / "figures"
+PAPER_FIG = ROOT / "paper" / "kbs_draft" / "figures"   # the paper includes figures from here
 LABEL = {"nutrient_table": "Nutrient table", "flat_table": "Flat rule table", "kg_no_hierarchy": "KG, no closure",
          "kg_no_context": "KG, no conditions", "kg_full": "KG (full)", "strict_milp": "KG, strict (no repair)",
          "name_filter": "Name filter"}
@@ -39,6 +40,8 @@ def save(fig, name: str) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight")
     fig.savefig(OUT / f"{name}.png", bbox_inches="tight", dpi=200)
+    if PAPER_FIG.exists():
+        fig.savefig(PAPER_FIG / f"{name}.pdf", bbox_inches="tight")
     plt.close(fig)
 
 
@@ -77,10 +80,11 @@ def fig_families(rows: list[dict]) -> None:
     handles, labels = ax.get_legend_handles_labels()
     uniq = dict(zip(labels, handles))
     ax.legend([uniq[k] for k in [f.capitalize() for f, _ in fams] if k in uniq],
-              [k for k in [f.capitalize() for f, _ in fams] if k in uniq], ncol=4, loc="lower right", fontsize=7.5)
+              [k for k in [f.capitalize() for f, _ in fams] if k in uniq], ncol=4, loc="lower left",
+              bbox_to_anchor=(0, 1.0), fontsize=7.5)
     ax.set_yticks(range(len(systems)), [LABEL[s] for s in systems])
     ax.invert_yaxis()
-    ax.set_xlabel("Gold-rule violations by family (external gold, all seeds)")
+    ax.set_xlabel("Gold-rule violations by family (external gold, rule-feasible profiles)")
     ax.grid(axis="y", visible=False)
     save(fig, "fig_violation_families")
 
@@ -114,6 +118,7 @@ def fig_sensitivity(rows: list[dict]) -> None:
         ax.set_xscale("symlog", linthresh=0.1)
         ax.set_xticks(ws, [f"{w:g}" for w in ws])
         ax.set_xlabel("preference weight w")
+    axes[0].set_ylim(0, max(short) * 1.25)
     lex = [r for r in rows if r["objective"] == "lex" and r["delta"] == 0 and r["planned"]]
     if lex:
         m = 100 * sum(r["shortfall"] for r in lex) / len(lex)
@@ -153,12 +158,14 @@ def fig_scale(rows: list[dict]) -> None:
 def fig_pareto(rows: list[dict]) -> None:
     fig, ax = plt.subplots(figsize=(3.8, 2.6))
     names = {"v6_frontier_t2dm_ckd3": "Diabetes + kidney disease", "v6_011_T2": "Kidney disease + dialysis",
-             "v6_056_T3": "Vegan diet + osteoporosis", "v6_005_T1": "Pregnancy (no condition)"}
+             "v6_056_T3": "Vegan diet + osteoporosis + linezolid", "v6_005_T1": "Pregnancy (no condition)"}
     for (pid, lab), color in zip(names.items(), (S1, S2, S3, S4)):
-        pts = sorted((r["cost"], r["phi1"]) for r in rows if r["profile"] == pid)
+        pts = sorted((r["cost"], r["phi1"], bool(r["proven"])) for r in rows if r["profile"] == pid)
         if pts:
-            ax.plot([p[0] for p in pts], [p[1] for p in pts], "-o", color=color, lw=2, ms=4, mec="white", mew=1, label=lab)
-    ax.set_xlabel("Daily cost (price units)")
+            ax.plot([p[0] for p in pts], [p[1] for p in pts], "-", color=color, lw=2, label=lab)
+            for x, y, ok in pts:   # filled = proven optimal within the gap; hollow = time limit reached
+                ax.plot(x, y, "o", ms=4, color=color if ok else "white", mec=color, mew=1.2)
+    ax.set_xlabel("Daily cost (USD, PP-NAP 2017/18)")
     ax.set_ylabel("Adequacy loss $\\Phi_1$")
     ax.legend(fontsize=7.5)
     save(fig, "fig_pareto")
@@ -181,7 +188,7 @@ def fig_solvers(rows: list[dict]) -> None:
     ax.set_yticks(range(len(order)), [lab for _, lab in order])
     ax.invert_yaxis()
     ax.set_xscale("log")
-    ax.set_xlabel("Plan time per profile (s, log scale), kg_full, seed 1")
+    ax.set_xlabel("Plan time per profile (s, log scale), kg_full, 110 profiles")
     ax.grid(axis="y", visible=False)
     save(fig, "fig_solvers")
 
