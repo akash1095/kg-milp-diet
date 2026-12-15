@@ -6,8 +6,6 @@ Systems (only the knowledge used changes; the solver and objective are fixed):
   flat_table       All rules, as a flat table: no hierarchy, no only_if / except_if.
   kg_no_hierarchy  Full KG rules, SUBCLASS_OF and HAS_INGREDIENT not followed.
   kg_no_context    Full KG with hierarchy, applicability (only_if / except_if) ignored.
-  name_filter      kg_full's numeric rules, but foods are excluded only when their name contains a keyword of a
-                   forbidden class or allergen (data/name_keywords.csv). No closure over ingredients or subclasses.
   kg_full          The proposed method: all mapping rules M1-M12, with repair.
   strict_milp      kg_full without repair: an infeasible model returns no plan.
 
@@ -37,7 +35,6 @@ SYSTEMS: dict[str, CompileOptions] = {
     "flat_table": CompileOptions(hierarchy=False, rule_context=False),
     "kg_no_hierarchy": CompileOptions(hierarchy=False),
     "kg_no_context": CompileOptions(rule_context=False),
-    "name_filter": CompileOptions(name_filter=True),
     "kg_full": CompileOptions(),
 }
 LADDER = list(SYSTEMS) + ["strict_milp"]
@@ -126,7 +123,9 @@ def _one(task: tuple) -> dict:
     row.update({
         "cost": round(p.cost, 3), "phi1": p.stage_values.get("phi1"), "phi2": p.stage_values.get("phi2"),
         "phi3": p.stage_values.get("phi3"), "gap3": p.stage_values.get("gap3"),
-        "proven_optimal": p.proven_optimal, "solve_ms": p.solve_ms, "solver": p.solver, "compile_ms": compile_ms,
+        "proven_optimal": p.proven_optimal, "proven1": p.stage_proven.get("s1"),
+        "proven2": p.stage_proven.get("s2"), "proven3": p.stage_proven.get("s3"),
+        "solve_ms": p.solve_ms, "solver": p.solver, "compile_ms": compile_ms,
         "n_vars": p.model_stats.get("vars"), "n_model_rows": p.model_stats.get("rows"),
         "n_suspended": len(cm.suspended), "n_advice": len(cm.advice),
         "n_exclusions": len(cm.exclusions), "n_rows": len(cm.bounds) + len(cm.ratios),

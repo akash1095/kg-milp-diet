@@ -67,6 +67,9 @@ class Plan:
     cost: float = 0.0
     objective: float | None = None
     stage_values: dict[str, float] = field(default_factory=dict)
+    # proof per lexicographic stage (within the gap): s1 adequacy / minimum correction set,
+    # s2 preferences / minimum relaxation, s3 parsimony tie-break; a weighted or Jaya run has s1 only
+    stage_proven: dict[str, bool] = field(default_factory=dict)
     solve_ms: float = 0.0
     relaxations: list[dict] = field(default_factory=list)   # rows relaxed by the repair
     correction_set: list[str] = field(default_factory=list)  # rule groups relaxed (Q*)
@@ -270,6 +273,7 @@ def solve(kg: BaseKG, cm: CompiledModel, opts: SolveOptions | None = None) -> Pl
     core = strict_core(kg, cm)
     name = backend_name(o)
     stage_values: dict[str, float] = {}
+    stage_proven: dict[str, bool] = {}
     proven_all = True
     if o.objective == "weighted" or name == "jaya":
         # one weighted objective; Jaya has no exact stage optimum to fix, so it always uses this form
@@ -280,12 +284,14 @@ def solve(kg: BaseKG, cm: CompiledModel, opts: SolveOptions | None = None) -> Pl
                + core.cost() * (0.05 if cm.spec.objective == "cost" else 0.0005))
         res = _stage(core, obj, o)
         proven_all = res.proven
+        stage_proven["s1"] = res.proven
         if res.status == "optimal":
             stage_values["phi1"] = core.phi1().value(res.values)
             stage_values["phi3"] = core.phi3().value(res.values)
     else:
         res = _stage(core, core.phi1(), o)
         proven_all &= res.proven
+        stage_proven["s1"] = res.proven
         if res.status == "optimal":
             v1 = core.phi1().value(res.values)
             stage_values["phi1"] = v1
@@ -294,16 +300,19 @@ def solve(kg: BaseKG, cm: CompiledModel, opts: SolveOptions | None = None) -> Pl
             if len(phi2):
                 res = _stage(core, phi2, o)
                 proven_all &= res.proven
+                stage_proven["s2"] = res.proven
                 if res.status == "optimal":
                     v2 = phi2.value(res.values)
                     stage_values["phi2"] = v2
                     core.m.add_row("LEX_phi2", phi2, "<=", v2 + 1e-4 * (1 + abs(v2)), tag="lex")
             else:
                 stage_values["phi2"] = 0.0
+                stage_proven["s2"] = True   # no preferences: nothing to optimise
         if res.status == "optimal":
             prev = res
             res = _stage(core, core.phi3(), o, o.stage3_time_limit)
             proven_all &= res.proven
+            stage_proven["s3"] = res.status == "optimal" and res.proven
             if res.status == "optimal":
                 stage_values["phi3"] = core.phi3().value(res.values)
                 stage_values["gap3"] = res.gap if res.gap is not None else float("nan")
@@ -316,7 +325,8 @@ def solve(kg: BaseKG, cm: CompiledModel, opts: SolveOptions | None = None) -> Pl
         return Plan(status=res.status, message=msg, solver=name, model_stats=core.m.stats(),
                     proven_optimal=res.status != "no_plan")
     plan_ = Plan(status="optimal", objective=res.objective, solver=name, proven_optimal=proven_all,
-                 stage_values=stage_values, gap=res.gap, model_stats=core.m.stats())
+                 stage_values=stage_values, stage_proven=stage_proven, gap=res.gap,
+                 model_stats=core.m.stats())
     core.extract(kg, plan_, res.values)
     return plan_
 
@@ -387,6 +397,7 @@ def repair(kg: BaseKG, cm: CompiledModel, opts: SolveOptions | None = None) -> P
                  objective=zstar,
                  message="Hard rules conflict; the plan below relaxes the statements in "
                          "'correction_set'. Review them before use.")
+    plan_.stage_proven = {"s1": r1.proven, "s2": r2.proven, "s3": r3.status == "optimal" and r3.proven}
     plan_.correction_set = sorted(g for g, v in z.items() if v.value(r1.values) > 0.5)
     for r in rows:
         amount = r["e"].value(final.values)

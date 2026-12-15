@@ -22,7 +22,7 @@ SR = ROOT / "data" / "FoodData_Central_sr_legacy_food_csv_2018-04" / "FoodData_C
 NBR = {"energy_kcal": "208", "protein_g": "203", "carbs_g": "205", "fat_g": "204", "sat_fat_g": "606",
        "fiber_g": "291", "sugar_g": "269", "sodium_mg": "307", "potassium_mg": "306", "phosphorus_mg": "305",
        "calcium_mg": "301", "iron_mg": "303", "vitamin_k_ug": "430",
-       "vitamin_d_ug": "328"}
+       "vitamin_d_ug": "328", "zinc_mg": "309"}
 # cereal foods whose description names a gluten grain go under gluten_cereal (rough keyword rule; timing only)
 GLUTEN_WORDS = r"\b(wheat|barley|rye|bulgur|couscous|semolina|spelt|durum)\b"
 # SR food group -> (new class id, parent class in the KG, meal slots, price per 100 g)

@@ -369,7 +369,9 @@ def scale(_jobs: int) -> None:
                          "load_ms": round(load_ms), "n_model_vars": p.model_stats.get("vars"),
                          "compile_ms": round(comp_ms, 1), "n_exclusions": len(cm.exclusions),
                          "n_vars": 2 * len(cm.allowed_foods) * (1 + len(cm.meals or {})),
-                         "status": p.status, "proven_optimal": p.proven_optimal, "gap3": p.stage_values.get("gap3"),
+                         "status": p.status, "proven_optimal": p.proven_optimal, "proven1": p.stage_proven.get("s1"),
+                         "proven2": p.stage_proven.get("s2"), "proven3": p.stage_proven.get("s3"),
+                         "gap3": p.stage_values.get("gap3"),
                          "phi1": p.stage_values.get("phi1"), "solve_ms": p.solve_ms})
             log(f"scale {pool} {solver} {s.id}: {p.status} {p.solve_ms:.0f} ms")
             write_csv(rows, out / "runs.csv")

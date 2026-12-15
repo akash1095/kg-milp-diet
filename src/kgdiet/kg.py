@@ -20,7 +20,7 @@ DEFAULT_DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 NUTRIENT_COLUMNS = [
     "energy_kcal", "protein_g", "carbs_g", "fat_g", "sat_fat_g", "fiber_g",
     "sugar_g", "sodium_mg", "potassium_mg", "phosphorus_mg", "calcium_mg",
-    "iron_mg", "vitamin_k_ug", "vitamin_d_ug",
+    "iron_mg", "vitamin_k_ug", "vitamin_d_ug", "zinc_mg",
 ]
 
 

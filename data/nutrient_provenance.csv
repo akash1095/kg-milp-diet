@@ -650,55 +650,105 @@ F50,calcium_mg,171413,USDA FDC SR Legacy 2018-04
 F50,iron_mg,171413,USDA FDC SR Legacy 2018-04
 F50,vitamin_k_ug,171413,USDA FDC SR Legacy 2018-04
 F01,vitamin_d_ug,169704,USDA FDC SR Legacy 2018-04
+F01,zinc_mg,169704,USDA FDC SR Legacy 2018-04
 F02,vitamin_d_ug,168878,USDA FDC SR Legacy 2018-04
+F02,zinc_mg,168878,USDA FDC SR Legacy 2018-04
 F03,vitamin_d_ug,173904,USDA FDC SR Legacy 2018-04
+F03,zinc_mg,173904,USDA FDC SR Legacy 2018-04
 F04,vitamin_d_ug,172688,USDA FDC SR Legacy 2018-04
+F04,zinc_mg,172688,USDA FDC SR Legacy 2018-04
 F05,vitamin_d_ug,168917,USDA FDC SR Legacy 2018-04
+F05,zinc_mg,168917,USDA FDC SR Legacy 2018-04
 F06,vitamin_d_ug,168910,USDA FDC SR Legacy 2018-04
+F06,zinc_mg,168910,USDA FDC SR Legacy 2018-04
 F07,vitamin_d_ug,172421,USDA FDC SR Legacy 2018-04
+F07,zinc_mg,172421,USDA FDC SR Legacy 2018-04
 F08,vitamin_d_ug,173757,USDA FDC SR Legacy 2018-04
+F08,zinc_mg,173757,USDA FDC SR Legacy 2018-04
 F09,vitamin_d_ug,173735,USDA FDC SR Legacy 2018-04
+F09,zinc_mg,173735,USDA FDC SR Legacy 2018-04
 F10,vitamin_d_ug,172475,USDA FDC SR Legacy 2018-04
+F10,zinc_mg,172475,USDA FDC SR Legacy 2018-04
 F11,vitamin_d_ug,173806,USDA FDC SR Legacy 2018-04
+F11,zinc_mg,173806,USDA FDC SR Legacy 2018-04
 F12,vitamin_d_ug,172470,USDA FDC SR Legacy 2018-04
+F12,zinc_mg,172470,USDA FDC SR Legacy 2018-04
 F13,vitamin_d_ug,175215,USDA FDC SR Legacy 2018-04
+F13,zinc_mg,175215,imputed as 0 (not reported in SR Legacy)
 F14,vitamin_d_ug,170567,USDA FDC SR Legacy 2018-04
+F14,zinc_mg,170567,USDA FDC SR Legacy 2018-04
 F15,vitamin_d_ug,170162,USDA FDC SR Legacy 2018-04
+F15,zinc_mg,170162,USDA FDC SR Legacy 2018-04
 F16,vitamin_d_ug,170187,USDA FDC SR Legacy 2018-04
+F16,zinc_mg,170187,USDA FDC SR Legacy 2018-04
 F17,vitamin_d_ug,170562,USDA FDC SR Legacy 2018-04
+F17,zinc_mg,170562,USDA FDC SR Legacy 2018-04
 F18,vitamin_d_ug,170554,imputed as 0 (not reported in SR Legacy)
+F18,zinc_mg,170554,USDA FDC SR Legacy 2018-04
 F19,vitamin_d_ug,168462,USDA FDC SR Legacy 2018-04
+F19,zinc_mg,168462,USDA FDC SR Legacy 2018-04
 F20,vitamin_d_ug,168421,USDA FDC SR Legacy 2018-04
+F20,zinc_mg,168421,USDA FDC SR Legacy 2018-04
 F21,vitamin_d_ug,170379,USDA FDC SR Legacy 2018-04
+F21,zinc_mg,170379,USDA FDC SR Legacy 2018-04
 F22,vitamin_d_ug,170393,USDA FDC SR Legacy 2018-04
+F22,zinc_mg,170393,USDA FDC SR Legacy 2018-04
 F23,vitamin_d_ug,170093,USDA FDC SR Legacy 2018-04
+F23,zinc_mg,170093,USDA FDC SR Legacy 2018-04
 F24,vitamin_d_ug,168483,USDA FDC SR Legacy 2018-04
+F24,zinc_mg,168483,USDA FDC SR Legacy 2018-04
 F25,vitamin_d_ug,170000,USDA FDC SR Legacy 2018-04
+F25,zinc_mg,170000,USDA FDC SR Legacy 2018-04
 F26,vitamin_d_ug,170457,USDA FDC SR Legacy 2018-04
+F26,zinc_mg,170457,USDA FDC SR Legacy 2018-04
 F27,vitamin_d_ug,168409,USDA FDC SR Legacy 2018-04
+F27,zinc_mg,168409,USDA FDC SR Legacy 2018-04
 F28,vitamin_d_ug,170108,USDA FDC SR Legacy 2018-04
+F28,zinc_mg,170108,USDA FDC SR Legacy 2018-04
 F29,vitamin_d_ug,169986,USDA FDC SR Legacy 2018-04
+F29,zinc_mg,169986,USDA FDC SR Legacy 2018-04
 F30,vitamin_d_ug,170420,USDA FDC SR Legacy 2018-04
+F30,zinc_mg,170420,USDA FDC SR Legacy 2018-04
 F31,vitamin_d_ug,169251,USDA FDC SR Legacy 2018-04
+F31,zinc_mg,169251,USDA FDC SR Legacy 2018-04
 F32,vitamin_d_ug,171688,USDA FDC SR Legacy 2018-04
+F32,zinc_mg,171688,USDA FDC SR Legacy 2018-04
 F33,vitamin_d_ug,173944,USDA FDC SR Legacy 2018-04
+F33,zinc_mg,173944,USDA FDC SR Legacy 2018-04
 F34,vitamin_d_ug,169097,USDA FDC SR Legacy 2018-04
+F34,zinc_mg,169097,USDA FDC SR Legacy 2018-04
 F35,vitamin_d_ug,171711,USDA FDC SR Legacy 2018-04
+F35,zinc_mg,171711,USDA FDC SR Legacy 2018-04
 F36,vitamin_d_ug,167762,USDA FDC SR Legacy 2018-04
+F36,zinc_mg,167762,USDA FDC SR Legacy 2018-04
 F37,vitamin_d_ug,171705,USDA FDC SR Legacy 2018-04
+F37,zinc_mg,171705,USDA FDC SR Legacy 2018-04
 F38,vitamin_d_ug,171267,USDA FDC SR Legacy 2018-04
+F38,zinc_mg,171267,USDA FDC SR Legacy 2018-04
 F39,vitamin_d_ug,170894,USDA FDC SR Legacy 2018-04
+F39,zinc_mg,170894,USDA FDC SR Legacy 2018-04
 F40,vitamin_d_ug,173414,USDA FDC SR Legacy 2018-04
+F40,zinc_mg,173414,USDA FDC SR Legacy 2018-04
 F41,vitamin_d_ug,172182,USDA FDC SR Legacy 2018-04
+F41,zinc_mg,172182,USDA FDC SR Legacy 2018-04
 F42,vitamin_d_ug,170848,USDA FDC SR Legacy 2018-04
+F42,zinc_mg,170848,USDA FDC SR Legacy 2018-04
 F43,vitamin_d_ug,173424,USDA FDC SR Legacy 2018-04
+F43,zinc_mg,173424,USDA FDC SR Legacy 2018-04
 F44,vitamin_d_ug,171477,USDA FDC SR Legacy 2018-04
+F44,zinc_mg,171477,USDA FDC SR Legacy 2018-04
 F45,vitamin_d_ug,171496,USDA FDC SR Legacy 2018-04
+F45,zinc_mg,171496,USDA FDC SR Legacy 2018-04
 F46,vitamin_d_ug,174028,USDA FDC SR Legacy 2018-04
+F46,zinc_mg,174028,USDA FDC SR Legacy 2018-04
 F47,vitamin_d_ug,175168,USDA FDC SR Legacy 2018-04
+F47,zinc_mg,175168,USDA FDC SR Legacy 2018-04
 F48,vitamin_d_ug,173709,USDA FDC SR Legacy 2018-04
+F48,zinc_mg,173709,USDA FDC SR Legacy 2018-04
 F49,vitamin_d_ug,171956,USDA FDC SR Legacy 2018-04
+F49,zinc_mg,171956,USDA FDC SR Legacy 2018-04
 F50,vitamin_d_ug,171413,USDA FDC SR Legacy 2018-04
+F50,zinc_mg,171413,USDA FDC SR Legacy 2018-04
 F51,energy_kcal,170845,USDA FDC SR Legacy 2018-04
 F51,protein_g,170845,USDA FDC SR Legacy 2018-04
 F51,carbs_g,170845,USDA FDC SR Legacy 2018-04
@@ -713,6 +763,7 @@ F51,calcium_mg,170845,USDA FDC SR Legacy 2018-04
 F51,iron_mg,170845,USDA FDC SR Legacy 2018-04
 F51,vitamin_k_ug,170845,USDA FDC SR Legacy 2018-04
 F51,vitamin_d_ug,170845,USDA FDC SR Legacy 2018-04
+F51,zinc_mg,170845,USDA FDC SR Legacy 2018-04
 F52,energy_kcal,170591,USDA FDC SR Legacy 2018-04
 F52,protein_g,170591,USDA FDC SR Legacy 2018-04
 F52,carbs_g,170591,USDA FDC SR Legacy 2018-04
@@ -727,6 +778,7 @@ F52,calcium_mg,170591,USDA FDC SR Legacy 2018-04
 F52,iron_mg,170591,USDA FDC SR Legacy 2018-04
 F52,vitamin_k_ug,170591,USDA FDC SR Legacy 2018-04
 F52,vitamin_d_ug,170591,USDA FDC SR Legacy 2018-04
+F52,zinc_mg,170591,USDA FDC SR Legacy 2018-04
 F53,energy_kcal,168165,USDA FDC SR Legacy 2018-04
 F53,protein_g,168165,USDA FDC SR Legacy 2018-04
 F53,carbs_g,168165,USDA FDC SR Legacy 2018-04
@@ -741,6 +793,7 @@ F53,calcium_mg,168165,USDA FDC SR Legacy 2018-04
 F53,iron_mg,168165,USDA FDC SR Legacy 2018-04
 F53,vitamin_k_ug,168165,USDA FDC SR Legacy 2018-04
 F53,vitamin_d_ug,168165,USDA FDC SR Legacy 2018-04
+F53,zinc_mg,168165,USDA FDC SR Legacy 2018-04
 F54,energy_kcal,173410,USDA FDC SR Legacy 2018-04
 F54,protein_g,173410,USDA FDC SR Legacy 2018-04
 F54,carbs_g,173410,USDA FDC SR Legacy 2018-04
@@ -755,6 +808,7 @@ F54,calcium_mg,173410,USDA FDC SR Legacy 2018-04
 F54,iron_mg,173410,USDA FDC SR Legacy 2018-04
 F54,vitamin_k_ug,173410,USDA FDC SR Legacy 2018-04
 F54,vitamin_d_ug,173410,USDA FDC SR Legacy 2018-04
+F54,zinc_mg,173410,USDA FDC SR Legacy 2018-04
 F55,energy_kcal,173726,USDA FDC SR Legacy 2018-04
 F55,protein_g,173726,USDA FDC SR Legacy 2018-04
 F55,carbs_g,173726,USDA FDC SR Legacy 2018-04
@@ -769,6 +823,7 @@ F55,calcium_mg,173726,USDA FDC SR Legacy 2018-04
 F55,iron_mg,173726,USDA FDC SR Legacy 2018-04
 F55,vitamin_k_ug,173726,imputed as 0 (not reported in SR Legacy)
 F55,vitamin_d_ug,173726,imputed as 0 (not reported in SR Legacy)
+F55,zinc_mg,173726,USDA FDC SR Legacy 2018-04
 F56,energy_kcal,170285,USDA FDC SR Legacy 2018-04
 F56,protein_g,170285,USDA FDC SR Legacy 2018-04
 F56,carbs_g,170285,USDA FDC SR Legacy 2018-04
@@ -783,6 +838,7 @@ F56,calcium_mg,170285,USDA FDC SR Legacy 2018-04
 F56,iron_mg,170285,USDA FDC SR Legacy 2018-04
 F56,vitamin_k_ug,170285,USDA FDC SR Legacy 2018-04
 F56,vitamin_d_ug,170285,USDA FDC SR Legacy 2018-04
+F56,zinc_mg,170285,USDA FDC SR Legacy 2018-04
 F57,energy_kcal,172684,USDA FDC SR Legacy 2018-04
 F57,protein_g,172684,USDA FDC SR Legacy 2018-04
 F57,carbs_g,172684,USDA FDC SR Legacy 2018-04
@@ -797,6 +853,7 @@ F57,calcium_mg,172684,USDA FDC SR Legacy 2018-04
 F57,iron_mg,172684,USDA FDC SR Legacy 2018-04
 F57,vitamin_k_ug,172684,USDA FDC SR Legacy 2018-04
 F57,vitamin_d_ug,172684,USDA FDC SR Legacy 2018-04
+F57,zinc_mg,172684,USDA FDC SR Legacy 2018-04
 F58,energy_kcal,169700,USDA FDC SR Legacy 2018-04
 F58,protein_g,169700,USDA FDC SR Legacy 2018-04
 F58,carbs_g,169700,USDA FDC SR Legacy 2018-04
@@ -811,6 +868,7 @@ F58,calcium_mg,169700,USDA FDC SR Legacy 2018-04
 F58,iron_mg,169700,USDA FDC SR Legacy 2018-04
 F58,vitamin_k_ug,169700,USDA FDC SR Legacy 2018-04
 F58,vitamin_d_ug,169700,USDA FDC SR Legacy 2018-04
+F58,zinc_mg,169700,USDA FDC SR Legacy 2018-04
 C01,energy_kcal,170654,USDA FDC SR Legacy 2018-04
 C01,protein_g,170654,USDA FDC SR Legacy 2018-04
 C01,carbs_g,170654,USDA FDC SR Legacy 2018-04
@@ -825,6 +883,7 @@ C01,calcium_mg,170654,USDA FDC SR Legacy 2018-04
 C01,iron_mg,170654,USDA FDC SR Legacy 2018-04
 C01,vitamin_k_ug,170654,imputed as 0 (not reported in SR Legacy)
 C01,vitamin_d_ug,170654,imputed as 0 (not reported in SR Legacy)
+C01,zinc_mg,170654,USDA FDC SR Legacy 2018-04
 C02,energy_kcal,171579,USDA FDC SR Legacy 2018-04
 C02,protein_g,171579,USDA FDC SR Legacy 2018-04
 C02,carbs_g,171579,USDA FDC SR Legacy 2018-04
@@ -839,6 +898,7 @@ C02,calcium_mg,171579,USDA FDC SR Legacy 2018-04
 C02,iron_mg,171579,USDA FDC SR Legacy 2018-04
 C02,vitamin_k_ug,171579,USDA FDC SR Legacy 2018-04
 C02,vitamin_d_ug,171579,imputed as 0 (not reported in SR Legacy)
+C02,zinc_mg,171579,USDA FDC SR Legacy 2018-04
 C03,energy_kcal,172454,USDA FDC SR Legacy 2018-04
 C03,protein_g,172454,USDA FDC SR Legacy 2018-04
 C03,carbs_g,172454,USDA FDC SR Legacy 2018-04
@@ -853,6 +913,7 @@ C03,calcium_mg,172454,USDA FDC SR Legacy 2018-04
 C03,iron_mg,172454,USDA FDC SR Legacy 2018-04
 C03,vitamin_k_ug,172454,USDA FDC SR Legacy 2018-04
 C03,vitamin_d_ug,172454,USDA FDC SR Legacy 2018-04
+C03,zinc_mg,172454,USDA FDC SR Legacy 2018-04
 C04,energy_kcal,167543,USDA FDC SR Legacy 2018-04
 C04,protein_g,167543,USDA FDC SR Legacy 2018-04
 C04,carbs_g,167543,USDA FDC SR Legacy 2018-04
@@ -867,6 +928,7 @@ C04,calcium_mg,167543,USDA FDC SR Legacy 2018-04
 C04,iron_mg,167543,USDA FDC SR Legacy 2018-04
 C04,vitamin_k_ug,167543,imputed as 0 (not reported in SR Legacy)
 C04,vitamin_d_ug,167543,imputed as 0 (not reported in SR Legacy)
+C04,zinc_mg,167543,USDA FDC SR Legacy 2018-04
 C05,energy_kcal,174195,USDA FDC SR Legacy 2018-04
 C05,protein_g,174195,USDA FDC SR Legacy 2018-04
 C05,carbs_g,174195,USDA FDC SR Legacy 2018-04
@@ -881,6 +943,7 @@ C05,calcium_mg,174195,USDA FDC SR Legacy 2018-04
 C05,iron_mg,174195,USDA FDC SR Legacy 2018-04
 C05,vitamin_k_ug,174195,USDA FDC SR Legacy 2018-04
 C05,vitamin_d_ug,174195,USDA FDC SR Legacy 2018-04
+C05,zinc_mg,174195,USDA FDC SR Legacy 2018-04
 C06,energy_kcal,174832,USDA FDC SR Legacy 2018-04
 C06,protein_g,174832,USDA FDC SR Legacy 2018-04
 C06,carbs_g,174832,USDA FDC SR Legacy 2018-04
@@ -895,6 +958,7 @@ C06,calcium_mg,174832,USDA FDC SR Legacy 2018-04
 C06,iron_mg,174832,USDA FDC SR Legacy 2018-04
 C06,vitamin_k_ug,174832,USDA FDC SR Legacy 2018-04
 C06,vitamin_d_ug,174832,USDA FDC SR Legacy 2018-04
+C06,zinc_mg,174832,USDA FDC SR Legacy 2018-04
 C07,energy_kcal,169770,USDA FDC SR Legacy 2018-04
 C07,protein_g,169770,USDA FDC SR Legacy 2018-04
 C07,carbs_g,169770,USDA FDC SR Legacy 2018-04
@@ -909,6 +973,7 @@ C07,calcium_mg,169770,USDA FDC SR Legacy 2018-04
 C07,iron_mg,169770,USDA FDC SR Legacy 2018-04
 C07,vitamin_k_ug,169770,imputed as 0 (not reported in SR Legacy)
 C07,vitamin_d_ug,169770,imputed as 0 (not reported in SR Legacy)
+C07,zinc_mg,169770,USDA FDC SR Legacy 2018-04
 C08,energy_kcal,170317,USDA FDC SR Legacy 2018-04
 C08,protein_g,170317,USDA FDC SR Legacy 2018-04
 C08,carbs_g,170317,USDA FDC SR Legacy 2018-04
@@ -923,6 +988,7 @@ C08,calcium_mg,170317,USDA FDC SR Legacy 2018-04
 C08,iron_mg,170317,USDA FDC SR Legacy 2018-04
 C08,vitamin_k_ug,170317,USDA FDC SR Legacy 2018-04
 C08,vitamin_d_ug,170317,USDA FDC SR Legacy 2018-04
+C08,zinc_mg,170317,USDA FDC SR Legacy 2018-04
 C09,energy_kcal,172727,USDA FDC SR Legacy 2018-04
 C09,protein_g,172727,USDA FDC SR Legacy 2018-04
 C09,carbs_g,172727,USDA FDC SR Legacy 2018-04
@@ -937,6 +1003,7 @@ C09,calcium_mg,172727,USDA FDC SR Legacy 2018-04
 C09,iron_mg,172727,USDA FDC SR Legacy 2018-04
 C09,vitamin_k_ug,172727,USDA FDC SR Legacy 2018-04
 C09,vitamin_d_ug,172727,USDA FDC SR Legacy 2018-04
+C09,zinc_mg,172727,USDA FDC SR Legacy 2018-04
 C10,energy_kcal,175160,USDA FDC SR Legacy 2018-04
 C10,protein_g,175160,USDA FDC SR Legacy 2018-04
 C10,carbs_g,175160,USDA FDC SR Legacy 2018-04
@@ -951,6 +1018,7 @@ C10,calcium_mg,175160,USDA FDC SR Legacy 2018-04
 C10,iron_mg,175160,USDA FDC SR Legacy 2018-04
 C10,vitamin_k_ug,175160,imputed as 0 (not reported in SR Legacy)
 C10,vitamin_d_ug,175160,imputed as 0 (not reported in SR Legacy)
+C10,zinc_mg,175160,USDA FDC SR Legacy 2018-04
 C11,energy_kcal,172185,USDA FDC SR Legacy 2018-04
 C11,protein_g,172185,USDA FDC SR Legacy 2018-04
 C11,carbs_g,172185,USDA FDC SR Legacy 2018-04
@@ -965,6 +1033,7 @@ C11,calcium_mg,172185,USDA FDC SR Legacy 2018-04
 C11,iron_mg,172185,USDA FDC SR Legacy 2018-04
 C11,vitamin_k_ug,172185,USDA FDC SR Legacy 2018-04
 C11,vitamin_d_ug,172185,USDA FDC SR Legacy 2018-04
+C11,zinc_mg,172185,USDA FDC SR Legacy 2018-04
 C12,energy_kcal,168960,USDA FDC SR Legacy 2018-04
 C12,protein_g,168960,USDA FDC SR Legacy 2018-04
 C12,carbs_g,168960,USDA FDC SR Legacy 2018-04
@@ -979,6 +1048,7 @@ C12,calcium_mg,168960,USDA FDC SR Legacy 2018-04
 C12,iron_mg,168960,USDA FDC SR Legacy 2018-04
 C12,vitamin_k_ug,168960,USDA FDC SR Legacy 2018-04
 C12,vitamin_d_ug,168960,USDA FDC SR Legacy 2018-04
+C12,zinc_mg,168960,USDA FDC SR Legacy 2018-04
 C13,energy_kcal,170163,USDA FDC SR Legacy 2018-04
 C13,protein_g,170163,USDA FDC SR Legacy 2018-04
 C13,carbs_g,170163,USDA FDC SR Legacy 2018-04
@@ -993,6 +1063,7 @@ C13,calcium_mg,170163,USDA FDC SR Legacy 2018-04
 C13,iron_mg,170163,USDA FDC SR Legacy 2018-04
 C13,vitamin_k_ug,170163,imputed as 0 (not reported in SR Legacy)
 C13,vitamin_d_ug,170163,USDA FDC SR Legacy 2018-04
+C13,zinc_mg,170163,USDA FDC SR Legacy 2018-04
 C14,energy_kcal,170160,USDA FDC SR Legacy 2018-04
 C14,protein_g,170160,USDA FDC SR Legacy 2018-04
 C14,carbs_g,170160,USDA FDC SR Legacy 2018-04
@@ -1007,6 +1078,7 @@ C14,calcium_mg,170160,USDA FDC SR Legacy 2018-04
 C14,iron_mg,170160,USDA FDC SR Legacy 2018-04
 C14,vitamin_k_ug,170160,USDA FDC SR Legacy 2018-04
 C14,vitamin_d_ug,170160,USDA FDC SR Legacy 2018-04
+C14,zinc_mg,170160,USDA FDC SR Legacy 2018-04
 C15,energy_kcal,171550,USDA FDC SR Legacy 2018-04
 C15,protein_g,171550,USDA FDC SR Legacy 2018-04
 C15,carbs_g,171550,USDA FDC SR Legacy 2018-04
@@ -1021,6 +1093,7 @@ C15,calcium_mg,171550,USDA FDC SR Legacy 2018-04
 C15,iron_mg,171550,USDA FDC SR Legacy 2018-04
 C15,vitamin_k_ug,171550,USDA FDC SR Legacy 2018-04
 C15,vitamin_d_ug,171550,USDA FDC SR Legacy 2018-04
+C15,zinc_mg,171550,USDA FDC SR Legacy 2018-04
 C16,energy_kcal,170734,USDA FDC SR Legacy 2018-04
 C16,protein_g,170734,USDA FDC SR Legacy 2018-04
 C16,carbs_g,170734,USDA FDC SR Legacy 2018-04
@@ -1035,6 +1108,7 @@ C16,calcium_mg,170734,USDA FDC SR Legacy 2018-04
 C16,iron_mg,170734,USDA FDC SR Legacy 2018-04
 C16,vitamin_k_ug,170734,USDA FDC SR Legacy 2018-04
 C16,vitamin_d_ug,170734,imputed as 0 (not reported in SR Legacy)
+C16,zinc_mg,170734,USDA FDC SR Legacy 2018-04
 C17,energy_kcal,172914,USDA FDC SR Legacy 2018-04
 C17,protein_g,172914,USDA FDC SR Legacy 2018-04
 C17,carbs_g,172914,USDA FDC SR Legacy 2018-04
@@ -1049,6 +1123,7 @@ C17,calcium_mg,172914,USDA FDC SR Legacy 2018-04
 C17,iron_mg,172914,USDA FDC SR Legacy 2018-04
 C17,vitamin_k_ug,172914,imputed as 0 (not reported in SR Legacy)
 C17,vitamin_d_ug,172914,imputed as 0 (not reported in SR Legacy)
+C17,zinc_mg,172914,USDA FDC SR Legacy 2018-04
 C18,energy_kcal,174073,USDA FDC SR Legacy 2018-04
 C18,protein_g,174073,USDA FDC SR Legacy 2018-04
 C18,carbs_g,174073,USDA FDC SR Legacy 2018-04
@@ -1063,6 +1138,7 @@ C18,calcium_mg,174073,USDA FDC SR Legacy 2018-04
 C18,iron_mg,174073,USDA FDC SR Legacy 2018-04
 C18,vitamin_k_ug,174073,USDA FDC SR Legacy 2018-04
 C18,vitamin_d_ug,174073,USDA FDC SR Legacy 2018-04
+C18,zinc_mg,174073,USDA FDC SR Legacy 2018-04
 C19,energy_kcal,172743,USDA FDC SR Legacy 2018-04
 C19,protein_g,172743,USDA FDC SR Legacy 2018-04
 C19,carbs_g,172743,USDA FDC SR Legacy 2018-04
@@ -1077,6 +1153,7 @@ C19,calcium_mg,172743,USDA FDC SR Legacy 2018-04
 C19,iron_mg,172743,USDA FDC SR Legacy 2018-04
 C19,vitamin_k_ug,172743,imputed as 0 (not reported in SR Legacy)
 C19,vitamin_d_ug,172743,imputed as 0 (not reported in SR Legacy)
+C19,zinc_mg,172743,USDA FDC SR Legacy 2018-04
 G001,energy_kcal,170896,USDA FDC SR Legacy 2018-04
 G001,protein_g,170896,USDA FDC SR Legacy 2018-04
 G001,carbs_g,170896,USDA FDC SR Legacy 2018-04
@@ -1091,6 +1168,7 @@ G001,calcium_mg,170896,USDA FDC SR Legacy 2018-04
 G001,iron_mg,170896,USDA FDC SR Legacy 2018-04
 G001,vitamin_k_ug,170896,USDA FDC SR Legacy 2018-04
 G001,vitamin_d_ug,170896,USDA FDC SR Legacy 2018-04
+G001,zinc_mg,170896,USDA FDC SR Legacy 2018-04
 G002,energy_kcal,168098,USDA FDC SR Legacy 2018-04
 G002,protein_g,168098,USDA FDC SR Legacy 2018-04
 G002,carbs_g,168098,USDA FDC SR Legacy 2018-04
@@ -1105,6 +1183,7 @@ G002,calcium_mg,168098,USDA FDC SR Legacy 2018-04
 G002,iron_mg,168098,USDA FDC SR Legacy 2018-04
 G002,vitamin_k_ug,168098,USDA FDC SR Legacy 2018-04
 G002,vitamin_d_ug,168098,USDA FDC SR Legacy 2018-04
+G002,zinc_mg,168098,USDA FDC SR Legacy 2018-04
 G003,energy_kcal,172206,USDA FDC SR Legacy 2018-04
 G003,protein_g,172206,USDA FDC SR Legacy 2018-04
 G003,carbs_g,172206,USDA FDC SR Legacy 2018-04
@@ -1119,6 +1198,7 @@ G003,calcium_mg,172206,USDA FDC SR Legacy 2018-04
 G003,iron_mg,172206,USDA FDC SR Legacy 2018-04
 G003,vitamin_k_ug,172206,USDA FDC SR Legacy 2018-04
 G003,vitamin_d_ug,172206,USDA FDC SR Legacy 2018-04
+G003,zinc_mg,172206,USDA FDC SR Legacy 2018-04
 G004,energy_kcal,170283,USDA FDC SR Legacy 2018-04
 G004,protein_g,170283,USDA FDC SR Legacy 2018-04
 G004,carbs_g,170283,USDA FDC SR Legacy 2018-04
@@ -1133,6 +1213,7 @@ G004,calcium_mg,170283,USDA FDC SR Legacy 2018-04
 G004,iron_mg,170283,USDA FDC SR Legacy 2018-04
 G004,vitamin_k_ug,170283,USDA FDC SR Legacy 2018-04
 G004,vitamin_d_ug,170283,USDA FDC SR Legacy 2018-04
+G004,zinc_mg,170283,USDA FDC SR Legacy 2018-04
 G005,energy_kcal,170284,USDA FDC SR Legacy 2018-04
 G005,protein_g,170284,USDA FDC SR Legacy 2018-04
 G005,carbs_g,170284,USDA FDC SR Legacy 2018-04
@@ -1147,6 +1228,7 @@ G005,calcium_mg,170284,USDA FDC SR Legacy 2018-04
 G005,iron_mg,170284,USDA FDC SR Legacy 2018-04
 G005,vitamin_k_ug,170284,USDA FDC SR Legacy 2018-04
 G005,vitamin_d_ug,170284,USDA FDC SR Legacy 2018-04
+G005,zinc_mg,170284,USDA FDC SR Legacy 2018-04
 G006,energy_kcal,171240,USDA FDC SR Legacy 2018-04
 G006,protein_g,171240,USDA FDC SR Legacy 2018-04
 G006,carbs_g,171240,USDA FDC SR Legacy 2018-04
@@ -1161,6 +1243,7 @@ G006,calcium_mg,171240,USDA FDC SR Legacy 2018-04
 G006,iron_mg,171240,USDA FDC SR Legacy 2018-04
 G006,vitamin_k_ug,171240,imputed as 0 (not reported in SR Legacy)
 G006,vitamin_d_ug,171240,imputed as 0 (not reported in SR Legacy)
+G006,zinc_mg,171240,USDA FDC SR Legacy 2018-04
 G007,energy_kcal,169080,USDA FDC SR Legacy 2018-04
 G007,protein_g,169080,USDA FDC SR Legacy 2018-04
 G007,carbs_g,169080,USDA FDC SR Legacy 2018-04
@@ -1175,6 +1258,7 @@ G007,calcium_mg,169080,USDA FDC SR Legacy 2018-04
 G007,iron_mg,169080,USDA FDC SR Legacy 2018-04
 G007,vitamin_k_ug,169080,USDA FDC SR Legacy 2018-04
 G007,vitamin_d_ug,169080,USDA FDC SR Legacy 2018-04
+G007,zinc_mg,169080,USDA FDC SR Legacy 2018-04
 G008,energy_kcal,172209,USDA FDC SR Legacy 2018-04
 G008,protein_g,172209,USDA FDC SR Legacy 2018-04
 G008,carbs_g,172209,USDA FDC SR Legacy 2018-04
@@ -1189,6 +1273,7 @@ G008,calcium_mg,172209,USDA FDC SR Legacy 2018-04
 G008,iron_mg,172209,USDA FDC SR Legacy 2018-04
 G008,vitamin_k_ug,172209,imputed as 0 (not reported in SR Legacy)
 G008,vitamin_d_ug,172209,imputed as 0 (not reported in SR Legacy)
+G008,zinc_mg,172209,USDA FDC SR Legacy 2018-04
 G009,energy_kcal,173449,USDA FDC SR Legacy 2018-04
 G009,protein_g,173449,USDA FDC SR Legacy 2018-04
 G009,carbs_g,173449,USDA FDC SR Legacy 2018-04
@@ -1203,6 +1288,7 @@ G009,calcium_mg,173449,USDA FDC SR Legacy 2018-04
 G009,iron_mg,173449,USDA FDC SR Legacy 2018-04
 G009,vitamin_k_ug,173449,imputed as 0 (not reported in SR Legacy)
 G009,vitamin_d_ug,173449,imputed as 0 (not reported in SR Legacy)
+G009,zinc_mg,173449,USDA FDC SR Legacy 2018-04
 G010,energy_kcal,173412,USDA FDC SR Legacy 2018-04
 G010,protein_g,173412,USDA FDC SR Legacy 2018-04
 G010,carbs_g,173412,USDA FDC SR Legacy 2018-04
@@ -1217,6 +1303,7 @@ G010,calcium_mg,173412,USDA FDC SR Legacy 2018-04
 G010,iron_mg,173412,USDA FDC SR Legacy 2018-04
 G010,vitamin_k_ug,173412,USDA FDC SR Legacy 2018-04
 G010,vitamin_d_ug,173412,USDA FDC SR Legacy 2018-04
+G010,zinc_mg,173412,USDA FDC SR Legacy 2018-04
 G011,energy_kcal,173430,USDA FDC SR Legacy 2018-04
 G011,protein_g,173430,USDA FDC SR Legacy 2018-04
 G011,carbs_g,173430,USDA FDC SR Legacy 2018-04
@@ -1231,6 +1318,7 @@ G011,calcium_mg,173430,USDA FDC SR Legacy 2018-04
 G011,iron_mg,173430,USDA FDC SR Legacy 2018-04
 G011,vitamin_k_ug,173430,USDA FDC SR Legacy 2018-04
 G011,vitamin_d_ug,173430,USDA FDC SR Legacy 2018-04
+G011,zinc_mg,173430,USDA FDC SR Legacy 2018-04
 G012,energy_kcal,170858,USDA FDC SR Legacy 2018-04
 G012,protein_g,170858,USDA FDC SR Legacy 2018-04
 G012,carbs_g,170858,USDA FDC SR Legacy 2018-04
@@ -1245,6 +1333,7 @@ G012,calcium_mg,170858,USDA FDC SR Legacy 2018-04
 G012,iron_mg,170858,USDA FDC SR Legacy 2018-04
 G012,vitamin_k_ug,170858,USDA FDC SR Legacy 2018-04
 G012,vitamin_d_ug,170858,USDA FDC SR Legacy 2018-04
+G012,zinc_mg,170858,USDA FDC SR Legacy 2018-04
 G013,energy_kcal,171308,USDA FDC SR Legacy 2018-04
 G013,protein_g,171308,USDA FDC SR Legacy 2018-04
 G013,carbs_g,171308,USDA FDC SR Legacy 2018-04
@@ -1259,6 +1348,7 @@ G013,calcium_mg,171308,USDA FDC SR Legacy 2018-04
 G013,iron_mg,171308,USDA FDC SR Legacy 2018-04
 G013,vitamin_k_ug,171308,USDA FDC SR Legacy 2018-04
 G013,vitamin_d_ug,171308,USDA FDC SR Legacy 2018-04
+G013,zinc_mg,171308,USDA FDC SR Legacy 2018-04
 G014,energy_kcal,173461,USDA FDC SR Legacy 2018-04
 G014,protein_g,173461,USDA FDC SR Legacy 2018-04
 G014,carbs_g,173461,USDA FDC SR Legacy 2018-04
@@ -1273,6 +1363,7 @@ G014,calcium_mg,173461,USDA FDC SR Legacy 2018-04
 G014,iron_mg,173461,USDA FDC SR Legacy 2018-04
 G014,vitamin_k_ug,173461,USDA FDC SR Legacy 2018-04
 G014,vitamin_d_ug,173461,USDA FDC SR Legacy 2018-04
+G014,zinc_mg,173461,USDA FDC SR Legacy 2018-04
 G015,energy_kcal,173467,USDA FDC SR Legacy 2018-04
 G015,protein_g,173467,USDA FDC SR Legacy 2018-04
 G015,carbs_g,173467,USDA FDC SR Legacy 2018-04
@@ -1287,6 +1378,7 @@ G015,calcium_mg,173467,USDA FDC SR Legacy 2018-04
 G015,iron_mg,173467,USDA FDC SR Legacy 2018-04
 G015,vitamin_k_ug,173467,USDA FDC SR Legacy 2018-04
 G015,vitamin_d_ug,173467,USDA FDC SR Legacy 2018-04
+G015,zinc_mg,173467,USDA FDC SR Legacy 2018-04
 G016,energy_kcal,172226,USDA FDC SR Legacy 2018-04
 G016,protein_g,172226,USDA FDC SR Legacy 2018-04
 G016,carbs_g,172226,USDA FDC SR Legacy 2018-04
@@ -1301,6 +1393,7 @@ G016,calcium_mg,172226,USDA FDC SR Legacy 2018-04
 G016,iron_mg,172226,USDA FDC SR Legacy 2018-04
 G016,vitamin_k_ug,172226,USDA FDC SR Legacy 2018-04
 G016,vitamin_d_ug,172226,USDA FDC SR Legacy 2018-04
+G016,zinc_mg,172226,USDA FDC SR Legacy 2018-04
 G017,energy_kcal,172230,USDA FDC SR Legacy 2018-04
 G017,protein_g,172230,USDA FDC SR Legacy 2018-04
 G017,carbs_g,172230,USDA FDC SR Legacy 2018-04
@@ -1315,6 +1408,7 @@ G017,calcium_mg,172230,USDA FDC SR Legacy 2018-04
 G017,iron_mg,172230,USDA FDC SR Legacy 2018-04
 G017,vitamin_k_ug,172230,USDA FDC SR Legacy 2018-04
 G017,vitamin_d_ug,172230,USDA FDC SR Legacy 2018-04
+G017,zinc_mg,172230,USDA FDC SR Legacy 2018-04
 G018,energy_kcal,172211,USDA FDC SR Legacy 2018-04
 G018,protein_g,172211,USDA FDC SR Legacy 2018-04
 G018,carbs_g,172211,USDA FDC SR Legacy 2018-04
@@ -1329,6 +1423,7 @@ G018,calcium_mg,172211,USDA FDC SR Legacy 2018-04
 G018,iron_mg,172211,USDA FDC SR Legacy 2018-04
 G018,vitamin_k_ug,172211,imputed as 0 (not reported in SR Legacy)
 G018,vitamin_d_ug,172211,imputed as 0 (not reported in SR Legacy)
+G018,zinc_mg,172211,imputed as 0 (not reported in SR Legacy)
 G019,energy_kcal,172210,USDA FDC SR Legacy 2018-04
 G019,protein_g,172210,USDA FDC SR Legacy 2018-04
 G019,carbs_g,172210,USDA FDC SR Legacy 2018-04
@@ -1343,6 +1438,7 @@ G019,calcium_mg,172210,USDA FDC SR Legacy 2018-04
 G019,iron_mg,172210,USDA FDC SR Legacy 2018-04
 G019,vitamin_k_ug,172210,imputed as 0 (not reported in SR Legacy)
 G019,vitamin_d_ug,172210,imputed as 0 (not reported in SR Legacy)
+G019,zinc_mg,172210,imputed as 0 (not reported in SR Legacy)
 G020,energy_kcal,170904,USDA FDC SR Legacy 2018-04
 G020,protein_g,170904,USDA FDC SR Legacy 2018-04
 G020,carbs_g,170904,USDA FDC SR Legacy 2018-04
@@ -1357,6 +1453,7 @@ G020,calcium_mg,170904,USDA FDC SR Legacy 2018-04
 G020,iron_mg,170904,USDA FDC SR Legacy 2018-04
 G020,vitamin_k_ug,170904,USDA FDC SR Legacy 2018-04
 G020,vitamin_d_ug,170904,USDA FDC SR Legacy 2018-04
+G020,zinc_mg,170904,USDA FDC SR Legacy 2018-04
 G021,energy_kcal,171307,USDA FDC SR Legacy 2018-04
 G021,protein_g,171307,USDA FDC SR Legacy 2018-04
 G021,carbs_g,171307,USDA FDC SR Legacy 2018-04
@@ -1371,6 +1468,7 @@ G021,calcium_mg,171307,USDA FDC SR Legacy 2018-04
 G021,iron_mg,171307,USDA FDC SR Legacy 2018-04
 G021,vitamin_k_ug,171307,USDA FDC SR Legacy 2018-04
 G021,vitamin_d_ug,171307,USDA FDC SR Legacy 2018-04
+G021,zinc_mg,171307,USDA FDC SR Legacy 2018-04
 G022,energy_kcal,173432,USDA FDC SR Legacy 2018-04
 G022,protein_g,173432,USDA FDC SR Legacy 2018-04
 G022,carbs_g,173432,USDA FDC SR Legacy 2018-04
@@ -1385,6 +1483,7 @@ G022,calcium_mg,173432,USDA FDC SR Legacy 2018-04
 G022,iron_mg,173432,USDA FDC SR Legacy 2018-04
 G022,vitamin_k_ug,173432,USDA FDC SR Legacy 2018-04
 G022,vitamin_d_ug,173432,USDA FDC SR Legacy 2018-04
+G022,zinc_mg,173432,USDA FDC SR Legacy 2018-04
 G023,energy_kcal,170882,USDA FDC SR Legacy 2018-04
 G023,protein_g,170882,USDA FDC SR Legacy 2018-04
 G023,carbs_g,170882,USDA FDC SR Legacy 2018-04
@@ -1399,6 +1498,7 @@ G023,calcium_mg,170882,USDA FDC SR Legacy 2018-04
 G023,iron_mg,170882,USDA FDC SR Legacy 2018-04
 G023,vitamin_k_ug,170882,imputed as 0 (not reported in SR Legacy)
 G023,vitamin_d_ug,170882,imputed as 0 (not reported in SR Legacy)
+G023,zinc_mg,170882,USDA FDC SR Legacy 2018-04
 G024,energy_kcal,173444,USDA FDC SR Legacy 2018-04
 G024,protein_g,173444,USDA FDC SR Legacy 2018-04
 G024,carbs_g,173444,USDA FDC SR Legacy 2018-04
@@ -1413,6 +1513,7 @@ G024,calcium_mg,173444,USDA FDC SR Legacy 2018-04
 G024,iron_mg,173444,USDA FDC SR Legacy 2018-04
 G024,vitamin_k_ug,173444,USDA FDC SR Legacy 2018-04
 G024,vitamin_d_ug,173444,USDA FDC SR Legacy 2018-04
+G024,zinc_mg,173444,USDA FDC SR Legacy 2018-04
 G025,energy_kcal,171259,USDA FDC SR Legacy 2018-04
 G025,protein_g,171259,USDA FDC SR Legacy 2018-04
 G025,carbs_g,171259,USDA FDC SR Legacy 2018-04
@@ -1427,6 +1528,7 @@ G025,calcium_mg,171259,USDA FDC SR Legacy 2018-04
 G025,iron_mg,171259,USDA FDC SR Legacy 2018-04
 G025,vitamin_k_ug,171259,USDA FDC SR Legacy 2018-04
 G025,vitamin_d_ug,171259,USDA FDC SR Legacy 2018-04
+G025,zinc_mg,171259,USDA FDC SR Legacy 2018-04
 G026,energy_kcal,170885,USDA FDC SR Legacy 2018-04
 G026,protein_g,170885,USDA FDC SR Legacy 2018-04
 G026,carbs_g,170885,USDA FDC SR Legacy 2018-04
@@ -1441,6 +1543,7 @@ G026,calcium_mg,170885,USDA FDC SR Legacy 2018-04
 G026,iron_mg,170885,USDA FDC SR Legacy 2018-04
 G026,vitamin_k_ug,170885,USDA FDC SR Legacy 2018-04
 G026,vitamin_d_ug,170885,imputed as 0 (not reported in SR Legacy)
+G026,zinc_mg,170885,USDA FDC SR Legacy 2018-04
 G027,energy_kcal,171283,USDA FDC SR Legacy 2018-04
 G027,protein_g,171283,USDA FDC SR Legacy 2018-04
 G027,carbs_g,171283,USDA FDC SR Legacy 2018-04
@@ -1455,6 +1558,7 @@ G027,calcium_mg,171283,USDA FDC SR Legacy 2018-04
 G027,iron_mg,171283,USDA FDC SR Legacy 2018-04
 G027,vitamin_k_ug,171283,USDA FDC SR Legacy 2018-04
 G027,vitamin_d_ug,171283,USDA FDC SR Legacy 2018-04
+G027,zinc_mg,171283,USDA FDC SR Legacy 2018-04
 G028,energy_kcal,169898,USDA FDC SR Legacy 2018-04
 G028,protein_g,169898,USDA FDC SR Legacy 2018-04
 G028,carbs_g,169898,USDA FDC SR Legacy 2018-04
@@ -1469,6 +1573,7 @@ G028,calcium_mg,169898,USDA FDC SR Legacy 2018-04
 G028,iron_mg,169898,USDA FDC SR Legacy 2018-04
 G028,vitamin_k_ug,169898,USDA FDC SR Legacy 2018-04
 G028,vitamin_d_ug,169898,USDA FDC SR Legacy 2018-04
+G028,zinc_mg,169898,USDA FDC SR Legacy 2018-04
 G029,energy_kcal,173445,USDA FDC SR Legacy 2018-04
 G029,protein_g,173445,USDA FDC SR Legacy 2018-04
 G029,carbs_g,173445,USDA FDC SR Legacy 2018-04
@@ -1483,6 +1588,7 @@ G029,calcium_mg,173445,USDA FDC SR Legacy 2018-04
 G029,iron_mg,173445,USDA FDC SR Legacy 2018-04
 G029,vitamin_k_ug,173445,USDA FDC SR Legacy 2018-04
 G029,vitamin_d_ug,173445,USDA FDC SR Legacy 2018-04
+G029,zinc_mg,173445,USDA FDC SR Legacy 2018-04
 G030,energy_kcal,172192,USDA FDC SR Legacy 2018-04
 G030,protein_g,172192,USDA FDC SR Legacy 2018-04
 G030,carbs_g,172192,USDA FDC SR Legacy 2018-04
@@ -1497,6 +1603,7 @@ G030,calcium_mg,172192,USDA FDC SR Legacy 2018-04
 G030,iron_mg,172192,USDA FDC SR Legacy 2018-04
 G030,vitamin_k_ug,172192,imputed as 0 (not reported in SR Legacy)
 G030,vitamin_d_ug,172192,imputed as 0 (not reported in SR Legacy)
+G030,zinc_mg,172192,USDA FDC SR Legacy 2018-04
 G031,energy_kcal,172188,USDA FDC SR Legacy 2018-04
 G031,protein_g,172188,USDA FDC SR Legacy 2018-04
 G031,carbs_g,172188,USDA FDC SR Legacy 2018-04
@@ -1511,6 +1618,7 @@ G031,calcium_mg,172188,USDA FDC SR Legacy 2018-04
 G031,iron_mg,172188,USDA FDC SR Legacy 2018-04
 G031,vitamin_k_ug,172188,USDA FDC SR Legacy 2018-04
 G031,vitamin_d_ug,172188,USDA FDC SR Legacy 2018-04
+G031,zinc_mg,172188,USDA FDC SR Legacy 2018-04
 G032,energy_kcal,169904,USDA FDC SR Legacy 2018-04
 G032,protein_g,169904,USDA FDC SR Legacy 2018-04
 G032,carbs_g,169904,USDA FDC SR Legacy 2018-04
@@ -1525,6 +1633,7 @@ G032,calcium_mg,169904,USDA FDC SR Legacy 2018-04
 G032,iron_mg,169904,USDA FDC SR Legacy 2018-04
 G032,vitamin_k_ug,169904,USDA FDC SR Legacy 2018-04
 G032,vitamin_d_ug,169904,USDA FDC SR Legacy 2018-04
+G032,zinc_mg,169904,USDA FDC SR Legacy 2018-04
 G033,energy_kcal,171968,USDA FDC SR Legacy 2018-04
 G033,protein_g,171968,USDA FDC SR Legacy 2018-04
 G033,carbs_g,171968,USDA FDC SR Legacy 2018-04
@@ -1539,6 +1648,7 @@ G033,calcium_mg,171968,USDA FDC SR Legacy 2018-04
 G033,iron_mg,171968,USDA FDC SR Legacy 2018-04
 G033,vitamin_k_ug,171968,imputed as 0 (not reported in SR Legacy)
 G033,vitamin_d_ug,171968,imputed as 0 (not reported in SR Legacy)
+G033,zinc_mg,171968,USDA FDC SR Legacy 2018-04
 G034,energy_kcal,172009,USDA FDC SR Legacy 2018-04
 G034,protein_g,172009,USDA FDC SR Legacy 2018-04
 G034,carbs_g,172009,USDA FDC SR Legacy 2018-04
@@ -1553,6 +1663,7 @@ G034,calcium_mg,172009,USDA FDC SR Legacy 2018-04
 G034,iron_mg,172009,USDA FDC SR Legacy 2018-04
 G034,vitamin_k_ug,172009,imputed as 0 (not reported in SR Legacy)
 G034,vitamin_d_ug,172009,imputed as 0 (not reported in SR Legacy)
+G034,zinc_mg,172009,USDA FDC SR Legacy 2018-04
 G035,energy_kcal,171957,USDA FDC SR Legacy 2018-04
 G035,protein_g,171957,USDA FDC SR Legacy 2018-04
 G035,carbs_g,171957,USDA FDC SR Legacy 2018-04
@@ -1567,6 +1678,7 @@ G035,calcium_mg,171957,USDA FDC SR Legacy 2018-04
 G035,iron_mg,171957,USDA FDC SR Legacy 2018-04
 G035,vitamin_k_ug,171957,imputed as 0 (not reported in SR Legacy)
 G035,vitamin_d_ug,171957,imputed as 0 (not reported in SR Legacy)
+G035,zinc_mg,171957,USDA FDC SR Legacy 2018-04
 G036,energy_kcal,171987,USDA FDC SR Legacy 2018-04
 G036,protein_g,171987,USDA FDC SR Legacy 2018-04
 G036,carbs_g,171987,USDA FDC SR Legacy 2018-04
@@ -1581,6 +1693,7 @@ G036,calcium_mg,171987,USDA FDC SR Legacy 2018-04
 G036,iron_mg,171987,USDA FDC SR Legacy 2018-04
 G036,vitamin_k_ug,171987,imputed as 0 (not reported in SR Legacy)
 G036,vitamin_d_ug,171987,imputed as 0 (not reported in SR Legacy)
+G036,zinc_mg,171987,USDA FDC SR Legacy 2018-04
 G037,energy_kcal,174213,USDA FDC SR Legacy 2018-04
 G037,protein_g,174213,USDA FDC SR Legacy 2018-04
 G037,carbs_g,174213,USDA FDC SR Legacy 2018-04
@@ -1595,6 +1708,7 @@ G037,calcium_mg,174213,USDA FDC SR Legacy 2018-04
 G037,iron_mg,174213,USDA FDC SR Legacy 2018-04
 G037,vitamin_k_ug,174213,imputed as 0 (not reported in SR Legacy)
 G037,vitamin_d_ug,174213,imputed as 0 (not reported in SR Legacy)
+G037,zinc_mg,174213,USDA FDC SR Legacy 2018-04
 G038,energy_kcal,167744,USDA FDC SR Legacy 2018-04
 G038,protein_g,167744,USDA FDC SR Legacy 2018-04
 G038,carbs_g,167744,USDA FDC SR Legacy 2018-04
@@ -1609,6 +1723,7 @@ G038,calcium_mg,167744,USDA FDC SR Legacy 2018-04
 G038,iron_mg,167744,USDA FDC SR Legacy 2018-04
 G038,vitamin_k_ug,167744,USDA FDC SR Legacy 2018-04
 G038,vitamin_d_ug,167744,USDA FDC SR Legacy 2018-04
+G038,zinc_mg,167744,USDA FDC SR Legacy 2018-04
 G039,energy_kcal,173721,USDA FDC SR Legacy 2018-04
 G039,protein_g,173721,USDA FDC SR Legacy 2018-04
 G039,carbs_g,173721,USDA FDC SR Legacy 2018-04
@@ -1623,6 +1738,7 @@ G039,calcium_mg,173721,USDA FDC SR Legacy 2018-04
 G039,iron_mg,173721,USDA FDC SR Legacy 2018-04
 G039,vitamin_k_ug,173721,imputed as 0 (not reported in SR Legacy)
 G039,vitamin_d_ug,173721,imputed as 0 (not reported in SR Legacy)
+G039,zinc_mg,173721,USDA FDC SR Legacy 2018-04
 G040,energy_kcal,175174,USDA FDC SR Legacy 2018-04
 G040,protein_g,175174,USDA FDC SR Legacy 2018-04
 G040,carbs_g,175174,USDA FDC SR Legacy 2018-04
@@ -1637,6 +1753,7 @@ G040,calcium_mg,175174,USDA FDC SR Legacy 2018-04
 G040,iron_mg,175174,USDA FDC SR Legacy 2018-04
 G040,vitamin_k_ug,175174,USDA FDC SR Legacy 2018-04
 G040,vitamin_d_ug,175174,USDA FDC SR Legacy 2018-04
+G040,zinc_mg,175174,USDA FDC SR Legacy 2018-04
 G041,energy_kcal,170847,USDA FDC SR Legacy 2018-04
 G041,protein_g,170847,USDA FDC SR Legacy 2018-04
 G041,carbs_g,170847,USDA FDC SR Legacy 2018-04
@@ -1651,6 +1768,7 @@ G041,calcium_mg,170847,USDA FDC SR Legacy 2018-04
 G041,iron_mg,170847,USDA FDC SR Legacy 2018-04
 G041,vitamin_k_ug,170847,USDA FDC SR Legacy 2018-04
 G041,vitamin_d_ug,170847,USDA FDC SR Legacy 2018-04
+G041,zinc_mg,170847,USDA FDC SR Legacy 2018-04
 G042,energy_kcal,170851,USDA FDC SR Legacy 2018-04
 G042,protein_g,170851,USDA FDC SR Legacy 2018-04
 G042,carbs_g,170851,USDA FDC SR Legacy 2018-04
@@ -1665,6 +1783,7 @@ G042,calcium_mg,170851,USDA FDC SR Legacy 2018-04
 G042,iron_mg,170851,USDA FDC SR Legacy 2018-04
 G042,vitamin_k_ug,170851,USDA FDC SR Legacy 2018-04
 G042,vitamin_d_ug,170851,USDA FDC SR Legacy 2018-04
+G042,zinc_mg,170851,USDA FDC SR Legacy 2018-04
 G043,energy_kcal,168158,USDA FDC SR Legacy 2018-04
 G043,protein_g,168158,USDA FDC SR Legacy 2018-04
 G043,carbs_g,168158,USDA FDC SR Legacy 2018-04
@@ -1679,6 +1798,7 @@ G043,calcium_mg,168158,USDA FDC SR Legacy 2018-04
 G043,iron_mg,168158,USDA FDC SR Legacy 2018-04
 G043,vitamin_k_ug,168158,USDA FDC SR Legacy 2018-04
 G043,vitamin_d_ug,168158,USDA FDC SR Legacy 2018-04
+G043,zinc_mg,168158,USDA FDC SR Legacy 2018-04
 G044,energy_kcal,171715,USDA FDC SR Legacy 2018-04
 G044,protein_g,171715,USDA FDC SR Legacy 2018-04
 G044,carbs_g,171715,USDA FDC SR Legacy 2018-04
@@ -1693,6 +1813,7 @@ G044,calcium_mg,171715,USDA FDC SR Legacy 2018-04
 G044,iron_mg,171715,USDA FDC SR Legacy 2018-04
 G044,vitamin_k_ug,171715,USDA FDC SR Legacy 2018-04
 G044,vitamin_d_ug,171715,USDA FDC SR Legacy 2018-04
+G044,zinc_mg,171715,USDA FDC SR Legacy 2018-04
 G045,energy_kcal,171717,USDA FDC SR Legacy 2018-04
 G045,protein_g,171717,USDA FDC SR Legacy 2018-04
 G045,carbs_g,171717,USDA FDC SR Legacy 2018-04
@@ -1707,6 +1828,7 @@ G045,calcium_mg,171717,USDA FDC SR Legacy 2018-04
 G045,iron_mg,171717,USDA FDC SR Legacy 2018-04
 G045,vitamin_k_ug,171717,imputed as 0 (not reported in SR Legacy)
 G045,vitamin_d_ug,171717,USDA FDC SR Legacy 2018-04
+G045,zinc_mg,171717,USDA FDC SR Legacy 2018-04
 G046,energy_kcal,168212,USDA FDC SR Legacy 2018-04
 G046,protein_g,168212,USDA FDC SR Legacy 2018-04
 G046,carbs_g,168212,USDA FDC SR Legacy 2018-04
@@ -1721,6 +1843,7 @@ G046,calcium_mg,168212,USDA FDC SR Legacy 2018-04
 G046,iron_mg,168212,USDA FDC SR Legacy 2018-04
 G046,vitamin_k_ug,168212,USDA FDC SR Legacy 2018-04
 G046,vitamin_d_ug,168212,USDA FDC SR Legacy 2018-04
+G046,zinc_mg,168212,USDA FDC SR Legacy 2018-04
 G047,energy_kcal,168176,USDA FDC SR Legacy 2018-04
 G047,protein_g,168176,USDA FDC SR Legacy 2018-04
 G047,carbs_g,168176,USDA FDC SR Legacy 2018-04
@@ -1735,6 +1858,7 @@ G047,calcium_mg,168176,USDA FDC SR Legacy 2018-04
 G047,iron_mg,168176,USDA FDC SR Legacy 2018-04
 G047,vitamin_k_ug,168176,USDA FDC SR Legacy 2018-04
 G047,vitamin_d_ug,168176,imputed as 0 (not reported in SR Legacy)
+G047,zinc_mg,168176,USDA FDC SR Legacy 2018-04
 G048,energy_kcal,168214,USDA FDC SR Legacy 2018-04
 G048,protein_g,168214,USDA FDC SR Legacy 2018-04
 G048,carbs_g,168214,USDA FDC SR Legacy 2018-04
@@ -1749,6 +1873,7 @@ G048,calcium_mg,168214,USDA FDC SR Legacy 2018-04
 G048,iron_mg,168214,USDA FDC SR Legacy 2018-04
 G048,vitamin_k_ug,168214,USDA FDC SR Legacy 2018-04
 G048,vitamin_d_ug,168214,USDA FDC SR Legacy 2018-04
+G048,zinc_mg,168214,USDA FDC SR Legacy 2018-04
 G049,energy_kcal,174671,USDA FDC SR Legacy 2018-04
 G049,protein_g,174671,USDA FDC SR Legacy 2018-04
 G049,carbs_g,174671,USDA FDC SR Legacy 2018-04
@@ -1763,6 +1888,7 @@ G049,calcium_mg,174671,USDA FDC SR Legacy 2018-04
 G049,iron_mg,174671,USDA FDC SR Legacy 2018-04
 G049,vitamin_k_ug,174671,imputed as 0 (not reported in SR Legacy)
 G049,vitamin_d_ug,174671,USDA FDC SR Legacy 2018-04
+G049,zinc_mg,174671,USDA FDC SR Legacy 2018-04
 G050,energy_kcal,169086,USDA FDC SR Legacy 2018-04
 G050,protein_g,169086,USDA FDC SR Legacy 2018-04
 G050,carbs_g,169086,USDA FDC SR Legacy 2018-04
@@ -1777,6 +1903,7 @@ G050,calcium_mg,169086,USDA FDC SR Legacy 2018-04
 G050,iron_mg,169086,USDA FDC SR Legacy 2018-04
 G050,vitamin_k_ug,169086,USDA FDC SR Legacy 2018-04
 G050,vitamin_d_ug,169086,USDA FDC SR Legacy 2018-04
+G050,zinc_mg,169086,USDA FDC SR Legacy 2018-04
 G051,energy_kcal,169909,USDA FDC SR Legacy 2018-04
 G051,protein_g,169909,USDA FDC SR Legacy 2018-04
 G051,carbs_g,169909,USDA FDC SR Legacy 2018-04
@@ -1791,6 +1918,7 @@ G051,calcium_mg,169909,USDA FDC SR Legacy 2018-04
 G051,iron_mg,169909,USDA FDC SR Legacy 2018-04
 G051,vitamin_k_ug,169909,imputed as 0 (not reported in SR Legacy)
 G051,vitamin_d_ug,169909,imputed as 0 (not reported in SR Legacy)
+G051,zinc_mg,169909,USDA FDC SR Legacy 2018-04
 G052,energy_kcal,169915,USDA FDC SR Legacy 2018-04
 G052,protein_g,169915,USDA FDC SR Legacy 2018-04
 G052,carbs_g,169915,USDA FDC SR Legacy 2018-04
@@ -1805,6 +1933,7 @@ G052,calcium_mg,169915,USDA FDC SR Legacy 2018-04
 G052,iron_mg,169915,USDA FDC SR Legacy 2018-04
 G052,vitamin_k_ug,169915,imputed as 0 (not reported in SR Legacy)
 G052,vitamin_d_ug,169915,imputed as 0 (not reported in SR Legacy)
+G052,zinc_mg,169915,imputed as 0 (not reported in SR Legacy)
 G053,energy_kcal,167794,USDA FDC SR Legacy 2018-04
 G053,protein_g,167794,USDA FDC SR Legacy 2018-04
 G053,carbs_g,167794,USDA FDC SR Legacy 2018-04
@@ -1819,6 +1948,7 @@ G053,calcium_mg,167794,USDA FDC SR Legacy 2018-04
 G053,iron_mg,167794,USDA FDC SR Legacy 2018-04
 G053,vitamin_k_ug,167794,USDA FDC SR Legacy 2018-04
 G053,vitamin_d_ug,167794,USDA FDC SR Legacy 2018-04
+G053,zinc_mg,167794,USDA FDC SR Legacy 2018-04
 G054,energy_kcal,169119,USDA FDC SR Legacy 2018-04
 G054,protein_g,169119,USDA FDC SR Legacy 2018-04
 G054,carbs_g,169119,USDA FDC SR Legacy 2018-04
@@ -1833,6 +1963,7 @@ G054,calcium_mg,169119,USDA FDC SR Legacy 2018-04
 G054,iron_mg,169119,USDA FDC SR Legacy 2018-04
 G054,vitamin_k_ug,169119,USDA FDC SR Legacy 2018-04
 G054,vitamin_d_ug,169119,USDA FDC SR Legacy 2018-04
+G054,zinc_mg,169119,USDA FDC SR Legacy 2018-04
 G055,energy_kcal,167777,USDA FDC SR Legacy 2018-04
 G055,protein_g,167777,USDA FDC SR Legacy 2018-04
 G055,carbs_g,167777,USDA FDC SR Legacy 2018-04
@@ -1847,6 +1978,7 @@ G055,calcium_mg,167777,USDA FDC SR Legacy 2018-04
 G055,iron_mg,167777,USDA FDC SR Legacy 2018-04
 G055,vitamin_k_ug,167777,USDA FDC SR Legacy 2018-04
 G055,vitamin_d_ug,167777,imputed as 0 (not reported in SR Legacy)
+G055,zinc_mg,167777,USDA FDC SR Legacy 2018-04
 G056,energy_kcal,169942,USDA FDC SR Legacy 2018-04
 G056,protein_g,169942,USDA FDC SR Legacy 2018-04
 G056,carbs_g,169942,USDA FDC SR Legacy 2018-04
@@ -1861,6 +1993,7 @@ G056,calcium_mg,169942,USDA FDC SR Legacy 2018-04
 G056,iron_mg,169942,USDA FDC SR Legacy 2018-04
 G056,vitamin_k_ug,169942,imputed as 0 (not reported in SR Legacy)
 G056,vitamin_d_ug,169942,USDA FDC SR Legacy 2018-04
+G056,zinc_mg,169942,USDA FDC SR Legacy 2018-04
 G057,energy_kcal,168193,USDA FDC SR Legacy 2018-04
 G057,protein_g,168193,USDA FDC SR Legacy 2018-04
 G057,carbs_g,168193,USDA FDC SR Legacy 2018-04
@@ -1875,6 +2008,7 @@ G057,calcium_mg,168193,USDA FDC SR Legacy 2018-04
 G057,iron_mg,168193,USDA FDC SR Legacy 2018-04
 G057,vitamin_k_ug,168193,USDA FDC SR Legacy 2018-04
 G057,vitamin_d_ug,168193,USDA FDC SR Legacy 2018-04
+G057,zinc_mg,168193,USDA FDC SR Legacy 2018-04
 G058,energy_kcal,168159,USDA FDC SR Legacy 2018-04
 G058,protein_g,168159,USDA FDC SR Legacy 2018-04
 G058,carbs_g,168159,USDA FDC SR Legacy 2018-04
@@ -1889,6 +2023,7 @@ G058,calcium_mg,168159,USDA FDC SR Legacy 2018-04
 G058,iron_mg,168159,USDA FDC SR Legacy 2018-04
 G058,vitamin_k_ug,168159,imputed as 0 (not reported in SR Legacy)
 G058,vitamin_d_ug,168159,USDA FDC SR Legacy 2018-04
+G058,zinc_mg,168159,USDA FDC SR Legacy 2018-04
 G059,energy_kcal,170682,USDA FDC SR Legacy 2018-04
 G059,protein_g,170682,USDA FDC SR Legacy 2018-04
 G059,carbs_g,170682,USDA FDC SR Legacy 2018-04
@@ -1903,6 +2038,7 @@ G059,calcium_mg,170682,USDA FDC SR Legacy 2018-04
 G059,iron_mg,170682,USDA FDC SR Legacy 2018-04
 G059,vitamin_k_ug,170682,USDA FDC SR Legacy 2018-04
 G059,vitamin_d_ug,170682,USDA FDC SR Legacy 2018-04
+G059,zinc_mg,170682,USDA FDC SR Legacy 2018-04
 G060,energy_kcal,170687,USDA FDC SR Legacy 2018-04
 G060,protein_g,170687,USDA FDC SR Legacy 2018-04
 G060,carbs_g,170687,USDA FDC SR Legacy 2018-04
@@ -1917,6 +2053,7 @@ G060,calcium_mg,170687,USDA FDC SR Legacy 2018-04
 G060,iron_mg,170687,USDA FDC SR Legacy 2018-04
 G060,vitamin_k_ug,170687,USDA FDC SR Legacy 2018-04
 G060,vitamin_d_ug,170687,USDA FDC SR Legacy 2018-04
+G060,zinc_mg,170687,USDA FDC SR Legacy 2018-04
 G061,energy_kcal,170685,USDA FDC SR Legacy 2018-04
 G061,protein_g,170685,USDA FDC SR Legacy 2018-04
 G061,carbs_g,170685,USDA FDC SR Legacy 2018-04
@@ -1931,6 +2068,7 @@ G061,calcium_mg,170685,USDA FDC SR Legacy 2018-04
 G061,iron_mg,170685,USDA FDC SR Legacy 2018-04
 G061,vitamin_k_ug,170685,imputed as 0 (not reported in SR Legacy)
 G061,vitamin_d_ug,170685,USDA FDC SR Legacy 2018-04
+G061,zinc_mg,170685,USDA FDC SR Legacy 2018-04
 G062,energy_kcal,170290,USDA FDC SR Legacy 2018-04
 G062,protein_g,170290,USDA FDC SR Legacy 2018-04
 G062,carbs_g,170290,USDA FDC SR Legacy 2018-04
@@ -1945,6 +2083,7 @@ G062,calcium_mg,170290,USDA FDC SR Legacy 2018-04
 G062,iron_mg,170290,USDA FDC SR Legacy 2018-04
 G062,vitamin_k_ug,170290,USDA FDC SR Legacy 2018-04
 G062,vitamin_d_ug,170290,USDA FDC SR Legacy 2018-04
+G062,zinc_mg,170290,USDA FDC SR Legacy 2018-04
 G063,energy_kcal,169695,USDA FDC SR Legacy 2018-04
 G063,protein_g,169695,USDA FDC SR Legacy 2018-04
 G063,carbs_g,169695,USDA FDC SR Legacy 2018-04
@@ -1959,6 +2098,7 @@ G063,calcium_mg,169695,USDA FDC SR Legacy 2018-04
 G063,iron_mg,169695,USDA FDC SR Legacy 2018-04
 G063,vitamin_k_ug,169695,USDA FDC SR Legacy 2018-04
 G063,vitamin_d_ug,169695,USDA FDC SR Legacy 2018-04
+G063,zinc_mg,169695,USDA FDC SR Legacy 2018-04
 G064,energy_kcal,168867,USDA FDC SR Legacy 2018-04
 G064,protein_g,168867,USDA FDC SR Legacy 2018-04
 G064,carbs_g,168867,USDA FDC SR Legacy 2018-04
@@ -1973,6 +2113,7 @@ G064,calcium_mg,168867,USDA FDC SR Legacy 2018-04
 G064,iron_mg,168867,USDA FDC SR Legacy 2018-04
 G064,vitamin_k_ug,168867,USDA FDC SR Legacy 2018-04
 G064,vitamin_d_ug,168867,USDA FDC SR Legacy 2018-04
+G064,zinc_mg,168867,USDA FDC SR Legacy 2018-04
 G065,energy_kcal,168929,USDA FDC SR Legacy 2018-04
 G065,protein_g,168929,USDA FDC SR Legacy 2018-04
 G065,carbs_g,168929,USDA FDC SR Legacy 2018-04
@@ -1987,6 +2128,7 @@ G065,calcium_mg,168929,USDA FDC SR Legacy 2018-04
 G065,iron_mg,168929,USDA FDC SR Legacy 2018-04
 G065,vitamin_k_ug,168929,USDA FDC SR Legacy 2018-04
 G065,vitamin_d_ug,168929,USDA FDC SR Legacy 2018-04
+G065,zinc_mg,168929,USDA FDC SR Legacy 2018-04
 G066,energy_kcal,169698,USDA FDC SR Legacy 2018-04
 G066,protein_g,169698,USDA FDC SR Legacy 2018-04
 G066,carbs_g,169698,USDA FDC SR Legacy 2018-04
@@ -2001,6 +2143,7 @@ G066,calcium_mg,169698,USDA FDC SR Legacy 2018-04
 G066,iron_mg,169698,USDA FDC SR Legacy 2018-04
 G066,vitamin_k_ug,169698,USDA FDC SR Legacy 2018-04
 G066,vitamin_d_ug,169698,USDA FDC SR Legacy 2018-04
+G066,zinc_mg,169698,USDA FDC SR Legacy 2018-04
 G067,energy_kcal,172023,USDA FDC SR Legacy 2018-04
 G067,protein_g,172023,USDA FDC SR Legacy 2018-04
 G067,carbs_g,172023,USDA FDC SR Legacy 2018-04
@@ -2015,6 +2158,7 @@ G067,calcium_mg,172023,USDA FDC SR Legacy 2018-04
 G067,iron_mg,172023,USDA FDC SR Legacy 2018-04
 G067,vitamin_k_ug,172023,USDA FDC SR Legacy 2018-04
 G067,vitamin_d_ug,172023,imputed as 0 (not reported in SR Legacy)
+G067,zinc_mg,172023,USDA FDC SR Legacy 2018-04
 G068,energy_kcal,168871,USDA FDC SR Legacy 2018-04
 G068,protein_g,168871,USDA FDC SR Legacy 2018-04
 G068,carbs_g,168871,USDA FDC SR Legacy 2018-04
@@ -2029,6 +2173,7 @@ G068,calcium_mg,168871,USDA FDC SR Legacy 2018-04
 G068,iron_mg,168871,USDA FDC SR Legacy 2018-04
 G068,vitamin_k_ug,168871,USDA FDC SR Legacy 2018-04
 G068,vitamin_d_ug,168871,USDA FDC SR Legacy 2018-04
+G068,zinc_mg,168871,USDA FDC SR Legacy 2018-04
 G069,energy_kcal,169741,USDA FDC SR Legacy 2018-04
 G069,protein_g,169741,USDA FDC SR Legacy 2018-04
 G069,carbs_g,169741,USDA FDC SR Legacy 2018-04
@@ -2043,6 +2188,7 @@ G069,calcium_mg,169741,USDA FDC SR Legacy 2018-04
 G069,iron_mg,169741,USDA FDC SR Legacy 2018-04
 G069,vitamin_k_ug,169741,USDA FDC SR Legacy 2018-04
 G069,vitamin_d_ug,169741,USDA FDC SR Legacy 2018-04
+G069,zinc_mg,169741,USDA FDC SR Legacy 2018-04
 G070,energy_kcal,169705,USDA FDC SR Legacy 2018-04
 G070,protein_g,169705,USDA FDC SR Legacy 2018-04
 G070,carbs_g,169705,USDA FDC SR Legacy 2018-04
@@ -2057,6 +2203,7 @@ G070,calcium_mg,169705,USDA FDC SR Legacy 2018-04
 G070,iron_mg,169705,USDA FDC SR Legacy 2018-04
 G070,vitamin_k_ug,169705,imputed as 0 (not reported in SR Legacy)
 G070,vitamin_d_ug,169705,USDA FDC SR Legacy 2018-04
+G070,zinc_mg,169705,USDA FDC SR Legacy 2018-04
 G071,energy_kcal,168914,USDA FDC SR Legacy 2018-04
 G071,protein_g,168914,USDA FDC SR Legacy 2018-04
 G071,carbs_g,168914,USDA FDC SR Legacy 2018-04
@@ -2071,6 +2218,7 @@ G071,calcium_mg,168914,USDA FDC SR Legacy 2018-04
 G071,iron_mg,168914,USDA FDC SR Legacy 2018-04
 G071,vitamin_k_ug,168914,USDA FDC SR Legacy 2018-04
 G071,vitamin_d_ug,168914,USDA FDC SR Legacy 2018-04
+G071,zinc_mg,168914,USDA FDC SR Legacy 2018-04
 G072,energy_kcal,169759,USDA FDC SR Legacy 2018-04
 G072,protein_g,169759,USDA FDC SR Legacy 2018-04
 G072,carbs_g,169759,USDA FDC SR Legacy 2018-04
@@ -2085,6 +2233,7 @@ G072,calcium_mg,169759,USDA FDC SR Legacy 2018-04
 G072,iron_mg,169759,USDA FDC SR Legacy 2018-04
 G072,vitamin_k_ug,169759,USDA FDC SR Legacy 2018-04
 G072,vitamin_d_ug,169759,USDA FDC SR Legacy 2018-04
+G072,zinc_mg,169759,USDA FDC SR Legacy 2018-04
 G073,energy_kcal,168943,USDA FDC SR Legacy 2018-04
 G073,protein_g,168943,USDA FDC SR Legacy 2018-04
 G073,carbs_g,168943,USDA FDC SR Legacy 2018-04
@@ -2099,6 +2248,7 @@ G073,calcium_mg,168943,USDA FDC SR Legacy 2018-04
 G073,iron_mg,168943,USDA FDC SR Legacy 2018-04
 G073,vitamin_k_ug,168943,USDA FDC SR Legacy 2018-04
 G073,vitamin_d_ug,168943,imputed as 0 (not reported in SR Legacy)
+G073,zinc_mg,168943,USDA FDC SR Legacy 2018-04
 G074,energy_kcal,169716,USDA FDC SR Legacy 2018-04
 G074,protein_g,169716,USDA FDC SR Legacy 2018-04
 G074,carbs_g,169716,USDA FDC SR Legacy 2018-04
@@ -2113,6 +2263,7 @@ G074,calcium_mg,169716,USDA FDC SR Legacy 2018-04
 G074,iron_mg,169716,USDA FDC SR Legacy 2018-04
 G074,vitamin_k_ug,169716,imputed as 0 (not reported in SR Legacy)
 G074,vitamin_d_ug,169716,USDA FDC SR Legacy 2018-04
+G074,zinc_mg,169716,USDA FDC SR Legacy 2018-04
 G075,energy_kcal,169717,USDA FDC SR Legacy 2018-04
 G075,protein_g,169717,USDA FDC SR Legacy 2018-04
 G075,carbs_g,169717,USDA FDC SR Legacy 2018-04
@@ -2127,6 +2278,7 @@ G075,calcium_mg,169717,USDA FDC SR Legacy 2018-04
 G075,iron_mg,169717,USDA FDC SR Legacy 2018-04
 G075,vitamin_k_ug,169717,USDA FDC SR Legacy 2018-04
 G075,vitamin_d_ug,169717,USDA FDC SR Legacy 2018-04
+G075,zinc_mg,169717,USDA FDC SR Legacy 2018-04
 G076,energy_kcal,168918,USDA FDC SR Legacy 2018-04
 G076,protein_g,168918,USDA FDC SR Legacy 2018-04
 G076,carbs_g,168918,USDA FDC SR Legacy 2018-04
@@ -2141,6 +2293,7 @@ G076,calcium_mg,168918,USDA FDC SR Legacy 2018-04
 G076,iron_mg,168918,USDA FDC SR Legacy 2018-04
 G076,vitamin_k_ug,168918,imputed as 0 (not reported in SR Legacy)
 G076,vitamin_d_ug,168918,imputed as 0 (not reported in SR Legacy)
+G076,zinc_mg,168918,USDA FDC SR Legacy 2018-04
 G077,energy_kcal,169726,USDA FDC SR Legacy 2018-04
 G077,protein_g,169726,USDA FDC SR Legacy 2018-04
 G077,carbs_g,169726,USDA FDC SR Legacy 2018-04
@@ -2155,6 +2308,7 @@ G077,calcium_mg,169726,USDA FDC SR Legacy 2018-04
 G077,iron_mg,169726,USDA FDC SR Legacy 2018-04
 G077,vitamin_k_ug,169726,USDA FDC SR Legacy 2018-04
 G077,vitamin_d_ug,169726,USDA FDC SR Legacy 2018-04
+G077,zinc_mg,169726,USDA FDC SR Legacy 2018-04
 G078,energy_kcal,169387,USDA FDC SR Legacy 2018-04
 G078,protein_g,169387,USDA FDC SR Legacy 2018-04
 G078,carbs_g,169387,USDA FDC SR Legacy 2018-04
@@ -2169,6 +2323,7 @@ G078,calcium_mg,169387,USDA FDC SR Legacy 2018-04
 G078,iron_mg,169387,USDA FDC SR Legacy 2018-04
 G078,vitamin_k_ug,169387,USDA FDC SR Legacy 2018-04
 G078,vitamin_d_ug,169387,USDA FDC SR Legacy 2018-04
+G078,zinc_mg,169387,USDA FDC SR Legacy 2018-04
 G079,energy_kcal,169891,USDA FDC SR Legacy 2018-04
 G079,protein_g,169891,USDA FDC SR Legacy 2018-04
 G079,carbs_g,169891,USDA FDC SR Legacy 2018-04
@@ -2183,6 +2338,7 @@ G079,calcium_mg,169891,USDA FDC SR Legacy 2018-04
 G079,iron_mg,169891,USDA FDC SR Legacy 2018-04
 G079,vitamin_k_ug,169891,USDA FDC SR Legacy 2018-04
 G079,vitamin_d_ug,169891,USDA FDC SR Legacy 2018-04
+G079,zinc_mg,169891,USDA FDC SR Legacy 2018-04
 G080,energy_kcal,170388,USDA FDC SR Legacy 2018-04
 G080,protein_g,170388,USDA FDC SR Legacy 2018-04
 G080,carbs_g,170388,USDA FDC SR Legacy 2018-04
@@ -2197,6 +2353,7 @@ G080,calcium_mg,170388,USDA FDC SR Legacy 2018-04
 G080,iron_mg,170388,USDA FDC SR Legacy 2018-04
 G080,vitamin_k_ug,170388,USDA FDC SR Legacy 2018-04
 G080,vitamin_d_ug,170388,USDA FDC SR Legacy 2018-04
+G080,zinc_mg,170388,USDA FDC SR Legacy 2018-04
 G081,energy_kcal,169343,USDA FDC SR Legacy 2018-04
 G081,protein_g,169343,USDA FDC SR Legacy 2018-04
 G081,carbs_g,169343,USDA FDC SR Legacy 2018-04
@@ -2211,6 +2368,7 @@ G081,calcium_mg,169343,USDA FDC SR Legacy 2018-04
 G081,iron_mg,169343,USDA FDC SR Legacy 2018-04
 G081,vitamin_k_ug,169343,USDA FDC SR Legacy 2018-04
 G081,vitamin_d_ug,169343,USDA FDC SR Legacy 2018-04
+G081,zinc_mg,169343,USDA FDC SR Legacy 2018-04
 G082,energy_kcal,169991,USDA FDC SR Legacy 2018-04
 G082,protein_g,169991,USDA FDC SR Legacy 2018-04
 G082,carbs_g,169991,USDA FDC SR Legacy 2018-04
@@ -2225,6 +2383,7 @@ G082,calcium_mg,169991,USDA FDC SR Legacy 2018-04
 G082,iron_mg,169991,USDA FDC SR Legacy 2018-04
 G082,vitamin_k_ug,169991,USDA FDC SR Legacy 2018-04
 G082,vitamin_d_ug,169991,USDA FDC SR Legacy 2018-04
+G082,zinc_mg,169991,USDA FDC SR Legacy 2018-04
 G083,energy_kcal,168523,USDA FDC SR Legacy 2018-04
 G083,protein_g,168523,USDA FDC SR Legacy 2018-04
 G083,carbs_g,168523,USDA FDC SR Legacy 2018-04
@@ -2239,6 +2398,7 @@ G083,calcium_mg,168523,USDA FDC SR Legacy 2018-04
 G083,iron_mg,168523,USDA FDC SR Legacy 2018-04
 G083,vitamin_k_ug,168523,USDA FDC SR Legacy 2018-04
 G083,vitamin_d_ug,168523,USDA FDC SR Legacy 2018-04
+G083,zinc_mg,168523,USDA FDC SR Legacy 2018-04
 G084,energy_kcal,170407,USDA FDC SR Legacy 2018-04
 G084,protein_g,170407,USDA FDC SR Legacy 2018-04
 G084,carbs_g,170407,USDA FDC SR Legacy 2018-04
@@ -2253,6 +2413,7 @@ G084,calcium_mg,170407,USDA FDC SR Legacy 2018-04
 G084,iron_mg,170407,USDA FDC SR Legacy 2018-04
 G084,vitamin_k_ug,170407,USDA FDC SR Legacy 2018-04
 G084,vitamin_d_ug,170407,USDA FDC SR Legacy 2018-04
+G084,zinc_mg,170407,USDA FDC SR Legacy 2018-04
 G085,energy_kcal,168408,USDA FDC SR Legacy 2018-04
 G085,protein_g,168408,USDA FDC SR Legacy 2018-04
 G085,carbs_g,168408,USDA FDC SR Legacy 2018-04
@@ -2267,6 +2428,7 @@ G085,calcium_mg,168408,USDA FDC SR Legacy 2018-04
 G085,iron_mg,168408,USDA FDC SR Legacy 2018-04
 G085,vitamin_k_ug,168408,USDA FDC SR Legacy 2018-04
 G085,vitamin_d_ug,168408,USDA FDC SR Legacy 2018-04
+G085,zinc_mg,168408,USDA FDC SR Legacy 2018-04
 G086,energy_kcal,168407,USDA FDC SR Legacy 2018-04
 G086,protein_g,168407,USDA FDC SR Legacy 2018-04
 G086,carbs_g,168407,USDA FDC SR Legacy 2018-04
@@ -2281,6 +2443,7 @@ G086,calcium_mg,168407,USDA FDC SR Legacy 2018-04
 G086,iron_mg,168407,USDA FDC SR Legacy 2018-04
 G086,vitamin_k_ug,168407,USDA FDC SR Legacy 2018-04
 G086,vitamin_d_ug,168407,USDA FDC SR Legacy 2018-04
+G086,zinc_mg,168407,USDA FDC SR Legacy 2018-04
 G087,energy_kcal,169351,USDA FDC SR Legacy 2018-04
 G087,protein_g,169351,USDA FDC SR Legacy 2018-04
 G087,carbs_g,169351,USDA FDC SR Legacy 2018-04
@@ -2295,6 +2458,7 @@ G087,calcium_mg,169351,USDA FDC SR Legacy 2018-04
 G087,iron_mg,169351,USDA FDC SR Legacy 2018-04
 G087,vitamin_k_ug,169351,USDA FDC SR Legacy 2018-04
 G087,vitamin_d_ug,169351,USDA FDC SR Legacy 2018-04
+G087,zinc_mg,169351,USDA FDC SR Legacy 2018-04
 G088,energy_kcal,169356,USDA FDC SR Legacy 2018-04
 G088,protein_g,169356,USDA FDC SR Legacy 2018-04
 G088,carbs_g,169356,USDA FDC SR Legacy 2018-04
@@ -2309,6 +2473,7 @@ G088,calcium_mg,169356,USDA FDC SR Legacy 2018-04
 G088,iron_mg,169356,USDA FDC SR Legacy 2018-04
 G088,vitamin_k_ug,169356,USDA FDC SR Legacy 2018-04
 G088,vitamin_d_ug,169356,USDA FDC SR Legacy 2018-04
+G088,zinc_mg,169356,USDA FDC SR Legacy 2018-04
 G089,energy_kcal,169239,USDA FDC SR Legacy 2018-04
 G089,protein_g,169239,USDA FDC SR Legacy 2018-04
 G089,carbs_g,169239,USDA FDC SR Legacy 2018-04
@@ -2323,6 +2488,7 @@ G089,calcium_mg,169239,USDA FDC SR Legacy 2018-04
 G089,iron_mg,169239,USDA FDC SR Legacy 2018-04
 G089,vitamin_k_ug,169239,USDA FDC SR Legacy 2018-04
 G089,vitamin_d_ug,169239,USDA FDC SR Legacy 2018-04
+G089,zinc_mg,169239,USDA FDC SR Legacy 2018-04
 G090,energy_kcal,169247,USDA FDC SR Legacy 2018-04
 G090,protein_g,169247,USDA FDC SR Legacy 2018-04
 G090,carbs_g,169247,USDA FDC SR Legacy 2018-04
@@ -2337,6 +2503,7 @@ G090,calcium_mg,169247,USDA FDC SR Legacy 2018-04
 G090,iron_mg,169247,USDA FDC SR Legacy 2018-04
 G090,vitamin_k_ug,169247,USDA FDC SR Legacy 2018-04
 G090,vitamin_d_ug,169247,USDA FDC SR Legacy 2018-04
+G090,zinc_mg,169247,USDA FDC SR Legacy 2018-04
 G091,energy_kcal,168431,USDA FDC SR Legacy 2018-04
 G091,protein_g,168431,USDA FDC SR Legacy 2018-04
 G091,carbs_g,168431,USDA FDC SR Legacy 2018-04
@@ -2351,6 +2518,7 @@ G091,calcium_mg,168431,USDA FDC SR Legacy 2018-04
 G091,iron_mg,168431,USDA FDC SR Legacy 2018-04
 G091,vitamin_k_ug,168431,USDA FDC SR Legacy 2018-04
 G091,vitamin_d_ug,168431,USDA FDC SR Legacy 2018-04
+G091,zinc_mg,168431,USDA FDC SR Legacy 2018-04
 G092,energy_kcal,169400,USDA FDC SR Legacy 2018-04
 G092,protein_g,169400,USDA FDC SR Legacy 2018-04
 G092,carbs_g,169400,USDA FDC SR Legacy 2018-04
@@ -2365,6 +2533,7 @@ G092,calcium_mg,169400,USDA FDC SR Legacy 2018-04
 G092,iron_mg,169400,USDA FDC SR Legacy 2018-04
 G092,vitamin_k_ug,169400,imputed as 0 (not reported in SR Legacy)
 G092,vitamin_d_ug,169400,USDA FDC SR Legacy 2018-04
+G092,zinc_mg,169400,USDA FDC SR Legacy 2018-04
 G093,energy_kcal,170503,USDA FDC SR Legacy 2018-04
 G093,protein_g,170503,USDA FDC SR Legacy 2018-04
 G093,carbs_g,170503,USDA FDC SR Legacy 2018-04
@@ -2379,6 +2548,7 @@ G093,calcium_mg,170503,USDA FDC SR Legacy 2018-04
 G093,iron_mg,170503,USDA FDC SR Legacy 2018-04
 G093,vitamin_k_ug,170503,USDA FDC SR Legacy 2018-04
 G093,vitamin_d_ug,170503,USDA FDC SR Legacy 2018-04
+G093,zinc_mg,170503,USDA FDC SR Legacy 2018-04
 G094,energy_kcal,169258,USDA FDC SR Legacy 2018-04
 G094,protein_g,169258,USDA FDC SR Legacy 2018-04
 G094,carbs_g,169258,USDA FDC SR Legacy 2018-04
@@ -2393,6 +2563,7 @@ G094,calcium_mg,169258,USDA FDC SR Legacy 2018-04
 G094,iron_mg,169258,USDA FDC SR Legacy 2018-04
 G094,vitamin_k_ug,169258,imputed as 0 (not reported in SR Legacy)
 G094,vitamin_d_ug,169258,USDA FDC SR Legacy 2018-04
+G094,zinc_mg,169258,USDA FDC SR Legacy 2018-04
 G095,energy_kcal,170506,USDA FDC SR Legacy 2018-04
 G095,protein_g,170506,USDA FDC SR Legacy 2018-04
 G095,carbs_g,170506,USDA FDC SR Legacy 2018-04
@@ -2407,6 +2578,7 @@ G095,calcium_mg,170506,USDA FDC SR Legacy 2018-04
 G095,iron_mg,170506,USDA FDC SR Legacy 2018-04
 G095,vitamin_k_ug,170506,USDA FDC SR Legacy 2018-04
 G095,vitamin_d_ug,170506,USDA FDC SR Legacy 2018-04
+G095,zinc_mg,170506,USDA FDC SR Legacy 2018-04
 G096,energy_kcal,170531,USDA FDC SR Legacy 2018-04
 G096,protein_g,170531,USDA FDC SR Legacy 2018-04
 G096,carbs_g,170531,USDA FDC SR Legacy 2018-04
@@ -2421,6 +2593,7 @@ G096,calcium_mg,170531,USDA FDC SR Legacy 2018-04
 G096,iron_mg,170531,USDA FDC SR Legacy 2018-04
 G096,vitamin_k_ug,170531,USDA FDC SR Legacy 2018-04
 G096,vitamin_d_ug,170531,USDA FDC SR Legacy 2018-04
+G096,zinc_mg,170531,USDA FDC SR Legacy 2018-04
 G097,energy_kcal,169287,USDA FDC SR Legacy 2018-04
 G097,protein_g,169287,USDA FDC SR Legacy 2018-04
 G097,carbs_g,169287,USDA FDC SR Legacy 2018-04
@@ -2435,6 +2608,7 @@ G097,calcium_mg,169287,USDA FDC SR Legacy 2018-04
 G097,iron_mg,169287,USDA FDC SR Legacy 2018-04
 G097,vitamin_k_ug,169287,USDA FDC SR Legacy 2018-04
 G097,vitamin_d_ug,169287,USDA FDC SR Legacy 2018-04
+G097,zinc_mg,169287,USDA FDC SR Legacy 2018-04
 G098,energy_kcal,170474,USDA FDC SR Legacy 2018-04
 G098,protein_g,170474,USDA FDC SR Legacy 2018-04
 G098,carbs_g,170474,USDA FDC SR Legacy 2018-04
@@ -2449,6 +2623,7 @@ G098,calcium_mg,170474,USDA FDC SR Legacy 2018-04
 G098,iron_mg,170474,USDA FDC SR Legacy 2018-04
 G098,vitamin_k_ug,170474,imputed as 0 (not reported in SR Legacy)
 G098,vitamin_d_ug,170474,USDA FDC SR Legacy 2018-04
+G098,zinc_mg,170474,USDA FDC SR Legacy 2018-04
 G099,energy_kcal,175194,USDA FDC SR Legacy 2018-04
 G099,protein_g,175194,USDA FDC SR Legacy 2018-04
 G099,carbs_g,175194,USDA FDC SR Legacy 2018-04
@@ -2463,6 +2638,7 @@ G099,calcium_mg,175194,USDA FDC SR Legacy 2018-04
 G099,iron_mg,175194,USDA FDC SR Legacy 2018-04
 G099,vitamin_k_ug,175194,USDA FDC SR Legacy 2018-04
 G099,vitamin_d_ug,175194,USDA FDC SR Legacy 2018-04
+G099,zinc_mg,175194,USDA FDC SR Legacy 2018-04
 G100,energy_kcal,175248,USDA FDC SR Legacy 2018-04
 G100,protein_g,175248,USDA FDC SR Legacy 2018-04
 G100,carbs_g,175248,USDA FDC SR Legacy 2018-04
@@ -2477,6 +2653,7 @@ G100,calcium_mg,175248,USDA FDC SR Legacy 2018-04
 G100,iron_mg,175248,USDA FDC SR Legacy 2018-04
 G100,vitamin_k_ug,175248,USDA FDC SR Legacy 2018-04
 G100,vitamin_d_ug,175248,USDA FDC SR Legacy 2018-04
+G100,zinc_mg,175248,USDA FDC SR Legacy 2018-04
 G101,energy_kcal,173756,USDA FDC SR Legacy 2018-04
 G101,protein_g,173756,USDA FDC SR Legacy 2018-04
 G101,carbs_g,173756,USDA FDC SR Legacy 2018-04
@@ -2491,6 +2668,7 @@ G101,calcium_mg,173756,USDA FDC SR Legacy 2018-04
 G101,iron_mg,173756,USDA FDC SR Legacy 2018-04
 G101,vitamin_k_ug,173756,USDA FDC SR Legacy 2018-04
 G101,vitamin_d_ug,173756,USDA FDC SR Legacy 2018-04
+G101,zinc_mg,173756,USDA FDC SR Legacy 2018-04
 G102,energy_kcal,172420,USDA FDC SR Legacy 2018-04
 G102,protein_g,172420,USDA FDC SR Legacy 2018-04
 G102,carbs_g,172420,USDA FDC SR Legacy 2018-04
@@ -2505,6 +2683,7 @@ G102,calcium_mg,172420,USDA FDC SR Legacy 2018-04
 G102,iron_mg,172420,USDA FDC SR Legacy 2018-04
 G102,vitamin_k_ug,172420,USDA FDC SR Legacy 2018-04
 G102,vitamin_d_ug,172420,USDA FDC SR Legacy 2018-04
+G102,zinc_mg,172420,USDA FDC SR Legacy 2018-04
 G103,energy_kcal,172423,USDA FDC SR Legacy 2018-04
 G103,protein_g,172423,USDA FDC SR Legacy 2018-04
 G103,carbs_g,172423,USDA FDC SR Legacy 2018-04
@@ -2519,6 +2698,7 @@ G103,calcium_mg,172423,USDA FDC SR Legacy 2018-04
 G103,iron_mg,172423,USDA FDC SR Legacy 2018-04
 G103,vitamin_k_ug,172423,imputed as 0 (not reported in SR Legacy)
 G103,vitamin_d_ug,172423,USDA FDC SR Legacy 2018-04
+G103,zinc_mg,172423,USDA FDC SR Legacy 2018-04
 G104,energy_kcal,172462,USDA FDC SR Legacy 2018-04
 G104,protein_g,172462,USDA FDC SR Legacy 2018-04
 G104,carbs_g,172462,USDA FDC SR Legacy 2018-04
@@ -2533,6 +2713,7 @@ G104,calcium_mg,172462,USDA FDC SR Legacy 2018-04
 G104,iron_mg,172462,USDA FDC SR Legacy 2018-04
 G104,vitamin_k_ug,172462,imputed as 0 (not reported in SR Legacy)
 G104,vitamin_d_ug,172462,imputed as 0 (not reported in SR Legacy)
+G104,zinc_mg,172462,USDA FDC SR Legacy 2018-04
 G105,energy_kcal,174266,USDA FDC SR Legacy 2018-04
 G105,protein_g,174266,USDA FDC SR Legacy 2018-04
 G105,carbs_g,174266,USDA FDC SR Legacy 2018-04
@@ -2547,6 +2728,7 @@ G105,calcium_mg,174266,USDA FDC SR Legacy 2018-04
 G105,iron_mg,174266,USDA FDC SR Legacy 2018-04
 G105,vitamin_k_ug,174266,USDA FDC SR Legacy 2018-04
 G105,vitamin_d_ug,174266,USDA FDC SR Legacy 2018-04
+G105,zinc_mg,174266,USDA FDC SR Legacy 2018-04
 G106,energy_kcal,174262,USDA FDC SR Legacy 2018-04
 G106,protein_g,174262,USDA FDC SR Legacy 2018-04
 G106,carbs_g,174262,USDA FDC SR Legacy 2018-04
@@ -2561,6 +2743,7 @@ G106,calcium_mg,174262,USDA FDC SR Legacy 2018-04
 G106,iron_mg,174262,USDA FDC SR Legacy 2018-04
 G106,vitamin_k_ug,174262,USDA FDC SR Legacy 2018-04
 G106,vitamin_d_ug,174262,USDA FDC SR Legacy 2018-04
+G106,zinc_mg,174262,USDA FDC SR Legacy 2018-04
 G107,energy_kcal,173808,USDA FDC SR Legacy 2018-04
 G107,protein_g,173808,USDA FDC SR Legacy 2018-04
 G107,carbs_g,173808,USDA FDC SR Legacy 2018-04
@@ -2575,6 +2758,7 @@ G107,calcium_mg,173808,USDA FDC SR Legacy 2018-04
 G107,iron_mg,173808,USDA FDC SR Legacy 2018-04
 G107,vitamin_k_ug,173808,imputed as 0 (not reported in SR Legacy)
 G107,vitamin_d_ug,173808,USDA FDC SR Legacy 2018-04
+G107,zinc_mg,173808,USDA FDC SR Legacy 2018-04
 G108,energy_kcal,174298,USDA FDC SR Legacy 2018-04
 G108,protein_g,174298,USDA FDC SR Legacy 2018-04
 G108,carbs_g,174298,USDA FDC SR Legacy 2018-04
@@ -2589,6 +2773,7 @@ G108,calcium_mg,174298,USDA FDC SR Legacy 2018-04
 G108,iron_mg,174298,USDA FDC SR Legacy 2018-04
 G108,vitamin_k_ug,174298,USDA FDC SR Legacy 2018-04
 G108,vitamin_d_ug,174298,USDA FDC SR Legacy 2018-04
+G108,zinc_mg,174298,USDA FDC SR Legacy 2018-04
 G109,energy_kcal,174276,USDA FDC SR Legacy 2018-04
 G109,protein_g,174276,USDA FDC SR Legacy 2018-04
 G109,carbs_g,174276,USDA FDC SR Legacy 2018-04
@@ -2603,6 +2788,7 @@ G109,calcium_mg,174276,USDA FDC SR Legacy 2018-04
 G109,iron_mg,174276,USDA FDC SR Legacy 2018-04
 G109,vitamin_k_ug,174276,USDA FDC SR Legacy 2018-04
 G109,vitamin_d_ug,174276,USDA FDC SR Legacy 2018-04
+G109,zinc_mg,174276,USDA FDC SR Legacy 2018-04
 G110,energy_kcal,175216,USDA FDC SR Legacy 2018-04
 G110,protein_g,175216,USDA FDC SR Legacy 2018-04
 G110,carbs_g,175216,USDA FDC SR Legacy 2018-04
@@ -2617,6 +2803,7 @@ G110,calcium_mg,175216,USDA FDC SR Legacy 2018-04
 G110,iron_mg,175216,USDA FDC SR Legacy 2018-04
 G110,vitamin_k_ug,175216,USDA FDC SR Legacy 2018-04
 G110,vitamin_d_ug,175216,USDA FDC SR Legacy 2018-04
+G110,zinc_mg,175216,USDA FDC SR Legacy 2018-04
 G111,energy_kcal,174305,USDA FDC SR Legacy 2018-04
 G111,protein_g,174305,USDA FDC SR Legacy 2018-04
 G111,carbs_g,174305,USDA FDC SR Legacy 2018-04
@@ -2631,6 +2818,7 @@ G111,calcium_mg,174305,USDA FDC SR Legacy 2018-04
 G111,iron_mg,174305,USDA FDC SR Legacy 2018-04
 G111,vitamin_k_ug,174305,imputed as 0 (not reported in SR Legacy)
 G111,vitamin_d_ug,174305,USDA FDC SR Legacy 2018-04
+G111,zinc_mg,174305,USDA FDC SR Legacy 2018-04
 G112,energy_kcal,169068,USDA FDC SR Legacy 2018-04
 G112,protein_g,169068,USDA FDC SR Legacy 2018-04
 G112,carbs_g,169068,USDA FDC SR Legacy 2018-04
@@ -2645,6 +2833,7 @@ G112,calcium_mg,169068,USDA FDC SR Legacy 2018-04
 G112,iron_mg,169068,USDA FDC SR Legacy 2018-04
 G112,vitamin_k_ug,169068,USDA FDC SR Legacy 2018-04
 G112,vitamin_d_ug,169068,USDA FDC SR Legacy 2018-04
+G112,zinc_mg,169068,USDA FDC SR Legacy 2018-04
 G113,energy_kcal,172453,USDA FDC SR Legacy 2018-04
 G113,protein_g,172453,USDA FDC SR Legacy 2018-04
 G113,carbs_g,172453,USDA FDC SR Legacy 2018-04
@@ -2659,6 +2848,7 @@ G113,calcium_mg,172453,USDA FDC SR Legacy 2018-04
 G113,iron_mg,172453,USDA FDC SR Legacy 2018-04
 G113,vitamin_k_ug,172453,imputed as 0 (not reported in SR Legacy)
 G113,vitamin_d_ug,172453,USDA FDC SR Legacy 2018-04
+G113,zinc_mg,172453,USDA FDC SR Legacy 2018-04
 G114,energy_kcal,170161,USDA FDC SR Legacy 2018-04
 G114,protein_g,170161,USDA FDC SR Legacy 2018-04
 G114,carbs_g,170161,USDA FDC SR Legacy 2018-04
@@ -2673,6 +2863,7 @@ G114,calcium_mg,170161,USDA FDC SR Legacy 2018-04
 G114,iron_mg,170161,USDA FDC SR Legacy 2018-04
 G114,vitamin_k_ug,170161,imputed as 0 (not reported in SR Legacy)
 G114,vitamin_d_ug,170161,imputed as 0 (not reported in SR Legacy)
+G114,zinc_mg,170161,USDA FDC SR Legacy 2018-04
 G115,energy_kcal,170590,USDA FDC SR Legacy 2018-04
 G115,protein_g,170590,USDA FDC SR Legacy 2018-04
 G115,carbs_g,170590,USDA FDC SR Legacy 2018-04
@@ -2687,6 +2878,7 @@ G115,calcium_mg,170590,USDA FDC SR Legacy 2018-04
 G115,iron_mg,170590,USDA FDC SR Legacy 2018-04
 G115,vitamin_k_ug,170590,imputed as 0 (not reported in SR Legacy)
 G115,vitamin_d_ug,170590,imputed as 0 (not reported in SR Legacy)
+G115,zinc_mg,170590,USDA FDC SR Legacy 2018-04
 G116,energy_kcal,170552,USDA FDC SR Legacy 2018-04
 G116,protein_g,170552,USDA FDC SR Legacy 2018-04
 G116,carbs_g,170552,USDA FDC SR Legacy 2018-04
@@ -2701,6 +2893,7 @@ G116,calcium_mg,170552,USDA FDC SR Legacy 2018-04
 G116,iron_mg,170552,USDA FDC SR Legacy 2018-04
 G116,vitamin_k_ug,170552,imputed as 0 (not reported in SR Legacy)
 G116,vitamin_d_ug,170552,USDA FDC SR Legacy 2018-04
+G116,zinc_mg,170552,USDA FDC SR Legacy 2018-04
 G117,energy_kcal,170146,USDA FDC SR Legacy 2018-04
 G117,protein_g,170146,USDA FDC SR Legacy 2018-04
 G117,carbs_g,170146,USDA FDC SR Legacy 2018-04
@@ -2715,6 +2908,7 @@ G117,calcium_mg,170146,USDA FDC SR Legacy 2018-04
 G117,iron_mg,170146,USDA FDC SR Legacy 2018-04
 G117,vitamin_k_ug,170146,imputed as 0 (not reported in SR Legacy)
 G117,vitamin_d_ug,170146,USDA FDC SR Legacy 2018-04
+G117,zinc_mg,170146,USDA FDC SR Legacy 2018-04
 G118,energy_kcal,169142,USDA FDC SR Legacy 2018-04
 G118,protein_g,169142,USDA FDC SR Legacy 2018-04
 G118,carbs_g,169142,USDA FDC SR Legacy 2018-04
@@ -2729,6 +2923,7 @@ G118,calcium_mg,169142,USDA FDC SR Legacy 2018-04
 G118,iron_mg,169142,USDA FDC SR Legacy 2018-04
 G118,vitamin_k_ug,169142,USDA FDC SR Legacy 2018-04
 G118,vitamin_d_ug,169142,USDA FDC SR Legacy 2018-04
+G118,zinc_mg,169142,USDA FDC SR Legacy 2018-04
 G119,energy_kcal,169965,USDA FDC SR Legacy 2018-04
 G119,protein_g,169965,USDA FDC SR Legacy 2018-04
 G119,carbs_g,169965,USDA FDC SR Legacy 2018-04
@@ -2743,6 +2938,7 @@ G119,calcium_mg,169965,USDA FDC SR Legacy 2018-04
 G119,iron_mg,169965,USDA FDC SR Legacy 2018-04
 G119,vitamin_k_ug,169965,imputed as 0 (not reported in SR Legacy)
 G119,vitamin_d_ug,169965,imputed as 0 (not reported in SR Legacy)
+G119,zinc_mg,169965,USDA FDC SR Legacy 2018-04
 G120,energy_kcal,170377,USDA FDC SR Legacy 2018-04
 G120,protein_g,170377,USDA FDC SR Legacy 2018-04
 G120,carbs_g,170377,USDA FDC SR Legacy 2018-04
@@ -2757,6 +2953,7 @@ G120,calcium_mg,170377,USDA FDC SR Legacy 2018-04
 G120,iron_mg,170377,USDA FDC SR Legacy 2018-04
 G120,vitamin_k_ug,170377,imputed as 0 (not reported in SR Legacy)
 G120,vitamin_d_ug,170377,USDA FDC SR Legacy 2018-04
+G120,zinc_mg,170377,USDA FDC SR Legacy 2018-04
 G121,energy_kcal,168398,USDA FDC SR Legacy 2018-04
 G121,protein_g,168398,USDA FDC SR Legacy 2018-04
 G121,carbs_g,168398,USDA FDC SR Legacy 2018-04
@@ -2771,6 +2968,7 @@ G121,calcium_mg,168398,USDA FDC SR Legacy 2018-04
 G121,iron_mg,168398,USDA FDC SR Legacy 2018-04
 G121,vitamin_k_ug,168398,USDA FDC SR Legacy 2018-04
 G121,vitamin_d_ug,168398,USDA FDC SR Legacy 2018-04
+G121,zinc_mg,168398,USDA FDC SR Legacy 2018-04
 G122,energy_kcal,169348,USDA FDC SR Legacy 2018-04
 G122,protein_g,169348,USDA FDC SR Legacy 2018-04
 G122,carbs_g,169348,USDA FDC SR Legacy 2018-04
@@ -2785,6 +2983,7 @@ G122,calcium_mg,169348,USDA FDC SR Legacy 2018-04
 G122,iron_mg,169348,USDA FDC SR Legacy 2018-04
 G122,vitamin_k_ug,169348,USDA FDC SR Legacy 2018-04
 G122,vitamin_d_ug,169348,USDA FDC SR Legacy 2018-04
+G122,zinc_mg,169348,USDA FDC SR Legacy 2018-04
 G123,energy_kcal,168403,USDA FDC SR Legacy 2018-04
 G123,protein_g,168403,USDA FDC SR Legacy 2018-04
 G123,carbs_g,168403,USDA FDC SR Legacy 2018-04
@@ -2799,6 +2998,7 @@ G123,calcium_mg,168403,USDA FDC SR Legacy 2018-04
 G123,iron_mg,168403,USDA FDC SR Legacy 2018-04
 G123,vitamin_k_ug,168403,imputed as 0 (not reported in SR Legacy)
 G123,vitamin_d_ug,168403,USDA FDC SR Legacy 2018-04
+G123,zinc_mg,168403,USDA FDC SR Legacy 2018-04
 G124,energy_kcal,168411,USDA FDC SR Legacy 2018-04
 G124,protein_g,168411,USDA FDC SR Legacy 2018-04
 G124,carbs_g,168411,USDA FDC SR Legacy 2018-04
@@ -2813,6 +3013,7 @@ G124,calcium_mg,168411,USDA FDC SR Legacy 2018-04
 G124,iron_mg,168411,USDA FDC SR Legacy 2018-04
 G124,vitamin_k_ug,168411,USDA FDC SR Legacy 2018-04
 G124,vitamin_d_ug,168411,USDA FDC SR Legacy 2018-04
+G124,zinc_mg,168411,USDA FDC SR Legacy 2018-04
 G125,energy_kcal,168530,USDA FDC SR Legacy 2018-04
 G125,protein_g,168530,USDA FDC SR Legacy 2018-04
 G125,carbs_g,168530,USDA FDC SR Legacy 2018-04
@@ -2827,6 +3028,7 @@ G125,calcium_mg,168530,USDA FDC SR Legacy 2018-04
 G125,iron_mg,168530,USDA FDC SR Legacy 2018-04
 G125,vitamin_k_ug,168530,USDA FDC SR Legacy 2018-04
 G125,vitamin_d_ug,168530,USDA FDC SR Legacy 2018-04
+G125,zinc_mg,168530,USDA FDC SR Legacy 2018-04
 G126,energy_kcal,168420,USDA FDC SR Legacy 2018-04
 G126,protein_g,168420,USDA FDC SR Legacy 2018-04
 G126,carbs_g,168420,USDA FDC SR Legacy 2018-04
@@ -2841,6 +3043,7 @@ G126,calcium_mg,168420,USDA FDC SR Legacy 2018-04
 G126,iron_mg,168420,USDA FDC SR Legacy 2018-04
 G126,vitamin_k_ug,168420,USDA FDC SR Legacy 2018-04
 G126,vitamin_d_ug,168420,USDA FDC SR Legacy 2018-04
+G126,zinc_mg,168420,USDA FDC SR Legacy 2018-04
 G127,energy_kcal,168430,USDA FDC SR Legacy 2018-04
 G127,protein_g,168430,USDA FDC SR Legacy 2018-04
 G127,carbs_g,168430,USDA FDC SR Legacy 2018-04
@@ -2855,6 +3058,7 @@ G127,calcium_mg,168430,USDA FDC SR Legacy 2018-04
 G127,iron_mg,168430,USDA FDC SR Legacy 2018-04
 G127,vitamin_k_ug,168430,USDA FDC SR Legacy 2018-04
 G127,vitamin_d_ug,168430,USDA FDC SR Legacy 2018-04
+G127,zinc_mg,168430,USDA FDC SR Legacy 2018-04
 G128,energy_kcal,169243,USDA FDC SR Legacy 2018-04
 G128,protein_g,169243,USDA FDC SR Legacy 2018-04
 G128,carbs_g,169243,USDA FDC SR Legacy 2018-04
@@ -2869,6 +3073,7 @@ G128,calcium_mg,169243,USDA FDC SR Legacy 2018-04
 G128,iron_mg,169243,USDA FDC SR Legacy 2018-04
 G128,vitamin_k_ug,169243,USDA FDC SR Legacy 2018-04
 G128,vitamin_d_ug,169243,USDA FDC SR Legacy 2018-04
+G128,zinc_mg,169243,USDA FDC SR Legacy 2018-04
 G129,energy_kcal,168437,USDA FDC SR Legacy 2018-04
 G129,protein_g,168437,USDA FDC SR Legacy 2018-04
 G129,carbs_g,168437,USDA FDC SR Legacy 2018-04
@@ -2883,6 +3088,7 @@ G129,calcium_mg,168437,USDA FDC SR Legacy 2018-04
 G129,iron_mg,168437,USDA FDC SR Legacy 2018-04
 G129,vitamin_k_ug,168437,USDA FDC SR Legacy 2018-04
 G129,vitamin_d_ug,168437,USDA FDC SR Legacy 2018-04
+G129,zinc_mg,168437,USDA FDC SR Legacy 2018-04
 G130,energy_kcal,170511,USDA FDC SR Legacy 2018-04
 G130,protein_g,170511,USDA FDC SR Legacy 2018-04
 G130,carbs_g,170511,USDA FDC SR Legacy 2018-04
@@ -2897,6 +3103,7 @@ G130,calcium_mg,170511,USDA FDC SR Legacy 2018-04
 G130,iron_mg,170511,USDA FDC SR Legacy 2018-04
 G130,vitamin_k_ug,170511,imputed as 0 (not reported in SR Legacy)
 G130,vitamin_d_ug,170511,USDA FDC SR Legacy 2018-04
+G130,zinc_mg,170511,USDA FDC SR Legacy 2018-04
 G131,energy_kcal,169279,USDA FDC SR Legacy 2018-04
 G131,protein_g,169279,USDA FDC SR Legacy 2018-04
 G131,carbs_g,169279,USDA FDC SR Legacy 2018-04
@@ -2911,6 +3118,7 @@ G131,calcium_mg,169279,USDA FDC SR Legacy 2018-04
 G131,iron_mg,169279,USDA FDC SR Legacy 2018-04
 G131,vitamin_k_ug,169279,USDA FDC SR Legacy 2018-04
 G131,vitamin_d_ug,169279,USDA FDC SR Legacy 2018-04
+G131,zinc_mg,169279,USDA FDC SR Legacy 2018-04
 G132,energy_kcal,168487,USDA FDC SR Legacy 2018-04
 G132,protein_g,168487,USDA FDC SR Legacy 2018-04
 G132,carbs_g,168487,USDA FDC SR Legacy 2018-04
@@ -2925,6 +3133,7 @@ G132,calcium_mg,168487,USDA FDC SR Legacy 2018-04
 G132,iron_mg,168487,USDA FDC SR Legacy 2018-04
 G132,vitamin_k_ug,168487,USDA FDC SR Legacy 2018-04
 G132,vitamin_d_ug,168487,USDA FDC SR Legacy 2018-04
+G132,zinc_mg,168487,USDA FDC SR Legacy 2018-04
 G133,energy_kcal,170476,USDA FDC SR Legacy 2018-04
 G133,protein_g,170476,USDA FDC SR Legacy 2018-04
 G133,carbs_g,170476,USDA FDC SR Legacy 2018-04
@@ -2939,6 +3148,7 @@ G133,calcium_mg,170476,USDA FDC SR Legacy 2018-04
 G133,iron_mg,170476,USDA FDC SR Legacy 2018-04
 G133,vitamin_k_ug,170476,imputed as 0 (not reported in SR Legacy)
 G133,vitamin_d_ug,170476,USDA FDC SR Legacy 2018-04
+G133,zinc_mg,170476,USDA FDC SR Legacy 2018-04
 G134,energy_kcal,169222,USDA FDC SR Legacy 2018-04
 G134,protein_g,169222,USDA FDC SR Legacy 2018-04
 G134,carbs_g,169222,USDA FDC SR Legacy 2018-04
@@ -2953,6 +3163,7 @@ G134,calcium_mg,169222,USDA FDC SR Legacy 2018-04
 G134,iron_mg,169222,USDA FDC SR Legacy 2018-04
 G134,vitamin_k_ug,169222,imputed as 0 (not reported in SR Legacy)
 G134,vitamin_d_ug,169222,USDA FDC SR Legacy 2018-04
+G134,zinc_mg,169222,USDA FDC SR Legacy 2018-04
 G135,energy_kcal,171443,USDA FDC SR Legacy 2018-04
 G135,protein_g,171443,USDA FDC SR Legacy 2018-04
 G135,carbs_g,171443,USDA FDC SR Legacy 2018-04
@@ -2967,6 +3178,7 @@ G135,calcium_mg,171443,USDA FDC SR Legacy 2018-04
 G135,iron_mg,171443,USDA FDC SR Legacy 2018-04
 G135,vitamin_k_ug,171443,USDA FDC SR Legacy 2018-04
 G135,vitamin_d_ug,171443,USDA FDC SR Legacy 2018-04
+G135,zinc_mg,171443,USDA FDC SR Legacy 2018-04
 G136,energy_kcal,172361,USDA FDC SR Legacy 2018-04
 G136,protein_g,172361,USDA FDC SR Legacy 2018-04
 G136,carbs_g,172361,USDA FDC SR Legacy 2018-04
@@ -2981,6 +3193,7 @@ G136,calcium_mg,172361,USDA FDC SR Legacy 2018-04
 G136,iron_mg,172361,USDA FDC SR Legacy 2018-04
 G136,vitamin_k_ug,172361,USDA FDC SR Legacy 2018-04
 G136,vitamin_d_ug,172361,USDA FDC SR Legacy 2018-04
+G136,zinc_mg,172361,USDA FDC SR Legacy 2018-04
 G137,energy_kcal,171013,USDA FDC SR Legacy 2018-04
 G137,protein_g,171013,USDA FDC SR Legacy 2018-04
 G137,carbs_g,171013,USDA FDC SR Legacy 2018-04
@@ -2995,6 +3208,7 @@ G137,calcium_mg,171013,USDA FDC SR Legacy 2018-04
 G137,iron_mg,171013,USDA FDC SR Legacy 2018-04
 G137,vitamin_k_ug,171013,USDA FDC SR Legacy 2018-04
 G137,vitamin_d_ug,171013,imputed as 0 (not reported in SR Legacy)
+G137,zinc_mg,171013,USDA FDC SR Legacy 2018-04
 G138,energy_kcal,171422,USDA FDC SR Legacy 2018-04
 G138,protein_g,171422,USDA FDC SR Legacy 2018-04
 G138,carbs_g,171422,USDA FDC SR Legacy 2018-04
@@ -3009,6 +3223,7 @@ G138,calcium_mg,171422,USDA FDC SR Legacy 2018-04
 G138,iron_mg,171422,USDA FDC SR Legacy 2018-04
 G138,vitamin_k_ug,171422,USDA FDC SR Legacy 2018-04
 G138,vitamin_d_ug,171422,USDA FDC SR Legacy 2018-04
+G138,zinc_mg,171422,USDA FDC SR Legacy 2018-04
 G139,energy_kcal,171066,USDA FDC SR Legacy 2018-04
 G139,protein_g,171066,USDA FDC SR Legacy 2018-04
 G139,carbs_g,171066,USDA FDC SR Legacy 2018-04
@@ -3023,6 +3238,7 @@ G139,calcium_mg,171066,USDA FDC SR Legacy 2018-04
 G139,iron_mg,171066,USDA FDC SR Legacy 2018-04
 G139,vitamin_k_ug,171066,imputed as 0 (not reported in SR Legacy)
 G139,vitamin_d_ug,171066,imputed as 0 (not reported in SR Legacy)
+G139,zinc_mg,171066,USDA FDC SR Legacy 2018-04
 G140,energy_kcal,172389,USDA FDC SR Legacy 2018-04
 G140,protein_g,172389,USDA FDC SR Legacy 2018-04
 G140,carbs_g,172389,USDA FDC SR Legacy 2018-04
@@ -3037,6 +3253,7 @@ G140,calcium_mg,172389,USDA FDC SR Legacy 2018-04
 G140,iron_mg,172389,USDA FDC SR Legacy 2018-04
 G140,vitamin_k_ug,172389,USDA FDC SR Legacy 2018-04
 G140,vitamin_d_ug,172389,USDA FDC SR Legacy 2018-04
+G140,zinc_mg,172389,USDA FDC SR Legacy 2018-04
 G141,energy_kcal,169905,USDA FDC SR Legacy 2018-04
 G141,protein_g,169905,USDA FDC SR Legacy 2018-04
 G141,carbs_g,169905,USDA FDC SR Legacy 2018-04
@@ -3051,6 +3268,7 @@ G141,calcium_mg,169905,USDA FDC SR Legacy 2018-04
 G141,iron_mg,169905,USDA FDC SR Legacy 2018-04
 G141,vitamin_k_ug,169905,USDA FDC SR Legacy 2018-04
 G141,vitamin_d_ug,169905,USDA FDC SR Legacy 2018-04
+G141,zinc_mg,169905,USDA FDC SR Legacy 2018-04
 G142,energy_kcal,172410,USDA FDC SR Legacy 2018-04
 G142,protein_g,172410,USDA FDC SR Legacy 2018-04
 G142,carbs_g,172410,USDA FDC SR Legacy 2018-04
@@ -3065,6 +3283,7 @@ G142,calcium_mg,172410,USDA FDC SR Legacy 2018-04
 G142,iron_mg,172410,USDA FDC SR Legacy 2018-04
 G142,vitamin_k_ug,172410,USDA FDC SR Legacy 2018-04
 G142,vitamin_d_ug,172410,USDA FDC SR Legacy 2018-04
+G142,zinc_mg,172410,USDA FDC SR Legacy 2018-04
 G143,energy_kcal,174469,USDA FDC SR Legacy 2018-04
 G143,protein_g,174469,USDA FDC SR Legacy 2018-04
 G143,carbs_g,174469,USDA FDC SR Legacy 2018-04
@@ -3079,6 +3298,7 @@ G143,calcium_mg,174469,USDA FDC SR Legacy 2018-04
 G143,iron_mg,174469,USDA FDC SR Legacy 2018-04
 G143,vitamin_k_ug,174469,imputed as 0 (not reported in SR Legacy)
 G143,vitamin_d_ug,174469,imputed as 0 (not reported in SR Legacy)
+G143,zinc_mg,174469,USDA FDC SR Legacy 2018-04
 G144,energy_kcal,172834,USDA FDC SR Legacy 2018-04
 G144,protein_g,172834,USDA FDC SR Legacy 2018-04
 G144,carbs_g,172834,USDA FDC SR Legacy 2018-04
@@ -3093,6 +3313,7 @@ G144,calcium_mg,172834,USDA FDC SR Legacy 2018-04
 G144,iron_mg,172834,USDA FDC SR Legacy 2018-04
 G144,vitamin_k_ug,172834,imputed as 0 (not reported in SR Legacy)
 G144,vitamin_d_ug,172834,imputed as 0 (not reported in SR Legacy)
+G144,zinc_mg,172834,USDA FDC SR Legacy 2018-04
 G145,energy_kcal,174479,USDA FDC SR Legacy 2018-04
 G145,protein_g,174479,USDA FDC SR Legacy 2018-04
 G145,carbs_g,174479,USDA FDC SR Legacy 2018-04
@@ -3107,6 +3328,7 @@ G145,calcium_mg,174479,USDA FDC SR Legacy 2018-04
 G145,iron_mg,174479,USDA FDC SR Legacy 2018-04
 G145,vitamin_k_ug,174479,imputed as 0 (not reported in SR Legacy)
 G145,vitamin_d_ug,174479,imputed as 0 (not reported in SR Legacy)
+G145,zinc_mg,174479,USDA FDC SR Legacy 2018-04
 G146,energy_kcal,172412,USDA FDC SR Legacy 2018-04
 G146,protein_g,172412,USDA FDC SR Legacy 2018-04
 G146,carbs_g,172412,USDA FDC SR Legacy 2018-04
@@ -3121,6 +3343,7 @@ G146,calcium_mg,172412,USDA FDC SR Legacy 2018-04
 G146,iron_mg,172412,USDA FDC SR Legacy 2018-04
 G146,vitamin_k_ug,172412,USDA FDC SR Legacy 2018-04
 G146,vitamin_d_ug,172412,USDA FDC SR Legacy 2018-04
+G146,zinc_mg,172412,USDA FDC SR Legacy 2018-04
 G147,energy_kcal,174470,USDA FDC SR Legacy 2018-04
 G147,protein_g,174470,USDA FDC SR Legacy 2018-04
 G147,carbs_g,174470,USDA FDC SR Legacy 2018-04
@@ -3135,6 +3358,7 @@ G147,calcium_mg,174470,USDA FDC SR Legacy 2018-04
 G147,iron_mg,174470,USDA FDC SR Legacy 2018-04
 G147,vitamin_k_ug,174470,imputed as 0 (not reported in SR Legacy)
 G147,vitamin_d_ug,174470,imputed as 0 (not reported in SR Legacy)
+G147,zinc_mg,174470,USDA FDC SR Legacy 2018-04
 G148,energy_kcal,172416,USDA FDC SR Legacy 2018-04
 G148,protein_g,172416,USDA FDC SR Legacy 2018-04
 G148,carbs_g,172416,USDA FDC SR Legacy 2018-04
@@ -3149,6 +3373,7 @@ G148,calcium_mg,172416,USDA FDC SR Legacy 2018-04
 G148,iron_mg,172416,USDA FDC SR Legacy 2018-04
 G148,vitamin_k_ug,172416,imputed as 0 (not reported in SR Legacy)
 G148,vitamin_d_ug,172416,imputed as 0 (not reported in SR Legacy)
+G148,zinc_mg,172416,USDA FDC SR Legacy 2018-04
 G149,energy_kcal,174485,USDA FDC SR Legacy 2018-04
 G149,protein_g,174485,USDA FDC SR Legacy 2018-04
 G149,carbs_g,174485,USDA FDC SR Legacy 2018-04
@@ -3163,6 +3388,7 @@ G149,calcium_mg,174485,USDA FDC SR Legacy 2018-04
 G149,iron_mg,174485,USDA FDC SR Legacy 2018-04
 G149,vitamin_k_ug,174485,imputed as 0 (not reported in SR Legacy)
 G149,vitamin_d_ug,174485,imputed as 0 (not reported in SR Legacy)
+G149,zinc_mg,174485,USDA FDC SR Legacy 2018-04
 G150,energy_kcal,174488,USDA FDC SR Legacy 2018-04
 G150,protein_g,174488,USDA FDC SR Legacy 2018-04
 G150,carbs_g,174488,USDA FDC SR Legacy 2018-04
@@ -3177,6 +3403,7 @@ G150,calcium_mg,174488,USDA FDC SR Legacy 2018-04
 G150,iron_mg,174488,USDA FDC SR Legacy 2018-04
 G150,vitamin_k_ug,174488,imputed as 0 (not reported in SR Legacy)
 G150,vitamin_d_ug,174488,imputed as 0 (not reported in SR Legacy)
+G150,zinc_mg,174488,USDA FDC SR Legacy 2018-04
 G151,energy_kcal,174474,USDA FDC SR Legacy 2018-04
 G151,protein_g,174474,USDA FDC SR Legacy 2018-04
 G151,carbs_g,174474,USDA FDC SR Legacy 2018-04
@@ -3191,6 +3418,7 @@ G151,calcium_mg,174474,USDA FDC SR Legacy 2018-04
 G151,iron_mg,174474,USDA FDC SR Legacy 2018-04
 G151,vitamin_k_ug,174474,imputed as 0 (not reported in SR Legacy)
 G151,vitamin_d_ug,174474,imputed as 0 (not reported in SR Legacy)
+G151,zinc_mg,174474,USDA FDC SR Legacy 2018-04
 G152,energy_kcal,169903,USDA FDC SR Legacy 2018-04
 G152,protein_g,169903,USDA FDC SR Legacy 2018-04
 G152,carbs_g,169903,USDA FDC SR Legacy 2018-04
@@ -3205,6 +3433,7 @@ G152,calcium_mg,169903,USDA FDC SR Legacy 2018-04
 G152,iron_mg,169903,USDA FDC SR Legacy 2018-04
 G152,vitamin_k_ug,169903,USDA FDC SR Legacy 2018-04
 G152,vitamin_d_ug,169903,USDA FDC SR Legacy 2018-04
+G152,zinc_mg,169903,USDA FDC SR Legacy 2018-04
 G153,energy_kcal,171104,USDA FDC SR Legacy 2018-04
 G153,protein_g,171104,USDA FDC SR Legacy 2018-04
 G153,carbs_g,171104,USDA FDC SR Legacy 2018-04
@@ -3219,6 +3448,7 @@ G153,calcium_mg,171104,USDA FDC SR Legacy 2018-04
 G153,iron_mg,171104,USDA FDC SR Legacy 2018-04
 G153,vitamin_k_ug,171104,imputed as 0 (not reported in SR Legacy)
 G153,vitamin_d_ug,171104,imputed as 0 (not reported in SR Legacy)
+G153,zinc_mg,171104,USDA FDC SR Legacy 2018-04
 G154,energy_kcal,172419,USDA FDC SR Legacy 2018-04
 G154,protein_g,172419,USDA FDC SR Legacy 2018-04
 G154,carbs_g,172419,USDA FDC SR Legacy 2018-04
@@ -3233,6 +3463,7 @@ G154,calcium_mg,172419,USDA FDC SR Legacy 2018-04
 G154,iron_mg,172419,USDA FDC SR Legacy 2018-04
 G154,vitamin_k_ug,172419,imputed as 0 (not reported in SR Legacy)
 G154,vitamin_d_ug,172419,imputed as 0 (not reported in SR Legacy)
+G154,zinc_mg,172419,USDA FDC SR Legacy 2018-04
 G155,energy_kcal,172831,USDA FDC SR Legacy 2018-04
 G155,protein_g,172831,USDA FDC SR Legacy 2018-04
 G155,carbs_g,172831,USDA FDC SR Legacy 2018-04
@@ -3247,6 +3478,7 @@ G155,calcium_mg,172831,USDA FDC SR Legacy 2018-04
 G155,iron_mg,172831,USDA FDC SR Legacy 2018-04
 G155,vitamin_k_ug,172831,imputed as 0 (not reported in SR Legacy)
 G155,vitamin_d_ug,172831,imputed as 0 (not reported in SR Legacy)
+G155,zinc_mg,172831,USDA FDC SR Legacy 2018-04
 G156,energy_kcal,171080,USDA FDC SR Legacy 2018-04
 G156,protein_g,171080,USDA FDC SR Legacy 2018-04
 G156,carbs_g,171080,USDA FDC SR Legacy 2018-04
@@ -3261,6 +3493,7 @@ G156,calcium_mg,171080,USDA FDC SR Legacy 2018-04
 G156,iron_mg,171080,USDA FDC SR Legacy 2018-04
 G156,vitamin_k_ug,171080,imputed as 0 (not reported in SR Legacy)
 G156,vitamin_d_ug,171080,imputed as 0 (not reported in SR Legacy)
+G156,zinc_mg,171080,USDA FDC SR Legacy 2018-04
 G157,energy_kcal,171079,USDA FDC SR Legacy 2018-04
 G157,protein_g,171079,USDA FDC SR Legacy 2018-04
 G157,carbs_g,171079,USDA FDC SR Legacy 2018-04
@@ -3275,6 +3508,7 @@ G157,calcium_mg,171079,USDA FDC SR Legacy 2018-04
 G157,iron_mg,171079,USDA FDC SR Legacy 2018-04
 G157,vitamin_k_ug,171079,imputed as 0 (not reported in SR Legacy)
 G157,vitamin_d_ug,171079,imputed as 0 (not reported in SR Legacy)
+G157,zinc_mg,171079,USDA FDC SR Legacy 2018-04
 G158,energy_kcal,174512,USDA FDC SR Legacy 2018-04
 G158,protein_g,174512,USDA FDC SR Legacy 2018-04
 G158,carbs_g,174512,USDA FDC SR Legacy 2018-04
@@ -3289,6 +3523,7 @@ G158,calcium_mg,174512,USDA FDC SR Legacy 2018-04
 G158,iron_mg,174512,USDA FDC SR Legacy 2018-04
 G158,vitamin_k_ug,174512,USDA FDC SR Legacy 2018-04
 G158,vitamin_d_ug,174512,USDA FDC SR Legacy 2018-04
+G158,zinc_mg,174512,USDA FDC SR Legacy 2018-04
 G159,energy_kcal,174517,USDA FDC SR Legacy 2018-04
 G159,protein_g,174517,USDA FDC SR Legacy 2018-04
 G159,carbs_g,174517,USDA FDC SR Legacy 2018-04
@@ -3303,6 +3538,7 @@ G159,calcium_mg,174517,USDA FDC SR Legacy 2018-04
 G159,iron_mg,174517,USDA FDC SR Legacy 2018-04
 G159,vitamin_k_ug,174517,USDA FDC SR Legacy 2018-04
 G159,vitamin_d_ug,174517,USDA FDC SR Legacy 2018-04
+G159,zinc_mg,174517,USDA FDC SR Legacy 2018-04
 G160,energy_kcal,172134,USDA FDC SR Legacy 2018-04
 G160,protein_g,172134,USDA FDC SR Legacy 2018-04
 G160,carbs_g,172134,USDA FDC SR Legacy 2018-04
@@ -3317,6 +3553,7 @@ G160,calcium_mg,172134,USDA FDC SR Legacy 2018-04
 G160,iron_mg,172134,USDA FDC SR Legacy 2018-04
 G160,vitamin_k_ug,172134,USDA FDC SR Legacy 2018-04
 G160,vitamin_d_ug,172134,imputed as 0 (not reported in SR Legacy)
+G160,zinc_mg,172134,USDA FDC SR Legacy 2018-04
 G161,energy_kcal,172169,USDA FDC SR Legacy 2018-04
 G161,protein_g,172169,USDA FDC SR Legacy 2018-04
 G161,carbs_g,172169,USDA FDC SR Legacy 2018-04
@@ -3331,6 +3568,7 @@ G161,calcium_mg,172169,USDA FDC SR Legacy 2018-04
 G161,iron_mg,172169,USDA FDC SR Legacy 2018-04
 G161,vitamin_k_ug,172169,USDA FDC SR Legacy 2018-04
 G161,vitamin_d_ug,172169,USDA FDC SR Legacy 2018-04
+G161,zinc_mg,172169,USDA FDC SR Legacy 2018-04
 G162,energy_kcal,171618,USDA FDC SR Legacy 2018-04
 G162,protein_g,171618,USDA FDC SR Legacy 2018-04
 G162,carbs_g,171618,USDA FDC SR Legacy 2018-04
@@ -3345,6 +3583,7 @@ G162,calcium_mg,171618,USDA FDC SR Legacy 2018-04
 G162,iron_mg,171618,USDA FDC SR Legacy 2018-04
 G162,vitamin_k_ug,171618,USDA FDC SR Legacy 2018-04
 G162,vitamin_d_ug,171618,USDA FDC SR Legacy 2018-04
+G162,zinc_mg,171618,USDA FDC SR Legacy 2018-04
 G163,energy_kcal,173873,USDA FDC SR Legacy 2018-04
 G163,protein_g,173873,USDA FDC SR Legacy 2018-04
 G163,carbs_g,173873,USDA FDC SR Legacy 2018-04
@@ -3359,6 +3598,7 @@ G163,calcium_mg,173873,USDA FDC SR Legacy 2018-04
 G163,iron_mg,173873,USDA FDC SR Legacy 2018-04
 G163,vitamin_k_ug,173873,USDA FDC SR Legacy 2018-04
 G163,vitamin_d_ug,173873,imputed as 0 (not reported in SR Legacy)
+G163,zinc_mg,173873,USDA FDC SR Legacy 2018-04
 G164,energy_kcal,171637,USDA FDC SR Legacy 2018-04
 G164,protein_g,171637,USDA FDC SR Legacy 2018-04
 G164,carbs_g,171637,USDA FDC SR Legacy 2018-04
@@ -3373,6 +3613,7 @@ G164,calcium_mg,171637,USDA FDC SR Legacy 2018-04
 G164,iron_mg,171637,USDA FDC SR Legacy 2018-04
 G164,vitamin_k_ug,171637,USDA FDC SR Legacy 2018-04
 G164,vitamin_d_ug,171637,USDA FDC SR Legacy 2018-04
+G164,zinc_mg,171637,USDA FDC SR Legacy 2018-04
 G165,energy_kcal,171622,USDA FDC SR Legacy 2018-04
 G165,protein_g,171622,USDA FDC SR Legacy 2018-04
 G165,carbs_g,171622,USDA FDC SR Legacy 2018-04
@@ -3387,6 +3628,7 @@ G165,calcium_mg,171622,USDA FDC SR Legacy 2018-04
 G165,iron_mg,171622,USDA FDC SR Legacy 2018-04
 G165,vitamin_k_ug,171622,USDA FDC SR Legacy 2018-04
 G165,vitamin_d_ug,171622,USDA FDC SR Legacy 2018-04
+G165,zinc_mg,171622,USDA FDC SR Legacy 2018-04
 G166,energy_kcal,172964,USDA FDC SR Legacy 2018-04
 G166,protein_g,172964,USDA FDC SR Legacy 2018-04
 G166,carbs_g,172964,USDA FDC SR Legacy 2018-04
@@ -3401,6 +3643,7 @@ G166,calcium_mg,172964,USDA FDC SR Legacy 2018-04
 G166,iron_mg,172964,USDA FDC SR Legacy 2018-04
 G166,vitamin_k_ug,172964,imputed as 0 (not reported in SR Legacy)
 G166,vitamin_d_ug,172964,imputed as 0 (not reported in SR Legacy)
+G166,zinc_mg,172964,USDA FDC SR Legacy 2018-04
 G167,energy_kcal,172599,USDA FDC SR Legacy 2018-04
 G167,protein_g,172599,USDA FDC SR Legacy 2018-04
 G167,carbs_g,172599,USDA FDC SR Legacy 2018-04
@@ -3415,6 +3658,7 @@ G167,calcium_mg,172599,USDA FDC SR Legacy 2018-04
 G167,iron_mg,172599,USDA FDC SR Legacy 2018-04
 G167,vitamin_k_ug,172599,imputed as 0 (not reported in SR Legacy)
 G167,vitamin_d_ug,172599,imputed as 0 (not reported in SR Legacy)
+G167,zinc_mg,172599,USDA FDC SR Legacy 2018-04
 G168,energy_kcal,174347,USDA FDC SR Legacy 2018-04
 G168,protein_g,174347,USDA FDC SR Legacy 2018-04
 G168,carbs_g,174347,USDA FDC SR Legacy 2018-04
@@ -3429,6 +3673,7 @@ G168,calcium_mg,174347,USDA FDC SR Legacy 2018-04
 G168,iron_mg,174347,USDA FDC SR Legacy 2018-04
 G168,vitamin_k_ug,174347,imputed as 0 (not reported in SR Legacy)
 G168,vitamin_d_ug,174347,imputed as 0 (not reported in SR Legacy)
+G168,zinc_mg,174347,imputed as 0 (not reported in SR Legacy)
 G169,energy_kcal,173879,USDA FDC SR Legacy 2018-04
 G169,protein_g,173879,USDA FDC SR Legacy 2018-04
 G169,carbs_g,173879,USDA FDC SR Legacy 2018-04
@@ -3443,6 +3688,7 @@ G169,calcium_mg,173879,USDA FDC SR Legacy 2018-04
 G169,iron_mg,173879,USDA FDC SR Legacy 2018-04
 G169,vitamin_k_ug,173879,USDA FDC SR Legacy 2018-04
 G169,vitamin_d_ug,173879,USDA FDC SR Legacy 2018-04
+G169,zinc_mg,173879,USDA FDC SR Legacy 2018-04
 G170,energy_kcal,173867,USDA FDC SR Legacy 2018-04
 G170,protein_g,173867,USDA FDC SR Legacy 2018-04
 G170,carbs_g,173867,USDA FDC SR Legacy 2018-04
@@ -3457,6 +3703,7 @@ G170,calcium_mg,173867,USDA FDC SR Legacy 2018-04
 G170,iron_mg,173867,USDA FDC SR Legacy 2018-04
 G170,vitamin_k_ug,173867,USDA FDC SR Legacy 2018-04
 G170,vitamin_d_ug,173867,USDA FDC SR Legacy 2018-04
+G170,zinc_mg,173867,USDA FDC SR Legacy 2018-04
 G171,energy_kcal,174450,USDA FDC SR Legacy 2018-04
 G171,protein_g,174450,USDA FDC SR Legacy 2018-04
 G171,carbs_g,174450,USDA FDC SR Legacy 2018-04
@@ -3471,6 +3718,7 @@ G171,calcium_mg,174450,USDA FDC SR Legacy 2018-04
 G171,iron_mg,174450,USDA FDC SR Legacy 2018-04
 G171,vitamin_k_ug,174450,imputed as 0 (not reported in SR Legacy)
 G171,vitamin_d_ug,174450,USDA FDC SR Legacy 2018-04
+G171,zinc_mg,174450,USDA FDC SR Legacy 2018-04
 G172,energy_kcal,172533,USDA FDC SR Legacy 2018-04
 G172,protein_g,172533,USDA FDC SR Legacy 2018-04
 G172,carbs_g,172533,USDA FDC SR Legacy 2018-04
@@ -3485,6 +3733,7 @@ G172,calcium_mg,172533,USDA FDC SR Legacy 2018-04
 G172,iron_mg,172533,USDA FDC SR Legacy 2018-04
 G172,vitamin_k_ug,172533,imputed as 0 (not reported in SR Legacy)
 G172,vitamin_d_ug,172533,imputed as 0 (not reported in SR Legacy)
+G172,zinc_mg,172533,USDA FDC SR Legacy 2018-04
 G173,energy_kcal,172933,USDA FDC SR Legacy 2018-04
 G173,protein_g,172933,USDA FDC SR Legacy 2018-04
 G173,carbs_g,172933,USDA FDC SR Legacy 2018-04
@@ -3499,6 +3748,7 @@ G173,calcium_mg,172933,USDA FDC SR Legacy 2018-04
 G173,iron_mg,172933,USDA FDC SR Legacy 2018-04
 G173,vitamin_k_ug,172933,imputed as 0 (not reported in SR Legacy)
 G173,vitamin_d_ug,172933,USDA FDC SR Legacy 2018-04
+G173,zinc_mg,172933,USDA FDC SR Legacy 2018-04
 G174,energy_kcal,168287,USDA FDC SR Legacy 2018-04
 G174,protein_g,168287,USDA FDC SR Legacy 2018-04
 G174,carbs_g,168287,USDA FDC SR Legacy 2018-04
@@ -3513,6 +3763,7 @@ G174,calcium_mg,168287,USDA FDC SR Legacy 2018-04
 G174,iron_mg,168287,USDA FDC SR Legacy 2018-04
 G174,vitamin_k_ug,168287,USDA FDC SR Legacy 2018-04
 G174,vitamin_d_ug,168287,USDA FDC SR Legacy 2018-04
+G174,zinc_mg,168287,USDA FDC SR Legacy 2018-04
 G175,energy_kcal,168242,USDA FDC SR Legacy 2018-04
 G175,protein_g,168242,USDA FDC SR Legacy 2018-04
 G175,carbs_g,168242,USDA FDC SR Legacy 2018-04
@@ -3527,6 +3778,7 @@ G175,calcium_mg,168242,USDA FDC SR Legacy 2018-04
 G175,iron_mg,168242,USDA FDC SR Legacy 2018-04
 G175,vitamin_k_ug,168242,USDA FDC SR Legacy 2018-04
 G175,vitamin_d_ug,168242,USDA FDC SR Legacy 2018-04
+G175,zinc_mg,168242,USDA FDC SR Legacy 2018-04
 G176,energy_kcal,172937,USDA FDC SR Legacy 2018-04
 G176,protein_g,172937,USDA FDC SR Legacy 2018-04
 G176,carbs_g,172937,USDA FDC SR Legacy 2018-04
@@ -3541,6 +3793,7 @@ G176,calcium_mg,172937,USDA FDC SR Legacy 2018-04
 G176,iron_mg,172937,USDA FDC SR Legacy 2018-04
 G176,vitamin_k_ug,172937,USDA FDC SR Legacy 2018-04
 G176,vitamin_d_ug,172937,USDA FDC SR Legacy 2018-04
+G176,zinc_mg,172937,USDA FDC SR Legacy 2018-04
 G177,energy_kcal,170606,USDA FDC SR Legacy 2018-04
 G177,protein_g,170606,USDA FDC SR Legacy 2018-04
 G177,carbs_g,170606,USDA FDC SR Legacy 2018-04
@@ -3555,6 +3808,7 @@ G177,calcium_mg,170606,USDA FDC SR Legacy 2018-04
 G177,iron_mg,170606,USDA FDC SR Legacy 2018-04
 G177,vitamin_k_ug,170606,imputed as 0 (not reported in SR Legacy)
 G177,vitamin_d_ug,170606,imputed as 0 (not reported in SR Legacy)
+G177,zinc_mg,170606,USDA FDC SR Legacy 2018-04
 G178,energy_kcal,174579,USDA FDC SR Legacy 2018-04
 G178,protein_g,174579,USDA FDC SR Legacy 2018-04
 G178,carbs_g,174579,USDA FDC SR Legacy 2018-04
@@ -3569,6 +3823,7 @@ G178,calcium_mg,174579,USDA FDC SR Legacy 2018-04
 G178,iron_mg,174579,USDA FDC SR Legacy 2018-04
 G178,vitamin_k_ug,174579,USDA FDC SR Legacy 2018-04
 G178,vitamin_d_ug,174579,USDA FDC SR Legacy 2018-04
+G178,zinc_mg,174579,USDA FDC SR Legacy 2018-04
 G179,energy_kcal,173819,USDA FDC SR Legacy 2018-04
 G179,protein_g,173819,USDA FDC SR Legacy 2018-04
 G179,carbs_g,173819,USDA FDC SR Legacy 2018-04
@@ -3583,6 +3838,7 @@ G179,calcium_mg,173819,USDA FDC SR Legacy 2018-04
 G179,iron_mg,173819,USDA FDC SR Legacy 2018-04
 G179,vitamin_k_ug,173819,USDA FDC SR Legacy 2018-04
 G179,vitamin_d_ug,173819,USDA FDC SR Legacy 2018-04
+G179,zinc_mg,173819,USDA FDC SR Legacy 2018-04
 G180,energy_kcal,175288,USDA FDC SR Legacy 2018-04
 G180,protein_g,175288,USDA FDC SR Legacy 2018-04
 G180,carbs_g,175288,USDA FDC SR Legacy 2018-04
@@ -3597,6 +3853,7 @@ G180,calcium_mg,175288,USDA FDC SR Legacy 2018-04
 G180,iron_mg,175288,USDA FDC SR Legacy 2018-04
 G180,vitamin_k_ug,175288,USDA FDC SR Legacy 2018-04
 G180,vitamin_d_ug,175288,USDA FDC SR Legacy 2018-04
+G180,zinc_mg,175288,USDA FDC SR Legacy 2018-04
 G181,energy_kcal,168508,USDA FDC SR Legacy 2018-04
 G181,protein_g,168508,USDA FDC SR Legacy 2018-04
 G181,carbs_g,168508,USDA FDC SR Legacy 2018-04
@@ -3611,6 +3868,7 @@ G181,calcium_mg,168508,USDA FDC SR Legacy 2018-04
 G181,iron_mg,168508,USDA FDC SR Legacy 2018-04
 G181,vitamin_k_ug,168508,USDA FDC SR Legacy 2018-04
 G181,vitamin_d_ug,168508,USDA FDC SR Legacy 2018-04
+G181,zinc_mg,168508,USDA FDC SR Legacy 2018-04
 G182,energy_kcal,168507,USDA FDC SR Legacy 2018-04
 G182,protein_g,168507,USDA FDC SR Legacy 2018-04
 G182,carbs_g,168507,USDA FDC SR Legacy 2018-04
@@ -3625,6 +3883,7 @@ G182,calcium_mg,168507,USDA FDC SR Legacy 2018-04
 G182,iron_mg,168507,USDA FDC SR Legacy 2018-04
 G182,vitamin_k_ug,168507,USDA FDC SR Legacy 2018-04
 G182,vitamin_d_ug,168507,USDA FDC SR Legacy 2018-04
+G182,zinc_mg,168507,USDA FDC SR Legacy 2018-04
 G183,energy_kcal,170480,USDA FDC SR Legacy 2018-04
 G183,protein_g,170480,USDA FDC SR Legacy 2018-04
 G183,carbs_g,170480,USDA FDC SR Legacy 2018-04
@@ -3639,6 +3898,7 @@ G183,calcium_mg,170480,USDA FDC SR Legacy 2018-04
 G183,iron_mg,170480,USDA FDC SR Legacy 2018-04
 G183,vitamin_k_ug,170480,USDA FDC SR Legacy 2018-04
 G183,vitamin_d_ug,170480,USDA FDC SR Legacy 2018-04
+G183,zinc_mg,170480,USDA FDC SR Legacy 2018-04
 G184,energy_kcal,169984,USDA FDC SR Legacy 2018-04
 G184,protein_g,169984,USDA FDC SR Legacy 2018-04
 G184,carbs_g,169984,USDA FDC SR Legacy 2018-04
@@ -3653,6 +3913,7 @@ G184,calcium_mg,169984,USDA FDC SR Legacy 2018-04
 G184,iron_mg,169984,USDA FDC SR Legacy 2018-04
 G184,vitamin_k_ug,169984,USDA FDC SR Legacy 2018-04
 G184,vitamin_d_ug,169984,USDA FDC SR Legacy 2018-04
+G184,zinc_mg,169984,USDA FDC SR Legacy 2018-04
 G185,energy_kcal,168426,USDA FDC SR Legacy 2018-04
 G185,protein_g,168426,USDA FDC SR Legacy 2018-04
 G185,carbs_g,168426,USDA FDC SR Legacy 2018-04
@@ -3667,6 +3928,7 @@ G185,calcium_mg,168426,USDA FDC SR Legacy 2018-04
 G185,iron_mg,168426,USDA FDC SR Legacy 2018-04
 G185,vitamin_k_ug,168426,USDA FDC SR Legacy 2018-04
 G185,vitamin_d_ug,168426,USDA FDC SR Legacy 2018-04
+G185,zinc_mg,168426,USDA FDC SR Legacy 2018-04
 G186,energy_kcal,170100,USDA FDC SR Legacy 2018-04
 G186,protein_g,170100,USDA FDC SR Legacy 2018-04
 G186,carbs_g,170100,USDA FDC SR Legacy 2018-04
@@ -3681,6 +3943,7 @@ G186,calcium_mg,170100,USDA FDC SR Legacy 2018-04
 G186,iron_mg,170100,USDA FDC SR Legacy 2018-04
 G186,vitamin_k_ug,170100,USDA FDC SR Legacy 2018-04
 G186,vitamin_d_ug,170100,USDA FDC SR Legacy 2018-04
+G186,zinc_mg,170100,USDA FDC SR Legacy 2018-04
 G187,energy_kcal,170009,USDA FDC SR Legacy 2018-04
 G187,protein_g,170009,USDA FDC SR Legacy 2018-04
 G187,carbs_g,170009,USDA FDC SR Legacy 2018-04
@@ -3695,6 +3958,7 @@ G187,calcium_mg,170009,USDA FDC SR Legacy 2018-04
 G187,iron_mg,170009,USDA FDC SR Legacy 2018-04
 G187,vitamin_k_ug,170009,USDA FDC SR Legacy 2018-04
 G187,vitamin_d_ug,170009,USDA FDC SR Legacy 2018-04
+G187,zinc_mg,170009,USDA FDC SR Legacy 2018-04
 G188,energy_kcal,170018,USDA FDC SR Legacy 2018-04
 G188,protein_g,170018,USDA FDC SR Legacy 2018-04
 G188,carbs_g,170018,USDA FDC SR Legacy 2018-04
@@ -3709,6 +3973,7 @@ G188,calcium_mg,170018,USDA FDC SR Legacy 2018-04
 G188,iron_mg,170018,USDA FDC SR Legacy 2018-04
 G188,vitamin_k_ug,170018,USDA FDC SR Legacy 2018-04
 G188,vitamin_d_ug,170018,USDA FDC SR Legacy 2018-04
+G188,zinc_mg,170018,USDA FDC SR Legacy 2018-04
 G189,energy_kcal,170019,USDA FDC SR Legacy 2018-04
 G189,protein_g,170019,USDA FDC SR Legacy 2018-04
 G189,carbs_g,170019,USDA FDC SR Legacy 2018-04
@@ -3723,6 +3988,7 @@ G189,calcium_mg,170019,USDA FDC SR Legacy 2018-04
 G189,iron_mg,170019,USDA FDC SR Legacy 2018-04
 G189,vitamin_k_ug,170019,imputed as 0 (not reported in SR Legacy)
 G189,vitamin_d_ug,170019,USDA FDC SR Legacy 2018-04
+G189,zinc_mg,170019,USDA FDC SR Legacy 2018-04
 G190,energy_kcal,170048,USDA FDC SR Legacy 2018-04
 G190,protein_g,170048,USDA FDC SR Legacy 2018-04
 G190,carbs_g,170048,USDA FDC SR Legacy 2018-04
@@ -3737,6 +4003,7 @@ G190,calcium_mg,170048,USDA FDC SR Legacy 2018-04
 G190,iron_mg,170048,USDA FDC SR Legacy 2018-04
 G190,vitamin_k_ug,170048,USDA FDC SR Legacy 2018-04
 G190,vitamin_d_ug,170048,USDA FDC SR Legacy 2018-04
+G190,zinc_mg,170048,USDA FDC SR Legacy 2018-04
 G191,energy_kcal,170026,USDA FDC SR Legacy 2018-04
 G191,protein_g,170026,USDA FDC SR Legacy 2018-04
 G191,carbs_g,170026,USDA FDC SR Legacy 2018-04
@@ -3751,6 +4018,7 @@ G191,calcium_mg,170026,USDA FDC SR Legacy 2018-04
 G191,iron_mg,170026,USDA FDC SR Legacy 2018-04
 G191,vitamin_k_ug,170026,USDA FDC SR Legacy 2018-04
 G191,vitamin_d_ug,170026,USDA FDC SR Legacy 2018-04
+G191,zinc_mg,170026,USDA FDC SR Legacy 2018-04
 G192,energy_kcal,170522,USDA FDC SR Legacy 2018-04
 G192,protein_g,170522,USDA FDC SR Legacy 2018-04
 G192,carbs_g,170522,USDA FDC SR Legacy 2018-04
@@ -3765,6 +4033,7 @@ G192,calcium_mg,170522,USDA FDC SR Legacy 2018-04
 G192,iron_mg,170522,USDA FDC SR Legacy 2018-04
 G192,vitamin_k_ug,170522,imputed as 0 (not reported in SR Legacy)
 G192,vitamin_d_ug,170522,USDA FDC SR Legacy 2018-04
+G192,zinc_mg,170522,USDA FDC SR Legacy 2018-04
 G193,energy_kcal,170122,USDA FDC SR Legacy 2018-04
 G193,protein_g,170122,USDA FDC SR Legacy 2018-04
 G193,carbs_g,170122,USDA FDC SR Legacy 2018-04
@@ -3779,6 +4048,7 @@ G193,calcium_mg,170122,USDA FDC SR Legacy 2018-04
 G193,iron_mg,170122,USDA FDC SR Legacy 2018-04
 G193,vitamin_k_ug,170122,USDA FDC SR Legacy 2018-04
 G193,vitamin_d_ug,170122,USDA FDC SR Legacy 2018-04
+G193,zinc_mg,170122,USDA FDC SR Legacy 2018-04
 G194,energy_kcal,168453,USDA FDC SR Legacy 2018-04
 G194,protein_g,168453,USDA FDC SR Legacy 2018-04
 G194,carbs_g,168453,USDA FDC SR Legacy 2018-04
@@ -3793,6 +4063,7 @@ G194,calcium_mg,168453,USDA FDC SR Legacy 2018-04
 G194,iron_mg,168453,USDA FDC SR Legacy 2018-04
 G194,vitamin_k_ug,168453,USDA FDC SR Legacy 2018-04
 G194,vitamin_d_ug,168453,USDA FDC SR Legacy 2018-04
+G194,zinc_mg,168453,USDA FDC SR Legacy 2018-04
 G195,energy_kcal,168484,USDA FDC SR Legacy 2018-04
 G195,protein_g,168484,USDA FDC SR Legacy 2018-04
 G195,carbs_g,168484,USDA FDC SR Legacy 2018-04
@@ -3807,6 +4078,7 @@ G195,calcium_mg,168484,USDA FDC SR Legacy 2018-04
 G195,iron_mg,168484,USDA FDC SR Legacy 2018-04
 G195,vitamin_k_ug,168484,USDA FDC SR Legacy 2018-04
 G195,vitamin_d_ug,168484,USDA FDC SR Legacy 2018-04
+G195,zinc_mg,168484,USDA FDC SR Legacy 2018-04
 G196,energy_kcal,169307,USDA FDC SR Legacy 2018-04
 G196,protein_g,169307,USDA FDC SR Legacy 2018-04
 G196,carbs_g,169307,USDA FDC SR Legacy 2018-04
@@ -3821,6 +4093,7 @@ G196,calcium_mg,169307,USDA FDC SR Legacy 2018-04
 G196,iron_mg,169307,USDA FDC SR Legacy 2018-04
 G196,vitamin_k_ug,169307,USDA FDC SR Legacy 2018-04
 G196,vitamin_d_ug,169307,USDA FDC SR Legacy 2018-04
+G196,zinc_mg,169307,USDA FDC SR Legacy 2018-04
 G197,energy_kcal,170465,USDA FDC SR Legacy 2018-04
 G197,protein_g,170465,USDA FDC SR Legacy 2018-04
 G197,carbs_g,170465,USDA FDC SR Legacy 2018-04
@@ -3835,6 +4108,7 @@ G197,calcium_mg,170465,USDA FDC SR Legacy 2018-04
 G197,iron_mg,170465,USDA FDC SR Legacy 2018-04
 G197,vitamin_k_ug,170465,USDA FDC SR Legacy 2018-04
 G197,vitamin_d_ug,170465,USDA FDC SR Legacy 2018-04
+G197,zinc_mg,170465,USDA FDC SR Legacy 2018-04
 G198,energy_kcal,170551,USDA FDC SR Legacy 2018-04
 G198,protein_g,170551,USDA FDC SR Legacy 2018-04
 G198,carbs_g,170551,USDA FDC SR Legacy 2018-04
@@ -3849,6 +4123,7 @@ G198,calcium_mg,170551,USDA FDC SR Legacy 2018-04
 G198,iron_mg,170551,USDA FDC SR Legacy 2018-04
 G198,vitamin_k_ug,170551,USDA FDC SR Legacy 2018-04
 G198,vitamin_d_ug,170551,USDA FDC SR Legacy 2018-04
+G198,zinc_mg,170551,USDA FDC SR Legacy 2018-04
 G199,energy_kcal,168885,USDA FDC SR Legacy 2018-04
 G199,protein_g,168885,USDA FDC SR Legacy 2018-04
 G199,carbs_g,168885,USDA FDC SR Legacy 2018-04
@@ -3863,6 +4138,7 @@ G199,calcium_mg,168885,USDA FDC SR Legacy 2018-04
 G199,iron_mg,168885,USDA FDC SR Legacy 2018-04
 G199,vitamin_k_ug,168885,USDA FDC SR Legacy 2018-04
 G199,vitamin_d_ug,168885,USDA FDC SR Legacy 2018-04
+G199,zinc_mg,168885,USDA FDC SR Legacy 2018-04
 G200,energy_kcal,168884,USDA FDC SR Legacy 2018-04
 G200,protein_g,168884,USDA FDC SR Legacy 2018-04
 G200,carbs_g,168884,USDA FDC SR Legacy 2018-04
@@ -3877,6 +4153,7 @@ G200,calcium_mg,168884,USDA FDC SR Legacy 2018-04
 G200,iron_mg,168884,USDA FDC SR Legacy 2018-04
 G200,vitamin_k_ug,168884,USDA FDC SR Legacy 2018-04
 G200,vitamin_d_ug,168884,USDA FDC SR Legacy 2018-04
+G200,zinc_mg,168884,USDA FDC SR Legacy 2018-04
 G201,energy_kcal,168595,USDA FDC SR Legacy 2018-04
 G201,protein_g,168595,USDA FDC SR Legacy 2018-04
 G201,carbs_g,168595,USDA FDC SR Legacy 2018-04
@@ -3891,6 +4168,7 @@ G201,calcium_mg,168595,USDA FDC SR Legacy 2018-04
 G201,iron_mg,168595,USDA FDC SR Legacy 2018-04
 G201,vitamin_k_ug,168595,imputed as 0 (not reported in SR Legacy)
 G201,vitamin_d_ug,168595,USDA FDC SR Legacy 2018-04
+G201,zinc_mg,168595,USDA FDC SR Legacy 2018-04
 G202,energy_kcal,168594,USDA FDC SR Legacy 2018-04
 G202,protein_g,168594,USDA FDC SR Legacy 2018-04
 G202,carbs_g,168594,USDA FDC SR Legacy 2018-04
@@ -3905,6 +4183,7 @@ G202,calcium_mg,168594,USDA FDC SR Legacy 2018-04
 G202,iron_mg,168594,USDA FDC SR Legacy 2018-04
 G202,vitamin_k_ug,168594,imputed as 0 (not reported in SR Legacy)
 G202,vitamin_d_ug,168594,USDA FDC SR Legacy 2018-04
+G202,zinc_mg,168594,USDA FDC SR Legacy 2018-04
 G203,energy_kcal,170574,USDA FDC SR Legacy 2018-04
 G203,protein_g,170574,USDA FDC SR Legacy 2018-04
 G203,carbs_g,170574,USDA FDC SR Legacy 2018-04
@@ -3919,6 +4198,7 @@ G203,calcium_mg,170574,USDA FDC SR Legacy 2018-04
 G203,iron_mg,170574,USDA FDC SR Legacy 2018-04
 G203,vitamin_k_ug,170574,imputed as 0 (not reported in SR Legacy)
 G203,vitamin_d_ug,170574,USDA FDC SR Legacy 2018-04
+G203,zinc_mg,170574,USDA FDC SR Legacy 2018-04
 G204,energy_kcal,169425,USDA FDC SR Legacy 2018-04
 G204,protein_g,169425,USDA FDC SR Legacy 2018-04
 G204,carbs_g,169425,USDA FDC SR Legacy 2018-04
@@ -3933,6 +4213,7 @@ G204,calcium_mg,169425,USDA FDC SR Legacy 2018-04
 G204,iron_mg,169425,USDA FDC SR Legacy 2018-04
 G204,vitamin_k_ug,169425,imputed as 0 (not reported in SR Legacy)
 G204,vitamin_d_ug,169425,USDA FDC SR Legacy 2018-04
+G204,zinc_mg,169425,USDA FDC SR Legacy 2018-04
 G205,energy_kcal,170287,USDA FDC SR Legacy 2018-04
 G205,protein_g,170287,USDA FDC SR Legacy 2018-04
 G205,carbs_g,170287,USDA FDC SR Legacy 2018-04
@@ -3947,6 +4228,7 @@ G205,calcium_mg,170287,USDA FDC SR Legacy 2018-04
 G205,iron_mg,170287,USDA FDC SR Legacy 2018-04
 G205,vitamin_k_ug,170287,USDA FDC SR Legacy 2018-04
 G205,vitamin_d_ug,170287,USDA FDC SR Legacy 2018-04
+G205,zinc_mg,170287,USDA FDC SR Legacy 2018-04
 G206,energy_kcal,170688,USDA FDC SR Legacy 2018-04
 G206,protein_g,170688,USDA FDC SR Legacy 2018-04
 G206,carbs_g,170688,USDA FDC SR Legacy 2018-04
@@ -3961,6 +4243,7 @@ G206,calcium_mg,170688,USDA FDC SR Legacy 2018-04
 G206,iron_mg,170688,USDA FDC SR Legacy 2018-04
 G206,vitamin_k_ug,170688,USDA FDC SR Legacy 2018-04
 G206,vitamin_d_ug,170688,USDA FDC SR Legacy 2018-04
+G206,zinc_mg,170688,USDA FDC SR Legacy 2018-04
 G207,energy_kcal,168924,USDA FDC SR Legacy 2018-04
 G207,protein_g,168924,USDA FDC SR Legacy 2018-04
 G207,carbs_g,168924,USDA FDC SR Legacy 2018-04
@@ -3975,6 +4258,7 @@ G207,calcium_mg,168924,USDA FDC SR Legacy 2018-04
 G207,iron_mg,168924,USDA FDC SR Legacy 2018-04
 G207,vitamin_k_ug,168924,imputed as 0 (not reported in SR Legacy)
 G207,vitamin_d_ug,168924,USDA FDC SR Legacy 2018-04
+G207,zinc_mg,168924,USDA FDC SR Legacy 2018-04
 G208,energy_kcal,168869,USDA FDC SR Legacy 2018-04
 G208,protein_g,168869,USDA FDC SR Legacy 2018-04
 G208,carbs_g,168869,USDA FDC SR Legacy 2018-04
@@ -3989,6 +4273,7 @@ G208,calcium_mg,168869,USDA FDC SR Legacy 2018-04
 G208,iron_mg,168869,USDA FDC SR Legacy 2018-04
 G208,vitamin_k_ug,168869,imputed as 0 (not reported in SR Legacy)
 G208,vitamin_d_ug,168869,USDA FDC SR Legacy 2018-04
+G208,zinc_mg,168869,USDA FDC SR Legacy 2018-04
 G209,energy_kcal,169699,USDA FDC SR Legacy 2018-04
 G209,protein_g,169699,USDA FDC SR Legacy 2018-04
 G209,carbs_g,169699,USDA FDC SR Legacy 2018-04
@@ -4003,6 +4288,7 @@ G209,calcium_mg,169699,USDA FDC SR Legacy 2018-04
 G209,iron_mg,169699,USDA FDC SR Legacy 2018-04
 G209,vitamin_k_ug,169699,imputed as 0 (not reported in SR Legacy)
 G209,vitamin_d_ug,169699,USDA FDC SR Legacy 2018-04
+G209,zinc_mg,169699,USDA FDC SR Legacy 2018-04
 G210,energy_kcal,168904,USDA FDC SR Legacy 2018-04
 G210,protein_g,168904,USDA FDC SR Legacy 2018-04
 G210,carbs_g,168904,USDA FDC SR Legacy 2018-04
@@ -4017,6 +4303,7 @@ G210,calcium_mg,168904,USDA FDC SR Legacy 2018-04
 G210,iron_mg,168904,USDA FDC SR Legacy 2018-04
 G210,vitamin_k_ug,168904,USDA FDC SR Legacy 2018-04
 G210,vitamin_d_ug,168904,USDA FDC SR Legacy 2018-04
+G210,zinc_mg,168904,USDA FDC SR Legacy 2018-04
 G211,energy_kcal,168903,USDA FDC SR Legacy 2018-04
 G211,protein_g,168903,USDA FDC SR Legacy 2018-04
 G211,carbs_g,168903,USDA FDC SR Legacy 2018-04
@@ -4031,6 +4318,7 @@ G211,calcium_mg,168903,USDA FDC SR Legacy 2018-04
 G211,iron_mg,168903,USDA FDC SR Legacy 2018-04
 G211,vitamin_k_ug,168903,imputed as 0 (not reported in SR Legacy)
 G211,vitamin_d_ug,168903,USDA FDC SR Legacy 2018-04
+G211,zinc_mg,168903,USDA FDC SR Legacy 2018-04
 G212,energy_kcal,168905,USDA FDC SR Legacy 2018-04
 G212,protein_g,168905,USDA FDC SR Legacy 2018-04
 G212,carbs_g,168905,USDA FDC SR Legacy 2018-04
@@ -4045,6 +4333,7 @@ G212,calcium_mg,168905,USDA FDC SR Legacy 2018-04
 G212,iron_mg,168905,USDA FDC SR Legacy 2018-04
 G212,vitamin_k_ug,168905,USDA FDC SR Legacy 2018-04
 G212,vitamin_d_ug,168905,USDA FDC SR Legacy 2018-04
+G212,zinc_mg,168905,USDA FDC SR Legacy 2018-04
 G213,energy_kcal,168908,USDA FDC SR Legacy 2018-04
 G213,protein_g,168908,USDA FDC SR Legacy 2018-04
 G213,carbs_g,168908,USDA FDC SR Legacy 2018-04
@@ -4059,6 +4348,7 @@ G213,calcium_mg,168908,USDA FDC SR Legacy 2018-04
 G213,iron_mg,168908,USDA FDC SR Legacy 2018-04
 G213,vitamin_k_ug,168908,imputed as 0 (not reported in SR Legacy)
 G213,vitamin_d_ug,168908,USDA FDC SR Legacy 2018-04
+G213,zinc_mg,168908,USDA FDC SR Legacy 2018-04
 G214,energy_kcal,169751,USDA FDC SR Legacy 2018-04
 G214,protein_g,169751,USDA FDC SR Legacy 2018-04
 G214,carbs_g,169751,USDA FDC SR Legacy 2018-04
@@ -4073,6 +4363,7 @@ G214,calcium_mg,169751,USDA FDC SR Legacy 2018-04
 G214,iron_mg,169751,USDA FDC SR Legacy 2018-04
 G214,vitamin_k_ug,169751,USDA FDC SR Legacy 2018-04
 G214,vitamin_d_ug,169751,USDA FDC SR Legacy 2018-04
+G214,zinc_mg,169751,USDA FDC SR Legacy 2018-04
 G215,energy_kcal,168927,USDA FDC SR Legacy 2018-04
 G215,protein_g,168927,USDA FDC SR Legacy 2018-04
 G215,carbs_g,168927,USDA FDC SR Legacy 2018-04
@@ -4087,6 +4378,7 @@ G215,calcium_mg,168927,USDA FDC SR Legacy 2018-04
 G215,iron_mg,168927,USDA FDC SR Legacy 2018-04
 G215,vitamin_k_ug,168927,USDA FDC SR Legacy 2018-04
 G215,vitamin_d_ug,168927,USDA FDC SR Legacy 2018-04
+G215,zinc_mg,168927,USDA FDC SR Legacy 2018-04
 G216,energy_kcal,169715,USDA FDC SR Legacy 2018-04
 G216,protein_g,169715,USDA FDC SR Legacy 2018-04
 G216,carbs_g,169715,USDA FDC SR Legacy 2018-04
@@ -4101,6 +4393,7 @@ G216,calcium_mg,169715,USDA FDC SR Legacy 2018-04
 G216,iron_mg,169715,USDA FDC SR Legacy 2018-04
 G216,vitamin_k_ug,169715,imputed as 0 (not reported in SR Legacy)
 G216,vitamin_d_ug,169715,USDA FDC SR Legacy 2018-04
+G216,zinc_mg,169715,USDA FDC SR Legacy 2018-04
 G217,energy_kcal,168933,USDA FDC SR Legacy 2018-04
 G217,protein_g,168933,USDA FDC SR Legacy 2018-04
 G217,carbs_g,168933,USDA FDC SR Legacy 2018-04
@@ -4115,6 +4408,7 @@ G217,calcium_mg,168933,USDA FDC SR Legacy 2018-04
 G217,iron_mg,168933,USDA FDC SR Legacy 2018-04
 G217,vitamin_k_ug,168933,imputed as 0 (not reported in SR Legacy)
 G217,vitamin_d_ug,168933,USDA FDC SR Legacy 2018-04
+G217,zinc_mg,168933,USDA FDC SR Legacy 2018-04
 G218,energy_kcal,168934,USDA FDC SR Legacy 2018-04
 G218,protein_g,168934,USDA FDC SR Legacy 2018-04
 G218,carbs_g,168934,USDA FDC SR Legacy 2018-04
@@ -4129,6 +4423,7 @@ G218,calcium_mg,168934,USDA FDC SR Legacy 2018-04
 G218,iron_mg,168934,USDA FDC SR Legacy 2018-04
 G218,vitamin_k_ug,168934,imputed as 0 (not reported in SR Legacy)
 G218,vitamin_d_ug,168934,USDA FDC SR Legacy 2018-04
+G218,zinc_mg,168934,USDA FDC SR Legacy 2018-04
 G219,energy_kcal,168911,USDA FDC SR Legacy 2018-04
 G219,protein_g,168911,USDA FDC SR Legacy 2018-04
 G219,carbs_g,168911,USDA FDC SR Legacy 2018-04
@@ -4143,6 +4438,7 @@ G219,calcium_mg,168911,USDA FDC SR Legacy 2018-04
 G219,iron_mg,168911,USDA FDC SR Legacy 2018-04
 G219,vitamin_k_ug,168911,USDA FDC SR Legacy 2018-04
 G219,vitamin_d_ug,168911,USDA FDC SR Legacy 2018-04
+G219,zinc_mg,168911,USDA FDC SR Legacy 2018-04
 G220,energy_kcal,169746,USDA FDC SR Legacy 2018-04
 G220,protein_g,169746,USDA FDC SR Legacy 2018-04
 G220,carbs_g,169746,USDA FDC SR Legacy 2018-04
@@ -4157,6 +4453,7 @@ G220,calcium_mg,169746,USDA FDC SR Legacy 2018-04
 G220,iron_mg,169746,USDA FDC SR Legacy 2018-04
 G220,vitamin_k_ug,169746,imputed as 0 (not reported in SR Legacy)
 G220,vitamin_d_ug,169746,imputed as 0 (not reported in SR Legacy)
+G220,zinc_mg,169746,USDA FDC SR Legacy 2018-04
 G221,energy_kcal,168147,USDA FDC SR Legacy 2018-04
 G221,protein_g,168147,USDA FDC SR Legacy 2018-04
 G221,carbs_g,168147,USDA FDC SR Legacy 2018-04
@@ -4171,6 +4468,7 @@ G221,calcium_mg,168147,USDA FDC SR Legacy 2018-04
 G221,iron_mg,168147,USDA FDC SR Legacy 2018-04
 G221,vitamin_k_ug,168147,USDA FDC SR Legacy 2018-04
 G221,vitamin_d_ug,168147,USDA FDC SR Legacy 2018-04
+G221,zinc_mg,168147,USDA FDC SR Legacy 2018-04
 G222,energy_kcal,168938,USDA FDC SR Legacy 2018-04
 G222,protein_g,168938,USDA FDC SR Legacy 2018-04
 G222,carbs_g,168938,USDA FDC SR Legacy 2018-04
@@ -4185,6 +4483,7 @@ G222,calcium_mg,168938,USDA FDC SR Legacy 2018-04
 G222,iron_mg,168938,USDA FDC SR Legacy 2018-04
 G222,vitamin_k_ug,168938,USDA FDC SR Legacy 2018-04
 G222,vitamin_d_ug,168938,USDA FDC SR Legacy 2018-04
+G222,zinc_mg,168938,USDA FDC SR Legacy 2018-04
 G223,energy_kcal,168889,USDA FDC SR Legacy 2018-04
 G223,protein_g,168889,USDA FDC SR Legacy 2018-04
 G223,carbs_g,168889,USDA FDC SR Legacy 2018-04
@@ -4199,6 +4498,7 @@ G223,calcium_mg,168889,USDA FDC SR Legacy 2018-04
 G223,iron_mg,168889,USDA FDC SR Legacy 2018-04
 G223,vitamin_k_ug,168889,USDA FDC SR Legacy 2018-04
 G223,vitamin_d_ug,168889,USDA FDC SR Legacy 2018-04
+G223,zinc_mg,168889,USDA FDC SR Legacy 2018-04
 G224,energy_kcal,171971,USDA FDC SR Legacy 2018-04
 G224,protein_g,171971,USDA FDC SR Legacy 2018-04
 G224,carbs_g,171971,USDA FDC SR Legacy 2018-04
@@ -4213,6 +4513,7 @@ G224,calcium_mg,171971,USDA FDC SR Legacy 2018-04
 G224,iron_mg,171971,USDA FDC SR Legacy 2018-04
 G224,vitamin_k_ug,171971,USDA FDC SR Legacy 2018-04
 G224,vitamin_d_ug,171971,USDA FDC SR Legacy 2018-04
+G224,zinc_mg,171971,USDA FDC SR Legacy 2018-04
 G225,energy_kcal,170189,USDA FDC SR Legacy 2018-04
 G225,protein_g,170189,USDA FDC SR Legacy 2018-04
 G225,carbs_g,170189,USDA FDC SR Legacy 2018-04
@@ -4227,6 +4528,7 @@ G225,calcium_mg,170189,USDA FDC SR Legacy 2018-04
 G225,iron_mg,170189,USDA FDC SR Legacy 2018-04
 G225,vitamin_k_ug,170189,USDA FDC SR Legacy 2018-04
 G225,vitamin_d_ug,170189,USDA FDC SR Legacy 2018-04
+G225,zinc_mg,170189,USDA FDC SR Legacy 2018-04
 G226,energy_kcal,170150,USDA FDC SR Legacy 2018-04
 G226,protein_g,170150,USDA FDC SR Legacy 2018-04
 G226,carbs_g,170150,USDA FDC SR Legacy 2018-04
@@ -4241,6 +4543,7 @@ G226,calcium_mg,170150,USDA FDC SR Legacy 2018-04
 G226,iron_mg,170150,USDA FDC SR Legacy 2018-04
 G226,vitamin_k_ug,170150,USDA FDC SR Legacy 2018-04
 G226,vitamin_d_ug,170150,USDA FDC SR Legacy 2018-04
+G226,zinc_mg,170150,USDA FDC SR Legacy 2018-04
 G227,energy_kcal,174277,USDA FDC SR Legacy 2018-04
 G227,protein_g,174277,USDA FDC SR Legacy 2018-04
 G227,carbs_g,174277,USDA FDC SR Legacy 2018-04
@@ -4255,6 +4558,7 @@ G227,calcium_mg,174277,USDA FDC SR Legacy 2018-04
 G227,iron_mg,174277,USDA FDC SR Legacy 2018-04
 G227,vitamin_k_ug,174277,USDA FDC SR Legacy 2018-04
 G227,vitamin_d_ug,174277,USDA FDC SR Legacy 2018-04
+G227,zinc_mg,174277,USDA FDC SR Legacy 2018-04
 G228,energy_kcal,174924,USDA FDC SR Legacy 2018-04
 G228,protein_g,174924,USDA FDC SR Legacy 2018-04
 G228,carbs_g,174924,USDA FDC SR Legacy 2018-04
@@ -4269,6 +4573,7 @@ G228,calcium_mg,174924,USDA FDC SR Legacy 2018-04
 G228,iron_mg,174924,USDA FDC SR Legacy 2018-04
 G228,vitamin_k_ug,174924,USDA FDC SR Legacy 2018-04
 G228,vitamin_d_ug,174924,USDA FDC SR Legacy 2018-04
+G228,zinc_mg,174924,USDA FDC SR Legacy 2018-04
 G229,energy_kcal,167535,USDA FDC SR Legacy 2018-04
 G229,protein_g,167535,USDA FDC SR Legacy 2018-04
 G229,carbs_g,167535,USDA FDC SR Legacy 2018-04
@@ -4283,6 +4588,7 @@ G229,calcium_mg,167535,USDA FDC SR Legacy 2018-04
 G229,iron_mg,167535,USDA FDC SR Legacy 2018-04
 G229,vitamin_k_ug,167535,USDA FDC SR Legacy 2018-04
 G229,vitamin_d_ug,167535,USDA FDC SR Legacy 2018-04
+G229,zinc_mg,167535,USDA FDC SR Legacy 2018-04
 G230,energy_kcal,167923,USDA FDC SR Legacy 2018-04
 G230,protein_g,167923,USDA FDC SR Legacy 2018-04
 G230,carbs_g,167923,USDA FDC SR Legacy 2018-04
@@ -4297,6 +4603,7 @@ G230,calcium_mg,167923,USDA FDC SR Legacy 2018-04
 G230,iron_mg,167923,USDA FDC SR Legacy 2018-04
 G230,vitamin_k_ug,167923,imputed as 0 (not reported in SR Legacy)
 G230,vitamin_d_ug,167923,imputed as 0 (not reported in SR Legacy)
+G230,zinc_mg,167923,imputed as 0 (not reported in SR Legacy)
 G231,energy_kcal,174034,USDA FDC SR Legacy 2018-04
 G231,protein_g,174034,USDA FDC SR Legacy 2018-04
 G231,carbs_g,174034,USDA FDC SR Legacy 2018-04
@@ -4311,6 +4618,7 @@ G231,calcium_mg,174034,USDA FDC SR Legacy 2018-04
 G231,iron_mg,174034,USDA FDC SR Legacy 2018-04
 G231,vitamin_k_ug,174034,USDA FDC SR Legacy 2018-04
 G231,vitamin_d_ug,174034,USDA FDC SR Legacy 2018-04
+G231,zinc_mg,174034,USDA FDC SR Legacy 2018-04
 G232,energy_kcal,170054,USDA FDC SR Legacy 2018-04
 G232,protein_g,170054,USDA FDC SR Legacy 2018-04
 G232,carbs_g,170054,USDA FDC SR Legacy 2018-04
@@ -4325,6 +4633,7 @@ G232,calcium_mg,170054,USDA FDC SR Legacy 2018-04
 G232,iron_mg,170054,USDA FDC SR Legacy 2018-04
 G232,vitamin_k_ug,170054,USDA FDC SR Legacy 2018-04
 G232,vitamin_d_ug,170054,USDA FDC SR Legacy 2018-04
+G232,zinc_mg,170054,USDA FDC SR Legacy 2018-04
 G233,energy_kcal,172388,USDA FDC SR Legacy 2018-04
 G233,protein_g,172388,USDA FDC SR Legacy 2018-04
 G233,carbs_g,172388,USDA FDC SR Legacy 2018-04
@@ -4339,6 +4648,7 @@ G233,calcium_mg,172388,USDA FDC SR Legacy 2018-04
 G233,iron_mg,172388,USDA FDC SR Legacy 2018-04
 G233,vitamin_k_ug,172388,USDA FDC SR Legacy 2018-04
 G233,vitamin_d_ug,172388,USDA FDC SR Legacy 2018-04
+G233,zinc_mg,172388,USDA FDC SR Legacy 2018-04
 C20,energy_kcal,172089,USDA FDC SR Legacy 2018-04
 C20,protein_g,172089,USDA FDC SR Legacy 2018-04
 C20,carbs_g,172089,USDA FDC SR Legacy 2018-04
@@ -4353,6 +4663,7 @@ C20,calcium_mg,172089,USDA FDC SR Legacy 2018-04
 C20,iron_mg,172089,USDA FDC SR Legacy 2018-04
 C20,vitamin_k_ug,172089,USDA FDC SR Legacy 2018-04
 C20,vitamin_d_ug,172089,USDA FDC SR Legacy 2018-04
+C20,zinc_mg,172089,USDA FDC SR Legacy 2018-04
 C21,energy_kcal,169033,USDA FDC SR Legacy 2018-04
 C21,protein_g,169033,USDA FDC SR Legacy 2018-04
 C21,carbs_g,169033,USDA FDC SR Legacy 2018-04
@@ -4367,6 +4678,7 @@ C21,calcium_mg,169033,USDA FDC SR Legacy 2018-04
 C21,iron_mg,169033,USDA FDC SR Legacy 2018-04
 C21,vitamin_k_ug,169033,USDA FDC SR Legacy 2018-04
 C21,vitamin_d_ug,169033,imputed as 0 (not reported in SR Legacy)
+C21,zinc_mg,169033,USDA FDC SR Legacy 2018-04
 C22,energy_kcal,174548,USDA FDC SR Legacy 2018-04
 C22,protein_g,174548,USDA FDC SR Legacy 2018-04
 C22,carbs_g,174548,USDA FDC SR Legacy 2018-04
@@ -4381,6 +4693,7 @@ C22,calcium_mg,174548,USDA FDC SR Legacy 2018-04
 C22,iron_mg,174548,USDA FDC SR Legacy 2018-04
 C22,vitamin_k_ug,174548,imputed as 0 (not reported in SR Legacy)
 C22,vitamin_d_ug,174548,imputed as 0 (not reported in SR Legacy)
+C22,zinc_mg,174548,USDA FDC SR Legacy 2018-04
 C23,energy_kcal,174547,USDA FDC SR Legacy 2018-04
 C23,protein_g,174547,USDA FDC SR Legacy 2018-04
 C23,carbs_g,174547,USDA FDC SR Legacy 2018-04
@@ -4395,6 +4708,7 @@ C23,calcium_mg,174547,USDA FDC SR Legacy 2018-04
 C23,iron_mg,174547,USDA FDC SR Legacy 2018-04
 C23,vitamin_k_ug,174547,imputed as 0 (not reported in SR Legacy)
 C23,vitamin_d_ug,174547,imputed as 0 (not reported in SR Legacy)
+C23,zinc_mg,174547,USDA FDC SR Legacy 2018-04
 C24,energy_kcal,174534,USDA FDC SR Legacy 2018-04
 C24,protein_g,174534,USDA FDC SR Legacy 2018-04
 C24,carbs_g,174534,USDA FDC SR Legacy 2018-04
@@ -4409,6 +4723,7 @@ C24,calcium_mg,174534,USDA FDC SR Legacy 2018-04
 C24,iron_mg,174534,USDA FDC SR Legacy 2018-04
 C24,vitamin_k_ug,174534,USDA FDC SR Legacy 2018-04
 C24,vitamin_d_ug,174534,USDA FDC SR Legacy 2018-04
+C24,zinc_mg,174534,USDA FDC SR Legacy 2018-04
 C25,energy_kcal,171577,USDA FDC SR Legacy 2018-04
 C25,protein_g,171577,USDA FDC SR Legacy 2018-04
 C25,carbs_g,171577,USDA FDC SR Legacy 2018-04
@@ -4423,6 +4738,7 @@ C25,calcium_mg,171577,USDA FDC SR Legacy 2018-04
 C25,iron_mg,171577,USDA FDC SR Legacy 2018-04
 C25,vitamin_k_ug,171577,imputed as 0 (not reported in SR Legacy)
 C25,vitamin_d_ug,171577,imputed as 0 (not reported in SR Legacy)
+C25,zinc_mg,171577,imputed as 0 (not reported in SR Legacy)
 C26,energy_kcal,172097,USDA FDC SR Legacy 2018-04
 C26,protein_g,172097,USDA FDC SR Legacy 2018-04
 C26,carbs_g,172097,USDA FDC SR Legacy 2018-04
@@ -4437,6 +4753,7 @@ C26,calcium_mg,172097,USDA FDC SR Legacy 2018-04
 C26,iron_mg,172097,USDA FDC SR Legacy 2018-04
 C26,vitamin_k_ug,172097,USDA FDC SR Legacy 2018-04
 C26,vitamin_d_ug,172097,USDA FDC SR Legacy 2018-04
+C26,zinc_mg,172097,USDA FDC SR Legacy 2018-04
 C27,energy_kcal,173330,USDA FDC SR Legacy 2018-04
 C27,protein_g,173330,USDA FDC SR Legacy 2018-04
 C27,carbs_g,173330,USDA FDC SR Legacy 2018-04
@@ -4451,6 +4768,7 @@ C27,calcium_mg,173330,USDA FDC SR Legacy 2018-04
 C27,iron_mg,173330,USDA FDC SR Legacy 2018-04
 C27,vitamin_k_ug,173330,USDA FDC SR Legacy 2018-04
 C27,vitamin_d_ug,173330,USDA FDC SR Legacy 2018-04
+C27,zinc_mg,173330,USDA FDC SR Legacy 2018-04
 C28,energy_kcal,173331,USDA FDC SR Legacy 2018-04
 C28,protein_g,173331,USDA FDC SR Legacy 2018-04
 C28,carbs_g,173331,USDA FDC SR Legacy 2018-04
@@ -4465,6 +4783,7 @@ C28,calcium_mg,173331,USDA FDC SR Legacy 2018-04
 C28,iron_mg,173331,USDA FDC SR Legacy 2018-04
 C28,vitamin_k_ug,173331,USDA FDC SR Legacy 2018-04
 C28,vitamin_d_ug,173331,USDA FDC SR Legacy 2018-04
+C28,zinc_mg,173331,USDA FDC SR Legacy 2018-04
 C29,energy_kcal,167668,USDA FDC SR Legacy 2018-04
 C29,protein_g,167668,USDA FDC SR Legacy 2018-04
 C29,carbs_g,167668,USDA FDC SR Legacy 2018-04
@@ -4479,6 +4798,7 @@ C29,calcium_mg,167668,USDA FDC SR Legacy 2018-04
 C29,iron_mg,167668,USDA FDC SR Legacy 2018-04
 C29,vitamin_k_ug,167668,USDA FDC SR Legacy 2018-04
 C29,vitamin_d_ug,167668,USDA FDC SR Legacy 2018-04
+C29,zinc_mg,167668,USDA FDC SR Legacy 2018-04
 C30,energy_kcal,168080,USDA FDC SR Legacy 2018-04
 C30,protein_g,168080,USDA FDC SR Legacy 2018-04
 C30,carbs_g,168080,USDA FDC SR Legacy 2018-04
@@ -4493,6 +4813,7 @@ C30,calcium_mg,168080,USDA FDC SR Legacy 2018-04
 C30,iron_mg,168080,USDA FDC SR Legacy 2018-04
 C30,vitamin_k_ug,168080,USDA FDC SR Legacy 2018-04
 C30,vitamin_d_ug,168080,imputed as 0 (not reported in SR Legacy)
+C30,zinc_mg,168080,USDA FDC SR Legacy 2018-04
 C31,energy_kcal,168083,USDA FDC SR Legacy 2018-04
 C31,protein_g,168083,USDA FDC SR Legacy 2018-04
 C31,carbs_g,168083,USDA FDC SR Legacy 2018-04
@@ -4507,6 +4828,7 @@ C31,calcium_mg,168083,USDA FDC SR Legacy 2018-04
 C31,iron_mg,168083,USDA FDC SR Legacy 2018-04
 C31,vitamin_k_ug,168083,USDA FDC SR Legacy 2018-04
 C31,vitamin_d_ug,168083,imputed as 0 (not reported in SR Legacy)
+C31,zinc_mg,168083,USDA FDC SR Legacy 2018-04
 C32,energy_kcal,167677,USDA FDC SR Legacy 2018-04
 C32,protein_g,167677,USDA FDC SR Legacy 2018-04
 C32,carbs_g,167677,USDA FDC SR Legacy 2018-04
@@ -4521,6 +4843,7 @@ C32,calcium_mg,167677,USDA FDC SR Legacy 2018-04
 C32,iron_mg,167677,USDA FDC SR Legacy 2018-04
 C32,vitamin_k_ug,167677,USDA FDC SR Legacy 2018-04
 C32,vitamin_d_ug,167677,USDA FDC SR Legacy 2018-04
+C32,zinc_mg,167677,USDA FDC SR Legacy 2018-04
 C33,energy_kcal,167658,USDA FDC SR Legacy 2018-04
 C33,protein_g,167658,USDA FDC SR Legacy 2018-04
 C33,carbs_g,167658,USDA FDC SR Legacy 2018-04
@@ -4535,6 +4858,7 @@ C33,calcium_mg,167658,USDA FDC SR Legacy 2018-04
 C33,iron_mg,167658,USDA FDC SR Legacy 2018-04
 C33,vitamin_k_ug,167658,imputed as 0 (not reported in SR Legacy)
 C33,vitamin_d_ug,167658,imputed as 0 (not reported in SR Legacy)
+C33,zinc_mg,167658,USDA FDC SR Legacy 2018-04
 C34,energy_kcal,169035,USDA FDC SR Legacy 2018-04
 C34,protein_g,169035,USDA FDC SR Legacy 2018-04
 C34,carbs_g,169035,USDA FDC SR Legacy 2018-04
@@ -4549,6 +4873,7 @@ C34,calcium_mg,169035,USDA FDC SR Legacy 2018-04
 C34,iron_mg,169035,USDA FDC SR Legacy 2018-04
 C34,vitamin_k_ug,169035,imputed as 0 (not reported in SR Legacy)
 C34,vitamin_d_ug,169035,imputed as 0 (not reported in SR Legacy)
+C34,zinc_mg,169035,USDA FDC SR Legacy 2018-04
 C35,energy_kcal,170765,USDA FDC SR Legacy 2018-04
 C35,protein_g,170765,USDA FDC SR Legacy 2018-04
 C35,carbs_g,170765,USDA FDC SR Legacy 2018-04
@@ -4563,6 +4888,7 @@ C35,calcium_mg,170765,USDA FDC SR Legacy 2018-04
 C35,iron_mg,170765,USDA FDC SR Legacy 2018-04
 C35,vitamin_k_ug,170765,USDA FDC SR Legacy 2018-04
 C35,vitamin_d_ug,170765,USDA FDC SR Legacy 2018-04
+C35,zinc_mg,170765,USDA FDC SR Legacy 2018-04
 C36,energy_kcal,169855,USDA FDC SR Legacy 2018-04
 C36,protein_g,169855,USDA FDC SR Legacy 2018-04
 C36,carbs_g,169855,USDA FDC SR Legacy 2018-04
@@ -4577,6 +4903,7 @@ C36,calcium_mg,169855,USDA FDC SR Legacy 2018-04
 C36,iron_mg,169855,USDA FDC SR Legacy 2018-04
 C36,vitamin_k_ug,169855,imputed as 0 (not reported in SR Legacy)
 C36,vitamin_d_ug,169855,imputed as 0 (not reported in SR Legacy)
+C36,zinc_mg,169855,USDA FDC SR Legacy 2018-04
 C37,energy_kcal,170294,USDA FDC SR Legacy 2018-04
 C37,protein_g,170294,USDA FDC SR Legacy 2018-04
 C37,carbs_g,170294,USDA FDC SR Legacy 2018-04
@@ -4591,6 +4918,7 @@ C37,calcium_mg,170294,USDA FDC SR Legacy 2018-04
 C37,iron_mg,170294,USDA FDC SR Legacy 2018-04
 C37,vitamin_k_ug,170294,USDA FDC SR Legacy 2018-04
 C37,vitamin_d_ug,170294,USDA FDC SR Legacy 2018-04
+C37,zinc_mg,170294,USDA FDC SR Legacy 2018-04
 C38,energy_kcal,170296,USDA FDC SR Legacy 2018-04
 C38,protein_g,170296,USDA FDC SR Legacy 2018-04
 C38,carbs_g,170296,USDA FDC SR Legacy 2018-04
@@ -4605,6 +4933,7 @@ C38,calcium_mg,170296,USDA FDC SR Legacy 2018-04
 C38,iron_mg,170296,USDA FDC SR Legacy 2018-04
 C38,vitamin_k_ug,170296,USDA FDC SR Legacy 2018-04
 C38,vitamin_d_ug,170296,USDA FDC SR Legacy 2018-04
+C38,zinc_mg,170296,USDA FDC SR Legacy 2018-04
 C39,energy_kcal,173321,USDA FDC SR Legacy 2018-04
 C39,protein_g,173321,USDA FDC SR Legacy 2018-04
 C39,carbs_g,173321,USDA FDC SR Legacy 2018-04
@@ -4619,6 +4948,7 @@ C39,calcium_mg,173321,USDA FDC SR Legacy 2018-04
 C39,iron_mg,173321,USDA FDC SR Legacy 2018-04
 C39,vitamin_k_ug,173321,USDA FDC SR Legacy 2018-04
 C39,vitamin_d_ug,173321,USDA FDC SR Legacy 2018-04
+C39,zinc_mg,173321,USDA FDC SR Legacy 2018-04
 C40,energy_kcal,170295,USDA FDC SR Legacy 2018-04
 C40,protein_g,170295,USDA FDC SR Legacy 2018-04
 C40,carbs_g,170295,USDA FDC SR Legacy 2018-04
@@ -4633,6 +4963,7 @@ C40,calcium_mg,170295,USDA FDC SR Legacy 2018-04
 C40,iron_mg,170295,USDA FDC SR Legacy 2018-04
 C40,vitamin_k_ug,170295,USDA FDC SR Legacy 2018-04
 C40,vitamin_d_ug,170295,USDA FDC SR Legacy 2018-04
+C40,zinc_mg,170295,USDA FDC SR Legacy 2018-04
 C41,energy_kcal,172455,USDA FDC SR Legacy 2018-04
 C41,protein_g,172455,USDA FDC SR Legacy 2018-04
 C41,carbs_g,172455,USDA FDC SR Legacy 2018-04
@@ -4647,6 +4978,7 @@ C41,calcium_mg,172455,USDA FDC SR Legacy 2018-04
 C41,iron_mg,172455,USDA FDC SR Legacy 2018-04
 C41,vitamin_k_ug,172455,imputed as 0 (not reported in SR Legacy)
 C41,vitamin_d_ug,172455,USDA FDC SR Legacy 2018-04
+C41,zinc_mg,172455,USDA FDC SR Legacy 2018-04
 C42,energy_kcal,173343,USDA FDC SR Legacy 2018-04
 C42,protein_g,173343,USDA FDC SR Legacy 2018-04
 C42,carbs_g,173343,USDA FDC SR Legacy 2018-04
@@ -4661,6 +4993,7 @@ C42,calcium_mg,173343,USDA FDC SR Legacy 2018-04
 C42,iron_mg,173343,USDA FDC SR Legacy 2018-04
 C42,vitamin_k_ug,173343,USDA FDC SR Legacy 2018-04
 C42,vitamin_d_ug,173343,USDA FDC SR Legacy 2018-04
+C42,zinc_mg,173343,USDA FDC SR Legacy 2018-04
 C43,energy_kcal,175006,USDA FDC SR Legacy 2018-04
 C43,protein_g,175006,USDA FDC SR Legacy 2018-04
 C43,carbs_g,175006,USDA FDC SR Legacy 2018-04
@@ -4675,6 +5008,7 @@ C43,calcium_mg,175006,USDA FDC SR Legacy 2018-04
 C43,iron_mg,175006,USDA FDC SR Legacy 2018-04
 C43,vitamin_k_ug,175006,imputed as 0 (not reported in SR Legacy)
 C43,vitamin_d_ug,175006,imputed as 0 (not reported in SR Legacy)
+C43,zinc_mg,175006,USDA FDC SR Legacy 2018-04
 C44,energy_kcal,174998,USDA FDC SR Legacy 2018-04
 C44,protein_g,174998,USDA FDC SR Legacy 2018-04
 C44,carbs_g,174998,USDA FDC SR Legacy 2018-04
@@ -4689,6 +5023,7 @@ C44,calcium_mg,174998,USDA FDC SR Legacy 2018-04
 C44,iron_mg,174998,USDA FDC SR Legacy 2018-04
 C44,vitamin_k_ug,174998,imputed as 0 (not reported in SR Legacy)
 C44,vitamin_d_ug,174998,imputed as 0 (not reported in SR Legacy)
+C44,zinc_mg,174998,USDA FDC SR Legacy 2018-04
 C45,energy_kcal,170355,USDA FDC SR Legacy 2018-04
 C45,protein_g,170355,USDA FDC SR Legacy 2018-04
 C45,carbs_g,170355,USDA FDC SR Legacy 2018-04
@@ -4703,6 +5038,7 @@ C45,calcium_mg,170355,USDA FDC SR Legacy 2018-04
 C45,iron_mg,170355,USDA FDC SR Legacy 2018-04
 C45,vitamin_k_ug,170355,USDA FDC SR Legacy 2018-04
 C45,vitamin_d_ug,170355,USDA FDC SR Legacy 2018-04
+C45,zinc_mg,170355,USDA FDC SR Legacy 2018-04
 C46,energy_kcal,172200,USDA FDC SR Legacy 2018-04
 C46,protein_g,172200,USDA FDC SR Legacy 2018-04
 C46,carbs_g,172200,USDA FDC SR Legacy 2018-04
@@ -4717,6 +5053,7 @@ C46,calcium_mg,172200,USDA FDC SR Legacy 2018-04
 C46,iron_mg,172200,USDA FDC SR Legacy 2018-04
 C46,vitamin_k_ug,172200,USDA FDC SR Legacy 2018-04
 C46,vitamin_d_ug,172200,USDA FDC SR Legacy 2018-04
+C46,zinc_mg,172200,USDA FDC SR Legacy 2018-04
 C47,energy_kcal,174070,USDA FDC SR Legacy 2018-04
 C47,protein_g,174070,USDA FDC SR Legacy 2018-04
 C47,carbs_g,174070,USDA FDC SR Legacy 2018-04
@@ -4731,6 +5068,7 @@ C47,calcium_mg,174070,USDA FDC SR Legacy 2018-04
 C47,iron_mg,174070,USDA FDC SR Legacy 2018-04
 C47,vitamin_k_ug,174070,USDA FDC SR Legacy 2018-04
 C47,vitamin_d_ug,174070,USDA FDC SR Legacy 2018-04
+C47,zinc_mg,174070,USDA FDC SR Legacy 2018-04
 C48,energy_kcal,167516,USDA FDC SR Legacy 2018-04
 C48,protein_g,167516,USDA FDC SR Legacy 2018-04
 C48,carbs_g,167516,USDA FDC SR Legacy 2018-04
@@ -4745,6 +5083,7 @@ C48,calcium_mg,167516,USDA FDC SR Legacy 2018-04
 C48,iron_mg,167516,USDA FDC SR Legacy 2018-04
 C48,vitamin_k_ug,167516,USDA FDC SR Legacy 2018-04
 C48,vitamin_d_ug,167516,imputed as 0 (not reported in SR Legacy)
+C48,zinc_mg,167516,USDA FDC SR Legacy 2018-04
 C49,energy_kcal,169781,USDA FDC SR Legacy 2018-04
 C49,protein_g,169781,USDA FDC SR Legacy 2018-04
 C49,carbs_g,169781,USDA FDC SR Legacy 2018-04
@@ -4759,6 +5098,7 @@ C49,calcium_mg,169781,USDA FDC SR Legacy 2018-04
 C49,iron_mg,169781,USDA FDC SR Legacy 2018-04
 C49,vitamin_k_ug,169781,USDA FDC SR Legacy 2018-04
 C49,vitamin_d_ug,169781,USDA FDC SR Legacy 2018-04
+C49,zinc_mg,169781,USDA FDC SR Legacy 2018-04
 C50,energy_kcal,172900,USDA FDC SR Legacy 2018-04
 C50,protein_g,172900,USDA FDC SR Legacy 2018-04
 C50,carbs_g,172900,USDA FDC SR Legacy 2018-04
@@ -4773,6 +5113,7 @@ C50,calcium_mg,172900,USDA FDC SR Legacy 2018-04
 C50,iron_mg,172900,USDA FDC SR Legacy 2018-04
 C50,vitamin_k_ug,172900,imputed as 0 (not reported in SR Legacy)
 C50,vitamin_d_ug,172900,imputed as 0 (not reported in SR Legacy)
+C50,zinc_mg,172900,imputed as 0 (not reported in SR Legacy)
 C51,energy_kcal,168555,USDA FDC SR Legacy 2018-04
 C51,protein_g,168555,USDA FDC SR Legacy 2018-04
 C51,carbs_g,168555,USDA FDC SR Legacy 2018-04
@@ -4787,6 +5128,7 @@ C51,calcium_mg,168555,USDA FDC SR Legacy 2018-04
 C51,iron_mg,168555,USDA FDC SR Legacy 2018-04
 C51,vitamin_k_ug,168555,USDA FDC SR Legacy 2018-04
 C51,vitamin_d_ug,168555,USDA FDC SR Legacy 2018-04
+C51,zinc_mg,168555,USDA FDC SR Legacy 2018-04
 C52,energy_kcal,173731,USDA FDC SR Legacy 2018-04
 C52,protein_g,173731,USDA FDC SR Legacy 2018-04
 C52,carbs_g,173731,USDA FDC SR Legacy 2018-04
@@ -4801,6 +5143,7 @@ C52,calcium_mg,173731,USDA FDC SR Legacy 2018-04
 C52,iron_mg,173731,USDA FDC SR Legacy 2018-04
 C52,vitamin_k_ug,173731,imputed as 0 (not reported in SR Legacy)
 C52,vitamin_d_ug,173731,USDA FDC SR Legacy 2018-04
+C52,zinc_mg,173731,USDA FDC SR Legacy 2018-04
 C53,energy_kcal,169026,USDA FDC SR Legacy 2018-04
 C53,protein_g,169026,USDA FDC SR Legacy 2018-04
 C53,carbs_g,169026,USDA FDC SR Legacy 2018-04
@@ -4815,6 +5158,7 @@ C53,calcium_mg,169026,USDA FDC SR Legacy 2018-04
 C53,iron_mg,169026,USDA FDC SR Legacy 2018-04
 C53,vitamin_k_ug,169026,USDA FDC SR Legacy 2018-04
 C53,vitamin_d_ug,169026,USDA FDC SR Legacy 2018-04
+C53,zinc_mg,169026,USDA FDC SR Legacy 2018-04
 C54,energy_kcal,170299,USDA FDC SR Legacy 2018-04
 C54,protein_g,170299,USDA FDC SR Legacy 2018-04
 C54,carbs_g,170299,USDA FDC SR Legacy 2018-04
@@ -4829,6 +5173,7 @@ C54,calcium_mg,170299,USDA FDC SR Legacy 2018-04
 C54,iron_mg,170299,USDA FDC SR Legacy 2018-04
 C54,vitamin_k_ug,170299,USDA FDC SR Legacy 2018-04
 C54,vitamin_d_ug,170299,USDA FDC SR Legacy 2018-04
+C54,zinc_mg,170299,USDA FDC SR Legacy 2018-04
 C55,energy_kcal,170298,USDA FDC SR Legacy 2018-04
 C55,protein_g,170298,USDA FDC SR Legacy 2018-04
 C55,carbs_g,170298,USDA FDC SR Legacy 2018-04
@@ -4843,6 +5188,7 @@ C55,calcium_mg,170298,USDA FDC SR Legacy 2018-04
 C55,iron_mg,170298,USDA FDC SR Legacy 2018-04
 C55,vitamin_k_ug,170298,USDA FDC SR Legacy 2018-04
 C55,vitamin_d_ug,170298,USDA FDC SR Legacy 2018-04
+C55,zinc_mg,170298,USDA FDC SR Legacy 2018-04
 C56,energy_kcal,173272,USDA FDC SR Legacy 2018-04
 C56,protein_g,173272,USDA FDC SR Legacy 2018-04
 C56,carbs_g,173272,USDA FDC SR Legacy 2018-04
@@ -4857,6 +5203,7 @@ C56,calcium_mg,173272,USDA FDC SR Legacy 2018-04
 C56,iron_mg,173272,USDA FDC SR Legacy 2018-04
 C56,vitamin_k_ug,173272,USDA FDC SR Legacy 2018-04
 C56,vitamin_d_ug,173272,USDA FDC SR Legacy 2018-04
+C56,zinc_mg,173272,USDA FDC SR Legacy 2018-04
 C57,energy_kcal,172105,USDA FDC SR Legacy 2018-04
 C57,protein_g,172105,USDA FDC SR Legacy 2018-04
 C57,carbs_g,172105,USDA FDC SR Legacy 2018-04
@@ -4871,6 +5218,7 @@ C57,calcium_mg,172105,USDA FDC SR Legacy 2018-04
 C57,iron_mg,172105,USDA FDC SR Legacy 2018-04
 C57,vitamin_k_ug,172105,USDA FDC SR Legacy 2018-04
 C57,vitamin_d_ug,172105,USDA FDC SR Legacy 2018-04
+C57,zinc_mg,172105,USDA FDC SR Legacy 2018-04
 C58,energy_kcal,168965,USDA FDC SR Legacy 2018-04
 C58,protein_g,168965,USDA FDC SR Legacy 2018-04
 C58,carbs_g,168965,USDA FDC SR Legacy 2018-04
@@ -4885,6 +5233,7 @@ C58,calcium_mg,168965,USDA FDC SR Legacy 2018-04
 C58,iron_mg,168965,USDA FDC SR Legacy 2018-04
 C58,vitamin_k_ug,168965,USDA FDC SR Legacy 2018-04
 C58,vitamin_d_ug,168965,USDA FDC SR Legacy 2018-04
+C58,zinc_mg,168965,USDA FDC SR Legacy 2018-04
 C59,energy_kcal,167665,USDA FDC SR Legacy 2018-04
 C59,protein_g,167665,USDA FDC SR Legacy 2018-04
 C59,carbs_g,167665,USDA FDC SR Legacy 2018-04
@@ -4899,6 +5248,7 @@ C59,calcium_mg,167665,USDA FDC SR Legacy 2018-04
 C59,iron_mg,167665,USDA FDC SR Legacy 2018-04
 C59,vitamin_k_ug,167665,USDA FDC SR Legacy 2018-04
 C59,vitamin_d_ug,167665,USDA FDC SR Legacy 2018-04
+C59,zinc_mg,167665,USDA FDC SR Legacy 2018-04
 C60,energy_kcal,173278,USDA FDC SR Legacy 2018-04
 C60,protein_g,173278,USDA FDC SR Legacy 2018-04
 C60,carbs_g,173278,USDA FDC SR Legacy 2018-04
@@ -4913,3 +5263,4 @@ C60,calcium_mg,173278,USDA FDC SR Legacy 2018-04
 C60,iron_mg,173278,USDA FDC SR Legacy 2018-04
 C60,vitamin_k_ug,173278,USDA FDC SR Legacy 2018-04
 C60,vitamin_d_ug,173278,USDA FDC SR Legacy 2018-04
+C60,zinc_mg,173278,USDA FDC SR Legacy 2018-04
