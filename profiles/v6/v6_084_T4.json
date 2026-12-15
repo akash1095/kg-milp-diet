@@ -1,11 +1,11 @@
 {
   "tier": "T4",
-  "sex": "M",
-  "age": 58,
-  "weight_kg": 84,
+  "sex": "F",
+  "age": 30,
+  "weight_kg": 72,
   "life_state": "",
-  "kcal_min": 2550,
-  "kcal_max": 2750,
+  "kcal_min": 2250,
+  "kcal_max": 2450,
   "conditions": [
     "t2dm",
     "ckd3"
@@ -20,16 +20,20 @@
   },
   "objective": "nutrition",
   "preferred_foods": [
-    "Trail mix (regular, unsalted)",
-    "Cheese sauce (from recipe)"
+    "Butter (salted)",
+    "Chili con carne with beans (canned)",
+    "Lean beef 95% (cooked)",
+    "Strawberries"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "rule",
   "meta": {
     "ordinary_preferences": [
-      "Trail mix (regular, unsalted)",
-      "Cheese sauce (from recipe)"
+      "Lean beef 95% (cooked)",
+      "Strawberries",
+      "Butter (salted)",
+      "Chili con carne with beans (canned)"
     ],
     "hidden_preferences": [],
     "expected_mcs": [
@@ -67,10 +71,10 @@
     "covers": [
       "t2dm",
       "ckd3",
-      "M_51_70",
+      "F_19_50",
       "pair:ckd3+t2dm"
     ],
-    "stage": "M_51_70"
+    "stage": "F_19_50"
   },
   "id": "v6_084_T4"
 }

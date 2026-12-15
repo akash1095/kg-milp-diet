@@ -1,15 +1,15 @@
 {
   "tier": "T4-G",
-  "sex": "F",
-  "age": 62,
-  "weight_kg": 58,
+  "sex": "M",
+  "age": 73,
+  "weight_kg": 80,
   "life_state": "",
-  "kcal_min": 1800,
-  "kcal_max": 2000,
+  "kcal_min": 2300,
+  "kcal_max": 2500,
   "conditions": [
     "ckd3",
     "osteoporosis",
-    "prediabetes"
+    "t2dm"
   ],
   "allergies": [],
   "diets": [],
@@ -17,20 +17,18 @@
   "nutrient_bounds": {},
   "objective": "nutrition",
   "preferred_foods": [
-    "Tuna submarine sandwich (white bread)",
-    "Chicken tenders (breaded)",
     "Avocado",
-    "Strawberries"
+    "Cod (cooked)",
+    "Rye bread"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "rule",
   "meta": {
     "ordinary_preferences": [
-      "Strawberries",
-      "Avocado",
-      "Tuna submarine sandwich (white bread)",
-      "Chicken tenders (breaded)"
+      "Cod (cooked)",
+      "Rye bread",
+      "Avocado"
     ],
     "hidden_preferences": [],
     "expected_mcs": [
@@ -42,11 +40,11 @@
       ]
     ],
     "mcs_size": 1,
-    "design_cell": "gold-disagreement:ckd3+osteoporosis+prediabetes",
+    "design_cell": "gold-disagreement:ckd3+osteoporosis+t2dm",
     "disagreements": [
       [
         "calcium_mg",
-        "gold[OST-Ca-F51] calcium_mg min 1200 per_day",
+        "gold[OST-Ca-M71] calcium_mg min 1200 per_day",
         "gold[CKD-Ca] calcium_mg range 800-1000 per_day"
       ]
     ],
@@ -59,8 +57,10 @@
       ]
     ],
     "rule_groups": [
+      "ADA26-5-Fib",
+      "ADA26-5-Na",
       "BHOF22-Ca",
-      "KDOQI-3.0.1",
+      "KDOQI-3.0.2",
       "KDOQI-3.1.1-CKD3",
       "KDOQI-6.2.1",
       "KDOQI-6.5.1",
@@ -75,11 +75,12 @@
     "covers": [
       "ckd3",
       "osteoporosis",
-      "prediabetes",
-      "F_51_70",
-      "pair:ckd3+osteoporosis"
+      "t2dm",
+      "M_71_plus",
+      "pair:ckd3+osteoporosis",
+      "pair:ckd3+t2dm"
     ],
-    "stage": "F_51_70"
+    "stage": "M_71_plus"
   },
   "id": "v6_091_T4-G"
 }

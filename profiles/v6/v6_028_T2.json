@@ -1,11 +1,11 @@
 {
   "tier": "T2",
   "sex": "F",
-  "age": 20,
-  "weight_kg": 69,
+  "age": 36,
+  "weight_kg": 57,
   "life_state": "",
-  "kcal_min": 2250,
-  "kcal_max": 2450,
+  "kcal_min": 2000,
+  "kcal_max": 2200,
   "conditions": [],
   "allergies": [
     "sesame"
@@ -13,38 +13,20 @@
   "diets": [],
   "drugs": [],
   "nutrient_bounds": {},
-  "objective": "nutrition",
+  "objective": "cost",
   "preferred_foods": [
-    "Tomato soup (condensed, prepared)",
-    "Hummus (home prepared)",
-    "Orange"
+    "Peanut butter cookies",
+    "Fish sticks (frozen, prepared)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Orange",
-      "Tomato soup (condensed, prepared)"
+      "Peanut butter cookies",
+      "Fish sticks (frozen, prepared)"
     ],
-    "hidden_preferences": [
-      {
-        "food": "Hummus (home prepared)",
-        "families": [
-          "allergy"
-        ],
-        "reason": "allergen sesame (allergy) via ingredient Tahini (sesame butter, roasted) (G225)",
-        "path": [
-          "User",
-          "HAS_ALLERGY",
-          "Allergen:sesame",
-          "HAS_ALLERGEN(inv)",
-          "Food:G225",
-          "HAS_INGREDIENT(inv)",
-          "Food:C03"
-        ]
-      }
-    ],
+    "hidden_preferences": [],
     "expected_mcs": [],
     "mcs_size": null,
     "design_cell": "allergen:sesame",

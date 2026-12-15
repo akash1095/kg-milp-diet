@@ -1,8 +1,8 @@
 {
   "tier": "T3",
   "sex": "M",
-  "age": 56,
-  "weight_kg": 70,
+  "age": 58,
+  "weight_kg": 75,
   "life_state": "",
   "kcal_min": 2400,
   "kcal_max": 2600,
@@ -11,37 +11,38 @@
     "osteoporosis",
     "coeliac"
   ],
-  "allergies": [],
-  "diets": [
-    "jain"
+  "allergies": [
+    "shellfish"
   ],
+  "diets": [],
   "drugs": [
-    "prednisolone",
-    "eltrombopag"
+    "carbidopa_levodopa",
+    "cyclosporine"
   ],
   "nutrient_bounds": {},
   "objective": "nutrition",
   "preferred_foods": [
-    "Red bell pepper (raw)",
-    "Trail mix (regular, unsalted)",
-    "Minestrone soup (chunky)"
+    "Apple",
+    "Granola bar (hard, almond)",
+    "Parmesan cheese",
+    "Salisbury steak with gravy (frozen)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Trail mix (regular, unsalted)",
-      "Red bell pepper (raw)"
+      "Granola bar (hard, almond)",
+      "Parmesan cheese",
+      "Apple"
     ],
     "hidden_preferences": [
       {
-        "food": "Minestrone soup (chunky)",
+        "food": "Salisbury steak with gravy (frozen)",
         "families": [
-          "condition",
-          "diet"
+          "condition"
         ],
-        "reason": "class gluten_cereal (condition) via ingredient Pasta, cooked, enriched, with added salt (G214)",
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
         "path": [
           "User",
           "HAS_CONDITION",
@@ -50,9 +51,9 @@
           "SUBCLASS_OF(inv)",
           "FoodClass:wheat_product",
           "IS_A(inv)",
-          "Food:G214",
+          "Food:G222",
           "HAS_INGREDIENT(inv)",
-          "Food:C15"
+          "Food:C58"
         ]
       }
     ],
@@ -63,9 +64,9 @@
       "ckd3",
       "osteoporosis",
       "coeliac",
-      "jain",
-      "prednisolone",
-      "eltrombopag",
+      "shellfish",
+      "carbidopa_levodopa",
+      "cyclosporine",
       "M_51_70",
       "pair:ckd3+osteoporosis"
     ],

@@ -1,71 +1,38 @@
 {
   "tier": "T4-G",
   "sex": "F",
-  "age": 77,
-  "weight_kg": 68,
+  "age": 81,
+  "weight_kg": 72,
   "life_state": "",
   "kcal_min": 1800,
   "kcal_max": 2000,
   "conditions": [
     "ckd3",
-    "dyslipidaemia",
+    "hypertension",
     "osteoporosis"
   ],
-  "allergies": [
-    "egg"
-  ],
+  "allergies": [],
   "diets": [],
   "drugs": [],
   "nutrient_bounds": {},
-  "objective": "nutrition",
+  "objective": "cost",
   "preferred_foods": [
-    "Coleslaw",
-    "Fish sandwich with tartar sauce",
-    "Chickpeas (cooked)",
-    "Orange"
+    "Sweet potato (baked)",
+    "Whole wheat bread",
+    "Pancakes (from dry mix, prepared)",
+    "Almond paste"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "rule",
   "meta": {
     "ordinary_preferences": [
-      "Orange",
-      "Chickpeas (cooked)"
+      "Sweet potato (baked)",
+      "Almond paste",
+      "Whole wheat bread",
+      "Pancakes (from dry mix, prepared)"
     ],
-    "hidden_preferences": [
-      {
-        "food": "Coleslaw",
-        "families": [
-          "allergy"
-        ],
-        "reason": "allergen egg (allergy) via ingredient Egg (hard-boiled) (F43)",
-        "path": [
-          "User",
-          "HAS_ALLERGY",
-          "Allergen:egg",
-          "HAS_ALLERGEN(inv)",
-          "Food:F43",
-          "HAS_INGREDIENT(inv)",
-          "Food:C53"
-        ]
-      },
-      {
-        "food": "Fish sandwich with tartar sauce",
-        "families": [
-          "allergy"
-        ],
-        "reason": "allergen egg (allergy) via ingredient Egg (hard-boiled) (F43)",
-        "path": [
-          "User",
-          "HAS_ALLERGY",
-          "Allergen:egg",
-          "HAS_ALLERGEN(inv)",
-          "Food:F43",
-          "HAS_INGREDIENT(inv)",
-          "Food:C38"
-        ]
-      }
-    ],
+    "hidden_preferences": [],
     "expected_mcs": [
       [
         "BHOF22-Ca"
@@ -75,7 +42,7 @@
       ]
     ],
     "mcs_size": 1,
-    "design_cell": "gold-disagreement:ckd3+dyslipidaemia+osteoporosis",
+    "design_cell": "gold-disagreement:ckd3+hypertension+osteoporosis",
     "disagreements": [
       [
         "calcium_mg",
@@ -92,7 +59,7 @@
       ]
     ],
     "rule_groups": [
-      "AHA13-SFA",
+      "AHA25-5.1-Na",
       "BHOF22-Ca",
       "KDOQI-3.0.1",
       "KDOQI-3.1.1-CKD3",
@@ -108,10 +75,10 @@
     "reference": "brute-force enumeration, <=3 statement groups",
     "covers": [
       "ckd3",
-      "dyslipidaemia",
+      "hypertension",
       "osteoporosis",
-      "egg",
       "F_71_plus",
+      "pair:ckd3+hypertension",
       "pair:ckd3+osteoporosis"
     ],
     "stage": "F_71_plus"

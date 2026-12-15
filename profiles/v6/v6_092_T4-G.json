@@ -1,38 +1,42 @@
 {
   "tier": "T4-G",
-  "sex": "M",
-  "age": 80,
-  "weight_kg": 99,
+  "sex": "F",
+  "age": 57,
+  "weight_kg": 76,
   "life_state": "",
-  "kcal_min": 2600,
-  "kcal_max": 2800,
+  "kcal_min": 2100,
+  "kcal_max": 2300,
   "conditions": [
     "ckd3",
     "coeliac",
     "osteoporosis"
   ],
-  "allergies": [],
+  "allergies": [
+    "egg"
+  ],
   "diets": [],
   "drugs": [],
   "nutrient_bounds": {},
   "objective": "nutrition",
   "preferred_foods": [
-    "Peanuts (dry roasted)",
-    "Bean burrito",
-    "Fish sticks (frozen, prepared)",
-    "Kale (raw)"
+    "Cheese sauce (from recipe)",
+    "Blueberries",
+    "Banana",
+    "Salisbury steak with gravy (frozen)",
+    "Parmesan cheese"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "rule",
   "meta": {
     "ordinary_preferences": [
-      "Kale (raw)",
-      "Peanuts (dry roasted)"
+      "Banana",
+      "Blueberries",
+      "Parmesan cheese"
     ],
     "hidden_preferences": [
       {
-        "food": "Bean burrito",
+        "food": "Salisbury steak with gravy (frozen)",
         "families": [
           "condition"
         ],
@@ -47,11 +51,11 @@
           "IS_A(inv)",
           "Food:G222",
           "HAS_INGREDIENT(inv)",
-          "Food:C16"
+          "Food:C58"
         ]
       },
       {
-        "food": "Fish sticks (frozen, prepared)",
+        "food": "Cheese sauce (from recipe)",
         "families": [
           "condition"
         ],
@@ -66,7 +70,7 @@
           "IS_A(inv)",
           "Food:G222",
           "HAS_INGREDIENT(inv)",
-          "Food:C05"
+          "Food:C46"
         ]
       }
     ],
@@ -83,7 +87,7 @@
     "disagreements": [
       [
         "calcium_mg",
-        "gold[OST-Ca-M71] calcium_mg min 1200 per_day",
+        "gold[OST-Ca-F51] calcium_mg min 1200 per_day",
         "gold[CKD-Ca] calcium_mg range 800-1000 per_day"
       ]
     ],
@@ -113,10 +117,11 @@
       "ckd3",
       "coeliac",
       "osteoporosis",
-      "M_71_plus",
+      "egg",
+      "F_51_70",
       "pair:ckd3+osteoporosis"
     ],
-    "stage": "M_71_plus"
+    "stage": "F_51_70"
   },
   "id": "v6_092_T4-G"
 }

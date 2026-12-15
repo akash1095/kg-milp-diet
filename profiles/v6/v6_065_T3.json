@@ -1,11 +1,11 @@
 {
   "tier": "T3",
-  "sex": "F",
-  "age": 70,
-  "weight_kg": 61,
+  "sex": "M",
+  "age": 78,
+  "weight_kg": 83,
   "life_state": "",
-  "kcal_min": 1850,
-  "kcal_max": 2050,
+  "kcal_min": 2400,
+  "kcal_max": 2600,
   "conditions": [],
   "allergies": [
     "egg"
@@ -14,30 +14,49 @@
     "vegan"
   ],
   "drugs": [
-    "digoxin",
-    "spironolactone"
+    "furosemide",
+    "nilotinib"
   ],
   "nutrient_bounds": {},
   "objective": "nutrition",
   "preferred_foods": [
-    "Sunflower seeds",
-    "Baked beans (home prepared)",
+    "Carrot (raw)",
+    "Cucumber (raw)",
     "Bean burrito",
-    "Raisins (seedless)",
-    "Falafel (home prepared)",
-    "Broccoli (raw)"
+    "Orange",
+    "Baked beans (home prepared)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Sunflower seeds",
-      "Raisins (seedless)",
-      "Falafel (home prepared)",
-      "Broccoli (raw)"
+      "Carrot (raw)",
+      "Orange",
+      "Cucumber (raw)"
     ],
     "hidden_preferences": [
+      {
+        "food": "Baked beans (home prepared)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class animal_food (diet) via ingredient Pork, cured, salt pork, raw (G174)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegan",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:meat",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G174",
+          "HAS_INGREDIENT(inv)",
+          "Food:C52"
+        ]
+      },
       {
         "food": "Bean burrito",
         "families": [
@@ -60,27 +79,6 @@
           "HAS_INGREDIENT(inv)",
           "Food:C16"
         ]
-      },
-      {
-        "food": "Baked beans (home prepared)",
-        "families": [
-          "diet"
-        ],
-        "reason": "class animal_food (diet) via ingredient Pork, cured, salt pork, raw (G174)",
-        "path": [
-          "User",
-          "FOLLOWS",
-          "DietPattern:vegan",
-          "FORBIDS",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:meat",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:red_meat",
-          "IS_A(inv)",
-          "Food:G174",
-          "HAS_INGREDIENT(inv)",
-          "Food:C52"
-        ]
       }
     ],
     "expected_mcs": [],
@@ -89,11 +87,11 @@
     "covers": [
       "egg",
       "vegan",
-      "digoxin",
-      "spironolactone",
-      "F_51_70"
+      "furosemide",
+      "nilotinib",
+      "M_71_plus"
     ],
-    "stage": "F_51_70"
+    "stage": "M_71_plus"
   },
   "id": "v6_065_T3"
 }

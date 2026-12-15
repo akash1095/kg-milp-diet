@@ -379,11 +379,19 @@ def pareto() -> None:
     if not path.exists():
         return
     rows = read_csv(path)
-    for pid, tag in (("v6_frontier_t2dm_ckd3", "DmCkd"), ("v6_011_T2", "Dial"), ("v6_056_T3", "Vegan"),
+    for pid, tag in (("v6_frontier_t2dm_ckd3", "DmCkd"), ("v6_011_T2", "Dial"), ("v6_052_T3", "Vegan"),
                      ("v6_005_T1", "Preg")):
-        rs = sorted((r for r in rows if r["profile"] == pid), key=lambda r: r["cost"])
+        allp = sorted((r for r in rows if r["profile"] == pid), key=lambda r: (r["cost"], r["phi1"]))
+        # keep only non-dominated points: a point stays if it improves adequacy over every cheaper point
+        # (points ended at the time limit can be beaten by a cheaper proven point; those are not frontier points)
+        rs, best = [], float("inf")
+        for r in allp:
+            if r["phi1"] < best - 1e-6:
+                rs.append(r)
+                best = r["phi1"]
         if rs:
             m(f"par{tag}Points", len(rs))
+            m(f"par{tag}Dropped", len(allp) - len(rs))
             m(f"par{tag}Proven", sum(bool(r["proven"]) for r in rs))
             m(f"par{tag}CostLo", f"{rs[0]['cost']:.2f}")
             m(f"par{tag}CostHi", f"{rs[-1]['cost']:.2f}")

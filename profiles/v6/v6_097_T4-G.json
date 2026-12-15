@@ -1,34 +1,36 @@
 {
   "tier": "T4-G",
   "sex": "M",
-  "age": 85,
-  "weight_kg": 78,
+  "age": 71,
+  "weight_kg": 73,
   "life_state": "",
-  "kcal_min": 2150,
-  "kcal_max": 2350,
+  "kcal_min": 2250,
+  "kcal_max": 2450,
   "conditions": [
     "ckd3",
-    "dyslipidaemia",
+    "heart_failure",
     "osteoporosis"
   ],
   "allergies": [],
   "diets": [],
   "drugs": [],
   "nutrient_bounds": {},
-  "objective": "cost",
+  "objective": "nutrition",
   "preferred_foods": [
-    "Blueberries",
-    "Red bell pepper (raw)",
-    "Potato (baked with skin)"
+    "Mashed potatoes (whole milk and butter)",
+    "Cashew butter (unsalted)",
+    "Omelet (whole egg)",
+    "Tuna submarine sandwich (white bread)"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "rule",
   "meta": {
     "ordinary_preferences": [
-      "Red bell pepper (raw)",
-      "Blueberries",
-      "Potato (baked with skin)"
+      "Cashew butter (unsalted)",
+      "Tuna submarine sandwich (white bread)",
+      "Omelet (whole egg)",
+      "Mashed potatoes (whole milk and butter)"
     ],
     "hidden_preferences": [],
     "expected_mcs": [
@@ -40,7 +42,7 @@
       ]
     ],
     "mcs_size": 1,
-    "design_cell": "gold-disagreement:ckd3+dyslipidaemia+osteoporosis",
+    "design_cell": "gold-disagreement:ckd3+heart_failure+osteoporosis",
     "disagreements": [
       [
         "calcium_mg",
@@ -57,7 +59,6 @@
       ]
     ],
     "rule_groups": [
-      "AHA13-SFA",
       "BHOF22-Ca",
       "KDOQI-3.0.1",
       "KDOQI-3.1.1-CKD3",
@@ -73,7 +74,7 @@
     "reference": "brute-force enumeration, <=3 statement groups",
     "covers": [
       "ckd3",
-      "dyslipidaemia",
+      "heart_failure",
       "osteoporosis",
       "M_71_plus",
       "pair:ckd3+osteoporosis"

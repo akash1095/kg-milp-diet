@@ -150,17 +150,18 @@ one per line, in this order:
 |---|---|---|---|
 | 1 | Type 2 diabetes + CKD | `v6_frontier_t2dm_ckd3` | The cost of staying adequate inside the narrow protein window (0.6-0.8 g/kg) next to the CKD sodium, potassium and calcium rules |
 | 2 | CKD + dialysis | `v6_011_T2` | Dialysis loosens protein to 1.0-1.2 g/kg, so the foods and the cost differ from profile 1 |
-| 3 | Vegan + osteoporosis | `v6_056_T3` | Whether a calcium floor of 1200 mg is reachable from plant foods alone, and at what cost (this woman is 60, so the floor is 1200 mg) |
+| 3 | Vegan + osteoporosis | `v6_052_T3` | Whether a calcium floor of 1200 mg is reachable from plant foods alone, and at what cost (this woman is 66, so the floor is 1200 mg) |
 | 4 | Pregnancy, no condition | `v6_005_T1` | The cost of adequacy with no disease rule: the reference curve |
 
 Where they come from:
 
-- Profiles 2, 3 and 4 are copies of existing v6 files (`v6_011_T2`, `v6_056_T3`, `v6_005_T1`).
+- Profiles 2, 3 and 4 are copies of existing v6 files (`v6_011_T2`, `v6_052_T3`, `v6_005_T1`; re-picked on 16 Dec
+  2026 after the profiles were regenerated).
 - Profile 1 is new. No feasible v6 profile has type 2 diabetes with CKD and nothing else, because the
   interacting-pair profiles all carry a third condition (dialysis or kidney transplant). I generated it
   with the generator's own code (woman, 66 y, 56 kg, 1800-2000 kcal, conditions `t2dm` and `ckd3`).
-- Profile 3 also takes linezolid. Its only exclusion (aged cheese) is already excluded by the vegan diet,
-  so it adds nothing.
+- Profile 3 also takes isocarboxazid and hydrochlorothiazide. The MAOI's only exclusion (aged cheese) is
+  already excluded by the vegan diet, so it adds nothing.
 
 Run it (15 points per profile; writes `results_v6\pareto\frontier.csv`):
 

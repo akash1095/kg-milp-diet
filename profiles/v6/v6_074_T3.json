@@ -1,56 +1,77 @@
 {
   "tier": "T3",
-  "sex": "F",
-  "age": 28,
-  "weight_kg": 68,
+  "sex": "M",
+  "age": 75,
+  "weight_kg": 58,
   "life_state": "",
-  "kcal_min": 2150,
-  "kcal_max": 2350,
+  "kcal_min": 1950,
+  "kcal_max": 2150,
   "conditions": [
-    "prediabetes"
+    "coeliac",
+    "dyslipidaemia"
   ],
   "allergies": [
-    "peanut"
+    "sesame",
+    "shellfish"
   ],
   "diets": [],
   "drugs": [
-    "orlistat",
-    "tetracycline"
+    "lisinopril",
+    "baloxavir"
   ],
   "nutrient_bounds": {},
-  "objective": "nutrition",
+  "objective": "cost",
   "preferred_foods": [
-    "Cashews",
-    "Couscous (cooked)",
-    "Avocado",
-    "Barley (pearled, cooked)",
-    "Trail mix (regular, unsalted)"
+    "Kale (raw)",
+    "Turkey breast (roasted)",
+    "Cheese sauce (from recipe)",
+    "Tomato soup (condensed, prepared)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Barley (pearled, cooked)",
-      "Couscous (cooked)",
-      "Avocado",
-      "Cashews"
+      "Turkey breast (roasted)",
+      "Kale (raw)"
     ],
     "hidden_preferences": [
       {
-        "food": "Trail mix (regular, unsalted)",
+        "food": "Cheese sauce (from recipe)",
         "families": [
-          "allergy"
+          "condition"
         ],
-        "reason": "allergen peanut (allergy) via ingredient Peanuts (dry roasted) (F11)",
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
         "path": [
           "User",
-          "HAS_ALLERGY",
-          "Allergen:peanut",
-          "HAS_ALLERGEN(inv)",
-          "Food:F11",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
           "HAS_INGREDIENT(inv)",
-          "Food:C01"
+          "Food:C46"
+        ]
+      },
+      {
+        "food": "Tomato soup (condensed, prepared)",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C23"
         ]
       }
     ],
@@ -58,13 +79,15 @@
     "mcs_size": null,
     "design_cell": "fill",
     "covers": [
-      "prediabetes",
-      "peanut",
-      "orlistat",
-      "tetracycline",
-      "F_19_50"
+      "coeliac",
+      "dyslipidaemia",
+      "sesame",
+      "shellfish",
+      "lisinopril",
+      "baloxavir",
+      "M_71_plus"
     ],
-    "stage": "F_19_50"
+    "stage": "M_71_plus"
   },
   "id": "v6_074_T3"
 }

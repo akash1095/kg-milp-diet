@@ -1,47 +1,48 @@
 {
   "tier": "T3",
-  "sex": "F",
-  "age": 73,
-  "weight_kg": 64,
+  "sex": "M",
+  "age": 81,
+  "weight_kg": 86,
   "life_state": "",
-  "kcal_min": 1850,
-  "kcal_max": 2050,
+  "kcal_min": 2300,
+  "kcal_max": 2500,
   "conditions": [
     "hypertension",
     "t2dm",
     "coeliac"
   ],
   "allergies": [
-    "wheat"
+    "egg"
   ],
   "diets": [],
   "drugs": [
-    "alendronate",
-    "rifampin"
+    "digoxin",
+    "levothyroxine"
   ],
   "nutrient_bounds": {},
-  "objective": "nutrition",
+  "objective": "cost",
   "preferred_foods": [
-    "Cheese enchilada",
-    "Soft taco with ground beef, cheese and lettuce",
-    "Olive oil",
-    "Falafel (home prepared)",
-    "Cashew butter (unsalted)"
+    "Tomato soup (condensed, prepared)",
+    "Pollock (Alaska, cooked)",
+    "Split pea soup (canned)",
+    "Salisbury steak with gravy (frozen)",
+    "Chia seeds",
+    "Sunflower seeds"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Falafel (home prepared)",
-      "Cashew butter (unsalted)",
-      "Olive oil"
+      "Split pea soup (canned)",
+      "Chia seeds",
+      "Sunflower seeds",
+      "Pollock (Alaska, cooked)"
     ],
     "hidden_preferences": [
       {
-        "food": "Cheese enchilada",
+        "food": "Tomato soup (condensed, prepared)",
         "families": [
-          "allergy",
           "condition"
         ],
         "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
@@ -55,13 +56,12 @@
           "IS_A(inv)",
           "Food:G222",
           "HAS_INGREDIENT(inv)",
-          "Food:C36"
+          "Food:C23"
         ]
       },
       {
-        "food": "Soft taco with ground beef, cheese and lettuce",
+        "food": "Salisbury steak with gravy (frozen)",
         "families": [
-          "allergy",
           "condition"
         ],
         "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
@@ -75,7 +75,7 @@
           "IS_A(inv)",
           "Food:G222",
           "HAS_INGREDIENT(inv)",
-          "Food:C33"
+          "Food:C58"
         ]
       }
     ],
@@ -86,13 +86,13 @@
       "hypertension",
       "t2dm",
       "coeliac",
-      "wheat",
-      "alendronate",
-      "rifampin",
-      "F_71_plus",
+      "egg",
+      "digoxin",
+      "levothyroxine",
+      "M_71_plus",
       "pair:hypertension+t2dm"
     ],
-    "stage": "F_71_plus"
+    "stage": "M_71_plus"
   },
   "id": "v6_049_T3"
 }

@@ -175,3 +175,31 @@ These mistakes happened in earlier conversations. **None of them may happen agai
   profiles are synthetic, that the keyword list was written by the author, and how much of the gold
   is verified.
 - "Any exact solver" — never "any optimisation model": the heuristic cannot prove optimality.
+
+## 8. Decisions and changes, 15-16 Dec 2026 (supersede the rows above where they differ)
+
+- **Review sample approved** by the user on 16 Dec 2026 for the profiles regenerated that day
+  (`profiles/v6`, seed 6; all coverage requirements PASS, all self-checks 0). Accepted as is: drugs are
+  drawn without checking drug-disease suitability (e.g. lithium with dialysis, alendronate without
+  osteoporosis). The paper must say that profiles are synthetic combinations sampled to cover the rules,
+  and that drug suitability is not modelled beyond MAOI combinations and pregnancy contraindications.
+- **D5 made concrete**: the user marked which dish names reveal a restriction (chili con carne,
+  burgers, sandwiches, tortilla dishes, lo mein, chow mein, fish sticks, minestrone, pot pie for gluten;
+  French toast, coleslaw, tartar sauce, pancakes, waffles for egg; trail mix, hummus, pesto, quesadilla,
+  cheese-named dishes, ...). Encoded in `data/name_keywords.csv`. Bean burrito stays hidden. Peanut,
+  sesame, fish and shellfish allergies now have no hidden foods; bean burrito is the hidden preference
+  in about 17 profiles (a limitation to state).
+- **Generator**: rejects an allergy whose foods the diet already excludes (except the overlap cells);
+  injected conflicts never target energy (the energy band is hard in the repair).
+- **D8 reversed**: `name_filter` removed from the experiments (not a valuable contribution). The keyword
+  list stays (the generator uses it). Ladder: 5 systems + strict = 660 rows.
+- **Zinc** was missing from `foods.csv` and `NUTRIENT_COLUMNS` (100 % zinc shortfall in every plan);
+  added from SR Legacy (343/351 foods; 8 imputed 0). Test: `tests/test_nutrient_data.py`.
+- **Proof per stage** (`proven1`-`proven3`) is recorded; claim 4 is stated on stages 1-2 ("proven
+  within a 1 % gap"); stage 3 is a tie-break, never called optimal.
+- **Frontier (Q4)**: cost against adequacy, 4 profiles in `profiles/v6_frontier` (`v6_frontier_t2dm_ckd3`,
+  `v6_011_T2`, `v6_052_T3`, `v6_005_T1`; re-picked 16 Dec). Run pareto with
+  `--profiles profiles/v6_frontier`; only non-dominated points are plotted and reported.
+- **Tables and figures**: all generated; the paper includes only those listed in
+  `paper/kbs_draft/findings_v6.md`. Findings memo: same file (rewrite after every run).
+- Cost is a stage-3 tie-break: never report a "price of safety".

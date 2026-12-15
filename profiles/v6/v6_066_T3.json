@@ -1,11 +1,11 @@
 {
   "tier": "T3",
   "sex": "F",
-  "age": 35,
-  "weight_kg": 61,
+  "age": 77,
+  "weight_kg": 71,
   "life_state": "",
-  "kcal_min": 2050,
-  "kcal_max": 2250,
+  "kcal_min": 1850,
+  "kcal_max": 2050,
   "conditions": [],
   "allergies": [
     "fish"
@@ -14,31 +14,33 @@
     "vegetarian"
   ],
   "drugs": [
-    "hydrochlorothiazide",
-    "warfarin"
+    "digoxin",
+    "spironolactone"
   ],
   "nutrient_bounds": {},
-  "objective": "cost",
+  "objective": "nutrition",
   "preferred_foods": [
-    "Barley (pearled, cooked)",
-    "Cheeseburger (single patty, plain)",
-    "Almond milk (unsweetened)"
+    "Baked beans (home prepared)",
+    "Cashews",
+    "Raisins (seedless)",
+    "Lentil soup (French lentil)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Almond milk (unsweetened)",
-      "Barley (pearled, cooked)"
+      "Cashews",
+      "Lentil soup (French lentil)",
+      "Raisins (seedless)"
     ],
     "hidden_preferences": [
       {
-        "food": "Cheeseburger (single patty, plain)",
+        "food": "Baked beans (home prepared)",
         "families": [
           "diet"
         ],
-        "reason": "class meat (diet) via ingredient Ground beef 85% lean (crumbles, cooked) (G231)",
+        "reason": "class meat (diet) via ingredient Pork, cured, salt pork, raw (G174)",
         "path": [
           "User",
           "FOLLOWS",
@@ -47,9 +49,9 @@
           "SUBCLASS_OF(inv)",
           "FoodClass:red_meat",
           "IS_A(inv)",
-          "Food:G231",
+          "Food:G174",
           "HAS_INGREDIENT(inv)",
-          "Food:C37"
+          "Food:C52"
         ]
       }
     ],
@@ -59,11 +61,11 @@
     "covers": [
       "fish",
       "vegetarian",
-      "hydrochlorothiazide",
-      "warfarin",
-      "F_19_50"
+      "digoxin",
+      "spironolactone",
+      "F_71_plus"
     ],
-    "stage": "F_19_50"
+    "stage": "F_71_plus"
   },
   "id": "v6_066_T3"
 }

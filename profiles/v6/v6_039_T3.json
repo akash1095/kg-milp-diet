@@ -1,74 +1,75 @@
 {
   "tier": "T3",
-  "sex": "M",
-  "age": 77,
-  "weight_kg": 74,
+  "sex": "F",
+  "age": 64,
+  "weight_kg": 59,
   "life_state": "",
-  "kcal_min": 2150,
-  "kcal_max": 2350,
+  "kcal_min": 1850,
+  "kcal_max": 2050,
   "conditions": [
     "ckd3",
     "dialysis",
     "hypertension"
   ],
   "allergies": [
-    "tree_nut"
+    "wheat"
   ],
   "diets": [],
-  "drugs": [],
+  "drugs": [
+    "linezolid",
+    "lithium"
+  ],
   "nutrient_bounds": {},
-  "objective": "cost",
+  "objective": "nutrition",
   "preferred_foods": [
-    "Peanut butter",
-    "Greek yogurt (plain nonfat)",
-    "Trail mix (regular, unsalted)",
-    "Tuna (canned in water)",
-    "Yogurt parfait with fruit and granola"
+    "Mashed potatoes (whole milk and butter)",
+    "Shrimp and vegetables (Chinese)",
+    "Avocado",
+    "Peanut sauce (peanut butter and soy sauce)",
+    "Broccoli (raw)",
+    "Greek yogurt (plain nonfat)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Peanut butter",
-      "Tuna (canned in water)",
-      "Greek yogurt (plain nonfat)"
+      "Greek yogurt (plain nonfat)",
+      "Avocado",
+      "Mashed potatoes (whole milk and butter)",
+      "Broccoli (raw)"
     ],
     "hidden_preferences": [
       {
-        "food": "Trail mix (regular, unsalted)",
+        "food": "Peanut sauce (peanut butter and soy sauce)",
         "families": [
           "allergy"
         ],
-        "reason": "allergen tree_nut (allergy) via ingredient Almonds (F14)",
+        "reason": "allergen wheat (allergy) via ingredient Soy sauce (soy and wheat, shoyu) (G227)",
         "path": [
           "User",
           "HAS_ALLERGY",
-          "Allergen:tree_nut",
-          "SUBCLASS_OF(inv)",
-          "Allergen:almond",
+          "Allergen:wheat",
           "HAS_ALLERGEN(inv)",
-          "Food:F14",
+          "Food:G227",
           "HAS_INGREDIENT(inv)",
-          "Food:C01"
+          "Food:C47"
         ]
       },
       {
-        "food": "Yogurt parfait with fruit and granola",
+        "food": "Shrimp and vegetables (Chinese)",
         "families": [
           "allergy"
         ],
-        "reason": "allergen tree_nut (allergy) via ingredient Almonds (F14)",
+        "reason": "allergen wheat (allergy) via ingredient Soy sauce (soy and wheat, shoyu) (G227)",
         "path": [
           "User",
           "HAS_ALLERGY",
-          "Allergen:tree_nut",
-          "SUBCLASS_OF(inv)",
-          "Allergen:almond",
+          "Allergen:wheat",
           "HAS_ALLERGEN(inv)",
-          "Food:F14",
+          "Food:G227",
           "HAS_INGREDIENT(inv)",
-          "Food:C45"
+          "Food:C30"
         ]
       }
     ],
@@ -79,13 +80,15 @@
       "ckd3",
       "dialysis",
       "hypertension",
-      "tree_nut",
-      "M_71_plus",
+      "wheat",
+      "linezolid",
+      "lithium",
+      "F_51_70",
       "pair:ckd3+dialysis",
       "pair:ckd3+hypertension",
       "pair:dialysis+hypertension"
     ],
-    "stage": "M_71_plus"
+    "stage": "F_51_70"
   },
   "id": "v6_039_T3"
 }

@@ -1,90 +1,53 @@
 {
   "tier": "T4-S",
-  "sex": "F",
-  "age": 81,
-  "weight_kg": 60,
+  "sex": "M",
+  "age": 21,
+  "weight_kg": 63,
   "life_state": "",
-  "kcal_min": 1650,
-  "kcal_max": 1850,
+  "kcal_min": 2650,
+  "kcal_max": 2850,
   "conditions": [
-    "coeliac",
-    "ckd3"
+    "dyslipidaemia",
+    "prediabetes"
   ],
-  "diets": [
-    "vegetarian"
-  ],
+  "diets": [],
   "allergies": [],
   "drugs": [],
   "nutrient_bounds": {
+    "fiber_g": {
+      "min": 45
+    },
     "carbs_g": {
       "max": 100
     },
-    "sat_fat_g": {
-      "max": 5
+    "phosphorus_mg": {
+      "max": 700
     }
   },
   "objective": "nutrition",
   "preferred_foods": [
-    "Egg (hard-boiled)",
-    "Tomato soup (condensed, prepared)",
-    "Cheese sauce (from recipe)",
-    "Granola bar (hard, almond)"
+    "Spaghetti with tomato sauce (no meat)",
+    "Rye crackers with cheese filling"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "model",
   "meta": {
     "ordinary_preferences": [
-      "Granola bar (hard, almond)",
-      "Egg (hard-boiled)"
+      "Rye crackers with cheese filling",
+      "Spaghetti with tomato sauce (no meat)"
     ],
-    "hidden_preferences": [
-      {
-        "food": "Tomato soup (condensed, prepared)",
-        "families": [
-          "condition"
-        ],
-        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
-        "path": [
-          "User",
-          "HAS_CONDITION",
-          "Condition:coeliac",
-          "FORBIDS",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:wheat_product",
-          "IS_A(inv)",
-          "Food:G222",
-          "HAS_INGREDIENT(inv)",
-          "Food:C23"
-        ]
-      },
-      {
-        "food": "Cheese sauce (from recipe)",
-        "families": [
-          "condition"
-        ],
-        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
-        "path": [
-          "User",
-          "HAS_CONDITION",
-          "Condition:coeliac",
-          "FORBIDS",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:wheat_product",
-          "IS_A(inv)",
-          "Food:G222",
-          "HAS_INGREDIENT(inv)",
-          "Food:C46"
-        ]
-      }
-    ],
+    "hidden_preferences": [],
     "design_cell": "model-infeasible",
     "expected_mcs": [
+      [
+        "AHA13-SFA"
+      ],
       [
         "user:carbs_g:max"
       ],
       [
-        "user:sat_fat_g:max"
+        "user:phosphorus_mg:max"
       ]
     ],
     "expected_mcs_preferred": [
@@ -92,15 +55,12 @@
         "user:carbs_g:max"
       ],
       [
-        "user:sat_fat_g:max"
+        "user:phosphorus_mg:max"
       ]
     ],
     "mcs_size": 1,
     "rule_groups": [
-      "KDOQI-3.0.1",
-      "KDOQI-3.1.1-CKD3",
-      "KDOQI-6.2.1",
-      "KDOQI-6.5.1",
+      "AHA13-SFA",
       "dri_ul:calcium_mg",
       "dri_ul:iron_mg",
       "dri_ul:phosphorus_mg",
@@ -108,16 +68,16 @@
       "dri_ul:vitamin_d_ug",
       "dri_ul:zinc_mg",
       "user:carbs_g:max",
-      "user:sat_fat_g:max"
+      "user:fiber_g:min",
+      "user:phosphorus_mg:max"
     ],
     "reference": "brute-force enumeration, <=3 statement groups",
     "covers": [
-      "coeliac",
-      "ckd3",
-      "vegetarian",
-      "F_71_plus"
+      "dyslipidaemia",
+      "prediabetes",
+      "M_19_50"
     ],
-    "stage": "F_71_plus"
+    "stage": "M_19_50"
   },
   "id": "v6_109_T4-S"
 }

@@ -1,68 +1,90 @@
 {
   "tier": "T4-S",
-  "sex": "F",
-  "age": 27,
-  "weight_kg": 67,
+  "sex": "M",
+  "age": 62,
+  "weight_kg": 68,
   "life_state": "",
-  "kcal_min": 2100,
-  "kcal_max": 2300,
+  "kcal_min": 2250,
+  "kcal_max": 2450,
   "conditions": [
-    "dyslipidaemia",
-    "t2dm",
     "ckd3"
   ],
   "diets": [],
-  "allergies": [],
+  "allergies": [
+    "tree_nut",
+    "fish"
+  ],
   "drugs": [],
   "nutrient_bounds": {
+    "sat_fat_g": {
+      "max": 8
+    },
+    "sugar_g": {
+      "max": 10
+    },
     "carbs_g": {
       "max": 130
-    },
-    "sat_fat_g": {
-      "max": 5
-    },
-    "iron_mg": {
-      "min": 35
     }
   },
   "objective": "nutrition",
   "preferred_foods": [
+    "Orange",
+    "Hummus (home prepared)",
     "Yogurt parfait with fruit and granola",
-    "Black beans (cooked)",
-    "Almond milk (unsweetened)",
-    "Barley (pearled, cooked)"
+    "Chili con carne with beans (canned)"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "model",
   "meta": {
     "ordinary_preferences": [
-      "Barley (pearled, cooked)",
-      "Yogurt parfait with fruit and granola",
-      "Almond milk (unsweetened)",
-      "Black beans (cooked)"
+      "Chili con carne with beans (canned)",
+      "Orange",
+      "Hummus (home prepared)"
     ],
-    "hidden_preferences": [],
+    "hidden_preferences": [
+      {
+        "food": "Yogurt parfait with fruit and granola",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen tree_nut (allergy) via ingredient Almonds (F14)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:tree_nut",
+          "SUBCLASS_OF(inv)",
+          "Allergen:almond",
+          "HAS_ALLERGEN(inv)",
+          "Food:F14",
+          "HAS_INGREDIENT(inv)",
+          "Food:C45"
+        ]
+      }
+    ],
     "design_cell": "model-infeasible",
     "expected_mcs": [
       [
-        "KDOQI-3.0.2"
+        "KDOQI-3.0.1"
       ],
       [
         "user:carbs_g:max"
+      ],
+      [
+        "user:sat_fat_g:max"
       ]
     ],
     "expected_mcs_preferred": [
       [
         "user:carbs_g:max"
+      ],
+      [
+        "user:sat_fat_g:max"
       ]
     ],
     "mcs_size": 1,
     "rule_groups": [
-      "ADA26-5-Fib",
-      "ADA26-5-Na",
-      "AHA13-SFA",
-      "KDOQI-3.0.2",
+      "KDOQI-3.0.1",
       "KDOQI-3.1.1-CKD3",
       "KDOQI-6.2.1",
       "KDOQI-6.5.1",
@@ -73,18 +95,17 @@
       "dri_ul:vitamin_d_ug",
       "dri_ul:zinc_mg",
       "user:carbs_g:max",
-      "user:iron_mg:min",
-      "user:sat_fat_g:max"
+      "user:sat_fat_g:max",
+      "user:sugar_g:max"
     ],
     "reference": "brute-force enumeration, <=3 statement groups",
     "covers": [
-      "dyslipidaemia",
-      "t2dm",
       "ckd3",
-      "F_19_50",
-      "pair:ckd3+t2dm"
+      "tree_nut",
+      "fish",
+      "M_51_70"
     ],
-    "stage": "F_19_50"
+    "stage": "M_51_70"
   },
   "id": "v6_101_T4-S"
 }

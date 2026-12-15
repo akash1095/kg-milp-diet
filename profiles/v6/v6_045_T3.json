@@ -1,43 +1,61 @@
 {
   "tier": "T3",
-  "sex": "F",
+  "sex": "M",
   "age": 67,
-  "weight_kg": 81,
+  "weight_kg": 78,
   "life_state": "",
-  "kcal_min": 2050,
-  "kcal_max": 2250,
+  "kcal_min": 2350,
+  "kcal_max": 2550,
   "conditions": [
     "ckd3",
     "kidney_transplant",
     "t2dm"
   ],
   "allergies": [
-    "mollusc"
+    "tree_nut"
   ],
   "diets": [],
   "drugs": [
-    "ciprofloxacin",
-    "nilotinib"
+    "atorvastatin",
+    "phenytoin"
   ],
   "nutrient_bounds": {},
-  "objective": "cost",
+  "objective": "nutrition",
   "preferred_foods": [
-    "Cheese pizza (regular crust)",
-    "Peanut butter",
-    "Peanut butter cookies",
-    "Spinach (raw)"
+    "Mushrooms (white raw)",
+    "Yogurt parfait with fruit and granola",
+    "Rolled oats (dry)",
+    "Cheese quesadilla"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Peanut butter",
-      "Peanut butter cookies",
-      "Spinach (raw)",
-      "Cheese pizza (regular crust)"
+      "Cheese quesadilla",
+      "Rolled oats (dry)",
+      "Mushrooms (white raw)"
     ],
-    "hidden_preferences": [],
+    "hidden_preferences": [
+      {
+        "food": "Yogurt parfait with fruit and granola",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen tree_nut (allergy) via ingredient Almonds (F14)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:tree_nut",
+          "SUBCLASS_OF(inv)",
+          "Allergen:almond",
+          "HAS_ALLERGEN(inv)",
+          "Food:F14",
+          "HAS_INGREDIENT(inv)",
+          "Food:C45"
+        ]
+      }
+    ],
     "expected_mcs": [],
     "mcs_size": null,
     "design_cell": "pair:ckd3+kidney_transplant+t2dm",
@@ -45,15 +63,15 @@
       "ckd3",
       "kidney_transplant",
       "t2dm",
-      "mollusc",
-      "ciprofloxacin",
-      "nilotinib",
-      "F_51_70",
+      "tree_nut",
+      "atorvastatin",
+      "phenytoin",
+      "M_51_70",
       "pair:ckd3+kidney_transplant",
       "pair:ckd3+t2dm",
       "pair:kidney_transplant+t2dm"
     ],
-    "stage": "F_51_70"
+    "stage": "M_51_70"
   },
   "id": "v6_045_T3"
 }

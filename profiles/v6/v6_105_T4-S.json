@@ -1,70 +1,50 @@
 {
   "tier": "T4-S",
-  "sex": "F",
-  "age": 59,
-  "weight_kg": 68,
+  "sex": "M",
+  "age": 25,
+  "weight_kg": 86,
   "life_state": "",
-  "kcal_min": 1900,
-  "kcal_max": 2100,
-  "conditions": [
-    "coeliac",
-    "heart_failure"
-  ],
+  "kcal_min": 3000,
+  "kcal_max": 3200,
+  "conditions": [],
   "diets": [
-    "vegetarian"
+    "vegan"
   ],
-  "allergies": [],
+  "allergies": [
+    "soy"
+  ],
   "drugs": [
     "linezolid"
   ],
   "nutrient_bounds": {
-    "fat_g": {
-      "max": 40
+    "sat_fat_g": {
+      "max": 5
     },
     "carbs_g": {
       "max": 100
+    },
+    "sugar_g": {
+      "max": 20
     }
   },
   "objective": "nutrition",
   "preferred_foods": [
-    "Olive oil",
-    "Cheese sauce (from recipe)",
-    "Cheeseburger (single patty, plain)",
-    "Brown rice (cooked)",
-    "Scrambled eggs"
+    "Trail mix (regular, unsalted)",
+    "Blueberries",
+    "Bean burrito"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "model",
   "meta": {
     "ordinary_preferences": [
-      "Brown rice (cooked)",
-      "Scrambled eggs",
-      "Olive oil"
+      "Blueberries",
+      "Trail mix (regular, unsalted)"
     ],
     "hidden_preferences": [
       {
-        "food": "Cheese sauce (from recipe)",
+        "food": "Bean burrito",
         "families": [
-          "condition",
-          "drug"
-        ],
-        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
-        "path": [
-          "User",
-          "TAKES",
-          "Drug:linezolid",
-          "AVOID",
-          "IS_A(inv)",
-          "Food:F40",
-          "HAS_INGREDIENT(inv)",
-          "Food:C46"
-        ]
-      },
-      {
-        "food": "Cheeseburger (single patty, plain)",
-        "families": [
-          "condition",
           "diet",
           "drug"
         ],
@@ -77,7 +57,7 @@
           "IS_A(inv)",
           "Food:F40",
           "HAS_INGREDIENT(inv)",
-          "Food:C37"
+          "Food:C16"
         ]
       }
     ],
@@ -87,7 +67,7 @@
         "user:carbs_g:max"
       ],
       [
-        "user:fat_g:max"
+        "user:sat_fat_g:max"
       ]
     ],
     "expected_mcs_preferred": [
@@ -95,7 +75,7 @@
         "user:carbs_g:max"
       ],
       [
-        "user:fat_g:max"
+        "user:sat_fat_g:max"
       ]
     ],
     "mcs_size": 1,
@@ -107,17 +87,17 @@
       "dri_ul:vitamin_d_ug",
       "dri_ul:zinc_mg",
       "user:carbs_g:max",
-      "user:fat_g:max"
+      "user:sat_fat_g:max",
+      "user:sugar_g:max"
     ],
     "reference": "brute-force enumeration, <=3 statement groups",
     "covers": [
-      "coeliac",
-      "heart_failure",
-      "vegetarian",
+      "soy",
+      "vegan",
       "linezolid",
-      "F_51_70"
+      "M_19_50"
     ],
-    "stage": "F_51_70"
+    "stage": "M_19_50"
   },
   "id": "v6_105_T4-S"
 }

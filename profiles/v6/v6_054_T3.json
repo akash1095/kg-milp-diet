@@ -1,56 +1,83 @@
 {
   "tier": "T3",
-  "sex": "M",
-  "age": 35,
-  "weight_kg": 75,
+  "sex": "F",
+  "age": 73,
+  "weight_kg": 64,
   "life_state": "",
-  "kcal_min": 2700,
-  "kcal_max": 2900,
+  "kcal_min": 1850,
+  "kcal_max": 2050,
   "conditions": [
-    "osteoporosis"
+    "osteoporosis",
+    "heart_failure"
   ],
   "allergies": [],
   "diets": [
     "vegan"
   ],
   "drugs": [
-    "isoniazid"
+    "isoniazid",
+    "esomeprazole"
   ],
   "nutrient_bounds": {},
   "objective": "cost",
   "preferred_foods": [
-    "Coleslaw",
-    "Tofu (firm)",
-    "Granola bar (hard, almond)",
-    "Couscous (cooked)"
+    "Raisins (seedless)",
+    "Blueberries",
+    "Baked beans (home prepared)",
+    "Bean burrito"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Couscous (cooked)",
-      "Tofu (firm)",
-      "Granola bar (hard, almond)"
+      "Blueberries",
+      "Raisins (seedless)"
     ],
     "hidden_preferences": [
       {
-        "food": "Coleslaw",
+        "food": "Bean burrito",
         "families": [
-          "diet"
+          "diet",
+          "drug"
         ],
-        "reason": "class animal_food (diet) via ingredient Egg (hard-boiled) (F43)",
+        "reason": "class animal_food (diet) via ingredient Cheddar cheese (F40)",
         "path": [
           "User",
           "FOLLOWS",
           "DietPattern:vegan",
           "FORBIDS",
           "SUBCLASS_OF(inv)",
-          "FoodClass:egg_product",
+          "FoodClass:dairy",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:cheese",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:aged_cheese",
           "IS_A(inv)",
-          "Food:F43",
+          "Food:F40",
           "HAS_INGREDIENT(inv)",
-          "Food:C53"
+          "Food:C16"
+        ]
+      },
+      {
+        "food": "Baked beans (home prepared)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class animal_food (diet) via ingredient Pork, cured, salt pork, raw (G174)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegan",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:meat",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G174",
+          "HAS_INGREDIENT(inv)",
+          "Food:C52"
         ]
       }
     ],
@@ -59,11 +86,13 @@
     "design_cell": "drug:isoniazid+diet:vegan+condition:osteoporosis",
     "covers": [
       "osteoporosis",
+      "heart_failure",
       "vegan",
       "isoniazid",
-      "M_19_50"
+      "esomeprazole",
+      "F_71_plus"
     ],
-    "stage": "M_19_50"
+    "stage": "F_71_plus"
   },
   "id": "v6_054_T3"
 }

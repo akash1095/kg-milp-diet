@@ -1,79 +1,55 @@
 {
   "tier": "T3",
-  "sex": "M",
-  "age": 31,
-  "weight_kg": 81,
+  "sex": "F",
+  "age": 44,
+  "weight_kg": 62,
   "life_state": "",
-  "kcal_min": 2800,
-  "kcal_max": 3000,
+  "kcal_min": 2000,
+  "kcal_max": 2200,
   "conditions": [
-    "kidney_transplant",
-    "osteoporosis",
-    "dyslipidaemia"
+    "coeliac"
   ],
   "allergies": [
-    "sesame"
+    "tree_nut"
   ],
   "diets": [
     "jain"
   ],
   "drugs": [
-    "rifampin",
-    "spironolactone"
+    "phenelzine",
+    "hydrochlorothiazide"
   ],
   "nutrient_bounds": {},
   "objective": "nutrition",
   "preferred_foods": [
-    "Orange",
-    "Chili con carne with beans (canned)",
-    "Macaroni and cheese (prepared)",
-    "Cheese sauce (from recipe)",
-    "Lentil soup (French lentil)"
+    "Red bell pepper (raw)",
+    "Quinoa (cooked)",
+    "Spanish rice"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Cheese sauce (from recipe)",
-      "Orange",
-      "Macaroni and cheese (prepared)"
+      "Quinoa (cooked)",
+      "Red bell pepper (raw)"
     ],
     "hidden_preferences": [
       {
-        "food": "Lentil soup (French lentil)",
+        "food": "Spanish rice",
         "families": [
           "diet"
         ],
-        "reason": "class root_vegetable (diet) via ingredient Carrot (raw) (F22)",
+        "reason": "class root_vegetable (diet) via ingredient Onion (raw) (F25)",
         "path": [
           "User",
           "FOLLOWS",
           "DietPattern:jain",
           "FORBIDS",
           "IS_A(inv)",
-          "Food:F22",
+          "Food:F25",
           "HAS_INGREDIENT(inv)",
-          "Food:C25"
-        ]
-      },
-      {
-        "food": "Chili con carne with beans (canned)",
-        "families": [
-          "diet"
-        ],
-        "reason": "class meat (diet) via ingredient Ground beef 85% lean (crumbles, cooked) (G231)",
-        "path": [
-          "User",
-          "FOLLOWS",
-          "DietPattern:jain",
-          "FORBIDS",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:red_meat",
-          "IS_A(inv)",
-          "Food:G231",
-          "HAS_INGREDIENT(inv)",
-          "Food:C26"
+          "Food:C59"
         ]
       }
     ],
@@ -81,16 +57,14 @@
     "mcs_size": null,
     "design_cell": "fill",
     "covers": [
-      "kidney_transplant",
-      "osteoporosis",
-      "dyslipidaemia",
-      "sesame",
+      "coeliac",
+      "tree_nut",
       "jain",
-      "rifampin",
-      "spironolactone",
-      "M_19_50"
+      "phenelzine",
+      "hydrochlorothiazide",
+      "F_19_50"
     ],
-    "stage": "M_19_50"
+    "stage": "F_19_50"
   },
   "id": "v6_080_T3"
 }

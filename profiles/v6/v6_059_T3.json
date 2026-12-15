@@ -1,11 +1,11 @@
 {
   "tier": "T3",
-  "sex": "F",
-  "age": 33,
+  "sex": "M",
+  "age": 72,
   "weight_kg": 72,
-  "life_state": "pregnant",
-  "kcal_min": 2350,
-  "kcal_max": 2550,
+  "life_state": "",
+  "kcal_min": 2150,
+  "kcal_max": 2350,
   "conditions": [
     "ckd3"
   ],
@@ -15,63 +15,38 @@
   "diets": [],
   "drugs": [
     "selegiline",
-    "rifampin"
+    "esomeprazole"
   ],
   "nutrient_bounds": {},
   "objective": "nutrition",
   "preferred_foods": [
-    "Sunflower seeds",
-    "Strawberries",
-    "Pesto sauce (refrigerated)",
-    "Tuna salad",
-    "Turkey breast (roasted)",
-    "Bean burrito"
+    "Green peas (cooked)",
+    "Chia seeds",
+    "Omelet (whole egg)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Strawberries",
-      "Sunflower seeds",
-      "Tuna salad",
-      "Turkey breast (roasted)"
+      "Green peas (cooked)",
+      "Chia seeds"
     ],
     "hidden_preferences": [
       {
-        "food": "Pesto sauce (refrigerated)",
+        "food": "Omelet (whole egg)",
         "families": [
-          "allergy",
-          "drug"
+          "allergy"
         ],
-        "reason": "class aged_cheese (drug) via ingredient Parmesan cheese (F42)",
+        "reason": "allergen milk (allergy) via ingredient Butter (salted) (F54)",
         "path": [
           "User",
-          "TAKES",
-          "Drug:selegiline",
-          "AVOID",
-          "IS_A(inv)",
-          "Food:F42",
+          "HAS_ALLERGY",
+          "Allergen:milk",
+          "HAS_ALLERGEN(inv)",
+          "Food:F54",
           "HAS_INGREDIENT(inv)",
-          "Food:C02"
-        ]
-      },
-      {
-        "food": "Bean burrito",
-        "families": [
-          "allergy",
-          "drug"
-        ],
-        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
-        "path": [
-          "User",
-          "TAKES",
-          "Drug:selegiline",
-          "AVOID",
-          "IS_A(inv)",
-          "Food:F40",
-          "HAS_INGREDIENT(inv)",
-          "Food:C16"
+          "Food:C11"
         ]
       }
     ],
@@ -82,10 +57,10 @@
       "ckd3",
       "milk",
       "selegiline",
-      "rifampin",
-      "F_pregnant_19_50"
+      "esomeprazole",
+      "M_71_plus"
     ],
-    "stage": "F_pregnant_19_50"
+    "stage": "M_71_plus"
   },
   "id": "v6_059_T3"
 }

@@ -1,14 +1,13 @@
 {
   "tier": "T3",
   "sex": "F",
-  "age": 51,
-  "weight_kg": 81,
+  "age": 81,
+  "weight_kg": 58,
   "life_state": "",
-  "kcal_min": 2200,
-  "kcal_max": 2400,
+  "kcal_min": 1650,
+  "kcal_max": 1850,
   "conditions": [
-    "osteoporosis",
-    "heart_failure"
+    "osteoporosis"
   ],
   "allergies": [],
   "diets": [
@@ -16,33 +15,31 @@
   ],
   "drugs": [
     "phenelzine",
-    "phenytoin"
+    "dolutegravir"
   ],
   "nutrient_bounds": {},
-  "objective": "cost",
+  "objective": "nutrition",
   "preferred_foods": [
-    "Pesto sauce (refrigerated)",
+    "Chia seeds",
     "Onion (raw)",
-    "Banana",
-    "Potato (baked with skin)"
+    "Bean burrito"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Banana",
-      "Onion (raw)",
-      "Potato (baked with skin)"
+      "Chia seeds",
+      "Onion (raw)"
     ],
     "hidden_preferences": [
       {
-        "food": "Pesto sauce (refrigerated)",
+        "food": "Bean burrito",
         "families": [
           "diet",
           "drug"
         ],
-        "reason": "class animal_food (diet) via ingredient Parmesan cheese (F42)",
+        "reason": "class animal_food (diet) via ingredient Cheddar cheese (F40)",
         "path": [
           "User",
           "FOLLOWS",
@@ -55,9 +52,9 @@
           "SUBCLASS_OF(inv)",
           "FoodClass:aged_cheese",
           "IS_A(inv)",
-          "Food:F42",
+          "Food:F40",
           "HAS_INGREDIENT(inv)",
-          "Food:C02"
+          "Food:C16"
         ]
       }
     ],
@@ -66,13 +63,12 @@
     "design_cell": "drug:phenelzine+diet:vegan+condition:osteoporosis",
     "covers": [
       "osteoporosis",
-      "heart_failure",
       "vegan",
       "phenelzine",
-      "phenytoin",
-      "F_51_70"
+      "dolutegravir",
+      "F_71_plus"
     ],
-    "stage": "F_51_70"
+    "stage": "F_71_plus"
   },
   "id": "v6_058_T3"
 }

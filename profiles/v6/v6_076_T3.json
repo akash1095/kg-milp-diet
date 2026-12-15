@@ -1,49 +1,48 @@
 {
   "tier": "T3",
   "sex": "F",
-  "age": 73,
-  "weight_kg": 55,
+  "age": 28,
+  "weight_kg": 68,
   "life_state": "",
-  "kcal_min": 1700,
-  "kcal_max": 1900,
+  "kcal_min": 2150,
+  "kcal_max": 2350,
   "conditions": [
-    "coeliac"
+    "coeliac",
+    "dyslipidaemia"
   ],
   "allergies": [
-    "wheat"
+    "mollusc"
   ],
-  "diets": [
-    "vegetarian"
-  ],
+  "diets": [],
   "drugs": [
-    "prednisolone",
-    "digoxin"
+    "isoniazid",
+    "atorvastatin"
   ],
   "nutrient_bounds": {},
-  "objective": "cost",
+  "objective": "nutrition",
   "preferred_foods": [
-    "Avocado",
+    "Salisbury steak with gravy (frozen)",
+    "Egg (hard-boiled)",
+    "Onion (raw)",
     "Tomato soup (condensed, prepared)",
-    "Cheeseburger (single patty, plain)",
-    "Falafel (home prepared)"
+    "Chickpeas (cooked)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Falafel (home prepared)",
-      "Avocado"
+      "Onion (raw)",
+      "Egg (hard-boiled)",
+      "Chickpeas (cooked)"
     ],
     "hidden_preferences": [
       {
-        "food": "Cheeseburger (single patty, plain)",
+        "food": "Salisbury steak with gravy (frozen)",
         "families": [
-          "allergy",
-          "condition",
-          "diet"
+          "condition"
         ],
-        "reason": "class gluten_cereal (condition) via ingredient Hamburger roll (G230)",
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
         "path": [
           "User",
           "HAS_CONDITION",
@@ -52,15 +51,14 @@
           "SUBCLASS_OF(inv)",
           "FoodClass:wheat_product",
           "IS_A(inv)",
-          "Food:G230",
+          "Food:G222",
           "HAS_INGREDIENT(inv)",
-          "Food:C37"
+          "Food:C58"
         ]
       },
       {
         "food": "Tomato soup (condensed, prepared)",
         "families": [
-          "allergy",
           "condition"
         ],
         "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
@@ -83,13 +81,13 @@
     "design_cell": "fill",
     "covers": [
       "coeliac",
-      "wheat",
-      "vegetarian",
-      "prednisolone",
-      "digoxin",
-      "F_71_plus"
+      "dyslipidaemia",
+      "mollusc",
+      "isoniazid",
+      "atorvastatin",
+      "F_19_50"
     ],
-    "stage": "F_71_plus"
+    "stage": "F_19_50"
   },
   "id": "v6_076_T3"
 }

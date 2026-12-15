@@ -1,14 +1,13 @@
 {
   "tier": "T3",
   "sex": "F",
-  "age": 66,
-  "weight_kg": 76,
-  "life_state": "",
-  "kcal_min": 2000,
-  "kcal_max": 2200,
+  "age": 39,
+  "weight_kg": 77,
+  "life_state": "lactating",
+  "kcal_min": 2650,
+  "kcal_max": 2850,
   "conditions": [
-    "ckd3",
-    "gout"
+    "ckd3"
   ],
   "allergies": [
     "milk"
@@ -16,59 +15,55 @@
   "diets": [],
   "drugs": [
     "tranylcypromine",
-    "esomeprazole"
+    "baloxavir"
   ],
   "nutrient_bounds": {},
   "objective": "nutrition",
   "preferred_foods": [
-    "Whole wheat pasta (cooked)",
-    "Orange",
-    "Chicken quesadilla",
-    "Bean burrito"
+    "Baked beans (home prepared)",
+    "Omelet (whole egg)",
+    "Salisbury steak with gravy (frozen)",
+    "Rye bread"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Orange",
-      "Whole wheat pasta (cooked)"
+      "Rye bread",
+      "Baked beans (home prepared)"
     ],
     "hidden_preferences": [
       {
-        "food": "Chicken quesadilla",
+        "food": "Salisbury steak with gravy (frozen)",
         "families": [
-          "allergy",
-          "drug"
+          "allergy"
         ],
-        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
+        "reason": "allergen milk (allergy) via ingredient Butter (salted) (F54)",
         "path": [
           "User",
-          "TAKES",
-          "Drug:tranylcypromine",
-          "AVOID",
-          "IS_A(inv)",
-          "Food:F40",
+          "HAS_ALLERGY",
+          "Allergen:milk",
+          "HAS_ALLERGEN(inv)",
+          "Food:F54",
           "HAS_INGREDIENT(inv)",
-          "Food:C35"
+          "Food:C58"
         ]
       },
       {
-        "food": "Bean burrito",
+        "food": "Omelet (whole egg)",
         "families": [
-          "allergy",
-          "drug"
+          "allergy"
         ],
-        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
+        "reason": "allergen milk (allergy) via ingredient Butter (salted) (F54)",
         "path": [
           "User",
-          "TAKES",
-          "Drug:tranylcypromine",
-          "AVOID",
-          "IS_A(inv)",
-          "Food:F40",
+          "HAS_ALLERGY",
+          "Allergen:milk",
+          "HAS_ALLERGEN(inv)",
+          "Food:F54",
           "HAS_INGREDIENT(inv)",
-          "Food:C16"
+          "Food:C11"
         ]
       }
     ],
@@ -77,13 +72,12 @@
     "design_cell": "drug:tranylcypromine+allergy:milk+condition:ckd3",
     "covers": [
       "ckd3",
-      "gout",
       "milk",
       "tranylcypromine",
-      "esomeprazole",
-      "F_51_70"
+      "baloxavir",
+      "F_lactating_19_50"
     ],
-    "stage": "F_51_70"
+    "stage": "F_lactating_19_50"
   },
   "id": "v6_061_T3"
 }

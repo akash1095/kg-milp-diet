@@ -1,79 +1,61 @@
 {
   "tier": "T4-S",
   "sex": "F",
-  "age": 73,
-  "weight_kg": 52,
+  "age": 40,
+  "weight_kg": 57,
   "life_state": "",
-  "kcal_min": 1650,
-  "kcal_max": 1850,
+  "kcal_min": 1950,
+  "kcal_max": 2150,
   "conditions": [
-    "dyslipidaemia"
+    "gout",
+    "ckd3",
+    "t2dm"
   ],
   "diets": [
-    "vegetarian"
+    "vegan"
   ],
-  "allergies": [
-    "shellfish",
-    "peanut"
-  ],
+  "allergies": [],
   "drugs": [],
   "nutrient_bounds": {
-    "potassium_mg": {
-      "min": 5500
-    },
-    "phosphorus_mg": {
-      "max": 500
+    "fiber_g": {
+      "min": 65
     },
     "carbs_g": {
       "max": 130
+    },
+    "fat_g": {
+      "max": 50
     }
   },
   "objective": "nutrition",
   "preferred_foods": [
-    "Chia seeds",
     "Baked beans (home prepared)",
-    "Tofu (firm)",
-    "Chili con carne with beans (canned)"
+    "Banana",
+    "Lentil soup (French lentil)",
+    "Bean burrito"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "model",
   "meta": {
     "ordinary_preferences": [
-      "Tofu (firm)",
-      "Chia seeds"
+      "Banana",
+      "Lentil soup (French lentil)"
     ],
     "hidden_preferences": [
-      {
-        "food": "Chili con carne with beans (canned)",
-        "families": [
-          "diet"
-        ],
-        "reason": "class meat (diet) via ingredient Ground beef 85% lean (crumbles, cooked) (G231)",
-        "path": [
-          "User",
-          "FOLLOWS",
-          "DietPattern:vegetarian",
-          "FORBIDS",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:red_meat",
-          "IS_A(inv)",
-          "Food:G231",
-          "HAS_INGREDIENT(inv)",
-          "Food:C26"
-        ]
-      },
       {
         "food": "Baked beans (home prepared)",
         "families": [
           "diet"
         ],
-        "reason": "class meat (diet) via ingredient Pork, cured, salt pork, raw (G174)",
+        "reason": "class animal_food (diet) via ingredient Pork, cured, salt pork, raw (G174)",
         "path": [
           "User",
           "FOLLOWS",
-          "DietPattern:vegetarian",
+          "DietPattern:vegan",
           "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:meat",
           "SUBCLASS_OF(inv)",
           "FoodClass:red_meat",
           "IS_A(inv)",
@@ -81,24 +63,38 @@
           "HAS_INGREDIENT(inv)",
           "Food:C52"
         ]
+      },
+      {
+        "food": "Bean burrito",
+        "families": [
+          "diet"
+        ],
+        "reason": "class animal_food (diet) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegan",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:dairy",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:cheese",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:aged_cheese",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C16"
+        ]
       }
     ],
     "design_cell": "model-infeasible",
     "expected_mcs": [
       [
-        "AHA13-SFA"
-      ],
-      [
-        "dri_ul:sodium_mg"
-      ],
-      [
         "user:carbs_g:max"
       ],
       [
-        "user:phosphorus_mg:max"
-      ],
-      [
-        "user:potassium_mg:min"
+        "user:fat_g:max"
       ]
     ],
     "expected_mcs_preferred": [
@@ -106,15 +102,17 @@
         "user:carbs_g:max"
       ],
       [
-        "user:phosphorus_mg:max"
-      ],
-      [
-        "user:potassium_mg:min"
+        "user:fat_g:max"
       ]
     ],
     "mcs_size": 1,
     "rule_groups": [
-      "AHA13-SFA",
+      "ADA26-5-Fib",
+      "ADA26-5-Na",
+      "KDOQI-3.0.2",
+      "KDOQI-3.1.1-CKD3",
+      "KDOQI-6.2.1",
+      "KDOQI-6.5.1",
       "dri_ul:calcium_mg",
       "dri_ul:iron_mg",
       "dri_ul:phosphorus_mg",
@@ -122,18 +120,19 @@
       "dri_ul:vitamin_d_ug",
       "dri_ul:zinc_mg",
       "user:carbs_g:max",
-      "user:phosphorus_mg:max",
-      "user:potassium_mg:min"
+      "user:fat_g:max",
+      "user:fiber_g:min"
     ],
     "reference": "brute-force enumeration, <=3 statement groups",
     "covers": [
-      "dyslipidaemia",
-      "shellfish",
-      "peanut",
-      "vegetarian",
-      "F_71_plus"
+      "gout",
+      "ckd3",
+      "t2dm",
+      "vegan",
+      "F_19_50",
+      "pair:ckd3+t2dm"
     ],
-    "stage": "F_71_plus"
+    "stage": "F_19_50"
   },
   "id": "v6_106_T4-S"
 }

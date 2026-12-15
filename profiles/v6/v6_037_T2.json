@@ -1,11 +1,11 @@
 {
   "tier": "T2",
   "sex": "F",
-  "age": 25,
+  "age": 72,
   "weight_kg": 79,
-  "life_state": "pregnant",
-  "kcal_min": 2600,
-  "kcal_max": 2800,
+  "life_state": "",
+  "kcal_min": 2050,
+  "kcal_max": 2250,
   "conditions": [],
   "allergies": [],
   "diets": [],
@@ -13,25 +13,25 @@
     "selegiline"
   ],
   "nutrient_bounds": {},
-  "objective": "nutrition",
+  "objective": "cost",
   "preferred_foods": [
-    "Salmon (cooked)",
-    "Falafel (home prepared)",
-    "Cheeseburger (single patty, plain)",
-    "Tomato (raw)"
+    "Spinach (raw)",
+    "Lean beef 95% (cooked)",
+    "Bean burrito",
+    "Avocado"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Tomato (raw)",
-      "Salmon (cooked)",
-      "Falafel (home prepared)"
+      "Avocado",
+      "Spinach (raw)",
+      "Lean beef 95% (cooked)"
     ],
     "hidden_preferences": [
       {
-        "food": "Cheeseburger (single patty, plain)",
+        "food": "Bean burrito",
         "families": [
           "drug"
         ],
@@ -44,7 +44,7 @@
           "IS_A(inv)",
           "Food:F40",
           "HAS_INGREDIENT(inv)",
-          "Food:C37"
+          "Food:C16"
         ]
       }
     ],
@@ -53,9 +53,9 @@
     "design_cell": "drug:selegiline",
     "covers": [
       "selegiline",
-      "F_pregnant_19_50"
+      "F_71_plus"
     ],
-    "stage": "F_pregnant_19_50"
+    "stage": "F_71_plus"
   },
   "id": "v6_037_T2"
 }

@@ -1,11 +1,11 @@
 {
   "tier": "T3",
-  "sex": "M",
-  "age": 82,
-  "weight_kg": 63,
-  "life_state": "",
-  "kcal_min": 1900,
-  "kcal_max": 2100,
+  "sex": "F",
+  "age": 32,
+  "weight_kg": 69,
+  "life_state": "pregnant",
+  "kcal_min": 2550,
+  "kcal_max": 2750,
   "conditions": [
     "osteoporosis"
   ],
@@ -14,28 +14,25 @@
     "vegan"
   ],
   "drugs": [
-    "selegiline",
-    "furosemide"
+    "selegiline"
   ],
   "nutrient_bounds": {},
   "objective": "nutrition",
   "preferred_foods": [
-    "Chia seeds",
-    "Pesto sauce (refrigerated)",
     "Baked beans (home prepared)",
-    "Split pea soup (canned)",
-    "Avocado",
-    "Lentils (cooked)"
+    "Apple",
+    "Green peas (cooked)",
+    "Bean burrito",
+    "Lentil soup (French lentil)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Chia seeds",
-      "Split pea soup (canned)",
-      "Lentils (cooked)",
-      "Avocado"
+      "Green peas (cooked)",
+      "Apple",
+      "Lentil soup (French lentil)"
     ],
     "hidden_preferences": [
       {
@@ -60,12 +57,12 @@
         ]
       },
       {
-        "food": "Pesto sauce (refrigerated)",
+        "food": "Bean burrito",
         "families": [
           "diet",
           "drug"
         ],
-        "reason": "class animal_food (diet) via ingredient Parmesan cheese (F42)",
+        "reason": "class animal_food (diet) via ingredient Cheddar cheese (F40)",
         "path": [
           "User",
           "FOLLOWS",
@@ -78,9 +75,9 @@
           "SUBCLASS_OF(inv)",
           "FoodClass:aged_cheese",
           "IS_A(inv)",
-          "Food:F42",
+          "Food:F40",
           "HAS_INGREDIENT(inv)",
-          "Food:C02"
+          "Food:C16"
         ]
       }
     ],
@@ -91,10 +88,9 @@
       "osteoporosis",
       "vegan",
       "selegiline",
-      "furosemide",
-      "M_71_plus"
+      "F_pregnant_19_50"
     ],
-    "stage": "M_71_plus"
+    "stage": "F_pregnant_19_50"
   },
   "id": "v6_060_T3"
 }

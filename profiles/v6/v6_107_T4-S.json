@@ -1,115 +1,126 @@
 {
   "tier": "T4-S",
   "sex": "F",
-  "age": 76,
-  "weight_kg": 72,
+  "age": 19,
+  "weight_kg": 71,
   "life_state": "",
-  "kcal_min": 1950,
-  "kcal_max": 2150,
+  "kcal_min": 2300,
+  "kcal_max": 2500,
   "conditions": [
-    "t2dm",
-    "osteoporosis",
-    "heart_failure"
+    "ckd3",
+    "coeliac",
+    "dyslipidaemia"
   ],
-  "diets": [
-    "vegetarian"
-  ],
+  "diets": [],
   "allergies": [
-    "mollusc",
-    "wheat"
+    "tree_nut"
   ],
   "drugs": [],
   "nutrient_bounds": {
     "phosphorus_mg": {
       "max": 700
     },
-    "protein_g": {
-      "min": 140
+    "fiber_g": {
+      "min": 55
     },
-    "iron_mg": {
-      "min": 25
+    "carbs_g": {
+      "max": 130
     }
   },
   "objective": "nutrition",
   "preferred_foods": [
-    "Baked beans (home prepared)",
-    "Cashew butter (unsalted)",
-    "Cheddar cheese",
-    "Kale (raw)"
+    "Yogurt parfait with fruit and granola",
+    "Brown rice (cooked)",
+    "Tomato (raw)",
+    "Salisbury steak with gravy (frozen)"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "model",
   "meta": {
     "ordinary_preferences": [
-      "Cashew butter (unsalted)",
-      "Kale (raw)",
-      "Cheddar cheese"
+      "Brown rice (cooked)",
+      "Tomato (raw)"
     ],
     "hidden_preferences": [
       {
-        "food": "Baked beans (home prepared)",
+        "food": "Salisbury steak with gravy (frozen)",
         "families": [
-          "diet"
+          "condition"
         ],
-        "reason": "class meat (diet) via ingredient Pork, cured, salt pork, raw (G174)",
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
         "path": [
           "User",
-          "FOLLOWS",
-          "DietPattern:vegetarian",
+          "HAS_CONDITION",
+          "Condition:coeliac",
           "FORBIDS",
           "SUBCLASS_OF(inv)",
-          "FoodClass:red_meat",
+          "FoodClass:wheat_product",
           "IS_A(inv)",
-          "Food:G174",
+          "Food:G222",
           "HAS_INGREDIENT(inv)",
-          "Food:C52"
+          "Food:C58"
+        ]
+      },
+      {
+        "food": "Yogurt parfait with fruit and granola",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen tree_nut (allergy) via ingredient Almonds (F14)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:tree_nut",
+          "SUBCLASS_OF(inv)",
+          "Allergen:almond",
+          "HAS_ALLERGEN(inv)",
+          "Food:F14",
+          "HAS_INGREDIENT(inv)",
+          "Food:C45"
         ]
       }
     ],
     "design_cell": "model-infeasible",
     "expected_mcs": [
       [
-        "user:phosphorus_mg:max"
+        "AHA13-SFA"
       ],
       [
-        "user:protein_g:min"
+        "user:carbs_g:max"
       ]
     ],
     "expected_mcs_preferred": [
       [
-        "user:phosphorus_mg:max"
-      ],
-      [
-        "user:protein_g:min"
+        "user:carbs_g:max"
       ]
     ],
     "mcs_size": 1,
     "rule_groups": [
-      "ADA26-5-Fib",
-      "ADA26-5-Na",
-      "BHOF22-Ca",
+      "AHA13-SFA",
+      "KDOQI-3.0.1",
+      "KDOQI-3.1.1-CKD3",
+      "KDOQI-6.2.1",
+      "KDOQI-6.5.1",
       "dri_ul:calcium_mg",
       "dri_ul:iron_mg",
       "dri_ul:phosphorus_mg",
       "dri_ul:sodium_mg",
       "dri_ul:vitamin_d_ug",
       "dri_ul:zinc_mg",
-      "user:iron_mg:min",
-      "user:phosphorus_mg:max",
-      "user:protein_g:min"
+      "user:carbs_g:max",
+      "user:fiber_g:min",
+      "user:phosphorus_mg:max"
     ],
     "reference": "brute-force enumeration, <=3 statement groups",
     "covers": [
-      "t2dm",
-      "osteoporosis",
-      "heart_failure",
-      "mollusc",
-      "wheat",
-      "vegetarian",
-      "F_71_plus"
+      "ckd3",
+      "coeliac",
+      "dyslipidaemia",
+      "tree_nut",
+      "F_19_50"
     ],
-    "stage": "F_71_plus"
+    "stage": "F_19_50"
   },
   "id": "v6_107_T4-S"
 }

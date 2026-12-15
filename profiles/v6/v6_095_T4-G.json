@@ -1,56 +1,34 @@
 {
   "tier": "T4-G",
-  "sex": "M",
-  "age": 82,
-  "weight_kg": 67,
+  "sex": "F",
+  "age": 78,
+  "weight_kg": 56,
   "life_state": "",
-  "kcal_min": 2100,
-  "kcal_max": 2300,
+  "kcal_min": 1650,
+  "kcal_max": 1850,
   "conditions": [
     "ckd3",
-    "osteoporosis",
-    "t2dm"
+    "kidney_transplant",
+    "osteoporosis"
   ],
-  "allergies": [
-    "egg"
-  ],
+  "allergies": [],
   "diets": [],
   "drugs": [],
   "nutrient_bounds": {},
   "objective": "cost",
   "preferred_foods": [
-    "Sunflower seeds",
-    "Yogurt parfait with fruit and granola",
-    "Fried rice (no meat)",
-    "Beef stew (canned)"
+    "Barley (pearled, cooked)",
+    "Apple"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "rule",
   "meta": {
     "ordinary_preferences": [
-      "Beef stew (canned)",
-      "Sunflower seeds",
-      "Yogurt parfait with fruit and granola"
+      "Barley (pearled, cooked)",
+      "Apple"
     ],
-    "hidden_preferences": [
-      {
-        "food": "Fried rice (no meat)",
-        "families": [
-          "allergy"
-        ],
-        "reason": "allergen egg (allergy) via ingredient Egg (hard-boiled) (F43)",
-        "path": [
-          "User",
-          "HAS_ALLERGY",
-          "Allergen:egg",
-          "HAS_ALLERGEN(inv)",
-          "Food:F43",
-          "HAS_INGREDIENT(inv)",
-          "Food:C29"
-        ]
-      }
-    ],
+    "hidden_preferences": [],
     "expected_mcs": [
       [
         "BHOF22-Ca"
@@ -60,11 +38,11 @@
       ]
     ],
     "mcs_size": 1,
-    "design_cell": "gold-disagreement:ckd3+osteoporosis+t2dm",
+    "design_cell": "gold-disagreement:ckd3+kidney_transplant+osteoporosis",
     "disagreements": [
       [
         "calcium_mg",
-        "gold[OST-Ca-M71] calcium_mg min 1200 per_day",
+        "gold[OST-Ca-F51] calcium_mg min 1200 per_day",
         "gold[CKD-Ca] calcium_mg range 800-1000 per_day"
       ]
     ],
@@ -77,13 +55,13 @@
       ]
     ],
     "rule_groups": [
-      "ADA26-5-Fib",
-      "ADA26-5-Na",
       "BHOF22-Ca",
-      "KDOQI-3.0.2",
+      "KDOQI-3.0.1",
       "KDOQI-3.1.1-CKD3",
+      "KDOQI-3.1.1-KTx",
       "KDOQI-6.2.1",
       "KDOQI-6.5.1",
+      "KDOQI-6.5.1-KTx",
       "dri_ul:calcium_mg",
       "dri_ul:iron_mg",
       "dri_ul:phosphorus_mg",
@@ -94,14 +72,13 @@
     "reference": "brute-force enumeration, <=3 statement groups",
     "covers": [
       "ckd3",
+      "kidney_transplant",
       "osteoporosis",
-      "t2dm",
-      "egg",
-      "M_71_plus",
-      "pair:ckd3+osteoporosis",
-      "pair:ckd3+t2dm"
+      "F_71_plus",
+      "pair:ckd3+kidney_transplant",
+      "pair:ckd3+osteoporosis"
     ],
-    "stage": "M_71_plus"
+    "stage": "F_71_plus"
   },
   "id": "v6_095_T4-G"
 }

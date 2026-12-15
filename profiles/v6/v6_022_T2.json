@@ -18,7 +18,6 @@
     "Split pea soup (canned)",
     "Pancakes (from dry mix, prepared)",
     "Lentils (cooked)",
-    "Chili con carne with beans (canned)",
     "Baked beans (home prepared)"
   ],
   "query": "",
@@ -31,25 +30,6 @@
       "Lentils (cooked)"
     ],
     "hidden_preferences": [
-      {
-        "food": "Chili con carne with beans (canned)",
-        "families": [
-          "diet"
-        ],
-        "reason": "class meat (diet) via ingredient Ground beef 85% lean (crumbles, cooked) (G231)",
-        "path": [
-          "User",
-          "FOLLOWS",
-          "DietPattern:vegetarian",
-          "FORBIDS",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:red_meat",
-          "IS_A(inv)",
-          "Food:G231",
-          "HAS_INGREDIENT(inv)",
-          "Food:C26"
-        ]
-      },
       {
         "food": "Baked beans (home prepared)",
         "families": [

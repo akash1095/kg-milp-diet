@@ -1,14 +1,13 @@
 {
   "tier": "T3",
   "sex": "F",
-  "age": 48,
-  "weight_kg": 58,
-  "life_state": "pregnant",
-  "kcal_min": 2300,
-  "kcal_max": 2500,
+  "age": 66,
+  "weight_kg": 64,
+  "life_state": "",
+  "kcal_min": 1900,
+  "kcal_max": 2100,
   "conditions": [
-    "osteoporosis",
-    "coeliac"
+    "osteoporosis"
   ],
   "allergies": [],
   "diets": [
@@ -16,43 +15,68 @@
   ],
   "drugs": [
     "isocarboxazid",
-    "cyclosporine"
+    "hydrochlorothiazide"
   ],
   "nutrient_bounds": {},
-  "objective": "cost",
+  "objective": "nutrition",
   "preferred_foods": [
-    "Brown rice (cooked)",
-    "Quinoa (cooked)",
-    "Tofu (firm)",
-    "Tomato soup (condensed, prepared)"
+    "Peanuts (dry roasted)",
+    "Bean burrito",
+    "Baked beans (home prepared)",
+    "Rolled oats (dry)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Quinoa (cooked)",
-      "Tofu (firm)",
-      "Brown rice (cooked)"
+      "Peanuts (dry roasted)",
+      "Rolled oats (dry)"
     ],
     "hidden_preferences": [
       {
-        "food": "Tomato soup (condensed, prepared)",
+        "food": "Baked beans (home prepared)",
         "families": [
-          "condition"
+          "diet"
         ],
-        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "reason": "class animal_food (diet) via ingredient Pork, cured, salt pork, raw (G174)",
         "path": [
           "User",
-          "HAS_CONDITION",
-          "Condition:coeliac",
+          "FOLLOWS",
+          "DietPattern:vegan",
           "FORBIDS",
           "SUBCLASS_OF(inv)",
-          "FoodClass:wheat_product",
+          "FoodClass:meat",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
           "IS_A(inv)",
-          "Food:G222",
+          "Food:G174",
           "HAS_INGREDIENT(inv)",
-          "Food:C23"
+          "Food:C52"
+        ]
+      },
+      {
+        "food": "Bean burrito",
+        "families": [
+          "diet",
+          "drug"
+        ],
+        "reason": "class animal_food (diet) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegan",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:dairy",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:cheese",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:aged_cheese",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C16"
         ]
       }
     ],
@@ -61,13 +85,12 @@
     "design_cell": "drug:isocarboxazid+diet:vegan+condition:osteoporosis",
     "covers": [
       "osteoporosis",
-      "coeliac",
       "vegan",
       "isocarboxazid",
-      "cyclosporine",
-      "F_pregnant_19_50"
+      "hydrochlorothiazide",
+      "F_51_70"
     ],
-    "stage": "F_pregnant_19_50"
+    "stage": "F_51_70"
   },
   "id": "v6_052_T3"
 }

@@ -1,36 +1,36 @@
 {
   "tier": "T4-G",
   "sex": "F",
-  "age": 64,
-  "weight_kg": 64,
+  "age": 55,
+  "weight_kg": 58,
   "life_state": "",
-  "kcal_min": 1850,
-  "kcal_max": 2050,
+  "kcal_min": 1800,
+  "kcal_max": 2000,
   "conditions": [
     "ckd3",
-    "osteoporosis",
-    "t2dm"
+    "gout",
+    "osteoporosis"
   ],
-  "allergies": [
-    "shellfish"
-  ],
+  "allergies": [],
   "diets": [],
   "drugs": [],
   "nutrient_bounds": {},
-  "objective": "cost",
+  "objective": "nutrition",
   "preferred_foods": [
-    "Beef barley soup (ready to serve)",
-    "Avocado",
-    "Chicken tenders (breaded)"
+    "Almonds",
+    "Spaghetti with meat sauce (frozen entree)",
+    "Lean beef 95% (cooked)",
+    "Red bell pepper (raw)"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "rule",
   "meta": {
     "ordinary_preferences": [
-      "Chicken tenders (breaded)",
-      "Beef barley soup (ready to serve)",
-      "Avocado"
+      "Spaghetti with meat sauce (frozen entree)",
+      "Almonds",
+      "Red bell pepper (raw)",
+      "Lean beef 95% (cooked)"
     ],
     "hidden_preferences": [],
     "expected_mcs": [
@@ -42,7 +42,7 @@
       ]
     ],
     "mcs_size": 1,
-    "design_cell": "gold-disagreement:ckd3+osteoporosis+t2dm",
+    "design_cell": "gold-disagreement:ckd3+gout+osteoporosis",
     "disagreements": [
       [
         "calcium_mg",
@@ -59,10 +59,8 @@
       ]
     ],
     "rule_groups": [
-      "ADA26-5-Fib",
-      "ADA26-5-Na",
       "BHOF22-Ca",
-      "KDOQI-3.0.2",
+      "KDOQI-3.0.1",
       "KDOQI-3.1.1-CKD3",
       "KDOQI-6.2.1",
       "KDOQI-6.5.1",
@@ -76,12 +74,10 @@
     "reference": "brute-force enumeration, <=3 statement groups",
     "covers": [
       "ckd3",
+      "gout",
       "osteoporosis",
-      "t2dm",
-      "shellfish",
       "F_51_70",
-      "pair:ckd3+osteoporosis",
-      "pair:ckd3+t2dm"
+      "pair:ckd3+osteoporosis"
     ],
     "stage": "F_51_70"
   },

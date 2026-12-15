@@ -15,11 +15,11 @@
   "nutrient_bounds": {},
   "objective": "nutrition",
   "preferred_foods": [
-    "Bean burrito",
+    "Chicken pot pie (frozen)",
     "Almonds",
     "Falafel (home prepared)",
     "Black beans (cooked)",
-    "Salisbury steak with gravy (frozen)",
+    "Scrambled eggs",
     "Spaghetti with meat sauce (frozen entree)"
   ],
   "query": "",
@@ -34,7 +34,7 @@
     ],
     "hidden_preferences": [
       {
-        "food": "Salisbury steak with gravy (frozen)",
+        "food": "Scrambled eggs",
         "families": [
           "allergy"
         ],
@@ -46,23 +46,23 @@
           "HAS_ALLERGEN(inv)",
           "Food:F54",
           "HAS_INGREDIENT(inv)",
-          "Food:C58"
+          "Food:C56"
         ]
       },
       {
-        "food": "Bean burrito",
+        "food": "Chicken pot pie (frozen)",
         "families": [
           "allergy"
         ],
-        "reason": "allergen milk (allergy) via ingredient Cheddar cheese (F40)",
+        "reason": "allergen milk (allergy) via ingredient Milk (2% fat) (F38)",
         "path": [
           "User",
           "HAS_ALLERGY",
           "Allergen:milk",
           "HAS_ALLERGEN(inv)",
-          "Food:F40",
+          "Food:F38",
           "HAS_INGREDIENT(inv)",
-          "Food:C16"
+          "Food:C28"
         ]
       }
     ],

@@ -1,110 +1,81 @@
 {
   "tier": "T4-S",
-  "sex": "M",
-  "age": 77,
-  "weight_kg": 75,
+  "sex": "F",
+  "age": 21,
+  "weight_kg": 68,
   "life_state": "",
-  "kcal_min": 2200,
-  "kcal_max": 2400,
+  "kcal_min": 2250,
+  "kcal_max": 2450,
   "conditions": [
-    "hypertension",
-    "heart_failure",
-    "ckd3"
+    "coeliac",
+    "dyslipidaemia",
+    "prediabetes"
   ],
   "diets": [
-    "vegan"
+    "jain"
   ],
   "allergies": [
-    "egg",
-    "soy"
+    "milk"
   ],
-  "drugs": [],
+  "drugs": [
+    "selegiline"
+  ],
   "nutrient_bounds": {
     "carbs_g": {
-      "max": 130
+      "max": 100
     },
-    "sat_fat_g": {
-      "max": 8
+    "calcium_mg": {
+      "min": 1800
     },
-    "sodium_mg": {
-      "max": 800
+    "phosphorus_mg": {
+      "max": 600
     }
   },
   "objective": "nutrition",
   "preferred_foods": [
-    "Pesto sauce (refrigerated)",
-    "Avocado",
-    "Chickpeas (cooked)",
-    "Baked beans (home prepared)",
-    "Tomato (raw)",
-    "Orange"
+    "Tomato soup (condensed, prepared)",
+    "Broccoli (raw)",
+    "Peanuts (dry roasted)"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "model",
   "meta": {
     "ordinary_preferences": [
-      "Tomato (raw)",
-      "Chickpeas (cooked)",
-      "Avocado",
-      "Orange"
+      "Peanuts (dry roasted)",
+      "Broccoli (raw)"
     ],
     "hidden_preferences": [
       {
-        "food": "Baked beans (home prepared)",
+        "food": "Tomato soup (condensed, prepared)",
         "families": [
-          "diet"
+          "condition"
         ],
-        "reason": "class animal_food (diet) via ingredient Pork, cured, salt pork, raw (G174)",
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
         "path": [
           "User",
-          "FOLLOWS",
-          "DietPattern:vegan",
+          "HAS_CONDITION",
+          "Condition:coeliac",
           "FORBIDS",
           "SUBCLASS_OF(inv)",
-          "FoodClass:meat",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:red_meat",
+          "FoodClass:wheat_product",
           "IS_A(inv)",
-          "Food:G174",
+          "Food:G222",
           "HAS_INGREDIENT(inv)",
-          "Food:C52"
-        ]
-      },
-      {
-        "food": "Pesto sauce (refrigerated)",
-        "families": [
-          "diet"
-        ],
-        "reason": "class animal_food (diet) via ingredient Parmesan cheese (F42)",
-        "path": [
-          "User",
-          "FOLLOWS",
-          "DietPattern:vegan",
-          "FORBIDS",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:dairy",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:cheese",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:aged_cheese",
-          "IS_A(inv)",
-          "Food:F42",
-          "HAS_INGREDIENT(inv)",
-          "Food:C02"
+          "Food:C23"
         ]
       }
     ],
     "design_cell": "model-infeasible",
     "expected_mcs": [
       [
-        "KDOQI-3.0.1"
+        "AHA13-SFA"
       ],
       [
         "user:carbs_g:max"
       ],
       [
-        "user:sat_fat_g:max"
+        "user:phosphorus_mg:max"
       ]
     ],
     "expected_mcs_preferred": [
@@ -112,38 +83,33 @@
         "user:carbs_g:max"
       ],
       [
-        "user:sat_fat_g:max"
+        "user:phosphorus_mg:max"
       ]
     ],
     "mcs_size": 1,
     "rule_groups": [
-      "AHA25-5.1-Na",
-      "KDOQI-3.0.1",
-      "KDOQI-3.1.1-CKD3",
-      "KDOQI-6.2.1",
-      "KDOQI-6.5.1",
+      "AHA13-SFA",
       "dri_ul:calcium_mg",
       "dri_ul:iron_mg",
       "dri_ul:phosphorus_mg",
       "dri_ul:sodium_mg",
       "dri_ul:vitamin_d_ug",
       "dri_ul:zinc_mg",
+      "user:calcium_mg:min",
       "user:carbs_g:max",
-      "user:sat_fat_g:max",
-      "user:sodium_mg:max"
+      "user:phosphorus_mg:max"
     ],
     "reference": "brute-force enumeration, <=3 statement groups",
     "covers": [
-      "hypertension",
-      "heart_failure",
-      "ckd3",
-      "egg",
-      "soy",
-      "vegan",
-      "M_71_plus",
-      "pair:ckd3+hypertension"
+      "coeliac",
+      "dyslipidaemia",
+      "prediabetes",
+      "milk",
+      "jain",
+      "selegiline",
+      "F_19_50"
     ],
-    "stage": "M_71_plus"
+    "stage": "F_19_50"
   },
   "id": "v6_110_T4-S"
 }

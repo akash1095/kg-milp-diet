@@ -1,11 +1,11 @@
 {
   "tier": "T3",
-  "sex": "F",
-  "age": 36,
-  "weight_kg": 60,
+  "sex": "M",
+  "age": 57,
+  "weight_kg": 88,
   "life_state": "",
-  "kcal_min": 2000,
-  "kcal_max": 2200,
+  "kcal_min": 2700,
+  "kcal_max": 2900,
   "conditions": [
     "coeliac"
   ],
@@ -16,17 +16,14 @@
     "vegan"
   ],
   "drugs": [
-    "lisinopril",
-    "atorvastatin"
+    "prednisolone",
+    "rifampin"
   ],
   "nutrient_bounds": {},
   "objective": "nutrition",
   "preferred_foods": [
-    "Tofu (firm)",
-    "Sweet potato (baked)",
-    "Vegetable lo mein (no meat)",
-    "Almonds",
-    "Almond paste",
+    "Kale (raw)",
+    "White rice (cooked)",
     "Tomato soup (condensed, prepared)"
   ],
   "query": "",
@@ -34,10 +31,8 @@
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Tofu (firm)",
-      "Almond paste",
-      "Sweet potato (baked)",
-      "Almonds"
+      "White rice (cooked)",
+      "Kale (raw)"
     ],
     "hidden_preferences": [
       {
@@ -58,25 +53,6 @@
           "HAS_INGREDIENT(inv)",
           "Food:C23"
         ]
-      },
-      {
-        "food": "Vegetable lo mein (no meat)",
-        "families": [
-          "condition"
-        ],
-        "reason": "class gluten_cereal (condition) via ingredient Pasta, cooked, enriched, with added salt (G214)",
-        "path": [
-          "User",
-          "HAS_CONDITION",
-          "Condition:coeliac",
-          "FORBIDS",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:wheat_product",
-          "IS_A(inv)",
-          "Food:G214",
-          "HAS_INGREDIENT(inv)",
-          "Food:C32"
-        ]
       }
     ],
     "expected_mcs": [],
@@ -86,11 +62,11 @@
       "coeliac",
       "milk",
       "vegan",
-      "lisinopril",
-      "atorvastatin",
-      "F_19_50"
+      "prednisolone",
+      "rifampin",
+      "M_51_70"
     ],
-    "stage": "F_19_50"
+    "stage": "M_51_70"
   },
   "id": "v6_064_T3"
 }

@@ -1,46 +1,46 @@
 {
   "tier": "T3",
   "sex": "F",
-  "age": 62,
-  "weight_kg": 59,
+  "age": 75,
+  "weight_kg": 69,
   "life_state": "",
   "kcal_min": 1800,
   "kcal_max": 2000,
   "conditions": [
-    "ckd3"
+    "ckd3",
+    "prediabetes"
   ],
   "allergies": [
     "milk"
   ],
   "diets": [],
   "drugs": [
-    "isocarboxazid"
+    "isocarboxazid",
+    "alendronate"
   ],
   "nutrient_bounds": {},
   "objective": "cost",
   "preferred_foods": [
-    "Egg roll (vegetable)",
-    "Potato salad with egg",
-    "Walnuts",
-    "Pesto sauce (refrigerated)"
+    "Bean burrito",
+    "Granola bar (hard, almond)",
+    "Fish sticks (frozen, prepared)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Potato salad with egg",
-      "Walnuts",
-      "Egg roll (vegetable)"
+      "Fish sticks (frozen, prepared)",
+      "Granola bar (hard, almond)"
     ],
     "hidden_preferences": [
       {
-        "food": "Pesto sauce (refrigerated)",
+        "food": "Bean burrito",
         "families": [
           "allergy",
           "drug"
         ],
-        "reason": "class cheese (drug) via ingredient Parmesan cheese (F42)",
+        "reason": "class cheese (drug) via ingredient Cheddar cheese (F40)",
         "path": [
           "User",
           "TAKES",
@@ -49,9 +49,9 @@
           "SUBCLASS_OF(inv)",
           "FoodClass:aged_cheese",
           "IS_A(inv)",
-          "Food:F42",
+          "Food:F40",
           "HAS_INGREDIENT(inv)",
-          "Food:C02"
+          "Food:C16"
         ]
       }
     ],
@@ -60,11 +60,13 @@
     "design_cell": "drug:isocarboxazid+allergy:milk+condition:ckd3",
     "covers": [
       "ckd3",
+      "prediabetes",
       "milk",
       "isocarboxazid",
-      "F_51_70"
+      "alendronate",
+      "F_71_plus"
     ],
-    "stage": "F_51_70"
+    "stage": "F_71_plus"
   },
   "id": "v6_051_T3"
 }

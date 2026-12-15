@@ -1,83 +1,57 @@
 {
   "tier": "T3",
-  "sex": "M",
-  "age": 46,
-  "weight_kg": 78,
-  "life_state": "",
-  "kcal_min": 2600,
-  "kcal_max": 2800,
+  "sex": "F",
+  "age": 26,
+  "weight_kg": 75,
+  "life_state": "pregnant",
+  "kcal_min": 2550,
+  "kcal_max": 2750,
   "conditions": [
     "ckd3",
     "kidney_transplant",
     "t2dm"
   ],
   "allergies": [],
-  "diets": [
-    "vegan"
-  ],
+  "diets": [],
   "drugs": [
     "dolutegravir",
-    "prednisolone"
+    "phenelzine"
   ],
   "nutrient_bounds": {},
-  "objective": "nutrition",
+  "objective": "cost",
   "preferred_foods": [
-    "Coleslaw",
-    "Blueberries",
-    "Split pea soup (canned)",
-    "Olive oil",
-    "Strawberries",
-    "Chili con carne with beans (canned)"
+    "Egg (hard-boiled)",
+    "Tuna submarine sandwich (white bread)",
+    "Almond paste",
+    "Salisbury steak with gravy (frozen)",
+    "Bean burrito"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Olive oil",
-      "Strawberries",
-      "Split pea soup (canned)",
-      "Blueberries"
+      "Egg (hard-boiled)",
+      "Almond paste",
+      "Salisbury steak with gravy (frozen)",
+      "Tuna submarine sandwich (white bread)"
     ],
     "hidden_preferences": [
       {
-        "food": "Chili con carne with beans (canned)",
+        "food": "Bean burrito",
         "families": [
-          "diet"
+          "drug"
         ],
-        "reason": "class animal_food (diet) via ingredient Ground beef 85% lean (crumbles, cooked) (G231)",
+        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
         "path": [
           "User",
-          "FOLLOWS",
-          "DietPattern:vegan",
-          "FORBIDS",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:meat",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:red_meat",
+          "TAKES",
+          "Drug:phenelzine",
+          "AVOID",
           "IS_A(inv)",
-          "Food:G231",
+          "Food:F40",
           "HAS_INGREDIENT(inv)",
-          "Food:C26"
-        ]
-      },
-      {
-        "food": "Coleslaw",
-        "families": [
-          "diet"
-        ],
-        "reason": "class animal_food (diet) via ingredient Egg (hard-boiled) (F43)",
-        "path": [
-          "User",
-          "FOLLOWS",
-          "DietPattern:vegan",
-          "FORBIDS",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:egg_product",
-          "IS_A(inv)",
-          "Food:F43",
-          "HAS_INGREDIENT(inv)",
-          "Food:C53"
+          "Food:C16"
         ]
       }
     ],
@@ -88,15 +62,14 @@
       "ckd3",
       "kidney_transplant",
       "t2dm",
-      "vegan",
       "dolutegravir",
-      "prednisolone",
-      "M_19_50",
+      "phenelzine",
+      "F_pregnant_19_50",
       "pair:ckd3+kidney_transplant",
       "pair:ckd3+t2dm",
       "pair:kidney_transplant+t2dm"
     ],
-    "stage": "M_19_50"
+    "stage": "F_pregnant_19_50"
   },
   "id": "v6_046_T3"
 }

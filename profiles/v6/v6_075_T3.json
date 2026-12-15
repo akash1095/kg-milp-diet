@@ -1,49 +1,48 @@
 {
   "tier": "T3",
-  "sex": "F",
+  "sex": "M",
   "age": 76,
-  "weight_kg": 78,
+  "weight_kg": 85,
   "life_state": "",
-  "kcal_min": 1950,
-  "kcal_max": 2150,
+  "kcal_min": 2350,
+  "kcal_max": 2550,
   "conditions": [
     "coeliac",
-    "prediabetes",
-    "heart_failure"
+    "gout",
+    "prediabetes"
   ],
   "allergies": [
-    "shellfish"
+    "sesame",
+    "milk"
   ],
   "diets": [
-    "vegan"
+    "vegetarian"
   ],
   "drugs": [
-    "linezolid"
+    "dolutegravir",
+    "lithium"
   ],
   "nutrient_bounds": {},
   "objective": "nutrition",
   "preferred_foods": [
-    "Bean burrito",
-    "Pine nuts (dried)",
-    "Walnuts",
-    "Split pea soup (canned)"
+    "Onion (raw)",
+    "Tomato soup (condensed, prepared)",
+    "Chickpeas (cooked)",
+    "Baked beans (home prepared)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Walnuts",
-      "Pine nuts (dried)",
-      "Split pea soup (canned)"
+      "Onion (raw)",
+      "Chickpeas (cooked)"
     ],
     "hidden_preferences": [
       {
-        "food": "Bean burrito",
+        "food": "Tomato soup (condensed, prepared)",
         "families": [
-          "condition",
-          "diet",
-          "drug"
+          "condition"
         ],
         "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
         "path": [
@@ -56,7 +55,26 @@
           "IS_A(inv)",
           "Food:G222",
           "HAS_INGREDIENT(inv)",
-          "Food:C16"
+          "Food:C23"
+        ]
+      },
+      {
+        "food": "Baked beans (home prepared)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class meat (diet) via ingredient Pork, cured, salt pork, raw (G174)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegetarian",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G174",
+          "HAS_INGREDIENT(inv)",
+          "Food:C52"
         ]
       }
     ],
@@ -65,14 +83,16 @@
     "design_cell": "fill",
     "covers": [
       "coeliac",
+      "gout",
       "prediabetes",
-      "heart_failure",
-      "shellfish",
-      "vegan",
-      "linezolid",
-      "F_71_plus"
+      "sesame",
+      "milk",
+      "vegetarian",
+      "dolutegravir",
+      "lithium",
+      "M_71_plus"
     ],
-    "stage": "F_71_plus"
+    "stage": "M_71_plus"
   },
   "id": "v6_075_T3"
 }

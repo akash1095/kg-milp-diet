@@ -1,59 +1,38 @@
 {
   "tier": "T4-G",
   "sex": "F",
-  "age": 76,
-  "weight_kg": 59,
+  "age": 65,
+  "weight_kg": 70,
   "life_state": "",
-  "kcal_min": 1750,
-  "kcal_max": 1950,
+  "kcal_min": 2000,
+  "kcal_max": 2200,
   "conditions": [
     "ckd3",
-    "heart_failure",
-    "osteoporosis"
+    "osteoporosis",
+    "prediabetes"
   ],
   "allergies": [],
-  "diets": [
-    "vegan"
-  ],
+  "diets": [],
   "drugs": [],
   "nutrient_bounds": {},
   "objective": "nutrition",
   "preferred_foods": [
-    "Almonds",
-    "Potato (baked with skin)",
-    "Baked beans (home prepared)"
+    "Fish sandwich with tartar sauce",
+    "Carrot (raw)",
+    "Mushrooms (white raw)",
+    "Soy milk (unsweetened)"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "rule",
   "meta": {
     "ordinary_preferences": [
-      "Almonds",
-      "Potato (baked with skin)"
+      "Fish sandwich with tartar sauce",
+      "Soy milk (unsweetened)",
+      "Carrot (raw)",
+      "Mushrooms (white raw)"
     ],
-    "hidden_preferences": [
-      {
-        "food": "Baked beans (home prepared)",
-        "families": [
-          "diet"
-        ],
-        "reason": "class animal_food (diet) via ingredient Pork, cured, salt pork, raw (G174)",
-        "path": [
-          "User",
-          "FOLLOWS",
-          "DietPattern:vegan",
-          "FORBIDS",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:meat",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:red_meat",
-          "IS_A(inv)",
-          "Food:G174",
-          "HAS_INGREDIENT(inv)",
-          "Food:C52"
-        ]
-      }
-    ],
+    "hidden_preferences": [],
     "expected_mcs": [
       [
         "BHOF22-Ca"
@@ -63,7 +42,7 @@
       ]
     ],
     "mcs_size": 1,
-    "design_cell": "gold-disagreement:ckd3+heart_failure+osteoporosis",
+    "design_cell": "gold-disagreement:ckd3+osteoporosis+prediabetes",
     "disagreements": [
       [
         "calcium_mg",
@@ -95,13 +74,12 @@
     "reference": "brute-force enumeration, <=3 statement groups",
     "covers": [
       "ckd3",
-      "heart_failure",
       "osteoporosis",
-      "vegan",
-      "F_71_plus",
+      "prediabetes",
+      "F_51_70",
       "pair:ckd3+osteoporosis"
     ],
-    "stage": "F_71_plus"
+    "stage": "F_51_70"
   },
   "id": "v6_099_T4-G"
 }

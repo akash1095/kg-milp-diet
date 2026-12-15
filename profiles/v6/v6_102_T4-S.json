@@ -1,77 +1,75 @@
 {
   "tier": "T4-S",
   "sex": "M",
-  "age": 62,
-  "weight_kg": 68,
+  "age": 68,
+  "weight_kg": 92,
   "life_state": "",
-  "kcal_min": 2250,
-  "kcal_max": 2450,
+  "kcal_min": 2650,
+  "kcal_max": 2850,
   "conditions": [
-    "ckd3"
+    "hypertension",
+    "gout"
   ],
-  "diets": [],
-  "allergies": [
-    "tree_nut",
-    "fish"
+  "diets": [
+    "jain"
   ],
+  "allergies": [],
   "drugs": [],
   "nutrient_bounds": {
-    "sat_fat_g": {
-      "max": 8
+    "carbs_g": {
+      "max": 100
+    },
+    "fat_g": {
+      "max": 40
     },
     "sugar_g": {
       "max": 10
-    },
-    "carbs_g": {
-      "max": 130
     }
   },
   "objective": "nutrition",
   "preferred_foods": [
-    "Orange",
+    "Whole wheat pasta (cooked)",
+    "Egg roll (vegetable)",
+    "Banana",
     "Hummus (home prepared)",
-    "Chili con carne with beans (canned)",
-    "Yogurt parfait with fruit and granola"
+    "Red bell pepper (raw)"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "model",
   "meta": {
     "ordinary_preferences": [
-      "Chili con carne with beans (canned)",
-      "Orange",
-      "Hummus (home prepared)"
+      "Hummus (home prepared)",
+      "Red bell pepper (raw)",
+      "Whole wheat pasta (cooked)",
+      "Banana"
     ],
     "hidden_preferences": [
       {
-        "food": "Yogurt parfait with fruit and granola",
+        "food": "Egg roll (vegetable)",
         "families": [
-          "allergy"
+          "diet"
         ],
-        "reason": "allergen tree_nut (allergy) via ingredient Almonds (F14)",
+        "reason": "class root_vegetable (diet) via ingredient Carrot (raw) (F22)",
         "path": [
           "User",
-          "HAS_ALLERGY",
-          "Allergen:tree_nut",
-          "SUBCLASS_OF(inv)",
-          "Allergen:almond",
-          "HAS_ALLERGEN(inv)",
-          "Food:F14",
+          "FOLLOWS",
+          "DietPattern:jain",
+          "FORBIDS",
+          "IS_A(inv)",
+          "Food:F22",
           "HAS_INGREDIENT(inv)",
-          "Food:C45"
+          "Food:C57"
         ]
       }
     ],
     "design_cell": "model-infeasible",
     "expected_mcs": [
       [
-        "KDOQI-3.0.1"
-      ],
-      [
         "user:carbs_g:max"
       ],
       [
-        "user:sat_fat_g:max"
+        "user:fat_g:max"
       ]
     ],
     "expected_mcs_preferred": [
@@ -79,15 +77,14 @@
         "user:carbs_g:max"
       ],
       [
-        "user:sat_fat_g:max"
+        "user:fat_g:max"
       ]
     ],
     "mcs_size": 1,
     "rule_groups": [
-      "KDOQI-3.0.1",
-      "KDOQI-3.1.1-CKD3",
-      "KDOQI-6.2.1",
-      "KDOQI-6.5.1",
+      "AHA25-5.1-K",
+      "AHA25-5.1-K-Max",
+      "AHA25-5.1-Na",
       "dri_ul:calcium_mg",
       "dri_ul:iron_mg",
       "dri_ul:phosphorus_mg",
@@ -95,14 +92,14 @@
       "dri_ul:vitamin_d_ug",
       "dri_ul:zinc_mg",
       "user:carbs_g:max",
-      "user:sat_fat_g:max",
+      "user:fat_g:max",
       "user:sugar_g:max"
     ],
     "reference": "brute-force enumeration, <=3 statement groups",
     "covers": [
-      "ckd3",
-      "tree_nut",
-      "fish",
+      "hypertension",
+      "gout",
+      "jain",
       "M_51_70"
     ],
     "stage": "M_51_70"

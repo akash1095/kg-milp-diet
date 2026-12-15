@@ -1,11 +1,11 @@
 {
   "tier": "T2",
-  "sex": "M",
+  "sex": "F",
   "age": 33,
-  "weight_kg": 77,
-  "life_state": "",
-  "kcal_min": 2750,
-  "kcal_max": 2950,
+  "weight_kg": 66,
+  "life_state": "pregnant",
+  "kcal_min": 2500,
+  "kcal_max": 2700,
   "conditions": [],
   "allergies": [],
   "diets": [],
@@ -15,23 +15,23 @@
   "nutrient_bounds": {},
   "objective": "cost",
   "preferred_foods": [
-    "Roast beef submarine sandwich (white bread)",
-    "Burrito with beans, cheese and beef",
+    "Bean burrito",
     "Peanut butter",
-    "Tomato (raw)"
+    "Salisbury steak with gravy (frozen)",
+    "Red bell pepper (raw)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Tomato (raw)",
-      "Roast beef submarine sandwich (white bread)",
+      "Red bell pepper (raw)",
+      "Salisbury steak with gravy (frozen)",
       "Peanut butter"
     ],
     "hidden_preferences": [
       {
-        "food": "Burrito with beans, cheese and beef",
+        "food": "Bean burrito",
         "families": [
           "drug"
         ],
@@ -44,7 +44,7 @@
           "IS_A(inv)",
           "Food:F40",
           "HAS_INGREDIENT(inv)",
-          "Food:C60"
+          "Food:C16"
         ]
       }
     ],
@@ -53,9 +53,9 @@
     "design_cell": "drug:tranylcypromine",
     "covers": [
       "tranylcypromine",
-      "M_19_50"
+      "F_pregnant_19_50"
     ],
-    "stage": "M_19_50"
+    "stage": "F_pregnant_19_50"
   },
   "id": "v6_038_T2"
 }

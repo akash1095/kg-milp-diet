@@ -1,42 +1,44 @@
 {
   "tier": "T3",
   "sex": "F",
-  "age": 39,
-  "weight_kg": 73,
+  "age": 50,
+  "weight_kg": 64,
   "life_state": "lactating",
-  "kcal_min": 2600,
-  "kcal_max": 2800,
+  "kcal_min": 2400,
+  "kcal_max": 2600,
   "conditions": [
     "t2dm",
     "coeliac"
   ],
-  "allergies": [],
-  "diets": [
-    "vegetarian"
+  "allergies": [
+    "peanut"
   ],
+  "diets": [],
   "drugs": [
-    "digoxin",
-    "eltrombopag"
+    "furosemide",
+    "omadacycline"
   ],
   "nutrient_bounds": {},
   "objective": "cost",
   "preferred_foods": [
-    "Tofu (firm)",
-    "Cheese enchilada",
-    "Cheddar cheese",
-    "Cheeseburger (single patty, plain)"
+    "Cheese sauce (from recipe)",
+    "Tomato soup (condensed, prepared)",
+    "Kale (raw)",
+    "Blueberries",
+    "Red bell pepper (raw)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Tofu (firm)",
-      "Cheddar cheese"
+      "Blueberries",
+      "Red bell pepper (raw)",
+      "Kale (raw)"
     ],
     "hidden_preferences": [
       {
-        "food": "Cheese enchilada",
+        "food": "Cheese sauce (from recipe)",
         "families": [
           "condition"
         ],
@@ -51,16 +53,15 @@
           "IS_A(inv)",
           "Food:G222",
           "HAS_INGREDIENT(inv)",
-          "Food:C36"
+          "Food:C46"
         ]
       },
       {
-        "food": "Cheeseburger (single patty, plain)",
+        "food": "Tomato soup (condensed, prepared)",
         "families": [
-          "condition",
-          "diet"
+          "condition"
         ],
-        "reason": "class gluten_cereal (condition) via ingredient Hamburger roll (G230)",
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
         "path": [
           "User",
           "HAS_CONDITION",
@@ -69,9 +70,9 @@
           "SUBCLASS_OF(inv)",
           "FoodClass:wheat_product",
           "IS_A(inv)",
-          "Food:G230",
+          "Food:G222",
           "HAS_INGREDIENT(inv)",
-          "Food:C37"
+          "Food:C23"
         ]
       }
     ],
@@ -81,9 +82,9 @@
     "covers": [
       "t2dm",
       "coeliac",
-      "vegetarian",
-      "digoxin",
-      "eltrombopag",
+      "peanut",
+      "furosemide",
+      "omadacycline",
       "F_lactating_19_50"
     ],
     "stage": "F_lactating_19_50"

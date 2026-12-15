@@ -1,11 +1,11 @@
 {
   "tier": "T2",
-  "sex": "M",
-  "age": 56,
-  "weight_kg": 70,
+  "sex": "F",
+  "age": 45,
+  "weight_kg": 61,
   "life_state": "",
-  "kcal_min": 2450,
-  "kcal_max": 2650,
+  "kcal_min": 2000,
+  "kcal_max": 2200,
   "conditions": [],
   "allergies": [],
   "diets": [],
@@ -13,22 +13,19 @@
     "isoniazid"
   ],
   "nutrient_bounds": {},
-  "objective": "cost",
+  "objective": "nutrition",
   "preferred_foods": [
     "Bean burrito",
-    "Chili con carne with beans (canned)",
-    "Avocado",
-    "Chicken quesadilla",
-    "Almonds"
+    "Almond milk (unsweetened)",
+    "Fried rice (no meat)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Almonds",
-      "Avocado",
-      "Chili con carne with beans (canned)"
+      "Fried rice (no meat)",
+      "Almond milk (unsweetened)"
     ],
     "hidden_preferences": [
       {
@@ -49,25 +46,6 @@
           "HAS_INGREDIENT(inv)",
           "Food:C16"
         ]
-      },
-      {
-        "food": "Chicken quesadilla",
-        "families": [
-          "drug"
-        ],
-        "reason": "class cheese (drug) via ingredient Cheddar cheese (F40)",
-        "path": [
-          "User",
-          "TAKES",
-          "Drug:isoniazid",
-          "AVOID",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:aged_cheese",
-          "IS_A(inv)",
-          "Food:F40",
-          "HAS_INGREDIENT(inv)",
-          "Food:C35"
-        ]
       }
     ],
     "expected_mcs": [],
@@ -75,9 +53,9 @@
     "design_cell": "drug:isoniazid",
     "covers": [
       "isoniazid",
-      "M_51_70"
+      "F_19_50"
     ],
-    "stage": "M_51_70"
+    "stage": "F_19_50"
   },
   "id": "v6_034_T2"
 }

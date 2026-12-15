@@ -2,10 +2,10 @@
   "tier": "T2",
   "sex": "M",
   "age": 59,
-  "weight_kg": 82,
+  "weight_kg": 66,
   "life_state": "",
-  "kcal_min": 2450,
-  "kcal_max": 2650,
+  "kcal_min": 2250,
+  "kcal_max": 2450,
   "conditions": [],
   "allergies": [
     "egg"
@@ -15,24 +15,22 @@
   "nutrient_bounds": {},
   "objective": "nutrition",
   "preferred_foods": [
-    "Chili con carne with beans (canned)",
-    "Peanuts (dry roasted)",
+    "Trail mix (regular, unsalted)",
+    "Tuna salad",
     "Blueberries",
-    "Coleslaw",
-    "French toast (made with 2% milk)"
+    "Tuna submarine sandwich (white bread)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Blueberries",
-      "Peanuts (dry roasted)",
-      "Chili con carne with beans (canned)"
+      "Trail mix (regular, unsalted)",
+      "Blueberries"
     ],
     "hidden_preferences": [
       {
-        "food": "French toast (made with 2% milk)",
+        "food": "Tuna salad",
         "families": [
           "allergy"
         ],
@@ -44,11 +42,11 @@
           "HAS_ALLERGEN(inv)",
           "Food:F43",
           "HAS_INGREDIENT(inv)",
-          "Food:C44"
+          "Food:C10"
         ]
       },
       {
-        "food": "Coleslaw",
+        "food": "Tuna submarine sandwich (white bread)",
         "families": [
           "allergy"
         ],
@@ -60,7 +58,7 @@
           "HAS_ALLERGEN(inv)",
           "Food:F43",
           "HAS_INGREDIENT(inv)",
-          "Food:C53"
+          "Food:C54"
         ]
       }
     ],

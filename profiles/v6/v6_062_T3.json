@@ -1,13 +1,14 @@
 {
   "tier": "T3",
-  "sex": "F",
-  "age": 76,
-  "weight_kg": 75,
+  "sex": "M",
+  "age": 80,
+  "weight_kg": 83,
   "life_state": "",
-  "kcal_min": 1950,
-  "kcal_max": 2150,
+  "kcal_min": 2350,
+  "kcal_max": 2550,
   "conditions": [
-    "osteoporosis"
+    "osteoporosis",
+    "coeliac"
   ],
   "allergies": [],
   "diets": [
@@ -15,29 +16,44 @@
   ],
   "drugs": [
     "tranylcypromine",
-    "cyclosporine"
+    "prednisolone"
   ],
   "nutrient_bounds": {},
   "objective": "nutrition",
   "preferred_foods": [
-    "Pancakes (from dry mix, prepared)",
-    "Tofu (firm)",
-    "Blueberries",
-    "Whole wheat pasta (cooked)",
+    "Tomato (raw)",
     "Baked beans (home prepared)",
-    "Carrot (raw)"
+    "Cauliflower (raw)",
+    "Tomato soup (condensed, prepared)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Blueberries",
-      "Carrot (raw)",
-      "Whole wheat pasta (cooked)",
-      "Tofu (firm)"
+      "Cauliflower (raw)",
+      "Tomato (raw)"
     ],
     "hidden_preferences": [
+      {
+        "food": "Tomato soup (condensed, prepared)",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C23"
+        ]
+      },
       {
         "food": "Baked beans (home prepared)",
         "families": [
@@ -58,25 +74,6 @@
           "HAS_INGREDIENT(inv)",
           "Food:C52"
         ]
-      },
-      {
-        "food": "Pancakes (from dry mix, prepared)",
-        "families": [
-          "diet"
-        ],
-        "reason": "class animal_food (diet) via ingredient Milk (2% fat) (F38)",
-        "path": [
-          "User",
-          "FOLLOWS",
-          "DietPattern:vegan",
-          "FORBIDS",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:dairy",
-          "IS_A(inv)",
-          "Food:F38",
-          "HAS_INGREDIENT(inv)",
-          "Food:C43"
-        ]
       }
     ],
     "expected_mcs": [],
@@ -84,12 +81,13 @@
     "design_cell": "drug:tranylcypromine+diet:vegan+condition:osteoporosis",
     "covers": [
       "osteoporosis",
+      "coeliac",
       "vegan",
       "tranylcypromine",
-      "cyclosporine",
-      "F_71_plus"
+      "prednisolone",
+      "M_71_plus"
     ],
-    "stage": "F_71_plus"
+    "stage": "M_71_plus"
   },
   "id": "v6_062_T3"
 }

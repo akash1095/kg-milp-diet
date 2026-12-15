@@ -1,11 +1,11 @@
 {
   "tier": "T2",
   "sex": "F",
-  "age": 65,
-  "weight_kg": 81,
+  "age": 63,
+  "weight_kg": 72,
   "life_state": "",
-  "kcal_min": 2100,
-  "kcal_max": 2300,
+  "kcal_min": 1950,
+  "kcal_max": 2150,
   "conditions": [],
   "allergies": [
     "fish"
@@ -15,18 +15,18 @@
   "nutrient_bounds": {},
   "objective": "nutrition",
   "preferred_foods": [
-    "Couscous (cooked)",
-    "Strawberries",
-    "Black beans (cooked)"
+    "Lentils (cooked)",
+    "Black beans (cooked)",
+    "Sunflower seeds"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Black beans (cooked)",
-      "Couscous (cooked)",
-      "Strawberries"
+      "Sunflower seeds",
+      "Lentils (cooked)",
+      "Black beans (cooked)"
     ],
     "hidden_preferences": [],
     "expected_mcs": [],

@@ -141,9 +141,15 @@ class Ctx:
         return {k: sorted(set(v)) for k, v in sorted(out.items())}
 
     # ---- plausibility (spec 10); returns the list of violated constraints
-    def violations(self, p: dict) -> list[str]:
+    def violations(self, p: dict, allow_overlap: bool = False) -> list[str]:
         v = []
         c, d, a, di = set(p["conditions"]), set(p["drugs"]), p["allergies"], p["diets"]
+        # an allergy whose foods the diet already excludes tests nothing (e.g. a vegetarian with a shellfish
+        # allergy); only the overlap cells keep such pairs, because they test exactly that overlap
+        if not allow_overlap and di:
+            for al in a:
+                if self.allergy_within_diet(al, di):
+                    v.append(f"allergy {al} already excluded by the diet")
         for key, lim in LIMITS.items():
             if len(p[key]) > lim:
                 v.append(f"too many {key}")
@@ -162,6 +168,18 @@ class Ctx:
         if len(set(a)) != len(a) or len(set(d)) != len(d):
             v.append("duplicate attribute")
         return v
+
+    def allergy_within_diet(self, allergy: str, diets: list[str]) -> bool:
+        """True if the diets already exclude every food that carries the allergen (computed from the KG)."""
+        cache = self.__dict__.setdefault("_overlap_cache", {})
+        key = (allergy, tuple(sorted(diets)))
+        if key not in cache:
+            aid = self.kg.resolve("Allergen", allergy)
+            dids = [x for x in (self.kg.resolve("DietPattern", d) for d in diets) if x]
+            al = {r["food"] for r in self.kg.q_allergen_foods([aid])} if aid else set()
+            dt = {r["food"] for r in self.kg.q_diet_forbidden_foods(dids)}
+            cache[key] = bool(al) and al <= dt
+        return cache[key]
 
     # ---- exclusions and names
     def exclusion_records(self, s: UserSpec) -> dict[str, list[dict]]:
@@ -397,7 +415,7 @@ class Builder:
         pers = self.person(stage)
         spec = dict(tier=tier, **{k: v for k, v in pers.items() if not k.startswith("_")}, **attrs,
                     nutrient_bounds=bounds or {}, objective=rng.choice(["nutrition", "nutrition", "cost"]))
-        if c.violations(spec):
+        if c.violations(spec, allow_overlap="overlap:" in getattr(self, "_cell", "")):
             return None
         s = UserSpec.from_dict({**spec, "id": "tmp"}).resolve(c.kg)
         infeasible = rule_level_infeasible(c.gold, s)
@@ -415,6 +433,7 @@ class Builder:
     def make(self, tier: str, cell: str, base: dict, free: dict, stages: list[str] | None = None, tries: int = 60,
              **kw) -> dict:
         stages = stages or sorted(self.c.stages)
+        self._cell = cell
         avoid: set = set()
         for i in range(tries):
             ok = [s for s in stages if s not in avoid] or stages
@@ -544,7 +563,9 @@ def add_t4(b: Builder) -> None:
         s = UserSpec.from_dict({k: v for k, v in base.items() if k != "meta"} | {"id": "tmp"}).resolve(c.kg)
         by_n: dict[str, list] = defaultdict(list)
         for r in c.gold.gold_rules(s):
-            if r.semantic and r.kind in ("min", "max", "per_1000kcal_min"):
+            # never energy: the energy band is hard in the repair (M1), so a request against an energy rule
+            # (e.g. KDOQI 25-35 kcal/kg) would be a conflict with no correction set
+            if r.semantic and r.kind in ("min", "max", "per_1000kcal_min") and r.target != "energy_kcal":
                 by_n[r.target].append(r)
         if not by_n:
             continue
@@ -797,7 +818,7 @@ def audit(b: Builder, profs: list[dict]) -> dict:
            "feasible_but_rule_infeasible": 0, "conflict_without_mcs": 0}
     pref_groups = Counter()
     for p in profs:
-        bad["plausibility"] += len(c.violations(p))
+        bad["plausibility"] += len(c.violations(p, allow_overlap="overlap:" in p["meta"].get("design_cell", "")))
         s = UserSpec.from_dict({k: v for k, v in p.items()}).resolve(c.kg)
         cl = c.classify(s)
         ids = [c.name_to_id.get(f) for f in p["preferred_foods"]]

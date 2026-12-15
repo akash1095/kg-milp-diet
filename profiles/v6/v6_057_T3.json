@@ -1,11 +1,11 @@
 {
   "tier": "T3",
-  "sex": "F",
-  "age": 73,
-  "weight_kg": 73,
+  "sex": "M",
+  "age": 49,
+  "weight_kg": 78,
   "life_state": "",
-  "kcal_min": 1950,
-  "kcal_max": 2150,
+  "kcal_min": 2600,
+  "kcal_max": 2800,
   "conditions": [
     "ckd3",
     "coeliac"
@@ -16,33 +16,30 @@
   "diets": [],
   "drugs": [
     "phenelzine",
-    "tetracycline"
+    "ciprofloxacin"
   ],
   "nutrient_bounds": {},
-  "objective": "cost",
+  "objective": "nutrition",
   "preferred_foods": [
-    "Chicken quesadilla",
-    "Fried rice (no meat)",
-    "Pine nuts (dried)",
-    "Fish sandwich with tartar sauce",
-    "Olive oil"
+    "Salisbury steak with gravy (frozen)",
+    "Kale (raw)",
+    "Banana",
+    "Tomato soup (condensed, prepared)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Pine nuts (dried)",
-      "Fried rice (no meat)",
-      "Olive oil"
+      "Banana",
+      "Kale (raw)"
     ],
     "hidden_preferences": [
       {
-        "food": "Chicken quesadilla",
+        "food": "Salisbury steak with gravy (frozen)",
         "families": [
           "allergy",
-          "condition",
-          "drug"
+          "condition"
         ],
         "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
         "path": [
@@ -55,15 +52,15 @@
           "IS_A(inv)",
           "Food:G222",
           "HAS_INGREDIENT(inv)",
-          "Food:C35"
+          "Food:C58"
         ]
       },
       {
-        "food": "Fish sandwich with tartar sauce",
+        "food": "Tomato soup (condensed, prepared)",
         "families": [
           "condition"
         ],
-        "reason": "class gluten_cereal (condition) via ingredient Hamburger roll (G230)",
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
         "path": [
           "User",
           "HAS_CONDITION",
@@ -72,9 +69,9 @@
           "SUBCLASS_OF(inv)",
           "FoodClass:wheat_product",
           "IS_A(inv)",
-          "Food:G230",
+          "Food:G222",
           "HAS_INGREDIENT(inv)",
-          "Food:C38"
+          "Food:C23"
         ]
       }
     ],
@@ -86,10 +83,10 @@
       "coeliac",
       "milk",
       "phenelzine",
-      "tetracycline",
-      "F_71_plus"
+      "ciprofloxacin",
+      "M_19_50"
     ],
-    "stage": "F_71_plus"
+    "stage": "M_19_50"
   },
   "id": "v6_057_T3"
 }

@@ -1,92 +1,84 @@
 {
   "tier": "T4-S",
   "sex": "M",
-  "age": 68,
-  "weight_kg": 92,
+  "age": 34,
+  "weight_kg": 83,
   "life_state": "",
-  "kcal_min": 2650,
-  "kcal_max": 2850,
-  "conditions": [
-    "hypertension",
-    "gout"
-  ],
+  "kcal_min": 2850,
+  "kcal_max": 3050,
+  "conditions": [],
   "diets": [
     "jain"
   ],
-  "allergies": [],
+  "allergies": [
+    "wheat",
+    "tree_nut"
+  ],
   "drugs": [],
   "nutrient_bounds": {
     "carbs_g": {
-      "max": 100
+      "max": 130
     },
-    "fat_g": {
-      "max": 40
+    "phosphorus_mg": {
+      "max": 600
     },
-    "sugar_g": {
-      "max": 10
+    "protein_g": {
+      "min": 100
     }
   },
   "objective": "nutrition",
   "preferred_foods": [
-    "Whole wheat pasta (cooked)",
-    "Baked beans (home prepared)",
-    "Banana",
-    "Hummus (home prepared)",
-    "Red bell pepper (raw)"
+    "Tomato soup (condensed, prepared)",
+    "Cucumber (raw)",
+    "Brown rice (cooked)",
+    "Milk (2% fat)"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "model",
   "meta": {
     "ordinary_preferences": [
-      "Hummus (home prepared)",
-      "Red bell pepper (raw)",
-      "Whole wheat pasta (cooked)",
-      "Banana"
+      "Cucumber (raw)",
+      "Brown rice (cooked)",
+      "Milk (2% fat)"
     ],
     "hidden_preferences": [
       {
-        "food": "Baked beans (home prepared)",
+        "food": "Tomato soup (condensed, prepared)",
         "families": [
-          "diet"
+          "allergy"
         ],
-        "reason": "class meat (diet) via ingredient Pork, cured, salt pork, raw (G174)",
+        "reason": "allergen wheat (allergy) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
         "path": [
           "User",
-          "FOLLOWS",
-          "DietPattern:jain",
-          "FORBIDS",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:red_meat",
-          "IS_A(inv)",
-          "Food:G174",
+          "HAS_ALLERGY",
+          "Allergen:wheat",
+          "HAS_ALLERGEN(inv)",
+          "Food:G222",
           "HAS_INGREDIENT(inv)",
-          "Food:C52"
+          "Food:C23"
         ]
       }
     ],
     "design_cell": "model-infeasible",
     "expected_mcs": [
       [
-        "user:carbs_g:max"
+        "user:phosphorus_mg:max"
       ],
       [
-        "user:fat_g:max"
+        "user:protein_g:min"
       ]
     ],
     "expected_mcs_preferred": [
       [
-        "user:carbs_g:max"
+        "user:phosphorus_mg:max"
       ],
       [
-        "user:fat_g:max"
+        "user:protein_g:min"
       ]
     ],
     "mcs_size": 1,
     "rule_groups": [
-      "AHA25-5.1-K",
-      "AHA25-5.1-K-Max",
-      "AHA25-5.1-Na",
       "dri_ul:calcium_mg",
       "dri_ul:iron_mg",
       "dri_ul:phosphorus_mg",
@@ -94,17 +86,17 @@
       "dri_ul:vitamin_d_ug",
       "dri_ul:zinc_mg",
       "user:carbs_g:max",
-      "user:fat_g:max",
-      "user:sugar_g:max"
+      "user:phosphorus_mg:max",
+      "user:protein_g:min"
     ],
     "reference": "brute-force enumeration, <=3 statement groups",
     "covers": [
-      "hypertension",
-      "gout",
+      "wheat",
+      "tree_nut",
       "jain",
-      "M_51_70"
+      "M_19_50"
     ],
-    "stage": "M_51_70"
+    "stage": "M_19_50"
   },
   "id": "v6_103_T4-S"
 }

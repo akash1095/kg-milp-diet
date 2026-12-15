@@ -1,11 +1,11 @@
 {
   "tier": "T2",
-  "sex": "F",
-  "age": 74,
-  "weight_kg": 74,
+  "sex": "M",
+  "age": 79,
+  "weight_kg": 71,
   "life_state": "",
-  "kcal_min": 1950,
-  "kcal_max": 2150,
+  "kcal_min": 2200,
+  "kcal_max": 2400,
   "conditions": [],
   "allergies": [],
   "diets": [],
@@ -13,24 +13,27 @@
     "phenelzine"
   ],
   "nutrient_bounds": {},
-  "objective": "cost",
+  "objective": "nutrition",
   "preferred_foods": [
-    "Onion (raw)",
-    "Macaroni and cheese (prepared)",
-    "Granola bar (hard, almond)",
-    "Rye crackers with cheese filling"
+    "Falafel (home prepared)",
+    "Coleslaw",
+    "Bean burrito",
+    "Minestrone soup (chunky)",
+    "Chia seeds"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Granola bar (hard, almond)",
-      "Onion (raw)"
+      "Chia seeds",
+      "Falafel (home prepared)",
+      "Minestrone soup (chunky)",
+      "Coleslaw"
     ],
     "hidden_preferences": [
       {
-        "food": "Rye crackers with cheese filling",
+        "food": "Bean burrito",
         "families": [
           "drug"
         ],
@@ -43,24 +46,7 @@
           "IS_A(inv)",
           "Food:F40",
           "HAS_INGREDIENT(inv)",
-          "Food:C19"
-        ]
-      },
-      {
-        "food": "Macaroni and cheese (prepared)",
-        "families": [
-          "drug"
-        ],
-        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
-        "path": [
-          "User",
-          "TAKES",
-          "Drug:phenelzine",
-          "AVOID",
-          "IS_A(inv)",
-          "Food:F40",
-          "HAS_INGREDIENT(inv)",
-          "Food:C07"
+          "Food:C16"
         ]
       }
     ],
@@ -69,9 +55,9 @@
     "design_cell": "drug:phenelzine",
     "covers": [
       "phenelzine",
-      "F_71_plus"
+      "M_71_plus"
     ],
-    "stage": "F_71_plus"
+    "stage": "M_71_plus"
   },
   "id": "v6_036_T2"
 }

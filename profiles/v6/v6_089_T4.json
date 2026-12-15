@@ -1,78 +1,58 @@
 {
   "tier": "T4",
   "sex": "F",
-  "age": 67,
-  "weight_kg": 81,
+  "age": 82,
+  "weight_kg": 63,
   "life_state": "",
-  "kcal_min": 2050,
-  "kcal_max": 2250,
+  "kcal_min": 1700,
+  "kcal_max": 1900,
   "conditions": [
-    "ckd3",
-    "kidney_transplant",
-    "t2dm"
+    "kidney_transplant"
   ],
-  "allergies": [
-    "mollusc"
-  ],
+  "allergies": [],
   "diets": [],
-  "drugs": [
-    "ciprofloxacin",
-    "nilotinib"
-  ],
+  "drugs": [],
   "nutrient_bounds": {
-    "fiber_g": {
-      "max": 20
+    "sodium_mg": {
+      "min": 3659
     }
   },
-  "objective": "cost",
+  "objective": "nutrition",
   "preferred_foods": [
-    "Peanut butter",
-    "Peanut butter cookies",
-    "Spinach (raw)",
-    "Cheese pizza (regular crust)"
+    "Fried rice (no meat)",
+    "Egg roll (vegetable)"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "rule",
   "meta": {
-    "design_cell": "injected:pair:ckd3+kidney_transplant+t2dm",
-    "derived_from": "v6_045_T3",
+    "design_cell": "injected:condition:kidney_transplant",
+    "derived_from": "v6_016_T2",
     "injected_conflict": {
-      "group": "user:fiber_g:max",
-      "nutrient": "fiber_g",
-      "sense": "max",
-      "value": 20,
-      "contradicts": "gold[T2D-Fib] fiber_g min 14 per_1000kcal"
+      "group": "user:sodium_mg:min",
+      "nutrient": "sodium_mg",
+      "sense": "min",
+      "value": 3659,
+      "contradicts": "gold[KTx-Na] sodium_mg max 2300 per_day"
     },
     "ordinary_preferences": [
-      "Peanut butter",
-      "Peanut butter cookies",
-      "Spinach (raw)",
-      "Cheese pizza (regular crust)"
+      "Fried rice (no meat)",
+      "Egg roll (vegetable)"
     ],
     "hidden_preferences": [],
     "expected_mcs": [
       [
-        "ADA26-5-Fib"
-      ],
-      [
-        "user:fiber_g:max"
+        "user:sodium_mg:min"
       ]
     ],
     "mcs_size": 1,
     "expected_mcs_preferred": [
       [
-        "user:fiber_g:max"
+        "user:sodium_mg:min"
       ]
     ],
     "rule_groups": [
-      "ADA26-5-Fib",
-      "ADA26-5-Na",
-      "KDOQI-3.0.2",
-      "KDOQI-3.1.1-CKD3",
       "KDOQI-3.1.1-KTx",
-      "KDOQI-6.2.1",
-      "KDOQI-6.5.1",
       "KDOQI-6.5.1-KTx",
       "dri_ul:calcium_mg",
       "dri_ul:iron_mg",
@@ -80,22 +60,14 @@
       "dri_ul:sodium_mg",
       "dri_ul:vitamin_d_ug",
       "dri_ul:zinc_mg",
-      "user:fiber_g:max"
+      "user:sodium_mg:min"
     ],
     "reference": "brute-force enumeration, <=3 statement groups",
     "covers": [
-      "ckd3",
       "kidney_transplant",
-      "t2dm",
-      "mollusc",
-      "ciprofloxacin",
-      "nilotinib",
-      "F_51_70",
-      "pair:ckd3+kidney_transplant",
-      "pair:ckd3+t2dm",
-      "pair:kidney_transplant+t2dm"
+      "F_71_plus"
     ],
-    "stage": "F_51_70"
+    "stage": "F_71_plus"
   },
   "id": "v6_089_T4"
 }

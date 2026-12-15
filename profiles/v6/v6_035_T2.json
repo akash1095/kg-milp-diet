@@ -1,11 +1,11 @@
 {
   "tier": "T2",
   "sex": "F",
-  "age": 43,
-  "weight_kg": 70,
+  "age": 19,
+  "weight_kg": 66,
   "life_state": "lactating",
-  "kcal_min": 2500,
-  "kcal_max": 2700,
+  "kcal_min": 2550,
+  "kcal_max": 2750,
   "conditions": [],
   "allergies": [],
   "diets": [],
@@ -13,36 +13,38 @@
     "linezolid"
   ],
   "nutrient_bounds": {},
-  "objective": "cost",
+  "objective": "nutrition",
   "preferred_foods": [
-    "Lentils (cooked)",
-    "Coleslaw",
-    "Pesto sauce (refrigerated)"
+    "Bean burrito",
+    "Avocado",
+    "Greek yogurt (plain nonfat)",
+    "Barley (pearled, cooked)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Lentils (cooked)",
-      "Coleslaw"
+      "Greek yogurt (plain nonfat)",
+      "Barley (pearled, cooked)",
+      "Avocado"
     ],
     "hidden_preferences": [
       {
-        "food": "Pesto sauce (refrigerated)",
+        "food": "Bean burrito",
         "families": [
           "drug"
         ],
-        "reason": "class aged_cheese (drug) via ingredient Parmesan cheese (F42)",
+        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
         "path": [
           "User",
           "TAKES",
           "Drug:linezolid",
           "AVOID",
           "IS_A(inv)",
-          "Food:F42",
+          "Food:F40",
           "HAS_INGREDIENT(inv)",
-          "Food:C02"
+          "Food:C16"
         ]
       }
     ],

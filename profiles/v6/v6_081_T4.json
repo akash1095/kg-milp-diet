@@ -1,11 +1,11 @@
 {
   "tier": "T4",
   "sex": "F",
-  "age": 23,
-  "weight_kg": 75,
-  "life_state": "lactating",
-  "kcal_min": 2650,
-  "kcal_max": 2850,
+  "age": 36,
+  "weight_kg": 86,
+  "life_state": "",
+  "kcal_min": 2400,
+  "kcal_max": 2600,
   "conditions": [
     "ckd3"
   ],
@@ -17,20 +17,18 @@
       "min": 90
     }
   },
-  "objective": "nutrition",
+  "objective": "cost",
   "preferred_foods": [
-    "Granola bar (hard, almond)",
-    "Baked beans (home prepared)",
-    "Cheese pizza (regular crust)"
+    "Cheddar cheese",
+    "Blueberries"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "rule",
   "meta": {
     "ordinary_preferences": [
-      "Baked beans (home prepared)",
-      "Granola bar (hard, almond)",
-      "Cheese pizza (regular crust)"
+      "Blueberries",
+      "Cheddar cheese"
     ],
     "hidden_preferences": [],
     "expected_mcs": [
@@ -65,9 +63,9 @@
     "reference": "brute-force enumeration, <=3 statement groups",
     "covers": [
       "ckd3",
-      "F_lactating_19_50"
+      "F_19_50"
     ],
-    "stage": "F_lactating_19_50"
+    "stage": "F_19_50"
   },
   "id": "v6_081_T4"
 }

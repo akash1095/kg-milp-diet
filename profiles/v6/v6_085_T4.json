@@ -1,11 +1,11 @@
 {
   "tier": "T4",
   "sex": "M",
-  "age": 36,
-  "weight_kg": 75,
+  "age": 27,
+  "weight_kg": 71,
   "life_state": "",
-  "kcal_min": 2600,
-  "kcal_max": 2800,
+  "kcal_min": 2750,
+  "kcal_max": 2950,
   "conditions": [
     "osteoporosis"
   ],
@@ -17,18 +17,18 @@
       "max": 600
     }
   },
-  "objective": "nutrition",
+  "objective": "cost",
   "preferred_foods": [
-    "Whole wheat pasta (cooked)",
-    "Pancakes (from dry mix, prepared)"
+    "Apple",
+    "Peanut butter cookies"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "rule",
   "meta": {
     "ordinary_preferences": [
-      "Whole wheat pasta (cooked)",
-      "Pancakes (from dry mix, prepared)"
+      "Apple",
+      "Peanut butter cookies"
     ],
     "hidden_preferences": [],
     "expected_mcs": [

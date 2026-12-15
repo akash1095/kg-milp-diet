@@ -1,13 +1,14 @@
 {
   "tier": "T4-G",
   "sex": "F",
-  "age": 80,
-  "weight_kg": 55,
+  "age": 61,
+  "weight_kg": 56,
   "life_state": "",
-  "kcal_min": 1650,
-  "kcal_max": 1850,
+  "kcal_min": 1850,
+  "kcal_max": 2050,
   "conditions": [
     "ckd3",
+    "kidney_transplant",
     "osteoporosis"
   ],
   "allergies": [],
@@ -16,20 +17,20 @@
   "nutrient_bounds": {},
   "objective": "cost",
   "preferred_foods": [
-    "Peanut butter",
-    "Cheese enchilada",
-    "Banana",
-    "White rice (cooked)"
+    "Avocado",
+    "Almond paste",
+    "Cheeseburger (single patty, plain)",
+    "Green peas (cooked)"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "rule",
   "meta": {
     "ordinary_preferences": [
-      "Peanut butter",
-      "White rice (cooked)",
-      "Banana",
-      "Cheese enchilada"
+      "Almond paste",
+      "Avocado",
+      "Green peas (cooked)",
+      "Cheeseburger (single patty, plain)"
     ],
     "hidden_preferences": [],
     "expected_mcs": [
@@ -41,7 +42,7 @@
       ]
     ],
     "mcs_size": 1,
-    "design_cell": "gold-disagreement:ckd3+osteoporosis",
+    "design_cell": "gold-disagreement:ckd3+kidney_transplant+osteoporosis",
     "disagreements": [
       [
         "calcium_mg",
@@ -61,8 +62,10 @@
       "BHOF22-Ca",
       "KDOQI-3.0.1",
       "KDOQI-3.1.1-CKD3",
+      "KDOQI-3.1.1-KTx",
       "KDOQI-6.2.1",
       "KDOQI-6.5.1",
+      "KDOQI-6.5.1-KTx",
       "dri_ul:calcium_mg",
       "dri_ul:iron_mg",
       "dri_ul:phosphorus_mg",
@@ -73,11 +76,13 @@
     "reference": "brute-force enumeration, <=3 statement groups",
     "covers": [
       "ckd3",
+      "kidney_transplant",
       "osteoporosis",
-      "F_71_plus",
+      "F_51_70",
+      "pair:ckd3+kidney_transplant",
       "pair:ckd3+osteoporosis"
     ],
-    "stage": "F_71_plus"
+    "stage": "F_51_70"
   },
   "id": "v6_093_T4-G"
 }

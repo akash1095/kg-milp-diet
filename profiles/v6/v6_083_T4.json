@@ -1,11 +1,11 @@
 {
   "tier": "T4",
   "sex": "F",
-  "age": 36,
-  "weight_kg": 61,
-  "life_state": "pregnant",
-  "kcal_min": 2350,
-  "kcal_max": 2550,
+  "age": 20,
+  "weight_kg": 69,
+  "life_state": "lactating",
+  "kcal_min": 2650,
+  "kcal_max": 2850,
   "conditions": [
     "t2dm"
   ],
@@ -17,22 +17,20 @@
       "max": 10
     }
   },
-  "objective": "cost",
+  "objective": "nutrition",
   "preferred_foods": [
-    "Milk (2% fat)",
-    "Split pea soup (canned)",
-    "Macaroni and cheese (prepared)",
-    "Tofu (firm)"
+    "Fish sandwich with tartar sauce",
+    "Rolled oats (dry)",
+    "Cheese quesadilla"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "rule",
   "meta": {
     "ordinary_preferences": [
-      "Split pea soup (canned)",
-      "Milk (2% fat)",
-      "Tofu (firm)",
-      "Macaroni and cheese (prepared)"
+      "Cheese quesadilla",
+      "Fish sandwich with tartar sauce",
+      "Rolled oats (dry)"
     ],
     "hidden_preferences": [],
     "expected_mcs": [
@@ -65,9 +63,9 @@
     "reference": "brute-force enumeration, <=3 statement groups",
     "covers": [
       "t2dm",
-      "F_pregnant_19_50"
+      "F_lactating_19_50"
     ],
-    "stage": "F_pregnant_19_50"
+    "stage": "F_lactating_19_50"
   },
   "id": "v6_083_T4"
 }

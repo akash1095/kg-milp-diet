@@ -15,10 +15,10 @@
   "nutrient_bounds": {},
   "objective": "nutrition",
   "preferred_foods": [
-    "Spanish rice",
+    "Black beans (cooked)",
     "Soy milk (unsweetened)",
-    "Baked beans (home prepared)",
-    "Black beans (cooked)"
+    "Split pea soup (canned)",
+    "Egg roll (vegetable)"
   ],
   "query": "",
   "expect_infeasible": false,
@@ -30,39 +30,37 @@
     ],
     "hidden_preferences": [
       {
-        "food": "Spanish rice",
+        "food": "Egg roll (vegetable)",
         "families": [
           "diet"
         ],
-        "reason": "class root_vegetable (diet) via ingredient Onion (raw) (F25)",
+        "reason": "class root_vegetable (diet) via ingredient Carrot (raw) (F22)",
         "path": [
           "User",
           "FOLLOWS",
           "DietPattern:jain",
           "FORBIDS",
           "IS_A(inv)",
-          "Food:F25",
+          "Food:F22",
           "HAS_INGREDIENT(inv)",
-          "Food:C59"
+          "Food:C57"
         ]
       },
       {
-        "food": "Baked beans (home prepared)",
+        "food": "Split pea soup (canned)",
         "families": [
           "diet"
         ],
-        "reason": "class meat (diet) via ingredient Pork, cured, salt pork, raw (G174)",
+        "reason": "class root_vegetable (diet) via ingredient Carrot (raw) (F22)",
         "path": [
           "User",
           "FOLLOWS",
           "DietPattern:jain",
           "FORBIDS",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:red_meat",
           "IS_A(inv)",
-          "Food:G174",
+          "Food:F22",
           "HAS_INGREDIENT(inv)",
-          "Food:C52"
+          "Food:C24"
         ]
       }
     ],

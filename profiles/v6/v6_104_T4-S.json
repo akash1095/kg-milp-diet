@@ -1,48 +1,67 @@
 {
   "tier": "T4-S",
-  "sex": "M",
-  "age": 34,
-  "weight_kg": 83,
+  "sex": "F",
+  "age": 59,
+  "weight_kg": 68,
   "life_state": "",
-  "kcal_min": 2850,
-  "kcal_max": 3050,
-  "conditions": [],
+  "kcal_min": 1900,
+  "kcal_max": 2100,
+  "conditions": [
+    "coeliac",
+    "heart_failure"
+  ],
   "diets": [
-    "jain"
+    "vegetarian"
   ],
-  "allergies": [
-    "wheat",
-    "tree_nut"
+  "allergies": [],
+  "drugs": [
+    "linezolid"
   ],
-  "drugs": [],
   "nutrient_bounds": {
+    "fat_g": {
+      "max": 40
+    },
     "carbs_g": {
-      "max": 130
-    },
-    "phosphorus_mg": {
-      "max": 600
-    },
-    "protein_g": {
-      "min": 100
+      "max": 100
     }
   },
   "objective": "nutrition",
   "preferred_foods": [
     "Baked beans (home prepared)",
-    "Milk (2% fat)",
+    "Scrambled eggs",
+    "Tomato soup (condensed, prepared)",
     "Brown rice (cooked)",
-    "Cucumber (raw)"
+    "Olive oil"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "model",
   "meta": {
     "ordinary_preferences": [
-      "Cucumber (raw)",
       "Brown rice (cooked)",
-      "Milk (2% fat)"
+      "Scrambled eggs",
+      "Olive oil"
     ],
     "hidden_preferences": [
+      {
+        "food": "Tomato soup (condensed, prepared)",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C23"
+        ]
+      },
       {
         "food": "Baked beans (home prepared)",
         "families": [
@@ -52,7 +71,7 @@
         "path": [
           "User",
           "FOLLOWS",
-          "DietPattern:jain",
+          "DietPattern:vegetarian",
           "FORBIDS",
           "SUBCLASS_OF(inv)",
           "FoodClass:red_meat",
@@ -66,18 +85,18 @@
     "design_cell": "model-infeasible",
     "expected_mcs": [
       [
-        "user:phosphorus_mg:max"
+        "user:carbs_g:max"
       ],
       [
-        "user:protein_g:min"
+        "user:fat_g:max"
       ]
     ],
     "expected_mcs_preferred": [
       [
-        "user:phosphorus_mg:max"
+        "user:carbs_g:max"
       ],
       [
-        "user:protein_g:min"
+        "user:fat_g:max"
       ]
     ],
     "mcs_size": 1,
@@ -89,17 +108,17 @@
       "dri_ul:vitamin_d_ug",
       "dri_ul:zinc_mg",
       "user:carbs_g:max",
-      "user:phosphorus_mg:max",
-      "user:protein_g:min"
+      "user:fat_g:max"
     ],
     "reference": "brute-force enumeration, <=3 statement groups",
     "covers": [
-      "wheat",
-      "tree_nut",
-      "jain",
-      "M_19_50"
+      "coeliac",
+      "heart_failure",
+      "vegetarian",
+      "linezolid",
+      "F_51_70"
     ],
-    "stage": "M_19_50"
+    "stage": "F_51_70"
   },
   "id": "v6_104_T4-S"
 }

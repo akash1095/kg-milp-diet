@@ -1,37 +1,37 @@
 {
   "tier": "T3",
   "sex": "M",
-  "age": 73,
-  "weight_kg": 64,
+  "age": 31,
+  "weight_kg": 86,
   "life_state": "",
-  "kcal_min": 2100,
-  "kcal_max": 2300,
+  "kcal_min": 2950,
+  "kcal_max": 3150,
   "conditions": [
     "ckd3",
     "kidney_transplant",
     "hypertension"
   ],
-  "allergies": [
-    "mollusc"
-  ],
+  "allergies": [],
   "diets": [],
   "drugs": [
-    "omadacycline",
-    "lithium"
+    "spironolactone",
+    "nilotinib"
   ],
   "nutrient_bounds": {},
   "objective": "nutrition",
   "preferred_foods": [
-    "Coleslaw",
-    "Lean beef 95% (cooked)"
+    "Chicken chow mein",
+    "Almonds",
+    "Chia seeds"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Lean beef 95% (cooked)",
-      "Coleslaw"
+      "Almonds",
+      "Chia seeds",
+      "Chicken chow mein"
     ],
     "hidden_preferences": [],
     "expected_mcs": [],
@@ -41,15 +41,14 @@
       "ckd3",
       "kidney_transplant",
       "hypertension",
-      "mollusc",
-      "omadacycline",
-      "lithium",
-      "M_71_plus",
+      "spironolactone",
+      "nilotinib",
+      "M_19_50",
       "pair:ckd3+hypertension",
       "pair:ckd3+kidney_transplant",
       "pair:hypertension+kidney_transplant"
     ],
-    "stage": "M_71_plus"
+    "stage": "M_19_50"
   },
   "id": "v6_044_T3"
 }

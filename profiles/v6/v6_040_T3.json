@@ -1,77 +1,55 @@
 {
   "tier": "T3",
   "sex": "F",
-  "age": 49,
+  "age": 57,
   "weight_kg": 54,
   "life_state": "",
-  "kcal_min": 1850,
-  "kcal_max": 2050,
+  "kcal_min": 1750,
+  "kcal_max": 1950,
   "conditions": [
     "ckd3",
     "dialysis",
     "hypertension"
   ],
   "allergies": [
-    "egg"
+    "tree_nut"
   ],
   "diets": [],
-  "drugs": [
-    "selegiline",
-    "baloxavir"
-  ],
+  "drugs": [],
   "nutrient_bounds": {},
   "objective": "nutrition",
   "preferred_foods": [
-    "Whole wheat pasta (cooked)",
-    "Macaroni and cheese (prepared)",
-    "Avocado",
-    "Pesto sauce (refrigerated)",
-    "Black beans (cooked)",
-    "Cashew butter (unsalted)"
+    "Baked beans (home prepared)",
+    "Yogurt parfait with fruit and granola",
+    "Fried rice (no meat)",
+    "Carrot (raw)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Whole wheat pasta (cooked)",
-      "Black beans (cooked)",
-      "Cashew butter (unsalted)",
-      "Avocado"
+      "Fried rice (no meat)",
+      "Carrot (raw)",
+      "Baked beans (home prepared)"
     ],
     "hidden_preferences": [
       {
-        "food": "Macaroni and cheese (prepared)",
+        "food": "Yogurt parfait with fruit and granola",
         "families": [
-          "drug"
+          "allergy"
         ],
-        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
+        "reason": "allergen tree_nut (allergy) via ingredient Almonds (F14)",
         "path": [
           "User",
-          "TAKES",
-          "Drug:selegiline",
-          "AVOID",
-          "IS_A(inv)",
-          "Food:F40",
+          "HAS_ALLERGY",
+          "Allergen:tree_nut",
+          "SUBCLASS_OF(inv)",
+          "Allergen:almond",
+          "HAS_ALLERGEN(inv)",
+          "Food:F14",
           "HAS_INGREDIENT(inv)",
-          "Food:C07"
-        ]
-      },
-      {
-        "food": "Pesto sauce (refrigerated)",
-        "families": [
-          "drug"
-        ],
-        "reason": "class aged_cheese (drug) via ingredient Parmesan cheese (F42)",
-        "path": [
-          "User",
-          "TAKES",
-          "Drug:selegiline",
-          "AVOID",
-          "IS_A(inv)",
-          "Food:F42",
-          "HAS_INGREDIENT(inv)",
-          "Food:C02"
+          "Food:C45"
         ]
       }
     ],
@@ -82,15 +60,13 @@
       "ckd3",
       "dialysis",
       "hypertension",
-      "egg",
-      "selegiline",
-      "baloxavir",
-      "F_19_50",
+      "tree_nut",
+      "F_51_70",
       "pair:ckd3+dialysis",
       "pair:ckd3+hypertension",
       "pair:dialysis+hypertension"
     ],
-    "stage": "F_19_50"
+    "stage": "F_51_70"
   },
   "id": "v6_040_T3"
 }

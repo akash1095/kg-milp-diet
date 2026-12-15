@@ -1,11 +1,11 @@
 {
   "tier": "T2",
   "sex": "M",
-  "age": 72,
-  "weight_kg": 93,
+  "age": 55,
+  "weight_kg": 66,
   "life_state": "",
-  "kcal_min": 2600,
-  "kcal_max": 2800,
+  "kcal_min": 2300,
+  "kcal_max": 2500,
   "conditions": [],
   "allergies": [
     "wheat"
@@ -13,23 +13,28 @@
   "diets": [],
   "drugs": [],
   "nutrient_bounds": {},
-  "objective": "cost",
+  "objective": "nutrition",
   "preferred_foods": [
-    "Burrito with beans, cheese and beef",
-    "Cucumber (raw)",
-    "Chia seeds"
+    "Sunflower seeds",
+    "Salisbury steak with gravy (frozen)",
+    "Lentil soup (French lentil)",
+    "Soy milk (unsweetened)",
+    "Fried rice (no meat)",
+    "Spinach (raw)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Cucumber (raw)",
-      "Chia seeds"
+      "Lentil soup (French lentil)",
+      "Sunflower seeds",
+      "Soy milk (unsweetened)",
+      "Spinach (raw)"
     ],
     "hidden_preferences": [
       {
-        "food": "Burrito with beans, cheese and beef",
+        "food": "Salisbury steak with gravy (frozen)",
         "families": [
           "allergy"
         ],
@@ -41,7 +46,23 @@
           "HAS_ALLERGEN(inv)",
           "Food:G222",
           "HAS_INGREDIENT(inv)",
-          "Food:C60"
+          "Food:C58"
+        ]
+      },
+      {
+        "food": "Fried rice (no meat)",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen wheat (allergy) via ingredient Soy sauce (soy and wheat, shoyu) (G227)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:wheat",
+          "HAS_ALLERGEN(inv)",
+          "Food:G227",
+          "HAS_INGREDIENT(inv)",
+          "Food:C29"
         ]
       }
     ],
@@ -50,9 +71,9 @@
     "design_cell": "allergen:wheat",
     "covers": [
       "wheat",
-      "M_71_plus"
+      "M_51_70"
     ],
-    "stage": "M_71_plus"
+    "stage": "M_51_70"
   },
   "id": "v6_032_T2"
 }

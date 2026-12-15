@@ -1,86 +1,37 @@
 {
   "tier": "T3",
   "sex": "M",
-  "age": 57,
-  "weight_kg": 84,
+  "age": 31,
+  "weight_kg": 80,
   "life_state": "",
-  "kcal_min": 2550,
-  "kcal_max": 2750,
+  "kcal_min": 2750,
+  "kcal_max": 2950,
   "conditions": [
     "ckd3",
     "dialysis",
     "t2dm"
   ],
-  "allergies": [
-    "shellfish"
-  ],
-  "diets": [
-    "vegetarian"
-  ],
+  "allergies": [],
+  "diets": [],
   "drugs": [
-    "baloxavir",
-    "omadacycline"
+    "omadacycline",
+    "warfarin"
   ],
   "nutrient_bounds": {},
-  "objective": "cost",
+  "objective": "nutrition",
   "preferred_foods": [
-    "Raisins (seedless)",
-    "Baked beans (home prepared)",
-    "Pesto sauce (refrigerated)",
-    "Peanut butter",
-    "Chili con carne with beans (canned)",
-    "Mozzarella cheese (whole milk)"
+    "Broccoli (raw)",
+    "Burrito with beans, cheese and beef"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Peanut butter",
-      "Mozzarella cheese (whole milk)",
-      "Raisins (seedless)",
-      "Pesto sauce (refrigerated)"
+      "Broccoli (raw)",
+      "Burrito with beans, cheese and beef"
     ],
-    "hidden_preferences": [
-      {
-        "food": "Chili con carne with beans (canned)",
-        "families": [
-          "diet"
-        ],
-        "reason": "class meat (diet) via ingredient Ground beef 85% lean (crumbles, cooked) (G231)",
-        "path": [
-          "User",
-          "FOLLOWS",
-          "DietPattern:vegetarian",
-          "FORBIDS",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:red_meat",
-          "IS_A(inv)",
-          "Food:G231",
-          "HAS_INGREDIENT(inv)",
-          "Food:C26"
-        ]
-      },
-      {
-        "food": "Baked beans (home prepared)",
-        "families": [
-          "diet"
-        ],
-        "reason": "class meat (diet) via ingredient Pork, cured, salt pork, raw (G174)",
-        "path": [
-          "User",
-          "FOLLOWS",
-          "DietPattern:vegetarian",
-          "FORBIDS",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:red_meat",
-          "IS_A(inv)",
-          "Food:G174",
-          "HAS_INGREDIENT(inv)",
-          "Food:C52"
-        ]
-      }
-    ],
+    "hidden_preferences": [],
     "expected_mcs": [],
     "mcs_size": null,
     "design_cell": "pair:ckd3+dialysis+t2dm",
@@ -88,16 +39,14 @@
       "ckd3",
       "dialysis",
       "t2dm",
-      "shellfish",
-      "vegetarian",
-      "baloxavir",
       "omadacycline",
-      "M_51_70",
+      "warfarin",
+      "M_19_50",
       "pair:ckd3+dialysis",
       "pair:ckd3+t2dm",
       "pair:dialysis+t2dm"
     ],
-    "stage": "M_51_70"
+    "stage": "M_19_50"
   },
   "id": "v6_042_T3"
 }

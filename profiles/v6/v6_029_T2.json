@@ -1,11 +1,11 @@
 {
   "tier": "T2",
-  "sex": "M",
-  "age": 66,
-  "weight_kg": 90,
-  "life_state": "",
-  "kcal_min": 2600,
-  "kcal_max": 2800,
+  "sex": "F",
+  "age": 43,
+  "weight_kg": 67,
+  "life_state": "lactating",
+  "kcal_min": 2500,
+  "kcal_max": 2700,
   "conditions": [],
   "allergies": [
     "shellfish"
@@ -13,18 +13,18 @@
   "diets": [],
   "drugs": [],
   "nutrient_bounds": {},
-  "objective": "cost",
+  "objective": "nutrition",
   "preferred_foods": [
-    "Sausage, egg and cheese breakfast biscuit",
-    "Egg (hard-boiled)"
+    "Mozzarella cheese (whole milk)",
+    "Macaroni and cheese (prepared)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Sausage, egg and cheese breakfast biscuit",
-      "Egg (hard-boiled)"
+      "Macaroni and cheese (prepared)",
+      "Mozzarella cheese (whole milk)"
     ],
     "hidden_preferences": [],
     "expected_mcs": [],
@@ -32,9 +32,9 @@
     "design_cell": "allergen:shellfish",
     "covers": [
       "shellfish",
-      "M_51_70"
+      "F_lactating_19_50"
     ],
-    "stage": "M_51_70"
+    "stage": "F_lactating_19_50"
   },
   "id": "v6_029_T2"
 }

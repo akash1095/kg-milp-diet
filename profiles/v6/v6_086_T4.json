@@ -1,11 +1,11 @@
 {
   "tier": "T4",
-  "sex": "F",
-  "age": 80,
-  "weight_kg": 51,
+  "sex": "M",
+  "age": 33,
+  "weight_kg": 92,
   "life_state": "",
-  "kcal_min": 1600,
-  "kcal_max": 1800,
+  "kcal_min": 3000,
+  "kcal_max": 3200,
   "conditions": [
     "ckd3",
     "dialysis"
@@ -20,16 +20,16 @@
   },
   "objective": "cost",
   "preferred_foods": [
-    "Lentil soup (French lentil)",
-    "Soy milk (unsweetened)"
+    "Turkey breast (roasted)",
+    "Omelet (whole egg)"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "rule",
   "meta": {
     "ordinary_preferences": [
-      "Lentil soup (French lentil)",
-      "Soy milk (unsweetened)"
+      "Turkey breast (roasted)",
+      "Omelet (whole egg)"
     ],
     "hidden_preferences": [],
     "expected_mcs": [
@@ -64,10 +64,10 @@
     "covers": [
       "ckd3",
       "dialysis",
-      "F_71_plus",
+      "M_19_50",
       "pair:ckd3+dialysis"
     ],
-    "stage": "F_71_plus"
+    "stage": "M_19_50"
   },
   "id": "v6_086_T4"
 }

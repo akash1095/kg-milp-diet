@@ -1,16 +1,16 @@
 {
   "tier": "T3",
-  "sex": "F",
-  "age": 60,
-  "weight_kg": 65,
+  "sex": "M",
+  "age": 43,
+  "weight_kg": 81,
   "life_state": "",
-  "kcal_min": 1900,
-  "kcal_max": 2100,
+  "kcal_min": 2700,
+  "kcal_max": 2900,
   "conditions": [
-    "coeliac"
+    "prediabetes"
   ],
   "allergies": [
-    "soy"
+    "mollusc"
   ],
   "diets": [],
   "drugs": [
@@ -18,62 +18,36 @@
     "phenelzine"
   ],
   "nutrient_bounds": {},
-  "objective": "cost",
+  "objective": "nutrition",
   "preferred_foods": [
-    "Cheese sauce (from recipe)",
-    "Split pea soup (canned)",
-    "Chicken quesadilla",
-    "Cashew butter (unsalted)",
-    "Peanut butter"
+    "Orange",
+    "Bean burrito",
+    "Egg (hard-boiled)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Split pea soup (canned)",
-      "Peanut butter",
-      "Cashew butter (unsalted)"
+      "Egg (hard-boiled)",
+      "Orange"
     ],
     "hidden_preferences": [
       {
-        "food": "Chicken quesadilla",
+        "food": "Bean burrito",
         "families": [
-          "condition",
           "drug"
         ],
-        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
         "path": [
           "User",
-          "HAS_CONDITION",
-          "Condition:coeliac",
-          "FORBIDS",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:wheat_product",
+          "TAKES",
+          "Drug:phenelzine",
+          "AVOID",
           "IS_A(inv)",
-          "Food:G222",
+          "Food:F40",
           "HAS_INGREDIENT(inv)",
-          "Food:C35"
-        ]
-      },
-      {
-        "food": "Cheese sauce (from recipe)",
-        "families": [
-          "condition",
-          "drug"
-        ],
-        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
-        "path": [
-          "User",
-          "HAS_CONDITION",
-          "Condition:coeliac",
-          "FORBIDS",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:wheat_product",
-          "IS_A(inv)",
-          "Food:G222",
-          "HAS_INGREDIENT(inv)",
-          "Food:C46"
+          "Food:C16"
         ]
       }
     ],
@@ -81,13 +55,13 @@
     "mcs_size": null,
     "design_cell": "fill",
     "covers": [
-      "coeliac",
-      "soy",
+      "prediabetes",
+      "mollusc",
       "rifampin",
       "phenelzine",
-      "F_51_70"
+      "M_19_50"
     ],
-    "stage": "F_51_70"
+    "stage": "M_19_50"
   },
   "id": "v6_079_T3"
 }

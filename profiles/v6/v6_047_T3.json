@@ -1,75 +1,75 @@
 {
   "tier": "T3",
-  "sex": "M",
-  "age": 59,
-  "weight_kg": 71,
+  "sex": "F",
+  "age": 41,
+  "weight_kg": 77,
   "life_state": "",
-  "kcal_min": 2300,
-  "kcal_max": 2500,
+  "kcal_min": 2200,
+  "kcal_max": 2400,
   "conditions": [
     "ckd3",
     "osteoporosis",
-    "gout"
+    "dyslipidaemia"
   ],
   "allergies": [
-    "soy"
+    "milk"
   ],
-  "diets": [],
+  "diets": [
+    "jain"
+  ],
   "drugs": [
-    "ciprofloxacin",
-    "spironolactone"
+    "baloxavir",
+    "phenytoin"
   ],
   "nutrient_bounds": {},
-  "objective": "nutrition",
+  "objective": "cost",
   "preferred_foods": [
-    "Chicken pot pie (frozen)",
-    "Falafel (home prepared)",
-    "Carrot (raw)",
-    "Fried rice (no meat)",
-    "Granola bar (hard, almond)",
-    "Shrimp and vegetables (Chinese)"
+    "Lentil soup (French lentil)",
+    "Coleslaw",
+    "Green peas (cooked)",
+    "Red bell pepper (raw)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Carrot (raw)",
-      "Chicken pot pie (frozen)",
-      "Granola bar (hard, almond)",
-      "Falafel (home prepared)"
+      "Green peas (cooked)",
+      "Red bell pepper (raw)"
     ],
     "hidden_preferences": [
       {
-        "food": "Shrimp and vegetables (Chinese)",
+        "food": "Lentil soup (French lentil)",
         "families": [
-          "allergy"
+          "diet"
         ],
-        "reason": "allergen soy (allergy) via ingredient Soy sauce (soy and wheat, shoyu) (G227)",
+        "reason": "class root_vegetable (diet) via ingredient Carrot (raw) (F22)",
         "path": [
           "User",
-          "HAS_ALLERGY",
-          "Allergen:soy",
-          "HAS_ALLERGEN(inv)",
-          "Food:G227",
+          "FOLLOWS",
+          "DietPattern:jain",
+          "FORBIDS",
+          "IS_A(inv)",
+          "Food:F22",
           "HAS_INGREDIENT(inv)",
-          "Food:C30"
+          "Food:C25"
         ]
       },
       {
-        "food": "Fried rice (no meat)",
+        "food": "Coleslaw",
         "families": [
-          "allergy"
+          "diet"
         ],
-        "reason": "allergen soy (allergy) via ingredient Soy sauce (soy and wheat, shoyu) (G227)",
+        "reason": "class egg_product (diet) via ingredient Egg (hard-boiled) (F43)",
         "path": [
           "User",
-          "HAS_ALLERGY",
-          "Allergen:soy",
-          "HAS_ALLERGEN(inv)",
-          "Food:G227",
+          "FOLLOWS",
+          "DietPattern:jain",
+          "FORBIDS",
+          "IS_A(inv)",
+          "Food:F43",
           "HAS_INGREDIENT(inv)",
-          "Food:C29"
+          "Food:C53"
         ]
       }
     ],
@@ -79,14 +79,15 @@
     "covers": [
       "ckd3",
       "osteoporosis",
-      "gout",
-      "soy",
-      "ciprofloxacin",
-      "spironolactone",
-      "M_51_70",
+      "dyslipidaemia",
+      "milk",
+      "jain",
+      "baloxavir",
+      "phenytoin",
+      "F_19_50",
       "pair:ckd3+osteoporosis"
     ],
-    "stage": "M_51_70"
+    "stage": "F_19_50"
   },
   "id": "v6_047_T3"
 }

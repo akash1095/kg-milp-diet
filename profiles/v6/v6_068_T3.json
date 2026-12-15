@@ -1,33 +1,35 @@
 {
   "tier": "T3",
   "sex": "F",
-  "age": 41,
-  "weight_kg": 65,
+  "age": 35,
+  "weight_kg": 75,
   "life_state": "pregnant",
   "kcal_min": 2400,
   "kcal_max": 2600,
   "conditions": [
     "hypertension"
   ],
-  "allergies": [],
+  "allergies": [
+    "mollusc"
+  ],
   "diets": [],
   "drugs": [
-    "furosemide",
-    "phenytoin"
+    "orlistat",
+    "alendronate"
   ],
   "nutrient_bounds": {},
-  "objective": "nutrition",
+  "objective": "cost",
   "preferred_foods": [
-    "Walnuts",
-    "Kale (raw)"
+    "Chia seeds",
+    "Cheddar cheese"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Kale (raw)",
-      "Walnuts"
+      "Cheddar cheese",
+      "Chia seeds"
     ],
     "hidden_preferences": [],
     "expected_mcs": [],
@@ -35,8 +37,9 @@
     "design_cell": "pregnant+hypertension",
     "covers": [
       "hypertension",
-      "furosemide",
-      "phenytoin",
+      "mollusc",
+      "orlistat",
+      "alendronate",
       "F_pregnant_19_50"
     ],
     "stage": "F_pregnant_19_50"

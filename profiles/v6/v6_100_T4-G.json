@@ -1,37 +1,73 @@
 {
   "tier": "T4-G",
-  "sex": "M",
-  "age": 81,
-  "weight_kg": 72,
+  "sex": "F",
+  "age": 82,
+  "weight_kg": 71,
   "life_state": "",
-  "kcal_min": 2100,
-  "kcal_max": 2300,
+  "kcal_min": 1850,
+  "kcal_max": 2050,
   "conditions": [
     "ckd3",
+    "gout",
     "osteoporosis"
   ],
   "allergies": [],
-  "diets": [],
+  "diets": [
+    "jain"
+  ],
   "drugs": [],
   "nutrient_bounds": {},
-  "objective": "nutrition",
+  "objective": "cost",
   "preferred_foods": [
-    "Red bell pepper (raw)",
-    "Sunflower seeds",
-    "Pesto sauce (refrigerated)",
-    "Cheese sauce (from recipe)"
+    "French toast (made with 2% milk)",
+    "Black beans (cooked)",
+    "Split pea soup (canned)",
+    "Raisins (seedless)"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "rule",
   "meta": {
     "ordinary_preferences": [
-      "Cheese sauce (from recipe)",
-      "Red bell pepper (raw)",
-      "Sunflower seeds",
-      "Pesto sauce (refrigerated)"
+      "Black beans (cooked)",
+      "Raisins (seedless)"
     ],
-    "hidden_preferences": [],
+    "hidden_preferences": [
+      {
+        "food": "French toast (made with 2% milk)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class egg_product (diet) via ingredient Egg (hard-boiled) (F43)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:jain",
+          "FORBIDS",
+          "IS_A(inv)",
+          "Food:F43",
+          "HAS_INGREDIENT(inv)",
+          "Food:C44"
+        ]
+      },
+      {
+        "food": "Split pea soup (canned)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class root_vegetable (diet) via ingredient Carrot (raw) (F22)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:jain",
+          "FORBIDS",
+          "IS_A(inv)",
+          "Food:F22",
+          "HAS_INGREDIENT(inv)",
+          "Food:C24"
+        ]
+      }
+    ],
     "expected_mcs": [
       [
         "BHOF22-Ca"
@@ -41,11 +77,11 @@
       ]
     ],
     "mcs_size": 1,
-    "design_cell": "gold-disagreement:ckd3+osteoporosis",
+    "design_cell": "gold-disagreement:ckd3+gout+osteoporosis",
     "disagreements": [
       [
         "calcium_mg",
-        "gold[OST-Ca-M71] calcium_mg min 1200 per_day",
+        "gold[OST-Ca-F51] calcium_mg min 1200 per_day",
         "gold[CKD-Ca] calcium_mg range 800-1000 per_day"
       ]
     ],
@@ -73,11 +109,13 @@
     "reference": "brute-force enumeration, <=3 statement groups",
     "covers": [
       "ckd3",
+      "gout",
       "osteoporosis",
-      "M_71_plus",
+      "jain",
+      "F_71_plus",
       "pair:ckd3+osteoporosis"
     ],
-    "stage": "M_71_plus"
+    "stage": "F_71_plus"
   },
   "id": "v6_100_T4-G"
 }

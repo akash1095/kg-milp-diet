@@ -403,3 +403,58 @@ class,gluten_cereal,biscuit
 class,gluten_cereal,barley
 class,gluten_cereal,rye
 class,gluten_cereal,malt
+class,meat,carne
+class,meat,burger
+class,meat,cheeseburger
+class,meat,hamburger
+class,animal_food,carne
+class,animal_food,burger
+class,animal_food,cheeseburger
+class,animal_food,hamburger
+class,animal_food,pesto
+class,animal_food,pancake
+class,animal_food,coleslaw
+class,gluten_cereal,burger
+class,gluten_cereal,cheeseburger
+class,gluten_cereal,hamburger
+class,gluten_cereal,sandwich
+class,gluten_cereal,burrito
+class,gluten_cereal,taco
+class,gluten_cereal,quesadilla
+class,gluten_cereal,enchilada
+class,gluten_cereal,lo mein
+class,gluten_cereal,fish stick
+class,gluten_cereal,minestrone
+allergen,wheat,burger
+allergen,wheat,cheeseburger
+allergen,wheat,hamburger
+allergen,wheat,sandwich
+allergen,wheat,burrito
+allergen,wheat,taco
+allergen,wheat,quesadilla
+allergen,wheat,enchilada
+allergen,wheat,lo mein
+allergen,wheat,fish stick
+allergen,wheat,minestrone
+class,aged_cheese,cheese
+class,aged_cheese,quesadilla
+class,aged_cheese,pesto
+class,cheese,quesadilla
+class,cheese,pesto
+allergen,egg,french toast
+allergen,egg,coleslaw
+allergen,egg,tartar
+allergen,peanut,trail mix
+allergen,tree_nut,trail mix
+allergen,tree_nut,pesto
+allergen,sesame,hummus
+allergen,soy,chow mein
+allergen,egg,pancake
+allergen,egg,waffle
+allergen,milk,pancake
+allergen,milk,quesadilla
+allergen,milk,pesto
+class,gluten_cereal,pot pie
+allergen,wheat,pot pie
+class,gluten_cereal,chow mein
+allergen,wheat,chow mein

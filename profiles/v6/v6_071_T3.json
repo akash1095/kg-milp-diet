@@ -1,44 +1,66 @@
 {
   "tier": "T3",
   "sex": "F",
-  "age": 44,
-  "weight_kg": 56,
+  "age": 37,
+  "weight_kg": 64,
   "life_state": "lactating",
-  "kcal_min": 2300,
-  "kcal_max": 2500,
+  "kcal_min": 2400,
+  "kcal_max": 2600,
   "conditions": [
     "hypertension"
   ],
   "allergies": [],
-  "diets": [],
+  "diets": [
+    "vegetarian"
+  ],
   "drugs": [
-    "lisinopril",
-    "tetracycline"
+    "ciprofloxacin",
+    "lisinopril"
   ],
   "nutrient_bounds": {},
-  "objective": "cost",
+  "objective": "nutrition",
   "preferred_foods": [
-    "Bean burrito",
-    "Lentil soup (French lentil)",
-    "Blueberries"
+    "Baked beans (home prepared)",
+    "Rye bread",
+    "Chickpeas (cooked)"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Blueberries",
-      "Bean burrito",
-      "Lentil soup (French lentil)"
+      "Rye bread",
+      "Chickpeas (cooked)"
     ],
-    "hidden_preferences": [],
+    "hidden_preferences": [
+      {
+        "food": "Baked beans (home prepared)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class meat (diet) via ingredient Pork, cured, salt pork, raw (G174)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegetarian",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G174",
+          "HAS_INGREDIENT(inv)",
+          "Food:C52"
+        ]
+      }
+    ],
     "expected_mcs": [],
     "mcs_size": null,
     "design_cell": "lactating+hypertension",
     "covers": [
       "hypertension",
+      "vegetarian",
+      "ciprofloxacin",
       "lisinopril",
-      "tetracycline",
       "F_lactating_19_50"
     ],
     "stage": "F_lactating_19_50"

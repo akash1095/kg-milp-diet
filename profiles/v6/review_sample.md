@@ -16,130 +16,130 @@ Approve this sample before any experiment runs. Preferences marked *hidden forbi
   - Strawberries: allowed
 - Expected label: feasible
 
-### v6_028_T2 (allergen:sesame)
+### v6_031_T2 (allergen:tree_nut)
 
-- Person: woman, 20 y, 69 kg, 2250-2450 kcal
+- Person: man, 79 y, 73 kg, 2200-2400 kcal
 - Conditions: -
-- Allergies: sesame
+- Allergies: tree_nut
 - Diet: -
 - Drugs: -
 - Preferred foods:
-  - Tomato soup (condensed, prepared): allowed
-  - Hummus (home prepared): **hidden forbidden**, allergen sesame (allergy) via ingredient Tahini (sesame butter, roasted) (G225)
+  - Yogurt parfait with fruit and granola: **hidden forbidden**, allergen tree_nut (allergy) via ingredient Almonds (F14)
+  - Green peas (cooked): allowed
+  - Parmesan cheese: allowed
+  - Blueberries: allowed
   - Orange: allowed
 - Expected label: feasible
 
 ### v6_035_T2 (drug:linezolid)
 
-- Person: woman, 43 y, 70 kg, 2500-2700 kcal, lactating
+- Person: woman, 19 y, 66 kg, 2550-2750 kcal, lactating
 - Conditions: -
 - Allergies: -
 - Diet: -
 - Drugs: linezolid
 - Preferred foods:
-  - Lentils (cooked): allowed
-  - Coleslaw: allowed
-  - Pesto sauce (refrigerated): **hidden forbidden**, class aged_cheese (drug) via ingredient Parmesan cheese (F42)
+  - Bean burrito: **hidden forbidden**, class aged_cheese (drug) via ingredient Cheddar cheese (F40)
+  - Avocado: allowed
+  - Greek yogurt (plain nonfat): allowed
+  - Barley (pearled, cooked): allowed
 - Expected label: feasible
 
 ### v6_039_T3 (pair:ckd3+dialysis+hypertension)
 
-- Person: man, 77 y, 74 kg, 2150-2350 kcal
+- Person: woman, 64 y, 59 kg, 1850-2050 kcal
 - Conditions: ckd3, dialysis, hypertension
-- Allergies: tree_nut
+- Allergies: wheat
 - Diet: -
-- Drugs: -
+- Drugs: linezolid, lithium
 - Preferred foods:
-  - Peanut butter: allowed
+  - Mashed potatoes (whole milk and butter): allowed
+  - Shrimp and vegetables (Chinese): **hidden forbidden**, allergen wheat (allergy) via ingredient Soy sauce (soy and wheat, shoyu) (G227)
+  - Avocado: allowed
+  - Peanut sauce (peanut butter and soy sauce): **hidden forbidden**, allergen wheat (allergy) via ingredient Soy sauce (soy and wheat, shoyu) (G227)
+  - Broccoli (raw): allowed
   - Greek yogurt (plain nonfat): allowed
-  - Trail mix (regular, unsalted): **hidden forbidden**, allergen tree_nut (allergy) via ingredient Almonds (F14)
-  - Tuna (canned in water): allowed
-  - Yogurt parfait with fruit and granola: **hidden forbidden**, allergen tree_nut (allergy) via ingredient Almonds (F14)
 - Expected label: feasible
 
 ### v6_051_T3 (drug:isocarboxazid+allergy:milk+condition:ckd3)
 
-- Person: woman, 62 y, 59 kg, 1800-2000 kcal
-- Conditions: ckd3
+- Person: woman, 75 y, 69 kg, 1800-2000 kcal
+- Conditions: ckd3, prediabetes
 - Allergies: milk
 - Diet: -
-- Drugs: isocarboxazid
+- Drugs: isocarboxazid, alendronate
 - Preferred foods:
-  - Egg roll (vegetable): allowed
-  - Potato salad with egg: allowed
-  - Walnuts: allowed
-  - Pesto sauce (refrigerated): **hidden forbidden**, class cheese (drug) via ingredient Parmesan cheese (F42)
+  - Bean burrito: **hidden forbidden**, class cheese (drug) via ingredient Cheddar cheese (F40)
+  - Granola bar (hard, almond): allowed
+  - Fish sticks (frozen, prepared): allowed
 - Expected label: feasible
 
 ### v6_064_T3 (overlap:vegan+milk allergy)
 
-- Person: woman, 36 y, 60 kg, 2000-2200 kcal
+- Person: man, 57 y, 88 kg, 2700-2900 kcal
 - Conditions: coeliac
 - Allergies: milk
 - Diet: vegan
-- Drugs: lisinopril, atorvastatin
+- Drugs: prednisolone, rifampin
 - Preferred foods:
-  - Tofu (firm): allowed
-  - Sweet potato (baked): allowed
-  - Vegetable lo mein (no meat): **hidden forbidden**, class gluten_cereal (condition) via ingredient Pasta, cooked, enriched, with added salt (G214)
-  - Almonds: allowed
-  - Almond paste: allowed
+  - Kale (raw): allowed
+  - White rice (cooked): allowed
   - Tomato soup (condensed, prepared): **hidden forbidden**, class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)
 - Expected label: feasible
 
 ### v6_072_T3 (lactating+coeliac)
 
-- Person: woman, 27 y, 79 kg, 2750-2950 kcal, lactating
-- Conditions: coeliac, prediabetes
-- Allergies: -
-- Diet: jain
-- Drugs: orlistat, phenytoin
-- Preferred foods:
-  - Parmesan cheese: allowed
-  - Almonds: allowed
-  - Vegetable lo mein (no meat): **hidden forbidden**, class gluten_cereal (condition) via ingredient Pasta, cooked, enriched, with added salt (G214)
-  - Bean burrito: **hidden forbidden**, class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)
-  - Strawberries: allowed
-- Expected label: feasible
-
-### v6_088_T4 (injected:pregnant+hypertension)
-
-- Person: woman, 41 y, 65 kg, 2400-2600 kcal, pregnant
-- Conditions: hypertension
+- Person: woman, 33 y, 65 kg, 2450-2650 kcal, lactating
+- Conditions: coeliac, heart_failure
 - Allergies: -
 - Diet: -
-- Drugs: furosemide, phenytoin
-- Request: {"sodium_mg": {"min": 3522}}
+- Drugs: alendronate, spironolactone
 - Preferred foods:
-  - Kale (raw): allowed
-  - Walnuts: allowed
+  - Falafel (home prepared): allowed
+  - Tomato soup (condensed, prepared): **hidden forbidden**, class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)
+  - Egg (hard-boiled): allowed
+- Expected label: feasible
+
+### v6_090_T4 (injected:pair:ckd3+osteoporosis)
+
+- Person: man, 58 y, 75 kg, 2400-2600 kcal
+- Conditions: ckd3, osteoporosis, coeliac
+- Allergies: shellfish
+- Diet: -
+- Drugs: carbidopa_levodopa, cyclosporine
+- Request: {"sodium_mg": {"min": 3492}}
+- Preferred foods:
+  - Granola bar (hard, almond): allowed
+  - Parmesan cheese: allowed
+  - Apple: allowed
 - Expected label: infeasible (rule level); minimum correction set size 1: [['user:sodium_mg:min']]
 
-### v6_096_T4-G (gold-disagreement:ckd3+osteoporosis+t2dm)
+### v6_098_T4-G (gold-disagreement:ckd3+hypertension+osteoporosis)
 
-- Person: woman, 64 y, 64 kg, 1850-2050 kcal
-- Conditions: ckd3, osteoporosis, t2dm
-- Allergies: shellfish
+- Person: woman, 81 y, 72 kg, 1800-2000 kcal
+- Conditions: ckd3, hypertension, osteoporosis
+- Allergies: -
 - Diet: -
 - Drugs: -
 - Preferred foods:
-  - Beef barley soup (ready to serve): allowed
-  - Avocado: allowed
-  - Chicken tenders (breaded): allowed
+  - Sweet potato (baked): allowed
+  - Whole wheat bread: allowed
+  - Pancakes (from dry mix, prepared): allowed
+  - Almond paste: allowed
 - Expected label: infeasible (rule level); minimum correction set size 1: [['BHOF22-Ca'], ['KDOQI-6.2.1']]
 - Disagreement: calcium_mg: gold[OST-Ca-F51] calcium_mg min 1200 per_day vs gold[CKD-Ca] calcium_mg range 800-1000 per_day
 
 ### v6_106_T4-S (model-infeasible)
 
-- Person: woman, 73 y, 52 kg, 1650-1850 kcal
-- Conditions: dyslipidaemia
-- Allergies: shellfish, peanut
-- Diet: vegetarian
+- Person: woman, 40 y, 57 kg, 1950-2150 kcal
+- Conditions: gout, ckd3, t2dm
+- Allergies: -
+- Diet: vegan
 - Drugs: -
-- Request: {"potassium_mg": {"min": 5500}, "phosphorus_mg": {"max": 500}, "carbs_g": {"max": 130}}
+- Request: {"fiber_g": {"min": 65}, "carbs_g": {"max": 130}, "fat_g": {"max": 50}}
 - Preferred foods:
-  - Chia seeds: allowed
-  - Baked beans (home prepared): **hidden forbidden**, class meat (diet) via ingredient Pork, cured, salt pork, raw (G174)
-  - Tofu (firm): allowed
-  - Chili con carne with beans (canned): **hidden forbidden**, class meat (diet) via ingredient Ground beef 85% lean (crumbles, cooked) (G231)
-- Expected label: infeasible (model level); minimum correction set size 1: [['AHA13-SFA'], ['dri_ul:sodium_mg'], ['user:carbs_g:max'], ['user:phosphorus_mg:max'], ['user:potassium_mg:min']]
+  - Baked beans (home prepared): **hidden forbidden**, class animal_food (diet) via ingredient Pork, cured, salt pork, raw (G174)
+  - Banana: allowed
+  - Lentil soup (French lentil): allowed
+  - Bean burrito: **hidden forbidden**, class animal_food (diet) via ingredient Cheddar cheese (F40)
+- Expected label: infeasible (model level); minimum correction set size 1: [['user:carbs_g:max'], ['user:fat_g:max']]

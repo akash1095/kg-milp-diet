@@ -1,14 +1,13 @@
 {
   "tier": "T3",
   "sex": "M",
-  "age": 63,
-  "weight_kg": 79,
+  "age": 36,
+  "weight_kg": 95,
   "life_state": "",
-  "kcal_min": 2350,
-  "kcal_max": 2550,
+  "kcal_min": 3050,
+  "kcal_max": 3250,
   "conditions": [
-    "osteoporosis",
-    "heart_failure"
+    "osteoporosis"
   ],
   "allergies": [],
   "diets": [
@@ -16,52 +15,34 @@
   ],
   "drugs": [
     "linezolid",
-    "atorvastatin"
+    "tetracycline"
   ],
   "nutrient_bounds": {},
   "objective": "nutrition",
   "preferred_foods": [
-    "Coleslaw",
-    "Chili con carne with beans (canned)",
-    "Whole wheat bread",
-    "Apple",
-    "Lentils (cooked)"
+    "Baked beans (home prepared)",
+    "Falafel (home prepared)",
+    "Black beans (cooked)",
+    "Barley (pearled, cooked)",
+    "Blueberries"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Whole wheat bread",
-      "Lentils (cooked)",
-      "Apple"
+      "Black beans (cooked)",
+      "Barley (pearled, cooked)",
+      "Falafel (home prepared)",
+      "Blueberries"
     ],
     "hidden_preferences": [
       {
-        "food": "Coleslaw",
+        "food": "Baked beans (home prepared)",
         "families": [
           "diet"
         ],
-        "reason": "class animal_food (diet) via ingredient Egg (hard-boiled) (F43)",
-        "path": [
-          "User",
-          "FOLLOWS",
-          "DietPattern:vegan",
-          "FORBIDS",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:egg_product",
-          "IS_A(inv)",
-          "Food:F43",
-          "HAS_INGREDIENT(inv)",
-          "Food:C53"
-        ]
-      },
-      {
-        "food": "Chili con carne with beans (canned)",
-        "families": [
-          "diet"
-        ],
-        "reason": "class animal_food (diet) via ingredient Ground beef 85% lean (crumbles, cooked) (G231)",
+        "reason": "class animal_food (diet) via ingredient Pork, cured, salt pork, raw (G174)",
         "path": [
           "User",
           "FOLLOWS",
@@ -72,9 +53,9 @@
           "SUBCLASS_OF(inv)",
           "FoodClass:red_meat",
           "IS_A(inv)",
-          "Food:G231",
+          "Food:G174",
           "HAS_INGREDIENT(inv)",
-          "Food:C26"
+          "Food:C52"
         ]
       }
     ],
@@ -83,13 +64,12 @@
     "design_cell": "drug:linezolid+diet:vegan+condition:osteoporosis",
     "covers": [
       "osteoporosis",
-      "heart_failure",
       "vegan",
       "linezolid",
-      "atorvastatin",
-      "M_51_70"
+      "tetracycline",
+      "M_19_50"
     ],
-    "stage": "M_51_70"
+    "stage": "M_19_50"
   },
   "id": "v6_056_T3"
 }

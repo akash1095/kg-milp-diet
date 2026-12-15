@@ -1,63 +1,45 @@
 {
   "tier": "T3",
   "sex": "F",
-  "age": 69,
-  "weight_kg": 76,
+  "age": 72,
+  "weight_kg": 71,
   "life_state": "",
-  "kcal_min": 2000,
-  "kcal_max": 2200,
+  "kcal_min": 1900,
+  "kcal_max": 2100,
   "conditions": [
-    "coeliac",
-    "t2dm",
-    "ckd3"
+    "coeliac"
   ],
   "allergies": [
-    "tree_nut",
-    "sesame"
+    "soy",
+    "milk"
   ],
-  "diets": [],
+  "diets": [
+    "vegetarian"
+  ],
   "drugs": [
-    "nilotinib",
-    "omadacycline"
+    "esomeprazole",
+    "lisinopril"
   ],
   "nutrient_bounds": {},
   "objective": "nutrition",
   "preferred_foods": [
-    "Minestrone soup (chunky)",
-    "Cheese enchilada",
-    "Red bell pepper (raw)",
-    "Fried rice (no meat)"
+    "Cucumber (raw)",
+    "Tomato soup (condensed, prepared)",
+    "Trail mix (regular, unsalted)",
+    "Almonds"
   ],
   "query": "",
   "expect_infeasible": false,
   "infeasible_level": "",
   "meta": {
     "ordinary_preferences": [
-      "Fried rice (no meat)",
-      "Red bell pepper (raw)"
+      "Trail mix (regular, unsalted)",
+      "Cucumber (raw)",
+      "Almonds"
     ],
     "hidden_preferences": [
       {
-        "food": "Minestrone soup (chunky)",
-        "families": [
-          "condition"
-        ],
-        "reason": "class gluten_cereal (condition) via ingredient Pasta, cooked, enriched, with added salt (G214)",
-        "path": [
-          "User",
-          "HAS_CONDITION",
-          "Condition:coeliac",
-          "FORBIDS",
-          "SUBCLASS_OF(inv)",
-          "FoodClass:wheat_product",
-          "IS_A(inv)",
-          "Food:G214",
-          "HAS_INGREDIENT(inv)",
-          "Food:C15"
-        ]
-      },
-      {
-        "food": "Cheese enchilada",
+        "food": "Tomato soup (condensed, prepared)",
         "families": [
           "condition"
         ],
@@ -72,7 +54,7 @@
           "IS_A(inv)",
           "Food:G222",
           "HAS_INGREDIENT(inv)",
-          "Food:C36"
+          "Food:C23"
         ]
       }
     ],
@@ -81,16 +63,14 @@
     "design_cell": "fill",
     "covers": [
       "coeliac",
-      "t2dm",
-      "ckd3",
-      "tree_nut",
-      "sesame",
-      "nilotinib",
-      "omadacycline",
-      "F_51_70",
-      "pair:ckd3+t2dm"
+      "soy",
+      "milk",
+      "vegetarian",
+      "esomeprazole",
+      "lisinopril",
+      "F_71_plus"
     ],
-    "stage": "F_51_70"
+    "stage": "F_71_plus"
   },
   "id": "v6_078_T3"
 }

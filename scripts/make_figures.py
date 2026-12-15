@@ -158,9 +158,14 @@ def fig_scale(rows: list[dict]) -> None:
 def fig_pareto(rows: list[dict]) -> None:
     fig, ax = plt.subplots(figsize=(3.8, 2.6))
     names = {"v6_frontier_t2dm_ckd3": "Diabetes + kidney disease", "v6_011_T2": "Kidney disease + dialysis",
-             "v6_056_T3": "Vegan diet + osteoporosis + linezolid", "v6_005_T1": "Pregnancy (no condition)"}
+             "v6_052_T3": "Vegan diet + osteoporosis", "v6_005_T1": "Pregnancy (no condition)"}
     for (pid, lab), color in zip(names.items(), (S1, S2, S3, S4)):
-        pts = sorted((r["cost"], r["phi1"], bool(r["proven"])) for r in rows if r["profile"] == pid)
+        allp = sorted((r["cost"], r["phi1"], bool(r["proven"])) for r in rows if r["profile"] == pid)
+        pts, best = [], float("inf")   # non-dominated points only (same rule as make_tables.pareto)
+        for p in allp:
+            if p[1] < best - 1e-6:
+                pts.append(p)
+                best = p[1]
         if pts:
             ax.plot([p[0] for p in pts], [p[1] for p in pts], "-", color=color, lw=2, label=lab)
             for x, y, ok in pts:   # filled = proven optimal within the gap; hollow = time limit reached

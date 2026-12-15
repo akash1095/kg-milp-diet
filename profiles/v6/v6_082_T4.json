@@ -1,11 +1,11 @@
 {
   "tier": "T4",
-  "sex": "M",
-  "age": 79,
-  "weight_kg": 62,
+  "sex": "F",
+  "age": 51,
+  "weight_kg": 73,
   "life_state": "",
-  "kcal_min": 2000,
-  "kcal_max": 2200,
+  "kcal_min": 2050,
+  "kcal_max": 2250,
   "conditions": [
     "hypertension"
   ],
@@ -19,16 +19,20 @@
   },
   "objective": "nutrition",
   "preferred_foods": [
-    "Peanut butter",
-    "Cheese lasagna (frozen)"
+    "Cottage cheese (low fat)",
+    "Lentil soup (French lentil)",
+    "Macaroni and cheese (prepared)",
+    "Cucumber (raw)"
   ],
   "query": "",
   "expect_infeasible": true,
   "infeasible_level": "rule",
   "meta": {
     "ordinary_preferences": [
-      "Peanut butter",
-      "Cheese lasagna (frozen)"
+      "Cottage cheese (low fat)",
+      "Lentil soup (French lentil)",
+      "Cucumber (raw)",
+      "Macaroni and cheese (prepared)"
     ],
     "hidden_preferences": [],
     "expected_mcs": [
@@ -59,9 +63,9 @@
     "reference": "brute-force enumeration, <=3 statement groups",
     "covers": [
       "hypertension",
-      "M_71_plus"
+      "F_51_70"
     ],
-    "stage": "M_71_plus"
+    "stage": "F_51_70"
   },
   "id": "v6_082_T4"
 }
