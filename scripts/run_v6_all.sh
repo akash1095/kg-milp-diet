@@ -31,12 +31,10 @@ step() {
     echo "[$(date +%H:%M:%S)] END   ${name} (exit ${exit_code})" | tee -a "$log"
 }
 
-step "ladder (main table)" poetry run python scripts/run_all.py ladder --profiles profiles/v6 --results results_v6 --jobs 6
-step "solvers"             poetry run python scripts/run_all.py solvers --profiles profiles/v6 --results results_v6 --jobs 6
-step "sensitivity"         poetry run python scripts/run_all.py sensitivity --profiles profiles/v6 --results results_v6 --jobs 6
-step "scale"               poetry run python scripts/run_all.py scale --profiles profiles/v6 --results results_v6 --jobs 6
-step "pareto"              poetry run python scripts/run_all.py pareto --profiles profiles/v6 --results results_v6 --jobs 6
-step "make figures"        poetry run python scripts/make_figures.py --results results_v6 --output paper/kbs_draft/figures
-step "make tables"         poetry run python paper/kbs_draft/tools/make_tables.py --results results_v6 --output paper/kbs_draft/tables
+step "ladder (main table)" poetry run python scripts/run_all.py ladder --profiles profiles/v6 --results results_v6 --jobs 9
+step "solvers"             poetry run python scripts/run_all.py solvers --profiles profiles/v6 --results results_v6 --jobs 9
+step "sensitivity"         poetry run python scripts/run_all.py sensitivity --profiles profiles/v6 --results results_v6 --jobs 9
+step "scale"               poetry run python scripts/run_all.py scale --profiles profiles/v6 --results results_v6 --jobs 9
+step "pareto"              poetry run python scripts/run_all.py pareto --profiles profiles/v6_frontier --results results_v6 --jobs 9
 
 echo "[$(date +%H:%M:%S)] ALL DONE" | tee -a "$log"

@@ -465,3 +465,101 @@ figures in /Users/akash.sujith/research/kg-milp-diet/results_v6/figures
 476 macros -> /Users/akash.sujith/research/kg-milp-diet/paper/kbs_draft/generated/numbers.tex
 [18:10:49] END   make tables (exit 0)
 [18:10:49] ALL DONE
+[00:39:06] START ladder (main table)
+[00:39:07] ladder: 110 profiles x 5 systems
+[01:25:17] ladder done: 660 rows
+[01:25:17] END   ladder (main table) (exit 0)
+[01:25:17] START solvers
+[01:25:18] solvers: highs
+[01:36:42] solvers: cbc
+[01:55:29] solvers: cpsat
+[02:24:35] solvers: jaya
+[02:40:17] solvers done
+[02:40:17] END   solvers (exit 0)
+[02:40:17] START sensitivity
+[02:40:18] sensitivity weighted delta=0.0 w=0.0: 80 profiles
+[02:46:14] sensitivity weighted delta=0.0 w=0.1: 80 profiles
+[02:49:26] sensitivity weighted delta=0.0 w=0.25: 80 profiles
+[02:51:56] sensitivity weighted delta=0.0 w=0.5: 80 profiles
+[02:53:44] sensitivity weighted delta=0.0 w=1.0: 80 profiles
+[02:55:23] sensitivity weighted delta=0.0 w=2.0: 80 profiles
+[02:56:02] sensitivity lex delta=0.0 w=0.5: 80 profiles
+[03:01:35] sensitivity lex delta=0.05 w=0.5: 80 profiles
+[03:07:02] sensitivity lex delta=0.25 w=0.5: 80 profiles
+[03:12:19] sensitivity done
+[03:12:19] END   sensitivity (exit 0)
+[03:12:19] START scale
+[03:12:23] scale n50 highs v6_009_T2: optimal 3507 ms
+[03:12:25] scale n50 highs v6_018_T2: optimal 2160 ms
+[03:12:26] scale n50 highs v6_027_T2: optimal 979 ms
+[03:12:28] scale n50 highs v6_036_T2: optimal 2023 ms
+[03:12:31] scale n50 highs v6_045_T3: optimal 2770 ms
+[03:12:32] scale n50 highs v6_054_T3: optimal 955 ms
+[03:12:33] scale n50 highs v6_063_T3: optimal 1037 ms
+[03:12:34] scale n50 highs v6_072_T3: optimal 737 ms
+[03:13:11] scale n50 cpsat v6_009_T2: optimal 37310 ms
+[03:13:19] scale n50 cpsat v6_018_T2: optimal 7958 ms
+[03:13:21] scale n50 cpsat v6_027_T2: optimal 1487 ms
+[03:13:41] scale n50 cpsat v6_036_T2: optimal 20570 ms
+[03:13:45] scale n50 cpsat v6_045_T3: optimal 3969 ms
+[03:13:46] scale n50 cpsat v6_054_T3: optimal 505 ms
+[03:13:49] scale n50 cpsat v6_063_T3: optimal 3182 ms
+[03:13:51] scale n50 cpsat v6_072_T3: optimal 2017 ms
+[03:14:29] scale n500 highs v6_009_T2: optimal 38103 ms
+[03:14:33] scale n500 highs v6_018_T2: optimal 4402 ms
+[03:14:39] scale n500 highs v6_027_T2: optimal 5158 ms
+[03:14:44] scale n500 highs v6_036_T2: optimal 5591 ms
+[03:15:09] scale n500 highs v6_045_T3: optimal 25300 ms
+[03:15:16] scale n500 highs v6_054_T3: optimal 6890 ms
+[03:15:19] scale n500 highs v6_063_T3: optimal 2174 ms
+[03:15:22] scale n500 highs v6_072_T3: optimal 3055 ms
+[03:16:42] scale n500 cpsat v6_009_T2: optimal 80186 ms
+[03:17:03] scale n500 cpsat v6_018_T2: optimal 20822 ms
+[03:17:14] scale n500 cpsat v6_027_T2: optimal 10915 ms
+[03:17:34] scale n500 cpsat v6_036_T2: optimal 20890 ms
+[03:18:07] scale n500 cpsat v6_045_T3: optimal 32870 ms
+[03:18:25] scale n500 cpsat v6_054_T3: optimal 17749 ms
+[03:18:36] scale n500 cpsat v6_063_T3: optimal 10968 ms
+[03:18:46] scale n500 cpsat v6_072_T3: optimal 9907 ms
+[03:19:12] scale n2000 highs v6_009_T2: optimal 26253 ms
+[03:19:36] scale n2000 highs v6_018_T2: optimal 23305 ms
+[03:20:00] scale n2000 highs v6_027_T2: optimal 24141 ms
+[03:20:11] scale n2000 highs v6_036_T2: optimal 11144 ms
+[03:20:44] scale n2000 highs v6_045_T3: optimal 33416 ms
+[03:20:57] scale n2000 highs v6_054_T3: optimal 12405 ms
+[03:21:09] scale n2000 highs v6_063_T3: optimal 12057 ms
+[03:21:22] scale n2000 highs v6_072_T3: optimal 13595 ms
+[03:22:43] scale n2000 cpsat v6_009_T2: optimal 80965 ms
+[03:23:10] scale n2000 cpsat v6_018_T2: optimal 27092 ms
+[03:23:39] scale n2000 cpsat v6_027_T2: optimal 28818 ms
+[03:24:08] scale n2000 cpsat v6_036_T2: optimal 29094 ms
+[03:25:21] scale n2000 cpsat v6_045_T3: optimal 72562 ms
+[03:25:46] scale n2000 cpsat v6_054_T3: optimal 25371 ms
+[03:26:14] scale n2000 cpsat v6_063_T3: optimal 27956 ms
+[03:26:56] scale n2000 cpsat v6_072_T3: optimal 41598 ms
+[03:27:42] scale all highs v6_009_T2: optimal 45725 ms
+[03:28:12] scale all highs v6_018_T2: optimal 30558 ms
+[03:28:42] scale all highs v6_027_T2: optimal 29324 ms
+[03:29:10] scale all highs v6_036_T2: optimal 28518 ms
+[03:29:59] scale all highs v6_045_T3: optimal 48557 ms
+[03:30:14] scale all highs v6_054_T3: optimal 15388 ms
+[03:30:44] scale all highs v6_063_T3: optimal 29489 ms
+[03:31:11] scale all highs v6_072_T3: optimal 27504 ms
+[03:32:36] scale all cpsat v6_009_T2: optimal 85218 ms
+[03:33:21] scale all cpsat v6_018_T2: optimal 44655 ms
+[03:34:40] scale all cpsat v6_027_T2: optimal 79133 ms
+[03:35:23] scale all cpsat v6_036_T2: optimal 42574 ms
+[03:36:48] scale all cpsat v6_045_T3: optimal 85303 ms
+[03:37:28] scale all cpsat v6_054_T3: optimal 39340 ms
+[03:38:52] scale all cpsat v6_063_T3: optimal 84839 ms
+[03:39:37] scale all cpsat v6_072_T3: optimal 44366 ms
+[03:39:37] scale done
+[03:39:37] END   scale (exit 0)
+[03:39:37] START pareto
+[03:43:53] pareto v6_frontier_t2dm_ckd3: 15 points
+[03:45:24] pareto v6_011_T2: 15 points
+[03:46:47] pareto v6_052_T3: 15 points
+[03:49:10] pareto v6_005_T1: 15 points
+[03:49:10] pareto done
+[03:49:10] END   pareto (exit 0)
+[03:49:10] ALL DONE
