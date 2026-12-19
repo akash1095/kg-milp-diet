@@ -1,0 +1,47 @@
+{
+  "tier": "T2",
+  "sex": "F",
+  "age": 66,
+  "weight_kg": 56,
+  "life_state": "",
+  "kcal_min": 1800,
+  "kcal_max": 2000,
+  "conditions": [
+    "t2dm",
+    "ckd3"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Peanut sauce (peanut butter and soy sauce)",
+    "Hummus (home prepared)",
+    "Red bell pepper (raw)",
+    "Tofu (firm)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Hummus (home prepared)",
+      "Peanut sauce (peanut butter and soy sauce)",
+      "Red bell pepper (raw)",
+      "Tofu (firm)"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "frontier:t2dm+ckd3",
+    "stage": "F_51_70",
+    "covers": [
+      "t2dm",
+      "ckd3",
+      "pair:ckd3+t2dm",
+      "F_51_70"
+    ]
+  },
+  "id": "v6_frontier_t2dm_ckd3"
+}

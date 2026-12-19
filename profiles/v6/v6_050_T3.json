@@ -1,0 +1,93 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 20,
+  "weight_kg": 54,
+  "life_state": "lactating",
+  "kcal_min": 2450,
+  "kcal_max": 2650,
+  "conditions": [
+    "hypertension",
+    "t2dm",
+    "coeliac"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [
+    "carbidopa_levodopa",
+    "orlistat"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Banana",
+    "Cheese sauce (from recipe)",
+    "Salisbury steak with gravy (frozen)",
+    "Chili con carne with beans (canned)",
+    "White rice (cooked)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Banana",
+      "Chili con carne with beans (canned)",
+      "White rice (cooked)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Cheese sauce (from recipe)",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C46"
+        ]
+      },
+      {
+        "food": "Salisbury steak with gravy (frozen)",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C58"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:hypertension+t2dm",
+    "covers": [
+      "hypertension",
+      "t2dm",
+      "coeliac",
+      "carbidopa_levodopa",
+      "orlistat",
+      "F_lactating_19_50",
+      "pair:hypertension+t2dm"
+    ],
+    "stage": "F_lactating_19_50"
+  },
+  "id": "v6_050_T3"
+}

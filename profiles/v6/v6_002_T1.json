@@ -1,0 +1,41 @@
+{
+  "tier": "T1",
+  "sex": "F",
+  "age": 69,
+  "weight_kg": 75,
+  "life_state": "",
+  "kcal_min": 2000,
+  "kcal_max": 2200,
+  "conditions": [],
+  "allergies": [],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Potato salad with egg",
+    "Chickpeas (cooked)",
+    "Milk (2% fat)",
+    "Strawberries"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Strawberries",
+      "Chickpeas (cooked)",
+      "Potato salad with egg",
+      "Milk (2% fat)"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "stage:F_51_70",
+    "covers": [
+      "F_51_70"
+    ],
+    "stage": "F_51_70"
+  },
+  "id": "v6_002_T1"
+}

@@ -1,0 +1,34 @@
+rule,kind,owner,include,exclude,note
+allergy_peanut,allergy,peanut,FOODON_00002099,,peanut food product
+allergy_tree_nut,allergy,tree_nut,FOODON_00001172,FOODON_00001264,nut food product minus legume food product (FDA tree nuts exclude peanut)
+allergy_almond,allergy,almond,FOODON_00001587,,almond nut food product
+allergy_cashew,allergy,cashew,FOODON_00001688,,cashew nut food product
+allergy_walnut,allergy,walnut,FOODON_00002338,,walnut food product
+allergy_pine_nut,allergy,pine_nut,FOODON_00002280,,stone pine nut food product
+allergy_milk,allergy,milk,FOODON_00001256,,dairy food product
+allergy_egg,allergy,egg,FOODON_00001105|FOODON_00001274,,avian egg food product
+allergy_fish,allergy,fish,FOODON_00001248,,fish food product
+allergy_salmon,allergy,salmon,FOODON_00001623|FOODON_00002220,,atlantic salmon food product
+allergy_tuna,allergy,tuna,FOODON_00002320,,tuna food product
+allergy_cod,allergy,cod,FOODON_00001750,,cod food product (includes pollock in FoodOn)
+diet_vegan,diet,vegan,FOODON_00001092|FOODON_00001176|FOODON_03420164,,"vertebrate, invertebrate, or animal material (covers food products, meat cuts, organs, dairy, and eggs)"
+diet_vegetarian,diet,vegetarian,FOODON_00001006|FOODON_00001248|FOODON_00001293|FOODON_00001792|FOODON_00002044|FOODON_00001283|FOODON_02010107|FOODON_00004436|FOODON_02020751|FOODON_02020656|FOODON_02020719|FOODON_02020094|FOODON_02020637,,"mammalian meat, poultry/game birds, fish, shellfish/crustacean/mollusc, or animal meat cuts & organs (excludes avian eggs)"
+diet_jain,diet,jain,FOODON_00001006|FOODON_00001248|FOODON_00001293|FOODON_00001274|FOODON_00001147|FOODON_00001792|FOODON_00002044|FOODON_00001283|FOODON_02010107|FOODON_00004436|FOODON_02020751|FOODON_02020656|FOODON_02020719|FOODON_02020094|FOODON_02020637|FOODON_00002324,,"meat, poultry/game birds, fish, shellfish, egg, animal cuts/organs, or plant root food product (incl. turnip, filed under brassica in FoodOn)"
+drug_phenelzine,drug,phenelzine,FOODON_00001027|FOODON_03302978,,"aged cheeses (cheddar, parmesan); FDA Nardil (phenelzine) label: avoid high-tyramine foods such as aged cheeses"
+condition_coeliac,condition,coeliac,FOODON_00001141|FOODON_00003395|FOODON_00002352|FOODON_00001907|FOODON_00001211|FOODON_00001191|FOODON_00001190|FOODON_00003734,FOODON_00005555,"wheat (incl. bread, bulgur, pasta minus rice noodle, gluten), barley, or rye (incl. rye kernel) food product (ACG 2023)"
+allergy_wheat,allergy,wheat,FOODON_00001141|FOODON_00003395|FOODON_00002352|FOODON_00001907|FOODON_00001211,FOODON_00005555,"wheat food product, multi-component wheat (bread/bun), wheat cereal (bulgur), gluten refined, or pasta food product minus rice noodle (FOODON_00005555)"
+allergy_soy,allergy,soy,FOODON_00002266|FOODON_03304996,,soybean food product or soybean material (covers both food products and soy ingredients)
+allergy_sesame,allergy,sesame,FOODON_00002232,,sesame food product
+allergy_shellfish,allergy,shellfish,FOODON_00001792,,crustacean food product
+allergy_shrimp,allergy,shrimp,FOODON_00002239,,shrimp food product
+allergy_crab,allergy,crab,FOODON_02021444,,crab food product (replaces obsolete FOODON_00001785)
+allergy_lobster,allergy,lobster,FOODON_00002007,,lobster food product
+allergy_mollusc,allergy,mollusc,FOODON_00002044,,mollusc food product
+allergy_pecan,allergy,pecan,FOODON_00002107,,pecan nut food product
+allergy_pistachio,allergy,pistachio,FOODON_03301825,,pistachio nut (food product)
+allergy_brazil_nut,allergy,brazil_nut,FOODON_00001663,,brazil nut food product
+drug_linezolid,drug,linezolid,FOODON_00001027|FOODON_03302978,,"aged cheeses (cheddar, parmesan), as for phenelzine; FDA label: avoid large amounts of high-tyramine foods such as aged cheeses"
+drug_tranylcypromine,drug,tranylcypromine,FOODON_00001027|FOODON_03302978,,"aged cheeses (cheddar, parmesan), as for phenelzine; Parnate label: high-tyramine foods"
+drug_selegiline,drug,selegiline,FOODON_00001027|FOODON_03302978,,"aged cheeses (cheddar, parmesan), as for phenelzine; Emsam label: high-tyramine foods"
+drug_isocarboxazid,drug,isocarboxazid,FOODON_00001013,,any cheese (Marplan label lists cheese); FoodOn cheese food product
+drug_isoniazid,drug,isoniazid,FOODON_00001013,,any cheese (isoniazid label: tyramine in cheese); FoodOn cheese food product

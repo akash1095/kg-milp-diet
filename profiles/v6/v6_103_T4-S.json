@@ -1,0 +1,102 @@
+{
+  "tier": "T4-S",
+  "sex": "M",
+  "age": 34,
+  "weight_kg": 83,
+  "life_state": "",
+  "kcal_min": 2850,
+  "kcal_max": 3050,
+  "conditions": [],
+  "diets": [
+    "jain"
+  ],
+  "allergies": [
+    "wheat",
+    "tree_nut"
+  ],
+  "drugs": [],
+  "nutrient_bounds": {
+    "carbs_g": {
+      "max": 130
+    },
+    "phosphorus_mg": {
+      "max": 600
+    },
+    "protein_g": {
+      "min": 100
+    }
+  },
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Tomato soup (condensed, prepared)",
+    "Cucumber (raw)",
+    "Brown rice (cooked)",
+    "Milk (2% fat)"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "model",
+  "meta": {
+    "ordinary_preferences": [
+      "Cucumber (raw)",
+      "Brown rice (cooked)",
+      "Milk (2% fat)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Tomato soup (condensed, prepared)",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen wheat (allergy) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:wheat",
+          "HAS_ALLERGEN(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C23"
+        ]
+      }
+    ],
+    "design_cell": "model-infeasible",
+    "expected_mcs": [
+      [
+        "user:phosphorus_mg:max"
+      ],
+      [
+        "user:protein_g:min"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:phosphorus_mg:max"
+      ],
+      [
+        "user:protein_g:min"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg",
+      "user:carbs_g:max",
+      "user:phosphorus_mg:max",
+      "user:protein_g:min"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "wheat",
+      "tree_nut",
+      "jain",
+      "M_19_50"
+    ],
+    "stage": "M_19_50"
+  },
+  "id": "v6_103_T4-S"
+}

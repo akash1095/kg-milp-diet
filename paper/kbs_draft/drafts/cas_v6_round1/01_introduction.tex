@@ -1,0 +1,33 @@
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+% =====================================================================
+
+\pid{1.1}Optimisation models for personalised decisions often take constraints from guidance whose rules interact, and a model that misses one interaction can return a plan that looks valid yet breaks the guidance.
+In chronic kidney disease (CKD) without dialysis, protein is held at 0.55 to 0.60\,g/kg of body weight, whereas the same guideline sets 1.0 to 1.2\,g/kg for a patient on dialysis~\citep{Ikizler2020KDOQI}.
+A model that enforces both ranges has no solution, and if a repair then relaxes the dialysis range, the plan contains too little protein while the conflict report still names a real guideline statement.
+Rules also name classes: an allergy to tree nuts excludes every nut and every dish that contains one.
+Guidelines are written one disease at a time and rarely address comorbidity~\citep{Lugtenberg2011}, so combining them is left to whoever builds the model, and a model coded by hand must be rebuilt for each new combination of conditions.
+
+\pid{1.2}Existing methods each cover part of this problem.
+Diet optimisation assumes that a modeller has already translated the guidance into a fixed constraint set for a population~\citep{Gazan2018,Donkor2023}.
+Graph-grounded optimisation reads the coefficients of a model from a property graph, but the modeller still writes the model's structure~\citep{Mandarapu2026GGO}.
+Knowledge-based meal planners use ontologies and rules to decide which foods are admissible before an optimiser chooses quantities~\citep{Stefanidis2022PROTEIN,Amiri2023}, so the rules filter the input, never become constraints, and lose the link between a daily limit and its source.
+Infeasibility analysis explains conflicts among model rows~\citep{Chinneck2008,Junker2004}, which carry no record of the statements behind them.
+
+\pid{1.3}This paper treats a knowledge graph (KG) as a knowledge base whose rules decide which constraints each instance receives, and compiles the result into an optimisation model.
+The method rests on one property of the target problems: whether a rule applies depends only on attributes of the instance, such as conditions, treatments, allergies, drugs and body weight, never on the decision variables.
+All KG reasoning, namely class and ingredient closure, the evaluation of \emph{only if} and \emph{except if} conditions and the merging of bounds, can therefore run before any solver call, so the model stays linear and a rule that does not apply never reaches it.
+This is the pre-materialised pattern of graph-grounded optimisation~\citep{Mandarapu2026GGO}, with queries that return constraints derived from rules where that work returns coefficients read from data; building optimisation models from a KG is not claimed as new.
+Because every row is emitted from a rule and carries its provenance, an infeasible model can be repaired by relaxing a smallest set of source statements, which the repair names.
+
+\pid{1.4}The paper makes four contributions, each tested in a case study on multimorbid diet planning with \rNProfiles{} synthetic profiles and a gold reference built from cited guidelines:
+\begin{enumerate}[(i)]
+  \item a compilation of class hierarchies, ingredient composition and conditional rules into linear constraints, whose ablations show that the knowledge in the graph decides plan safety: without closure \rSvrNoClos\% of plans broke a gold rule, and without conditions every rule-feasible dialysis profile received a wrongly repaired plan (Sections~\ref{sec:m-excl}, \ref{sec:m-rules} and \ref{sec:r-rq1});
+  \item a soundness guarantee for the compiled model, matched empirically by no gold-rule violation in \rNFull{} planned rule-feasible profiles and a rule-set F1 of \rFoneFull{} (Sections~\ref{sec:m-props} and \ref{sec:r-gold});
+  \item constraint-level provenance and a repair that returns a minimum, preferred set of source statements, confirmed by exhaustive enumeration on all \rNConflict{} conflict profiles (Sections~\ref{sec:m-repair} and \ref{sec:r-rq3});
+  \item a solver-neutral model on which HiGHS, CBC and CP-SAT reach the same adequacy wherever both runs prove the first stages, with a heuristic as contrast (Sections~\ref{sec:m-solvers} and \ref{sec:r-rq4}).
+\end{enumerate}
+
+\pid{1.5}The gold reference tests whether the compiled models are faithful to cited rules; it is not a clinical validation, and the study does not test patient outcomes, acceptance by patients or the judgement of dietitians.
+Section~\ref{sec:related} reviews related work, Section~\ref{sec:problem} states the problem in domain-free terms, Section~\ref{sec:method} describes the method, Section~\ref{sec:case} instantiates it for diet planning, and Sections~\ref{sec:results} to \ref{sec:conclusion} report, discuss and conclude.

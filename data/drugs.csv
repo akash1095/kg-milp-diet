@@ -1,3 +1,31 @@
 drug_id,label,code,aliases
-warfarin,Warfarin,B01AA03,coumadin
-phenelzine,Phenelzine (MAOI),N06AF03,maoi|nardil
+warfarin,Warfarin,B01AA03,coumadin|jantoven
+atorvastatin,Atorvastatin,C10AA05,lipitor
+ciprofloxacin,Ciprofloxacin,J01MA02,cipro|cipro_xr
+dolutegravir,Dolutegravir,J05AJ03,tivicay|tivicay_pd
+levothyroxine,Levothyroxine,H03AA01,synthroid|levo-t|tirosint
+spironolactone,Spironolactone,C03DA01,aldactone
+lisinopril,Lisinopril,C09AA03,zestril|prinivil
+alendronate,Alendronate,M05BA04,fosamax|alendronic_acid
+nilotinib,Nilotinib,L01EA03,tasigna
+prednisolone,Prednisolone,H02AB06,orapred|prelone|millipred
+carbidopa_levodopa,Carbidopa-Levodopa,N04BA02,sinemet|crexont|dhivy
+digoxin,Digoxin,C01AA05,lanoxin
+orlistat,Orlistat,A08AB01,xenical|alli
+linezolid,Linezolid,J01XX08,zyvox
+lithium,Lithium,N05AN01,lithobid|eskalith
+tetracycline,Tetracycline,J01AA07,sumycin|achromycin
+rifampin,Rifampin,J04AB02,rifadin|rifampicin
+omadacycline,Omadacycline,J01AA15,nuzyra
+phenelzine,Phenelzine,N06AF03,nardil
+tranylcypromine,Tranylcypromine,N06AF04,parnate
+isocarboxazid,Isocarboxazid,N06AF01,marplan
+selegiline,Selegiline,N04BD01,emsam|zelapar|eldepryl
+furosemide,Furosemide,C03CA01,lasix
+hydrochlorothiazide,Hydrochlorothiazide,C03AA03,microzide|inzirqo|hctz
+esomeprazole,Esomeprazole,A02BC05,nexium
+cyclosporine,Cyclosporine,L04AD01,neoral|sandimmune|ciclosporin
+phenytoin,Phenytoin,N03AB02,dilantin
+isoniazid,Isoniazid,J04AC01,inh|nydrazid
+baloxavir,Baloxavir marboxil,J05AX25,xofluza
+eltrombopag,Eltrombopag,B02BX05,promacta|alvaiz

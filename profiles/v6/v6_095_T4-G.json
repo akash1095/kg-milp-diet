@@ -1,0 +1,84 @@
+{
+  "tier": "T4-G",
+  "sex": "F",
+  "age": 78,
+  "weight_kg": 56,
+  "life_state": "",
+  "kcal_min": 1650,
+  "kcal_max": 1850,
+  "conditions": [
+    "ckd3",
+    "kidney_transplant",
+    "osteoporosis"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Barley (pearled, cooked)",
+    "Apple"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "rule",
+  "meta": {
+    "ordinary_preferences": [
+      "Barley (pearled, cooked)",
+      "Apple"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [
+      [
+        "BHOF22-Ca"
+      ],
+      [
+        "KDOQI-6.2.1"
+      ]
+    ],
+    "mcs_size": 1,
+    "design_cell": "gold-disagreement:ckd3+kidney_transplant+osteoporosis",
+    "disagreements": [
+      [
+        "calcium_mg",
+        "gold[OST-Ca-F51] calcium_mg min 1200 per_day",
+        "gold[CKD-Ca] calcium_mg range 800-1000 per_day"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "BHOF22-Ca"
+      ],
+      [
+        "KDOQI-6.2.1"
+      ]
+    ],
+    "rule_groups": [
+      "BHOF22-Ca",
+      "KDOQI-3.0.1",
+      "KDOQI-3.1.1-CKD3",
+      "KDOQI-3.1.1-KTx",
+      "KDOQI-6.2.1",
+      "KDOQI-6.5.1",
+      "KDOQI-6.5.1-KTx",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "ckd3",
+      "kidney_transplant",
+      "osteoporosis",
+      "F_71_plus",
+      "pair:ckd3+kidney_transplant",
+      "pair:ckd3+osteoporosis"
+    ],
+    "stage": "F_71_plus"
+  },
+  "id": "v6_095_T4-G"
+}

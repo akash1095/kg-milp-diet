@@ -1,0 +1,42 @@
+{
+  "tier": "T2",
+  "sex": "F",
+  "age": 63,
+  "weight_kg": 72,
+  "life_state": "",
+  "kcal_min": 1950,
+  "kcal_max": 2150,
+  "conditions": [],
+  "allergies": [
+    "fish"
+  ],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Lentils (cooked)",
+    "Black beans (cooked)",
+    "Sunflower seeds"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Sunflower seeds",
+      "Lentils (cooked)",
+      "Black beans (cooked)"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "allergen:fish",
+    "covers": [
+      "fish",
+      "F_51_70"
+    ],
+    "stage": "F_51_70"
+  },
+  "id": "v6_024_T2"
+}

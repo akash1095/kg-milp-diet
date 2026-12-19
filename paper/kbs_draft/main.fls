@@ -1,0 +1,7 @@
+PWD /sessions/rcw-01e4yytqi3f3uwzc7ib4zrys/mnt/kg-milp-diet/paper/kbs_draft
+INPUT /etc/texmf/web2c/texmf.cnf
+INPUT /usr/share/texmf/web2c/texmf.cnf
+INPUT /usr/share/texlive/texmf-dist/web2c/texmf.cnf
+INPUT /var/lib/texmf/web2c/pdftex/pdflatex.fmt
+INPUT main.tex
+OUTPUT main.log

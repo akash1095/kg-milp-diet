@@ -1,0 +1,565 @@
+[00:18:19] START ladder (main table)
+[00:18:20] ladder: 110 profiles x 6 systems
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+[00:52:54] ladder done: 770 rows
+[00:52:54] END   ladder (main table) (exit 0)
+[00:52:54] START solvers
+[00:52:55] solvers: highs
+[00:59:50] solvers: cbc
+[01:18:35] solvers: cpsat
+[08:47:26] START ladder (main table)
+[08:47:27] ladder: 110 profiles x 6 systems
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+[09:21:04] ladder done: 770 rows
+[09:21:04] END   ladder (main table) (exit 0)
+[09:21:04] START solvers
+[09:21:05] solvers: highs
+[09:27:50] solvers: cbc
+[09:46:21] solvers: cpsat
+[10:19:42] solvers: jaya
+[10:52:25] solvers done
+[10:52:26] END   solvers (exit 0)
+[10:52:26] START sensitivity
+[10:52:27] sensitivity weighted delta=0.0 w=0.0: 80 profiles
+[10:54:06] sensitivity weighted delta=0.0 w=0.1: 80 profiles
+[10:55:56] sensitivity weighted delta=0.0 w=0.25: 80 profiles
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+[10:58:19] sensitivity weighted delta=0.0 w=0.5: 80 profiles
+[11:00:15] sensitivity weighted delta=0.0 w=1.0: 80 profiles
+[11:02:02] sensitivity weighted delta=0.0 w=2.0: 80 profiles
+[11:02:45] sensitivity lex delta=0.0 w=0.5: 80 profiles
+[11:06:49] sensitivity lex delta=0.05 w=0.5: 80 profiles
+[11:10:03] sensitivity lex delta=0.25 w=0.5: 80 profiles
+[11:12:50] sensitivity done
+[11:12:50] END   sensitivity (exit 0)
+[11:12:50] START scale
+[11:12:52] scale n50 highs v6_009_T2: optimal 954 ms
+[11:12:54] scale n50 highs v6_018_T2: optimal 1925 ms
+[11:12:55] scale n50 highs v6_027_T2: optimal 858 ms
+[11:12:56] scale n50 highs v6_036_T2: optimal 1471 ms
+[11:12:58] scale n50 highs v6_045_T3: optimal 1709 ms
+[11:12:58] scale n50 highs v6_054_T3: optimal 274 ms
+[11:12:59] scale n50 highs v6_063_T3: optimal 847 ms
+[11:13:00] scale n50 highs v6_072_T3: optimal 1228 ms
+[11:13:04] scale n50 cpsat v6_009_T2: optimal 3711 ms
+[11:13:11] scale n50 cpsat v6_018_T2: optimal 6800 ms
+[11:13:12] scale n50 cpsat v6_027_T2: optimal 1130 ms
+[11:13:19] scale n50 cpsat v6_036_T2: optimal 6996 ms
+[11:13:20] scale n50 cpsat v6_045_T3: optimal 1113 ms
+[11:13:20] scale n50 cpsat v6_054_T3: optimal 460 ms
+[11:13:21] scale n50 cpsat v6_063_T3: optimal 719 ms
+[11:13:21] scale n50 cpsat v6_072_T3: optimal 241 ms
+[11:13:43] scale n500 highs v6_009_T2: optimal 22115 ms
+[11:13:48] scale n500 highs v6_018_T2: optimal 4580 ms
+[11:13:54] scale n500 highs v6_027_T2: optimal 5475 ms
+[11:13:59] scale n500 highs v6_036_T2: optimal 5028 ms
+[11:14:20] scale n500 highs v6_045_T3: optimal 21710 ms
+[11:14:23] scale n500 highs v6_054_T3: optimal 2452 ms
+[11:14:25] scale n500 highs v6_063_T3: optimal 2792 ms
+[11:14:27] scale n500 highs v6_072_T3: optimal 1399 ms
+[11:14:51] scale n500 cpsat v6_009_T2: optimal 23860 ms
+[11:15:06] scale n500 cpsat v6_018_T2: optimal 15701 ms
+[11:15:27] scale n500 cpsat v6_027_T2: optimal 21001 ms
+[11:15:38] scale n500 cpsat v6_036_T2: optimal 10298 ms
+[11:16:58] scale n500 cpsat v6_045_T3: optimal 80194 ms
+[11:17:01] scale n500 cpsat v6_054_T3: optimal 3107 ms
+[11:17:15] scale n500 cpsat v6_063_T3: optimal 13458 ms
+[11:17:19] scale n500 cpsat v6_072_T3: optimal 4596 ms
+[11:17:57] scale n2000 highs v6_009_T2: optimal 37924 ms
+[11:18:22] scale n2000 highs v6_018_T2: optimal 24682 ms
+[11:18:36] scale n2000 highs v6_027_T2: optimal 14050 ms
+[11:18:50] scale n2000 highs v6_036_T2: optimal 14168 ms
+[11:19:17] scale n2000 highs v6_045_T3: optimal 26894 ms
+[11:19:21] scale n2000 highs v6_054_T3: optimal 4270 ms
+[11:19:38] scale n2000 highs v6_063_T3: optimal 17280 ms
+[11:19:45] scale n2000 highs v6_072_T3: optimal 6306 ms
+[11:21:06] scale n2000 cpsat v6_009_T2: optimal 80937 ms
+[11:21:34] scale n2000 cpsat v6_018_T2: optimal 28430 ms
+[11:22:04] scale n2000 cpsat v6_027_T2: optimal 30265 ms
+[11:22:32] scale n2000 cpsat v6_036_T2: optimal 27874 ms
+[11:23:53] scale n2000 cpsat v6_045_T3: optimal 80997 ms
+[11:24:17] scale n2000 cpsat v6_054_T3: optimal 23598 ms
+[11:25:38] scale n2000 cpsat v6_063_T3: optimal 80883 ms
+[11:26:01] scale n2000 cpsat v6_072_T3: optimal 23551 ms
+[11:27:00] scale all highs v6_009_T2: optimal 58420 ms
+[11:27:25] scale all highs v6_018_T2: optimal 25061 ms
+[11:27:53] scale all highs v6_027_T2: optimal 28292 ms
+[11:28:23] scale all highs v6_036_T2: optimal 29418 ms
+[11:29:00] scale all highs v6_045_T3: optimal 37524 ms
+[11:29:16] scale all highs v6_054_T3: optimal 15920 ms
+[11:29:45] scale all highs v6_063_T3: optimal 28622 ms
+[11:30:03] scale all highs v6_072_T3: optimal 18513 ms
+[11:31:29] scale all cpsat v6_009_T2: optimal 85339 ms
+[11:32:13] scale all cpsat v6_018_T2: optimal 44419 ms
+[11:33:38] scale all cpsat v6_027_T2: optimal 85107 ms
+[11:35:04] scale all cpsat v6_036_T2: optimal 85104 ms
+[11:35:49] scale all cpsat v6_045_T3: optimal 45067 ms
+[11:36:30] scale all cpsat v6_054_T3: optimal 41605 ms
+[11:37:54] scale all cpsat v6_063_T3: optimal 83378 ms
+[11:39:00] scale all cpsat v6_072_T3: optimal 66701 ms
+[11:39:00] scale done
+[11:39:01] END   scale (exit 0)
+[11:39:01] ALL DONE
+[14:04:12] START ladder (main table)
+[14:04:13] ladder: 110 profiles x 5 systems
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+[15:09:39] ladder done: 660 rows
+[15:09:39] END   ladder (main table) (exit 0)
+[15:09:39] START solvers
+[15:09:40] solvers: highs
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+[15:24:43] solvers: cbc
+[15:52:00] solvers: cpsat
+[16:37:20] solvers: jaya
+[16:59:56] solvers done
+[16:59:56] END   solvers (exit 0)
+[16:59:56] START sensitivity
+[16:59:57] sensitivity weighted delta=0.0 w=0.0: 80 profiles
+[17:07:10] sensitivity weighted delta=0.0 w=0.1: 80 profiles
+[17:11:14] sensitivity weighted delta=0.0 w=0.25: 80 profiles
+[17:14:26] sensitivity weighted delta=0.0 w=0.5: 80 profiles
+[17:17:34] sensitivity weighted delta=0.0 w=1.0: 80 profiles
+[17:19:22] sensitivity weighted delta=0.0 w=2.0: 80 profiles
+[17:20:01] sensitivity lex delta=0.0 w=0.5: 80 profiles
+[17:27:36] sensitivity lex delta=0.05 w=0.5: 80 profiles
+[17:32:46] sensitivity lex delta=0.25 w=0.5: 80 profiles
+[17:37:32] sensitivity done
+[17:37:32] END   sensitivity (exit 0)
+[17:37:32] START scale
+[17:37:37] scale n50 highs v6_009_T2: optimal 3739 ms
+[17:37:39] scale n50 highs v6_018_T2: optimal 2238 ms
+[17:37:40] scale n50 highs v6_027_T2: optimal 993 ms
+[17:37:42] scale n50 highs v6_036_T2: optimal 2366 ms
+[17:37:48] scale n50 highs v6_045_T3: optimal 6024 ms
+[17:37:49] scale n50 highs v6_054_T3: optimal 318 ms
+[17:37:50] scale n50 highs v6_063_T3: optimal 834 ms
+[17:37:51] scale n50 highs v6_072_T3: optimal 1180 ms
+[17:38:28] scale n50 cpsat v6_009_T2: optimal 37590 ms
+[17:38:36] scale n50 cpsat v6_018_T2: optimal 8018 ms
+[17:38:38] scale n50 cpsat v6_027_T2: optimal 1521 ms
+[17:38:59] scale n50 cpsat v6_036_T2: optimal 20662 ms
+[17:39:05] scale n50 cpsat v6_045_T3: optimal 6260 ms
+[17:39:05] scale n50 cpsat v6_054_T3: optimal 383 ms
+[17:39:06] scale n50 cpsat v6_063_T3: optimal 648 ms
+[17:39:07] scale n50 cpsat v6_072_T3: optimal 1401 ms
+[17:39:46] scale n500 highs v6_009_T2: optimal 38506 ms
+[17:39:50] scale n500 highs v6_018_T2: optimal 4577 ms
+[17:39:56] scale n500 highs v6_027_T2: optimal 5236 ms
+[17:40:01] scale n500 highs v6_036_T2: optimal 5553 ms
+[17:40:22] scale n500 highs v6_045_T3: optimal 20860 ms
+[17:40:25] scale n500 highs v6_054_T3: optimal 2717 ms
+[17:40:28] scale n500 highs v6_063_T3: optimal 3161 ms
+[17:40:29] scale n500 highs v6_072_T3: optimal 1394 ms
+[17:41:50] scale n500 cpsat v6_009_T2: optimal 80190 ms
+[17:42:10] scale n500 cpsat v6_018_T2: optimal 20824 ms
+[17:42:21] scale n500 cpsat v6_027_T2: optimal 11013 ms
+[17:42:36] scale n500 cpsat v6_036_T2: optimal 14684 ms
+[17:43:03] scale n500 cpsat v6_045_T3: optimal 26817 ms
+[17:43:06] scale n500 cpsat v6_054_T3: optimal 3260 ms
+[17:43:16] scale n500 cpsat v6_063_T3: optimal 9757 ms
+[17:43:20] scale n500 cpsat v6_072_T3: optimal 4195 ms
+[17:43:47] scale n2000 highs v6_009_T2: optimal 26600 ms
+[17:44:10] scale n2000 highs v6_018_T2: optimal 23461 ms
+[17:44:34] scale n2000 highs v6_027_T2: optimal 24177 ms
+[17:44:47] scale n2000 highs v6_036_T2: optimal 13081 ms
+[17:45:18] scale n2000 highs v6_045_T3: optimal 30973 ms
+[17:45:25] scale n2000 highs v6_054_T3: optimal 6626 ms
+[17:45:49] scale n2000 highs v6_063_T3: optimal 23635 ms
+[17:45:56] scale n2000 highs v6_072_T3: optimal 7588 ms
+[17:47:17] scale n2000 cpsat v6_009_T2: optimal 81009 ms
+[17:47:45] scale n2000 cpsat v6_018_T2: optimal 27249 ms
+[17:48:13] scale n2000 cpsat v6_027_T2: optimal 28624 ms
+[17:48:42] scale n2000 cpsat v6_036_T2: optimal 28561 ms
+[17:50:03] scale n2000 cpsat v6_045_T3: optimal 81110 ms
+[17:50:27] scale n2000 cpsat v6_054_T3: optimal 23862 ms
+[17:50:56] scale n2000 cpsat v6_063_T3: optimal 29505 ms
+[17:51:20] scale n2000 cpsat v6_072_T3: optimal 23659 ms
+[17:52:06] scale all highs v6_009_T2: optimal 46166 ms
+[17:52:38] scale all highs v6_018_T2: optimal 31325 ms
+[17:53:08] scale all highs v6_027_T2: optimal 29927 ms
+[17:53:37] scale all highs v6_036_T2: optimal 29548 ms
+[17:54:26] scale all highs v6_045_T3: optimal 49205 ms
+[17:54:46] scale all highs v6_054_T3: optimal 19369 ms
+[17:55:14] scale all highs v6_063_T3: optimal 28247 ms
+[17:55:29] scale all highs v6_072_T3: optimal 14996 ms
+[17:56:55] scale all cpsat v6_009_T2: optimal 85406 ms
+[17:57:40] scale all cpsat v6_018_T2: optimal 44955 ms
+[17:59:01] scale all cpsat v6_027_T2: optimal 80923 ms
+[17:59:48] scale all cpsat v6_036_T2: optimal 47908 ms
+[18:01:14] scale all cpsat v6_045_T3: optimal 85466 ms
+[18:01:52] scale all cpsat v6_054_T3: optimal 37751 ms
+[18:02:36] scale all cpsat v6_063_T3: optimal 43992 ms
+[18:03:20] scale all cpsat v6_072_T3: optimal 44415 ms
+[18:03:20] scale done
+[18:03:20] END   scale (exit 0)
+[18:03:20] START pareto
+[18:04:45] pareto p04_t2dm: 10 points
+[18:07:26] pareto p08_jain_ckd3: 10 points
+[18:10:42] pareto p10_htn_ckd3_conflict: 10 points
+[18:10:42] pareto done
+[18:10:42] END   pareto (exit 0)
+[18:10:42] START make figures
+/Users/akash.sujith/research/kg-milp-diet/scripts/make_figures.py:163: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(fontsize=7.5)
+figures in /Users/akash.sujith/research/kg-milp-diet/results_v6/figures
+[18:10:46] END   make figures (exit 0)
+[18:10:46] START make tables
+476 macros -> /Users/akash.sujith/research/kg-milp-diet/paper/kbs_draft/generated/numbers.tex
+[18:10:49] END   make tables (exit 0)
+[18:10:49] ALL DONE
+[00:39:06] START ladder (main table)
+[00:39:07] ladder: 110 profiles x 5 systems
+[01:25:17] ladder done: 660 rows
+[01:25:17] END   ladder (main table) (exit 0)
+[01:25:17] START solvers
+[01:25:18] solvers: highs
+[01:36:42] solvers: cbc
+[01:55:29] solvers: cpsat
+[02:24:35] solvers: jaya
+[02:40:17] solvers done
+[02:40:17] END   solvers (exit 0)
+[02:40:17] START sensitivity
+[02:40:18] sensitivity weighted delta=0.0 w=0.0: 80 profiles
+[02:46:14] sensitivity weighted delta=0.0 w=0.1: 80 profiles
+[02:49:26] sensitivity weighted delta=0.0 w=0.25: 80 profiles
+[02:51:56] sensitivity weighted delta=0.0 w=0.5: 80 profiles
+[02:53:44] sensitivity weighted delta=0.0 w=1.0: 80 profiles
+[02:55:23] sensitivity weighted delta=0.0 w=2.0: 80 profiles
+[02:56:02] sensitivity lex delta=0.0 w=0.5: 80 profiles
+[03:01:35] sensitivity lex delta=0.05 w=0.5: 80 profiles
+[03:07:02] sensitivity lex delta=0.25 w=0.5: 80 profiles
+[03:12:19] sensitivity done
+[03:12:19] END   sensitivity (exit 0)
+[03:12:19] START scale
+[03:12:23] scale n50 highs v6_009_T2: optimal 3507 ms
+[03:12:25] scale n50 highs v6_018_T2: optimal 2160 ms
+[03:12:26] scale n50 highs v6_027_T2: optimal 979 ms
+[03:12:28] scale n50 highs v6_036_T2: optimal 2023 ms
+[03:12:31] scale n50 highs v6_045_T3: optimal 2770 ms
+[03:12:32] scale n50 highs v6_054_T3: optimal 955 ms
+[03:12:33] scale n50 highs v6_063_T3: optimal 1037 ms
+[03:12:34] scale n50 highs v6_072_T3: optimal 737 ms
+[03:13:11] scale n50 cpsat v6_009_T2: optimal 37310 ms
+[03:13:19] scale n50 cpsat v6_018_T2: optimal 7958 ms
+[03:13:21] scale n50 cpsat v6_027_T2: optimal 1487 ms
+[03:13:41] scale n50 cpsat v6_036_T2: optimal 20570 ms
+[03:13:45] scale n50 cpsat v6_045_T3: optimal 3969 ms
+[03:13:46] scale n50 cpsat v6_054_T3: optimal 505 ms
+[03:13:49] scale n50 cpsat v6_063_T3: optimal 3182 ms
+[03:13:51] scale n50 cpsat v6_072_T3: optimal 2017 ms
+[03:14:29] scale n500 highs v6_009_T2: optimal 38103 ms
+[03:14:33] scale n500 highs v6_018_T2: optimal 4402 ms
+[03:14:39] scale n500 highs v6_027_T2: optimal 5158 ms
+[03:14:44] scale n500 highs v6_036_T2: optimal 5591 ms
+[03:15:09] scale n500 highs v6_045_T3: optimal 25300 ms
+[03:15:16] scale n500 highs v6_054_T3: optimal 6890 ms
+[03:15:19] scale n500 highs v6_063_T3: optimal 2174 ms
+[03:15:22] scale n500 highs v6_072_T3: optimal 3055 ms
+[03:16:42] scale n500 cpsat v6_009_T2: optimal 80186 ms
+[03:17:03] scale n500 cpsat v6_018_T2: optimal 20822 ms
+[03:17:14] scale n500 cpsat v6_027_T2: optimal 10915 ms
+[03:17:34] scale n500 cpsat v6_036_T2: optimal 20890 ms
+[03:18:07] scale n500 cpsat v6_045_T3: optimal 32870 ms
+[03:18:25] scale n500 cpsat v6_054_T3: optimal 17749 ms
+[03:18:36] scale n500 cpsat v6_063_T3: optimal 10968 ms
+[03:18:46] scale n500 cpsat v6_072_T3: optimal 9907 ms
+[03:19:12] scale n2000 highs v6_009_T2: optimal 26253 ms
+[03:19:36] scale n2000 highs v6_018_T2: optimal 23305 ms
+[03:20:00] scale n2000 highs v6_027_T2: optimal 24141 ms
+[03:20:11] scale n2000 highs v6_036_T2: optimal 11144 ms
+[03:20:44] scale n2000 highs v6_045_T3: optimal 33416 ms
+[03:20:57] scale n2000 highs v6_054_T3: optimal 12405 ms
+[03:21:09] scale n2000 highs v6_063_T3: optimal 12057 ms
+[03:21:22] scale n2000 highs v6_072_T3: optimal 13595 ms
+[03:22:43] scale n2000 cpsat v6_009_T2: optimal 80965 ms
+[03:23:10] scale n2000 cpsat v6_018_T2: optimal 27092 ms
+[03:23:39] scale n2000 cpsat v6_027_T2: optimal 28818 ms
+[03:24:08] scale n2000 cpsat v6_036_T2: optimal 29094 ms
+[03:25:21] scale n2000 cpsat v6_045_T3: optimal 72562 ms
+[03:25:46] scale n2000 cpsat v6_054_T3: optimal 25371 ms
+[03:26:14] scale n2000 cpsat v6_063_T3: optimal 27956 ms
+[03:26:56] scale n2000 cpsat v6_072_T3: optimal 41598 ms
+[03:27:42] scale all highs v6_009_T2: optimal 45725 ms
+[03:28:12] scale all highs v6_018_T2: optimal 30558 ms
+[03:28:42] scale all highs v6_027_T2: optimal 29324 ms
+[03:29:10] scale all highs v6_036_T2: optimal 28518 ms
+[03:29:59] scale all highs v6_045_T3: optimal 48557 ms
+[03:30:14] scale all highs v6_054_T3: optimal 15388 ms
+[03:30:44] scale all highs v6_063_T3: optimal 29489 ms
+[03:31:11] scale all highs v6_072_T3: optimal 27504 ms
+[03:32:36] scale all cpsat v6_009_T2: optimal 85218 ms
+[03:33:21] scale all cpsat v6_018_T2: optimal 44655 ms
+[03:34:40] scale all cpsat v6_027_T2: optimal 79133 ms
+[03:35:23] scale all cpsat v6_036_T2: optimal 42574 ms
+[03:36:48] scale all cpsat v6_045_T3: optimal 85303 ms
+[03:37:28] scale all cpsat v6_054_T3: optimal 39340 ms
+[03:38:52] scale all cpsat v6_063_T3: optimal 84839 ms
+[03:39:37] scale all cpsat v6_072_T3: optimal 44366 ms
+[03:39:37] scale done
+[03:39:37] END   scale (exit 0)
+[03:39:37] START pareto
+[03:43:53] pareto v6_frontier_t2dm_ckd3: 15 points
+[03:45:24] pareto v6_011_T2: 15 points
+[03:46:47] pareto v6_052_T3: 15 points
+[03:49:10] pareto v6_005_T1: 15 points
+[03:49:10] pareto done
+[03:49:10] END   pareto (exit 0)
+[03:49:10] ALL DONE

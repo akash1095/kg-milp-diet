@@ -20,6 +20,8 @@ egg, fish) with subclasses**, plus 2 drugs, 3 diet patterns and 4 meal slots.
 > 2017/2025 and KDOQI 2020 with statement numbers and quotes, but are not yet
 > verified by hand (`status` column). Not medical advice.
 
+> **Reproducing the experiments of the KBS draft:** see [EXPERIMENTS.md](EXPERIMENTS.md) (step-by-step PowerShell commands).
+
 ## Setup
 
 Requires [Poetry](https://python-poetry.org/) and Python 3.14 and Docker (for Neo4j).
@@ -99,6 +101,8 @@ validator, which rejects any term it cannot map to a KG node.
 | `profiles/*.json` | 11 pilot profiles |
 | `profiles/v1/*.json` | Benchmark v1: 62 generated profiles, tiers T1-T4 |
 | `scripts/make_benchmark.py` | Benchmark generator (labels T4 from the rule table, not the solver) |
+| `scripts/make_benchmark_v6.py`, `profiles/v6/` | Benchmark v6: 110 designed profiles (T1-T4, T4-G, T4-S) with a coverage report; see the note below |
+| `data/name_keywords.csv`, `data/nasem_energy.csv` | Food-name keywords (name-filter baseline, hidden-ingredient preferences); NASEM 2023 energy equations |
 | `tests/test_competency_questions.py` | 15 competency questions the KG must answer |
 | `scripts/import_usda.py` | Load nutrient values from a USDA FDC CSV download (writes `nutrient_provenance.csv`) |
 
@@ -146,6 +150,25 @@ result measures what the baselines miss. Earlier runs: `results/v1`, `results/v2
 - The gold checker shares the spec resolver with the system. For the paper,
   use hand-written, passage-cited gold constraints per profile.
 - Integer servings of fixed size make portions coarse; plans favor few foods.
+
+## Benchmark v6: what is fixed and what can change on a rerun
+
+Everything in `profiles/v6` except tier T4-S is a function of the data and the seed: a rerun with
+`--seed 6` gives the same files for T1, T2, T3, T4 and T4-G. The labels of those tiers come from the
+gold reference or from enumeration, not from the system under test.
+
+**T4-S can differ between runs.** T4-S profiles are rule-compatible requests for which no plan exists
+over the 351 foods. They are found by random search, and each candidate is kept only if HiGHS proves
+infeasibility and the correction sets are enumerated. Both steps run under solver time limits, so which
+candidates are kept can change with machine speed and load. A rerun therefore gives a different list of
+T4-S profiles (always 10, always rule-feasible, always proven infeasible, always with enumerated
+correction sets), not different results for the other tiers. Per-profile results on T4-S are not
+comparable between two generations. Compare T4-S at tier level (flagging rate, correction-set match)
+and report the numbers of the generation that was used. The generator drops any candidate whose solve
+ends at a time limit instead of guessing, which reduces the variation but does not remove it.
+
+For the experiments, use the committed `profiles/v6` and do not regenerate it. This note is for
+this README only; it is not part of the paper.
 
 ## Next steps
 

@@ -18,7 +18,7 @@ from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
 
-from .kg import (BaseKG, Edge, KG, allergen_row, condition_row, diet_row, dri_row,
+from .kg import (BaseKG, Edge, KG, allergen_row, condition_forbid_row, condition_row, diet_row, dri_row,
                  drug_avoid_row, drug_stable_row)
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -190,20 +190,53 @@ class Neo4jKG(BaseKG):
         return [(f"{prefix}:{r['owner']}", r, [f"{chain_label}:{c}" for c in r["chain"]], f"Food:{r['food']}")
                 for r in kept]
 
+    def containing(self, foods: list[str]) -> dict[str, list[list[str]]]:
+        if not foods:
+            return {}
+        rows = self._run("q_containing", foods=[_key(f) for f in foods])
+        found: dict[str, list[tuple]] = {}
+        for r in rows:
+            found.setdefault(f"Food:{r['food']}", []).append(
+                (len(r["chain"]), tuple(r["chain_seq"]), [f"Food:{c}" for c in r["chain"]]))
+        out: dict[str, list[list[str]]] = {}
+        for f, items in found.items():
+            seen, chains = set(), []
+            for _, _, c in sorted(items):
+                if c[-1] not in seen:          # shortest path per composite, as in memory
+                    seen.add(c[-1])
+                    chains.append(c)
+            out[f] = chains
+        return out
+
     def q_allergen_foods(self, allergies: list[str], hierarchy: bool = True) -> list[dict]:
-        return [allergen_row(a, chain[-1], chain, food)
-                for a, _, chain, food in self._class_path_rows("q_allergen_foods", allergies, hierarchy,
-                                                               "Allergen")]
+        return self.with_composites(
+            [allergen_row(a, chain[-1], chain, food)
+             for a, _, chain, food in self._class_path_rows("q_allergen_foods", allergies, hierarchy,
+                                                            "Allergen")], hierarchy)
 
     def q_diet_forbidden_foods(self, diets: list[str], hierarchy: bool = True) -> list[dict]:
-        return [diet_row(p, f"FoodClass:{r['cls']}", self._eprops("FORBIDS", r["props"]), chain, food)
-                for p, r, chain, food in self._class_path_rows("q_diet_forbidden_foods", diets, hierarchy,
-                                                               "FoodClass")]
+        return self.with_composites(
+            [diet_row(p, f"FoodClass:{r['cls']}", self._eprops("FORBIDS", r["props"]), chain, food)
+             for p, r, chain, food in self._class_path_rows("q_diet_forbidden_foods", diets, hierarchy,
+                                                            "FoodClass")], hierarchy)
 
     def q_drug_avoid_foods(self, drugs: list[str], hierarchy: bool = True) -> list[dict]:
-        return [drug_avoid_row(d, f"FoodClass:{r['cls']}", self._eprops("AVOID", r["props"]), chain, food)
-                for d, r, chain, food in self._class_path_rows("q_drug_avoid_foods", drugs, hierarchy,
-                                                               "FoodClass")]
+        return self.with_composites(
+            [drug_avoid_row(d, f"FoodClass:{r['cls']}", self._eprops("AVOID", r["props"]), chain, food)
+             for d, r, chain, food in self._class_path_rows("q_drug_avoid_foods", drugs, hierarchy,
+                                                            "FoodClass")], hierarchy)
+
+    def q_condition_forbidden_foods(self, conditions: list[str], hierarchy: bool = True) -> list[dict]:
+        return self.with_composites(
+            [condition_forbid_row(c, f"FoodClass:{r['cls']}", self._eprops("FORBIDS", r["props"]), chain, food)
+             for c, r, chain, food in self._class_path_rows("q_condition_forbidden_foods", conditions, hierarchy,
+                                                            "FoodClass")], hierarchy)
+
+    def q_drug_advice(self, drugs: list[str]) -> list[dict]:
+        return [{"owner": f"Drug:{r['owner']}", "nutrient": f"{r['label']}:{r['nutrient']}",
+                 **self._eprops(r["rule_type"], r["props"]),
+                 "path": ["User", "TAKES", f"Drug:{r['owner']}", r["rule_type"], f"{r['label']}:{r['nutrient']}"]}
+                for r in self._owner_rows("q_drug_advice", drugs)]
 
     def _owner_rows(self, name: str, owners: list[str]) -> list:
         rank = {_key(o): i for i, o in enumerate(owners)}

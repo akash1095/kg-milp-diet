@@ -1,0 +1,352 @@
+food_id,foodon_id,foodon_label,note
+F01,FOODON_00001185,rice food product,
+F02,FOODON_00001185,rice food product,
+F03,FOODON_00001189,oat food product,
+F04,FOODON_03301119,whole wheat bread,upgraded wheat food product -> whole wheat bread (inherits multi-component wheat food product)
+F05,FOODON_00001192,quinoa food product,
+F06,FOODON_00005528,whole wheat pasta,upgraded wheat food product -> whole wheat pasta
+F07,FOODON_03310641,lentil,fixed obsolete FOODON_00001195 -> lentil (inherits lentil food product & legume food product)
+F08,FOODON_00001199,chickpea food product,
+F09,FOODON_00001757,common bean food product,
+F10,FOODON_00004697,tofu,upgraded soybean material -> tofu (inherits soybean food product & soybean material)
+F11,FOODON_00002099,peanut food product,
+F12,FOODON_03306867,peanut butter,upgraded peanut food product -> peanut butter (consistent with G105; inherits peanut food product)
+F13,FOODON_00002266,soybean food product,upgraded soybean material -> soybean food product (avoids FOODON_03305289 missing soy ancestry)
+F14,FOODON_00001587,almond food product,
+F15,FOODON_00001688,cashew nut food product,
+F16,FOODON_00002338,walnut food product,
+F17,FOODON_00002294,sunflower food product,
+F18,FOODON_00002961,chia seed,upgraded generic plant seed -> chia seed (now present in FoodOn)
+F19,FOODON_00002269,spinach food product,
+F20,FOODON_00001981,kale food product,
+F21,FOODON_00001666,broccoli food product,
+F22,FOODON_00001687,carrot food product,
+F23,FOODON_00001148,potato food product,
+F24,FOODON_00002297,sweet potato food product,
+F25,FOODON_00002069,onion food product,
+F26,FOODON_00001164,tomato food product,
+F27,FOODON_00001795,cucumber food product,
+F28,FOODON_03315874,red bell pepper (raw),fixed green bell pepper -> red bell pepper (raw)
+F29,FOODON_00001703,cauliflower food product,
+F30,FOODON_00002296,sweet pea food product,
+F31,FOODON_00002434,mushroom food product,
+F32,FOODON_00001611,apple food product,
+F33,FOODON_00001628,banana food product,
+F34,FOODON_00002071,orange food product,
+F35,FOODON_00001656,blueberry food product,
+F36,FOODON_00002282,strawberry food product,
+F37,FOODON_00001625,avocado food product,
+F38,FOODON_00001042,bovine milk beverage,
+F39,FOODON_00001014,yogurt food product,
+F40,FOODON_00001027,cheddar cheese food product,
+F41,FOODON_03301605,cottage cheese,
+F42,FOODON_03302978,parmesan cheese (grated),
+F43,FOODON_00001275,chicken egg food product,
+F44,FOODON_00001040,chicken meat food product,
+F45,FOODON_00001286,turkey meat food product,
+F46,FOODON_00001134,bovine meat food product,
+F47,FOODON_00001623,atlantic salmon and trout food product,
+F48,FOODON_00002320,tuna food product,
+F49,FOODON_00001750,cod food product,
+F50,FOODON_00002065,olive fat or oil refined food product,
+F51,FOODON_03301788,"mozzarella cheese (made with whole milk, natural)",
+F52,FOODON_00002280,stone pine nut food product,
+F53,FOODON_03301283,raisin,
+F54,FOODON_03302643,butter (salted),fixed unsalted butter -> butter (salted)
+F55,FOODON_03411843,alaska pollock,"fixed pollock (raw) -> alaska pollock (state-neutral, inherits fish food product)"
+F56,FOODON_00001191,barley food product,
+F57,FOODON_00002214,rye bread food product,verified: FoodOn fixed 2018 hierarchy bug; rye bread now sits cleanly under bread food product (not wheat)
+F58,FOODON_00005532,couscous,"fixed couscous (dried) -> couscous (state-neutral, inherits wheat food product)"
+C01,,,composite: gold status follows its ingredients
+C02,,,composite: gold status follows its ingredients
+C03,,,composite: gold status follows its ingredients
+C04,,,composite: gold status follows its ingredients
+C05,,,composite: gold status follows its ingredients
+C06,,,composite: gold status follows its ingredients
+C07,,,composite: gold status follows its ingredients
+C08,,,composite: gold status follows its ingredients
+C09,,,composite: gold status follows its ingredients
+C10,,,composite: gold status follows its ingredients
+C11,,,composite: gold status follows its ingredients
+C12,,,composite: gold status follows its ingredients
+C13,,,composite: gold status follows its ingredients
+C14,,,composite: gold status follows its ingredients
+C15,,,composite: gold status follows its ingredients
+C16,,,composite: gold status follows its ingredients
+C17,,,composite: gold status follows its ingredients
+C18,,,composite: gold status follows its ingredients
+C19,,,composite: gold status follows its ingredients
+G001,FOODON_03302019,cheese spread,auto: label match 'cheese spread'
+G002,FOODON_03302918,Monterey Jack cheese (pasteurized),auto: label match 'monterey cheese'
+G003,FOODON_03302978,parmesan cheese (grated),auto: no label match; same as F42 (Parmesan cheese)
+G004,FOODON_00001191,barley food product,auto: label match 'barley food product'
+G005,FOODON_00001191,barley food product,auto: label match 'barley food product'
+G006,FOODON_03000489,gjetost cheese,upgraded cheese food product -> gjetost cheese (inherits cheese food product)
+G007,FOODON_00002091,pasteurized process cheese food product,auto: label match 'pasteurized process cheese food product'
+G008,FOODON_00002091,pasteurized process cheese food product,kept pasteurized process cheese food product to preserve cheese ancestry (FOODON_03304042 cheese sauce drops cheese parent)
+G009,FOODON_00002091,pasteurized process cheese food product,"auto: no label match; same as G007 (Cheese, pasteurized process, American, low fat)"
+G010,FOODON_03302508,butter oil,auto: label match 'butter oil'
+G011,FOODON_03301777,butter (unsalted),aligned unsalted butter -> butter (unsalted)
+G012,FOODON_03301796,light whipping cream,auto: label match 'light whipping cream'
+G013,FOODON_03301794,half and half,upgraded cream food product -> half and half (inherits dairy food product)
+G014,FOODON_03304384,sweetened condensed milk,fixed milk fallback -> sweetened condensed milk (closest dairy milk-confection in FoodOn)
+G015,FOODON_00001045,ice cream food product,auto: label match 'ice cream food product'
+G016,FOODON_03305472,ice cream sandwich,auto: label match 'ice cream sandwich'
+G017,FOODON_03305472,ice cream sandwich,auto: label match 'ice cream sandwich'
+G018,FOODON_03302515,sour cream,fixed ice cream fallback -> sour cream
+G019,FOODON_03000477,light sour cream,fixed ice cream fallback -> light sour cream
+G020,FOODON_03304701,kefir (lowfat),upgraded 2018 workaround -> kefir (lowfat) (FoodOn fixed cheese-parent bug; now under cultured dairy)
+G021,FOODON_00001045,ice cream food product,auto: label match 'ice cream food product'
+G022,FOODON_00003237,skim milk (liquid),fixed ice cream fallback -> skim milk (liquid)
+G023,FOODON_02021254,sheep milk,fixed ice cream fallback -> sheep milk
+G024,FOODON_03302515,sour cream,auto: label match 'sour cream'
+G025,FOODON_03305412,filled sour cream,fixed ice cream fallback -> filled sour cream
+G026,FOODON_00005579,acid whey,fixed whipping cream fallback -> acid whey
+G027,FOODON_00005580,sweet whey,fixed whipping cream fallback -> sweet whey
+G028,FOODON_00001014,yogurt food product,auto: label match 'yogurt food product'
+G029,FOODON_00001014,yogurt food product,auto: label match 'yogurt food product'
+G030,FOODON_00002802,"turkey egg (shell on, raw)","upgraded egg food product -> turkey egg (shell on, raw) (inherits egg food product)"
+G031,FOODON_00001274,egg food product,auto: label match 'egg food product'
+G032,FOODON_00001274,egg food product,auto: label match 'egg food product'
+G033,FOODON_02021444,crab food product,fixed obsolete FOODON_00001785 -> crab food product (official replacement)
+G034,FOODON_00002686,spiny lobster,upgraded crustacean food product -> spiny lobster (inherits crustacean & shellfish food product)
+G035,FOODON_00001248,fish food product,auto: label match 'fish food product'
+G036,FOODON_00002320,tuna food product,auto: label match 'tuna food product'
+G037,FOODON_00001575,abalone food product,auto: label match 'abalone food product'
+G038,FOODON_00002244,snail food product,auto: label match 'snail food product'
+G039,FOODON_00001623,atlantic salmon and trout food product,auto: no label match; same as F47 (Salmon (cooked))
+G040,FOODON_00002248,sockeye salmon food product,auto: label match 'sockeye salmon food product'
+G041,FOODON_03303578,mozzarella cheese,auto: label match 'mozzarella cheese'
+G042,FOODON_03302908,ricotta cheese,auto: label match 'ricotta cheese'
+G043,FOODON_00001656,blueberry food product,auto: label match 'blueberry food product'
+G044,FOODON_00004646,star fruit (raw),fixed apple fallback -> star fruit (raw)
+G045,FOODON_00001717,cherry food product,auto: label match 'cherry food product'
+G046,FOODON_03301671,cranberry juice,fixed cherry fallback -> cranberry juice
+G047,FOODON_00005320,pineapple guava (raw),fixed apple fallback -> pineapple guava (raw)
+G048,FOODON_00001140,fruit juice food product,fixed banana-only fallback -> fruit juice food product
+G049,FOODON_03305148,fruit salad,auto: label match 'fruit salad'
+G050,FOODON_00004228,lychee (raw),fixed apple fallback -> lychee (raw)
+G051,FOODON_00004200,mamey apple (raw),fixed apple fallback -> mamey apple (raw)
+G052,FOODON_00004229,oheloberry (raw),fixed apple fallback -> oheloberry (raw)
+G053,FOODON_03301103,orange juice,fixed cherry fallback -> orange juice
+G054,FOODON_00002101,pear food product,auto: label match 'pear food product'
+G055,FOODON_00002101,pear food product,auto: label match 'pear food product'
+G056,FOODON_00002497,persimmon food product,auto: label match 'persimmon food product'
+G057,FOODON_00002119,pineapple food product,auto: label match 'pineapple food product'
+G058,FOODON_00002176,prune food product,auto: label match 'prune food product'
+G059,FOODON_03311535,amaranth grain (cereal),fixed rice fallback -> amaranth grain (cereal)
+G060,FOODON_00001186,buckewheat food product,auto: alias \bbuckwheat\b
+G061,FOODON_00001186,buckewheat food product,auto: alias \bbuckwheat\b
+G062,FOODON_03302500,corn flour,auto: label match 'corn flour'
+G063,FOODON_03302500,corn flour,auto: label match 'corn flour'
+G064,FOODON_03305640,"cornmeal (degerminated, enriched)","upgraded corn flour -> cornmeal (degerminated, enriched)"
+G065,FOODON_03305642,yellow cornmeal,upgraded corn flour -> yellow cornmeal
+G066,FOODON_00005791,corn starch,fixed rice fallback -> corn starch
+G067,FOODON_03310137,millet flour,auto: label match 'millet flour'
+G068,FOODON_00002038,millet food product,fixed millet seed (dried) -> millet food product (state-neutral)
+G069,FOODON_03301312,oat flour,auto: label match 'oat flour'
+G070,FOODON_03315188,oat kernel,auto: label match 'oats'
+G071,FOODON_00005555,rice noodle,upgraded rice food product -> rice noodle
+G072,FOODON_03311818,white rice food product,auto: label match 'white rice food product'
+G073,FOODON_03304495,sorghum flour,fixed corn flour fallback -> sorghum flour
+G074,FOODON_03309978,sorghum kernel,fixed corn flour fallback -> sorghum kernel
+G075,FOODON_03307663,tapioca,auto: label match 'tapioca'
+G076,FOODON_03000255,teff kernel,fixed rice fallback -> teff kernel
+G077,FOODON_03000253,wild rice kernel (raw),fixed rice fallback -> wild rice kernel (raw)
+G078,FOODON_00005223,arugula leaf (raw),fixed spinach fallback -> arugula leaf (raw)
+G079,FOODON_00001016,cabbage food product,auto: label match 'cabbage food product'
+G080,FOODON_00001016,cabbage food product,auto: label match 'cabbage food product'
+G081,FOODON_00002498,chard food product,auto: label match 'chard food product'
+G082,FOODON_00002498,chard food product,auto: label match 'chard food product'
+G083,FOODON_00001755,collard food product,auto: label match 'collard vegetable food product'
+G084,FOODON_00001755,collard food product,auto: label match 'collard vegetable food product'
+G085,FOODON_03000033,garden cress leaf,fixed chard fallback -> garden cress leaf
+G086,FOODON_03000035,garden cress leaf (raw),fixed chard fallback -> garden cress leaf (raw)
+G087,FOODON_03000070,dandelion leaf,fixed chard fallback -> dandelion leaf
+G088,FOODON_00001981,kale food product,auto: label match 'kale vegetable food product'
+G089,FOODON_00001981,kale food product,auto: label match 'kale vegetable food product'
+G090,FOODON_00001998,lettuce head food product,auto: label match 'lettuce vegetable food product'
+G091,FOODON_00001998,lettuce head food product,auto: label match 'lettuce vegetable food product'
+G092,FOODON_03000153,malabar spinach leaf,fixed spinach fallback -> malabar spinach leaf
+G093,FOODON_00002684,mustard greens,fixed chard fallback -> mustard greens
+G094,FOODON_03310955,mustard greens (frozen),fixed kale fallback -> mustard greens (frozen)
+G095,FOODON_03000084,New Zealand spinach leaf,fixed chard fallback -> New Zealand spinach leaf
+G096,FOODON_00002269,spinach food product,auto: label match 'spinach food product'
+G097,FOODON_00002269,spinach food product,auto: label match 'spinach food product'
+G098,FOODON_03000154,malabar spinach leaf (raw),fixed spinach fallback -> malabar spinach leaf (raw)
+G099,FOODON_03309779,red kidney bean,upgraded common bean -> red kidney bean (inherits legume food product)
+G100,FOODON_03000093,yellow bean,upgraded common bean -> yellow bean (inherits legume food product)
+G101,FOODON_00001199,chickpea food product,auto: label match 'chickpea food product'
+G102,FOODON_03310641,lentil,fixed obsolete FOODON_00001195 -> lentil (inherits lentil food product & legume food product)
+G103,FOODON_00001206,lupin seed food product,auto: label match 'lupin seed food product'
+G104,FOODON_00004697,tofu,upgraded soybean material -> tofu (inherits soybean food product & soybean material)
+G105,FOODON_03306867,peanut butter,auto: label match 'peanut butter'
+G106,FOODON_00002099,peanut food product,auto: label match 'peanut food product'
+G107,FOODON_00002099,peanut food product,auto: label match 'peanut food product'
+G108,FOODON_03310088,refried beans (dish),upgraded common bean -> refried beans (dish)
+G109,FOODON_00002266,soybean food product,upgraded soybean material -> soybean food product (avoids FOODON_03310553 false gluten-parent bug)
+G110,FOODON_00002266,soybean food product,upgraded soybean material -> soybean food product (avoids FOODON_03305289 missing soy ancestry)
+G111,FOODON_00005486,tofu (fermented),upgraded soybean material -> tofu (fermented) (inherits soybean food product & soybean material)
+G112,FOODON_03316106,vegetable protein-based meat analog,fixed obsolete lentil fallback -> vegetable protein-based meat analog
+G113,FOODON_00001202,winged bean food product,auto: label match 'winged bean food product'
+G114,FOODON_00005216,beechnut (dried),upgraded nut food product -> beechnut (dried) (inherits nut food product)
+G115,FOODON_00005322,pili nut (dried),upgraded nut food product -> pili nut (dried) (inherits nut food product)
+G116,FOODON_00005304,breadnut seed (raw),fixed sunflower fallback -> breadnut seed (raw)
+G117,FOODON_03301576,cottonseed flour,auto: label match 'cottonseed flour'
+G118,FOODON_03307712,green bean (canned),fixed broccoli fallback -> green bean (canned)
+G119,FOODON_00001934,green bean food product,fixed broccoli fallback -> green bean food product
+G120,FOODON_00002818,broad bean (raw),fixed broccoli fallback -> broad bean (raw)
+G121,FOODON_00001142,maize (corn) food product,auto: label match 'corn food product'
+G122,FOODON_00001142,maize (corn) food product,auto: label match 'corn food product'
+G123,FOODON_00001200,cowpea (pulse) food product,auto: label match 'cowpea food product'
+G124,FOODON_00002809,edamame,upgraded soybean material -> edamame (inherits soybean food product & soybean material)
+G125,FOODON_00001915,gourd food product,auto: label match 'gourd vegetable food product'
+G126,FOODON_03000111,nalta jute leaf,fixed corn fallback -> nalta jute leaf
+G127,FOODON_03000104,lotus root,fixed corn fallback -> lotus root
+G128,FOODON_00003464,portobello mushroom,upgraded mushroom food product -> portobello mushroom
+G129,FOODON_03411635,shiitake mushroom,upgraded mushroom food product -> shiitake mushroom
+G130,FOODON_03000181,pea sprout,fixed corn fallback -> pea sprout
+G131,FOODON_03301397,sauerkraut,auto: label match 'sauerkraut'
+G132,FOODON_03309835,taro leaf (raw),fixed broccoli fallback -> taro leaf (raw)
+G133,FOODON_00001202,winged bean food product,auto: label match 'winged bean food product'
+G134,FOODON_00004350,asparagus bean (raw),fixed broccoli fallback -> asparagus bean (raw)
+G135,FOODON_03301440,mayonnaise,auto: label match 'mayonnaise'
+G136,FOODON_00002266,soybean food product,upgraded soybean material -> soybean food product (avoids FOODON_03306665 false gluten-parent bug)
+G137,FOODON_00003226,rice bran oil,fixed solid rice bran -> rice bran oil
+G138,FOODON_03310486,palm kernel oil,upgraded vegetable oil -> palm kernel oil
+G139,FOODON_00001040,chicken meat food product,auto: label match 'chicken meat food product'
+G140,FOODON_00001040,chicken meat food product,auto: label match 'chicken meat food product'
+G141,FOODON_02020751,squab food product,fixed chicken fallback -> squab food product
+G142,FOODON_00001284,duck meat food product,auto: label match 'duck meat food product'
+G143,FOODON_00001284,duck meat food product,auto: label match 'duck meat food product'
+G144,FOODON_02000376,emu full rump,fixed chicken fallback -> emu full rump
+G145,FOODON_02000430,emu full rump (raw),fixed chicken fallback -> emu full rump (raw)
+G146,FOODON_00001285,goose meat food product,auto: label match 'goose meat food product'
+G147,FOODON_00001285,goose meat food product,auto: label match 'goose meat food product'
+G148,FOODON_02020654,"piece of guinea fowl meat (with skin, raw)","fixed chicken fallback -> piece of guinea fowl meat (with skin, raw)"
+G149,FOODON_00004339,ostrich food product,fixed chicken fallback -> ostrich food product
+G150,FOODON_02000393,ostrich tip,fixed chicken fallback -> ostrich tip
+G151,FOODON_02020684,"piece of pheasant breast (skinless, raw)","fixed duck fallback -> piece of pheasant breast (skinless, raw)"
+G152,FOODON_02020656,pheasant food product,fixed duck fallback -> pheasant food product
+G153,FOODON_00001283,poultry food product,auto: label match 'poultry food product'
+G154,FOODON_03308514,piece of quail meat (raw),fixed chicken fallback -> piece of quail meat (raw)
+G155,FOODON_02022363,piece of ruffed grouse breast (skinless),fixed duck fallback -> piece of ruffed grouse breast (skinless)
+G156,FOODON_02020772,"piece of light squab meat (skinless, raw)","fixed chicken fallback -> piece of light squab meat (skinless, raw)"
+G157,FOODON_02020764,piece of squab meat (raw),fixed chicken fallback -> piece of squab meat (raw)
+G158,FOODON_00001286,turkey meat food product,fixed goose fallback -> turkey meat food product
+G159,FOODON_00001286,turkey meat food product,auto: label match 'turkey meat food product'
+G160,FOODON_00001041,cow food product,auto: label match 'beef food product'
+G161,FOODON_00001041,cow food product,auto: label match 'beef food product'
+G162,FOODON_03316919,blood sausage,auto: label match 'blood sausage'
+G163,FOODON_03306503,bologna,auto: label match 'bologna'
+G164,FOODON_03306503,bologna,auto: label match 'bologna'
+G165,FOODON_00002911,bratwurst,fixed bovine meat fallback -> bratwurst
+G166,FOODON_03302012,frankfurter,auto: label match 'frankfurter'
+G167,FOODON_00004416,bison meat (cooked),fixed cow fallback -> bison meat (cooked)
+G168,FOODON_00002183,rabbit meat food product,auto: label match 'rabbit meat food product'
+G169,FOODON_00002728,Kielbasa,fixed bovine meat fallback -> Kielbasa
+G170,FOODON_03317269,knockwurst,fixed bovine meat fallback -> knockwurst
+G171,FOODON_00001992,lamb meat food product,auto: label match 'lamb meat food product'
+G172,FOODON_02021151,lamb liver,upgraded lamb meat food product -> lamb liver
+G173,FOODON_03310675,luncheon meat,fixed bovine meat fallback -> luncheon meat
+G174,FOODON_00001039,cured meat food product,auto: label match 'cured meat food product'
+G175,FOODON_00001038,pork meat food product,auto: label match 'pork meat food product'
+G176,FOODON_00005535,turkey salami,fixed bovine meat fallback -> turkey salami
+G177,FOODON_00001007,meat sausage food product,auto: label match 'sausage food product'
+G178,FOODON_00001007,meat sausage food product,auto: label match 'sausage food product'
+G179,FOODON_00003083,veal,upgraded cow food product -> veal (inherits calf/bovine meat & cow food product)
+G180,FOODON_00003083,veal,upgraded cow food product -> veal (inherits calf/bovine meat & cow food product)
+G181,FOODON_00003633,beet leaf,fixed carrot fallback -> beet leaf
+G182,FOODON_00001638,beet food product,auto: label match 'beet food product'
+G183,FOODON_00001638,beet food product,auto: label match 'beet food product'
+G184,FOODON_00001687,carrot food product,auto: label match 'carrot food product'
+G185,FOODON_00003670,leek,fixed carrot fallback -> leek
+G186,FOODON_03316347,onion,auto: label match 'onion'
+G187,FOODON_00002085,parsnip food product,auto: label match 'parsnip food product'
+G188,FOODON_00002683,mixed vegetables,fixed carrot-only fallback -> mixed vegetables
+G189,FOODON_03310942,peas and onions (raw),fixed beet fallback -> peas and onions (raw)
+G190,FOODON_00001148,potato food product,auto: no label match; same as F23 (Potato (baked with skin))
+G191,FOODON_00001148,potato food product,auto: label match 'potato food product'
+G192,FOODON_00001148,potato food product,auto: label match 'potato food product'
+G193,FOODON_00003666,daikon,fixed carrot fallback -> daikon
+G194,FOODON_00003666,daikon,fixed carrot fallback -> daikon
+G195,FOODON_00002297,sweet potato food product,auto: label match 'sweet potato vegetable food product'
+G196,FOODON_00002297,sweet potato food product,auto: label match 'sweet potato vegetable food product'
+G197,FOODON_00002324,turnip food product,auto: label match 'turnip vegetable food product'
+G198,FOODON_00002368,yam food product,auto: label match 'yam food product'
+G199,FOODON_03302492,rye flour,auto: label match 'rye flour'
+G200,FOODON_03301041,rye kernel (raw),auto: label match 'rye grain'
+G201,FOODON_00002294,sunflower food product,kept sunflower food product to avoid FoodOn bug where FOODON_00005732 (sunflower seed butter) inherits nut food product
+G202,FOODON_00002294,sunflower food product,"auto: no label match; same as G201 (Seeds, sunflower seed butter, with salt added (Includes foods for USDA's Food Di)"
+G203,FOODON_00001722,chestnut food product,auto: label match 'chestnut food product'
+G204,FOODON_00002107,pecan nut food product,auto: label match 'pecan nut food product'
+G205,FOODON_00003143,bulgur,upgraded wheat food product -> bulgur (inherits wheat cereal food product)
+G206,FOODON_00003143,bulgur,upgraded wheat food product -> bulgur (inherits wheat cereal food product)
+G207,FOODON_00001141,wheat food product,kept wheat food product to preserve wheat allergen ancestry (cornmeal mix FOODON_03303192 lacks wheat parent)
+G208,FOODON_00001141,wheat food product,kept wheat food product to preserve wheat allergen ancestry (cornmeal mix FOODON_03303192 lacks wheat parent)
+G209,FOODON_03303207,couscous (dried),auto: label match 'couscous'
+G210,FOODON_03316947,macaroni food product,auto: label match 'macaroni food product'
+G211,FOODON_03316947,macaroni food product,auto: label match 'macaroni food product'
+G212,FOODON_03303354,chow mein noodle,auto: label match 'chow mein noodle'
+G213,FOODON_03306962,japanese noodle,auto: label match 'japanese noodle'
+G214,FOODON_03306347,pasta,auto: label match 'pasta'
+G215,FOODON_03306347,pasta,auto: label match 'pasta'
+G216,FOODON_03303411,coarse semolina (durum wheat),auto: label match 'semolina'
+G217,FOODON_03303411,coarse semolina (durum wheat),auto: label match 'semolina'
+G218,FOODON_00002354,wheat pasta,upgraded wheat food product -> wheat pasta
+G219,FOODON_03310187,spinach pasta,upgraded wheat food product -> spinach pasta
+G220,FOODON_00004347,spelt kernel (cooked),upgraded wheat food product -> spelt kernel (cooked) (inherits wheat food product)
+G221,FOODON_03310809,wheat gluten,upgraded wheat food product -> wheat gluten (inherits wheat refined & gluten refined food product)
+G222,FOODON_00001210,wheat flour food product,auto: label match 'wheat flour food product'
+G223,FOODON_03315184,whole wheat kernel,auto: label match 'wheat'
+G224,FOODON_00002239,shrimp food product,auto: label match 'shrimp food product'
+G225,FOODON_00004525,sesame butter,upgraded sesame food product -> sesame butter (inherits sesame food product; avoids orphan tahini class)
+G226,FOODON_00002232,sesame food product,auto: alias \bsesame\b
+G227,FOODON_00001235,soy sauce food product,upgraded soybean material -> soy sauce food product (inherits soybean food product & soybean material)
+G228,FOODON_03301055,white bread,auto: label match 'white bread'
+G229,FOODON_03307668,tortilla,auto: label match 'tortilla'
+G230,FOODON_03301931,wheat roll or bun,auto: alias hamburger rolls
+G231,FOODON_00001282,beef (ground),auto: label match 'ground beef food product'
+G232,FOODON_03301217,tomato sauce,"auto: alias ^tomato products, canned, sauce$"
+G233,FOODON_00001040,chicken meat food product,auto: label match 'chicken meat food product'
+C20,,,composite: gold status follows its ingredients
+C21,,,composite: gold status follows its ingredients
+C22,,,composite: gold status follows its ingredients
+C23,,,composite: gold status follows its ingredients
+C24,,,composite: gold status follows its ingredients
+C25,,,composite: gold status follows its ingredients
+C26,,,composite: gold status follows its ingredients
+C27,,,composite: gold status follows its ingredients
+C28,,,composite: gold status follows its ingredients
+C29,,,composite: gold status follows its ingredients
+C30,,,composite: gold status follows its ingredients
+C31,,,composite: gold status follows its ingredients
+C32,,,composite: gold status follows its ingredients
+C33,,,composite: gold status follows its ingredients
+C34,,,composite: gold status follows its ingredients
+C35,,,composite: gold status follows its ingredients
+C36,,,composite: gold status follows its ingredients
+C37,,,composite: gold status follows its ingredients
+C38,,,composite: gold status follows its ingredients
+C39,,,composite: gold status follows its ingredients
+C40,,,composite: gold status follows its ingredients
+C41,,,composite: gold status follows its ingredients
+C42,,,composite: gold status follows its ingredients
+C43,,,composite: gold status follows its ingredients
+C44,,,composite: gold status follows its ingredients
+C45,,,composite: gold status follows its ingredients
+C46,,,composite: gold status follows its ingredients
+C47,,,composite: gold status follows its ingredients
+C48,,,composite: gold status follows its ingredients
+C49,,,composite: gold status follows its ingredients
+C50,,,composite: gold status follows its ingredients
+C51,,,composite: gold status follows its ingredients
+C52,,,composite: gold status follows its ingredients
+C53,,,composite: gold status follows its ingredients
+C54,,,composite: gold status follows its ingredients
+C55,,,composite: gold status follows its ingredients
+C56,,,composite: gold status follows its ingredients
+C57,,,composite: gold status follows its ingredients
+C58,,,composite: gold status follows its ingredients
+C59,,,composite: gold status follows its ingredients
+C60,,,composite: gold status follows its ingredients

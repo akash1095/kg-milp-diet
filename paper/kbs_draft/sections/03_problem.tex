@@ -1,0 +1,77 @@
+% =====================================================================
+\section{Problem statement}
+\label{sec:problem}
+% =====================================================================
+
+\pid{3.1}This section states the compilation problem without reference to diet planning.
+\Cref{tab:generic} maps each element to the diet case and to a second domain sketched for later work.
+
+\paragraph{Knowledge graph.}\pid{3.2}
+The KG is a labelled property graph $\mathcal{K}$ whose nodes include a set $\mathcal{F}$ of \emph{decision entities} (foods in the case study), a set $\mathcal{C}$ of classes and a vocabulary $\mathcal{A}$ of \emph{instance attributes} (conditions, treatment statuses, allergies, drugs and diet patterns).
+Two closures are derived from the graph.
+The class closure $\preceq$ is the reflexive and transitive closure of the subclass relation, extended to entities through typing, so that $f \preceq k$ means that entity $f$ belongs to class $k$ or to one of its subclasses.
+The composition closure $\sqsubseteq$ is the reflexive and transitive closure of the part-of relation, so that $g \sqsubseteq f$ means that $g$ is $f$ itself or a component of $f$ at any depth.
+Each entity $f$ carries quantities $a_{fn}$ for a set $\mathcal{N}$ of measured properties (nutrients per serving).
+
+\paragraph{Rules.}\pid{3.3}
+The KG holds three kinds of rule.
+Each is attached to an owner attribute $o \in \mathcal{A}$ and carries a provenance record $\pi$ (source, version, statement identifier and verbatim quote).
+\begin{itemize}[leftmargin=*]
+  \item An \emph{exclusion rule} $(o, k, \sigma, \pi)$ states that an instance with attribute $o$ must not use entities of class $k$; severity $\sigma$ decides whether the exclusion is hard or becomes a penalty.
+  \item A \emph{bound rule} $r = (o_r, n_r, s_r, v_r, u_r, \beta_r, \Omega_r, \Xi_r, \pi_r)$ limits the aggregate amount of property $n_r$ from below or above ($s_r \in \{\ge, \le\}$) by the value $v_r$ in unit $u_r$.
+  The basis $\beta_r$ is absolute, per unit of a numeric instance attribute (body weight), relative to a reference value of the instance (the recommended intake of its age and sex group) or relative to another aggregate (energy).
+  $\Omega_r \subseteq \mathcal{A}$ lists the attributes that must also be present (\emph{only if}), and $\Xi_r \subseteq \mathcal{A}$ those whose presence suspends the rule (\emph{except if}).
+  \item A \emph{target rule} has the form of a bound rule with $s_r = \text{target}$ and is compiled into a soft goal, not a hard row.
+\end{itemize}
+Rules without a numeric value are kept as advice, reported with the quoted statement and never compiled.
+
+\paragraph{Instance.}\pid{3.4}
+An instance $P$ is described by a set of attributes $\alpha(P) \subseteq \mathcal{A}$, numeric attributes such as body weight $w_P$, a reference group $\gamma(P)$ that fixes its reference values, and its own requests (an energy band, optional bounds on properties and preferred entities).
+
+\paragraph{Applicability.}\pid{3.5}
+A rule $r$ \emph{applies} to $P$ if and only if
+\begin{equation}
+  o_r \in \alpha(P) \;\wedge\; \Omega_r \subseteq \alpha(P) \;\wedge\; \Xi_r \cap \alpha(P) = \emptyset .
+  \label{eq:applicable}
+\end{equation}
+A rule whose owner is present but which fails \cref{eq:applicable} is \emph{suspended}, and the attribute responsible is recorded as the reason.
+Rules with the same statement identifier form a \emph{statement group}; a two-sided range stated in one guideline sentence, for example, yields two bound rules in one group.
+
+\paragraph{Output.}\pid{3.6}
+For each instance, the compiler must produce a model $\mathcal{M}_P$ with variables only for admissible entities, one linear row for each applicable bound rule (after merging, \cref{sec:m-rules}), one goal for each applicable target, and a provenance record and statement group for every row.
+When $\mathcal{M}_P$ has no solution, the method must return a smallest set of statement groups whose relaxation admits a solution, reported as source statements; among sets of equal size, those that relax requests of the instance are preferred to those that relax source statements.
+
+\paragraph{Assumption.}\pid{3.7}
+The method relies on one property of the target problems.
+
+\begin{definition}[Instance-only applicability]
+\label{def:instance-only}
+\pid{3.8}Rule applicability, class closure and composition closure depend only on $\mathcal{K}$ and on the attributes of $P$, never on the decision variables of $\mathcal{M}_P$.
+\end{definition}
+
+\pid{3.9}Under \cref{def:instance-only}, every KG query of the method can be evaluated before the solver runs.
+This keeps $\mathcal{M}_P$ linear and free of indicator constraints, and makes the compiled model independent of the solver that will consume it.
+Rules whose applicability depends on the plan itself, such as a limit that holds only if a certain food is chosen, fall outside this assumption and would need indicator constraints~\citep{Bonami2015}.
+
+\begin{table*}[tbp]
+\centering
+\caption{Generic elements of the method, with the diet instantiation and a staff-rostering sketch.}
+\label{tab:generic}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
+\toprule
+Element & Generic form & Diet planning (this paper) & Staff rostering (sketch, not evaluated) \\
+\midrule
+Closure into exclusions (M2, M3) & an attribute forbids a class; the ban reaches subclasses and composites & tree-nut allergy excludes almonds, cashews and trail mix & a role restriction reaches every sub-role \\
+Severity (M4) & high severity excludes, low severity adds a penalty & phenelzine and aged cheese & avoid-if-possible shifts \\
+Conditional bounds (M5--M7) & limit on an aggregate with \emph{only if} / \emph{except if} and a basis & potassium floor for hypertension, suspended with CKD; CKD protein range, suspended on dialysis & rest rule that applies only after night shifts \\
+Two-sided ranges (M8) & floor and ceiling from one statement & protein 0.6--0.8\,g/kg with diabetes and CKD & contracted-hours band \\
+Soft targets (M9) & deviation from a target, minimised first & recommended intakes; protein target & desired coverage \\
+Upper limits (M10) & global caps & tolerable upper intake levels & legal maximum weekly hours \\
+Slots and shares (M11) & variables per slot, share bounds & meal slots and energy shares & shifts and coverage shares \\
+Statement groups and repair & minimum set of source statements to relax & patient target versus guideline; two guidelines that disagree & demand versus rest rule \\
+Vocabulary & domain-specific & foods, nutrients, conditions, treatments, guidelines & staff, roles, shifts, regulations \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,78 @@
+% =====================================================================
+\section{Proofs}
+\label{app:proofs}
+% =====================================================================
+
+\begin{proof}[of Proposition~\ref{prop:scaling}]
+\pid{A.1}For a $\le$ row multiplied by $\kappa > 0$, $a_j \kappa \le \lceil a_j \kappa \rceil$ and $v_j \ge 0$ give $\kappa \sum_j a_j v_j \le \sum_j \lceil a_j \kappa \rceil v_j \le \lfloor \kappa b \rfloor \le \kappa b$.
+The $\ge$ case is symmetric.
+\end{proof}
+
+\begin{proof}[of Proposition~\ref{prop:sound}]
+\pid{A.2}Entities in $X_P$ have no variables.
+For an upper bound rule with bound $b_r$, $b_r \in \mathcal{B}^{\mathrm{hi}}_{n_r}$, so $U_{n_r} \le b_r$ by Eq.~\eqref{eq:merge}, and Eq.~\eqref{eq:bounds} gives $I_{n_r} \le (1+\varepsilon) U_{n_r} \le (1+\varepsilon) b_r$; lower bounds are symmetric, and energy-relative rules are emitted one to one as rows of Eq.~\eqref{eq:ratio}.
+The argument uses feasibility only, so it holds for incumbents at a time limit, and for CP-SAT it follows with Proposition~\ref{prop:scaling}.
+\end{proof}
+
+\begin{proof}[of Proposition~\ref{prop:conflict}]
+\pid{A.3}Eq.~\eqref{eq:bounds} then has no solution in $I_n$, whatever the coefficients $a_{fn}$.
+\end{proof}
+
+\begin{proof}[of Proposition~\ref{prop:mcs}]
+\pid{A.4}Any relaxation that admits a solution is a feasible point of the repair model with $z_g = 1$ exactly for the relaxed groups, because $\bar{e}_k$ bounds every slack a solution can need, and the first stage minimises $\sum_g \omega_g z_g$ over all such points.
+With $\omega_g \in [1, 1 + 1/|\mathcal{Q}|)$, a set of size $c$ has weight in $[c, c+1)$, so a set of larger cardinality cannot have a smaller weight.
+\end{proof}
+
+% =====================================================================
+\section{Instance specification and benchmark generator}
+\label{app:spec}
+% =====================================================================
+
+\begin{sloppypar}
+\pid{B.1}An instance specification is a JSON object with the required fields \texttt{id}, \texttt{age}, \texttt{sex}, \texttt{weight\_kg}, \texttt{kcal\_min} and \texttt{kcal\_max}, and the optional fields \texttt{conditions}, \texttt{allergies}, \texttt{drugs}, \texttt{diets}, \texttt{life\_state}, \texttt{nutrient\_bounds}, \texttt{max\_foods}, \texttt{preferred\_foods} and \texttt{objective}; unknown fields are rejected, and each term is resolved to a KG node through identifiers, names and aliases.
+The generator draws age by life stage, body weight from a body mass index range and the energy band from the NASEM estimated energy requirement of a low-active person, and it rejects an allergy whose foods the diet pattern already excludes.
+Injected requests contradict one gold rule each and never target energy, because the energy band is never relaxed.
+T4-S profiles come from a search over demanding requests that keeps only rule-feasible profiles whose strict model is proven infeasible.
+Preferences never name a food whose name reveals a restriction; the author's keyword list (for example burgers, sandwiches and tortilla dishes for gluten, pancakes and tartar sauce for egg) decides which names count as obvious.
+Generator, profiles, coverage report and review sample are released with the code.
+\end{sloppypar}
+
+% =====================================================================
+\section{Gold reference}
+\label{app:gold}
+% =====================================================================
+
+\pid{C.1}Gold quantitative rows are combined for each instance in four steps: (1)~general values from the Dietary Reference Intakes; (2)~disease rows for each condition; (3)~combination rows, whose scope is a set of conditions, replace the rows named in an override column, as the dialysis row replaces the CKD protein and calcium ranges and the CKD potassium exception removes the hypertension floor; (4)~otherwise the strictest bound per property, sense and basis applies.
+Rows without a number are advice and never checked.
+CKD with osteoporosis has no combined calcium value: the two disease rows have equal rank, so the procedure records the disagreement and accepts the relaxation of either statement.
+Gold rows for osteoporosis state calcium floors by sex and age as written in the source, whereas the KG reaches the same values through the reference-relative basis.
+KDIGO figures for protein and sodium in CKD~\citep{KDIGO2024CKD} differ from KDOQI and are kept as alternatives, not enforced.
+
+\pid{C.2}Table~\ref{tab:gold} lists the rows.
+\emph{Step} names the step of the procedure; \emph{Verified} is \emph{yes} when the quote was checked in the full source text, \emph{secondary} when it was checked only against a secondary source, and \emph{derived} when the row is computed from other rows, as the calcium conflict between CKD and osteoporosis is.
+
+\input{generated/gold_table_cas}
+
+% =====================================================================
+\section{Objective settings}
+\label{app:sens}
+% =====================================================================
+
+\pid{D.1}Table~\ref{tab:sensitivity} compares the lexicographic objective with weighted sums of the three terms on the rule-feasible profiles.
+No setting produced a plan that broke a gold rule.
+Raising $\delta$ trades adequacy for cost and preferences; a weighted sum with a positive preference weight uses slightly more preferred foods than the lexicographic order at a higher shortfall.
+
+\begin{table}[tbp]
+\centering
+\caption{Objective settings on the rule-feasible profiles (\texttt{kg\_full}). Shortfall, mean normalised shortfall against recommended intakes; preferred, mean number of preferred foods in the plan; cost, mean plan cost in United States dollars per day.}
+\label{tab:sensitivity}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Objective & Planned & Viol. & Shortfall \% & Preferred & Cost \\
+\midrule
+\inputtab{generated/tab_sensitivity.tex}
+\bottomrule
+\end{tabular}
+\end{table}

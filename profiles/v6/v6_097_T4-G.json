@@ -1,0 +1,85 @@
+{
+  "tier": "T4-G",
+  "sex": "M",
+  "age": 71,
+  "weight_kg": 73,
+  "life_state": "",
+  "kcal_min": 2250,
+  "kcal_max": 2450,
+  "conditions": [
+    "ckd3",
+    "heart_failure",
+    "osteoporosis"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Mashed potatoes (whole milk and butter)",
+    "Cashew butter (unsalted)",
+    "Omelet (whole egg)",
+    "Tuna submarine sandwich (white bread)"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "rule",
+  "meta": {
+    "ordinary_preferences": [
+      "Cashew butter (unsalted)",
+      "Tuna submarine sandwich (white bread)",
+      "Omelet (whole egg)",
+      "Mashed potatoes (whole milk and butter)"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [
+      [
+        "BHOF22-Ca"
+      ],
+      [
+        "KDOQI-6.2.1"
+      ]
+    ],
+    "mcs_size": 1,
+    "design_cell": "gold-disagreement:ckd3+heart_failure+osteoporosis",
+    "disagreements": [
+      [
+        "calcium_mg",
+        "gold[OST-Ca-M71] calcium_mg min 1200 per_day",
+        "gold[CKD-Ca] calcium_mg range 800-1000 per_day"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "BHOF22-Ca"
+      ],
+      [
+        "KDOQI-6.2.1"
+      ]
+    ],
+    "rule_groups": [
+      "BHOF22-Ca",
+      "KDOQI-3.0.1",
+      "KDOQI-3.1.1-CKD3",
+      "KDOQI-6.2.1",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "ckd3",
+      "heart_failure",
+      "osteoporosis",
+      "M_71_plus",
+      "pair:ckd3+osteoporosis"
+    ],
+    "stage": "M_71_plus"
+  },
+  "id": "v6_097_T4-G"
+}

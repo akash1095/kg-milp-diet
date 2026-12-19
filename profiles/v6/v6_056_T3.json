@@ -1,0 +1,75 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 36,
+  "weight_kg": 95,
+  "life_state": "",
+  "kcal_min": 3050,
+  "kcal_max": 3250,
+  "conditions": [
+    "osteoporosis"
+  ],
+  "allergies": [],
+  "diets": [
+    "vegan"
+  ],
+  "drugs": [
+    "linezolid",
+    "tetracycline"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Baked beans (home prepared)",
+    "Falafel (home prepared)",
+    "Black beans (cooked)",
+    "Barley (pearled, cooked)",
+    "Blueberries"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Black beans (cooked)",
+      "Barley (pearled, cooked)",
+      "Falafel (home prepared)",
+      "Blueberries"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Baked beans (home prepared)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class animal_food (diet) via ingredient Pork, cured, salt pork, raw (G174)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegan",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:meat",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G174",
+          "HAS_INGREDIENT(inv)",
+          "Food:C52"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:linezolid+diet:vegan+condition:osteoporosis",
+    "covers": [
+      "osteoporosis",
+      "vegan",
+      "linezolid",
+      "tetracycline",
+      "M_19_50"
+    ],
+    "stage": "M_19_50"
+  },
+  "id": "v6_056_T3"
+}

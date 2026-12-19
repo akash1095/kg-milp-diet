@@ -84,10 +84,15 @@ def cmd_parse(args) -> int:
 
 
 def cmd_experiment(args) -> int:
-    from .experiment import run
-    rows = run(args.profiles, args.out, systems=args.systems, data_dir=args.data, time_limit=args.time_limit,
+    from .experiment import run, summarize, summarize_conflicts
+    from .model import SolveOptions
+    opts = SolveOptions(time_limit=args.time_limit, solver=args.solver, threads=1, objective=args.objective,
+                        delta=args.delta, pref_weight=args.pref_weight)
+    rows = run(args.profiles, args.out, systems=args.systems, data_dir=args.data, opts=opts,
                jobs=args.jobs, backend=args.backend, neo4j=_neo4j(args))
-    print((Path(args.out) / "summary.md").read_text(encoding="utf-8"))
+    text = summarize(rows, gold="leg") + "\n" + summarize(rows, gold="ext") + "\n" + summarize_conflicts(rows)
+    (Path(args.out) / "summary.md").write_text(text, encoding="utf-8")
+    print(text)
     print(f"{len(rows)} runs written to {Path(args.out) / 'runs.csv'}")
     return 0
 
@@ -141,7 +146,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--no-hierarchy", action="store_true")
     s.add_argument("--no-clinical", action="store_true", help="drop condition and drug rules")
     s.add_argument("--no-meals", action="store_true", help="one daily pool instead of meal slots")
-    s.add_argument("--solver", choices=["auto", "cbc", "highs"], default="auto")
+    s.add_argument("--solver", choices=["auto", "highs", "cbc", "cpsat", "jaya"], default="auto")
     s.add_argument("--time-limit", type=int, default=30)
     s.add_argument("--llm-explain", action="store_true", help="rewrite reasons with an LLM (needs API key)")
     s.set_defaults(func=cmd_solve)
@@ -156,7 +161,11 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--profiles", default=str(ROOT / "profiles"))
     e.add_argument("--out", default=str(ROOT / "results"))
     e.add_argument("--systems", nargs="*")
-    e.add_argument("--time-limit", type=int, default=30)
+    e.add_argument("--time-limit", type=int, default=10, help="seconds per solver stage")
+    e.add_argument("--solver", choices=["auto", "highs", "cbc", "cpsat", "jaya"], default="auto")
+    e.add_argument("--objective", choices=["lex", "weighted"], default="lex")
+    e.add_argument("--delta", type=float, default=0.0, help="adequacy tolerance for stage 2 (lex)")
+    e.add_argument("--pref-weight", type=float, default=0.5, help="preference weight w (weighted)")
     e.add_argument("--jobs", type=int, default=1, help="parallel worker processes")
     e.set_defaults(func=cmd_experiment)
 

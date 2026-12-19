@@ -1,0 +1,44 @@
+{
+  "tier": "T2",
+  "sex": "F",
+  "age": 73,
+  "weight_kg": 63,
+  "life_state": "",
+  "kcal_min": 1750,
+  "kcal_max": 1950,
+  "conditions": [],
+  "allergies": [
+    "mollusc"
+  ],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Chili con carne with beans (canned)",
+    "Red bell pepper (raw)",
+    "Spaghetti with meat sauce (frozen entree)",
+    "Peanut butter"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Spaghetti with meat sauce (frozen entree)",
+      "Chili con carne with beans (canned)",
+      "Peanut butter",
+      "Red bell pepper (raw)"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "allergen:mollusc",
+    "covers": [
+      "mollusc",
+      "F_71_plus"
+    ],
+    "stage": "F_71_plus"
+  },
+  "id": "v6_026_T2"
+}

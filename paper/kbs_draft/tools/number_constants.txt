@@ -1,0 +1,90 @@
+# Numbers that are typed by hand on purpose: facts fixed outside this study.
+# Counts, settings and results of this study do not belong here; they should be macros.
+# One phrase per line, as in the text but with plain spaces (`2300 mg`, `95%`).
+# A line starting with `re:` is a regular expression.
+
+# Guideline values
+2300 mg
+1500 mg
+3500 mg
+1200 mg
+800 and 1000 mg
+800 $\le$ calcium $\le$ 1000 mg
+ceiling of 1000 mg
+14 g
+less than 2 g
+0.55 to 0.60 g/kg
+0.55 and 0.60 g/kg
+0.55 $\le$ protein $\le$ 0.60 g
+[0.55, 0.60]
+1.0 to 1.2 g/kg
+1.0 $\le$ protein $\le$ 1.2 g
+0.6 to 0.8 g/kg
+0.6 $\le$ protein $\le$ 0.8 g
+0.6--0.8 g/kg
+0.8 g
+6% of energy
+1.0 $\times$ recommended intake
+
+# Clinical definitions
+type 2
+stages 3 to 5
+stages 3 and 4
+over 50
+over 70
+
+# Units and conventions
+per 100 g
+per 1000 kcal
+95%
+
+# Figures reported by cited work
+Of 56 reviewed
+85.0% to 98.5%
+all 810
+48%
+
+# Dataset releases
+2018-04
+2018-11-01
+
+# Citations written out by hand (rule-base table and text)
+re:(ADA|BHOF|ACG|KDOQI|KDIGO) 20\d\d
+re:AHA/ACC 20\d\d
+re:(heart failure|gout) 20\d\d
+re:20\d\d (position paper|KDIGO)
+re:position paper 20\d\d
+re:Rec\. \d+(\.\d+)+( in 20\d\d)?
+re:section 11\b
+re:KDOQI 20\d\d, \d+(\.\d+)+
+re:Diabetes 20\d\d
+re:\(KDOQI\) 20\d\d
+re:20\d\d [A-Za-z/ ]{0,40}(guideline|guide)\b
+re:20\d\d AHA/ACC
+re:\(\d\.\d\.\d( and \d\.\d\.\d)?\)
+
+# Unit conversions and fixed-point scaling in formulas
+v_r/100
+v_r/1000
+(v/100)
+(v/1000)
+V/100
+100 v$
+
+# Profile identifier
+\_058\_T3
+
+# Added 16 Dec 2026 for the v6 rewrite (CAS copy)
+# Guideline values
+3500 $\le$ potassium $\le$ 5000 mg
+5,000 mg
+25 $\le$ energy $\le$ 35 kcal/kg
+# Dataset releases and source years
+2017/18
+2026-09-20
+requirement (2023)
+# Labels and conventions (stage numbers of the lexicographic order, percentiles, powers of ten)
+re:[Ss]tages? [123](?: and [123])?
+re:[Ss]tage [123] at
+90th percentile
+re:10\^\{\\r

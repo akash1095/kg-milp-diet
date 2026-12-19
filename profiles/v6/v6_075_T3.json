@@ -1,0 +1,98 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 76,
+  "weight_kg": 85,
+  "life_state": "",
+  "kcal_min": 2350,
+  "kcal_max": 2550,
+  "conditions": [
+    "coeliac",
+    "gout",
+    "prediabetes"
+  ],
+  "allergies": [
+    "sesame",
+    "milk"
+  ],
+  "diets": [
+    "vegetarian"
+  ],
+  "drugs": [
+    "dolutegravir",
+    "lithium"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Onion (raw)",
+    "Tomato soup (condensed, prepared)",
+    "Chickpeas (cooked)",
+    "Baked beans (home prepared)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Onion (raw)",
+      "Chickpeas (cooked)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Tomato soup (condensed, prepared)",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C23"
+        ]
+      },
+      {
+        "food": "Baked beans (home prepared)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class meat (diet) via ingredient Pork, cured, salt pork, raw (G174)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegetarian",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G174",
+          "HAS_INGREDIENT(inv)",
+          "Food:C52"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "fill",
+    "covers": [
+      "coeliac",
+      "gout",
+      "prediabetes",
+      "sesame",
+      "milk",
+      "vegetarian",
+      "dolutegravir",
+      "lithium",
+      "M_71_plus"
+    ],
+    "stage": "M_71_plus"
+  },
+  "id": "v6_075_T3"
+}

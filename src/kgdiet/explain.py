@@ -29,7 +29,8 @@ def explain_records(kg: BaseKG, cm: CompiledModel, plan_: Plan) -> list[dict]:
         p = provs[0]
         grouped[(p.rule, p.path[2], p.source)].append(kg.name(food))
     for (rule, owner, source), names in sorted(grouped.items()):
-        verb = {"M2": "allergy to", "M3": "diet", "M4": "medication"}[rule]
+        verb = {"M2": "allergy to", "M3": "condition" if owner.startswith("Condition:") else "diet",
+                "M4": "medication"}[rule]
         out.append({"rule": rule, "text": f"Excluded {len(names)} food(s) because of your {verb} "
                                           f"{kg.name(owner)}: {', '.join(sorted(names))}.",
                     "source": source})

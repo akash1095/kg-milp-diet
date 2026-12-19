@@ -1,0 +1,40 @@
+\documentclass[border=3pt]{standalone}
+% Source of a figure in the KBS manuscript; compile with pdflatex to figures/<name>.pdf
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{stix}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc}
+\newcommand{\rel}[1]{\textsf{\small #1}}
+\begin{document}
+\begin{tikzpicture}[
+  font=\scriptsize,
+  ent/.style={draw, rounded corners=3pt, fill=#1, minimum height=6mm, minimum width=17mm, align=center},
+  ent/.default=white,
+  e/.style={-{Stealth[length=1.6mm]}},
+  lab/.style={fill=white, inner sep=1pt, font=\tiny\sffamily}]
+\node[ent=green!10] (food) at (0,0) {Food};
+\node[ent=green!10] (cls) at (-4.4,1.0) {FoodClass};
+\node[ent=green!10] (alg) at (-4.4,-1.6) {Allergen};
+\node[ent=orange!12] (diet) at (-6.6,3.0) {DietPattern};
+\node[ent=orange!12] (drug) at (-2.0,3.0) {Drug};
+\node[ent=blue!8] (nut) at (5.0,0) {Nutrient};
+\node[ent=orange!12] (cond) at (1.6,3.0) {Condition};
+\node[ent=blue!8] (life) at (5.0,-2.4) {LifeStage};
+\node[ent=gray!8] (slot) at (0,-2.4) {MealSlot};
+\draw[e] (food) -- node[lab, sloped]{IS\_A} (cls);
+\draw[e] (cls) to[out=200, in=240, looseness=4] node[lab, left]{SUBCLASS\_OF} (cls);
+\draw[e] (food) -- node[lab, sloped]{HAS\_ALLERGEN} (alg);
+\draw[e] (alg) to[out=160, in=200, looseness=4] node[lab, left]{SUBCLASS\_OF} (alg);
+\draw[e] (diet) -- node[lab, sloped]{FORBIDS} (cls);
+\draw[e] (cond) -- node[lab, sloped, pos=0.35]{FORBIDS} (cls);
+\draw[e] (drug) -- node[lab, sloped]{AVOID \{severity\}} (cls);
+\draw[e] (drug) to[out=-10, in=150] node[lab, sloped, pos=0.6]{ADVISES} (nut);
+\draw[e] (food) -- node[lab]{CONTAINS \{per 100\,g\}} (nut);
+\draw[e] (cond) -- node[lab, right, align=left, pos=0.55]{LIMITS / REQUIRES / TARGETS / ADVISES\\\{value, basis, only\_if, except\_if,\\\ statement group, provenance\}} (nut);
+\draw[e] (life) -- node[lab, right]{DRI \{rda, ul\}} (nut);
+\draw[e] (food) -- node[lab]{SUITABLE\_FOR} (slot);
+\draw[e] (food) to[out=-40, in=-80, looseness=7] node[lab, right]{HAS\_INGREDIENT} (food);
+\draw[e] (food) to[out=60, in=100, looseness=7] node[lab, above]{SUBSTITUTE\_FOR} (food);
+\end{tikzpicture}
+\end{document}

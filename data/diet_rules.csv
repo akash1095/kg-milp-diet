@@ -1,8 +1,8 @@
-diet_id,forbids_class,source,status
-vegan,animal_food,Diet definition (curated),curated
-vegetarian,meat,Diet definition (curated),curated
-vegetarian,fish_seafood,Diet definition (curated),curated
-jain,meat,Diet definition (curated),curated
-jain,fish_seafood,Diet definition (curated),curated
-jain,egg_product,Diet definition (curated),curated
-jain,root_vegetable,Diet definition (curated),curated
+diet_id,forbids_class,source,statement,quote,url,status
+vegan,animal_food,Academy of Nutrition and Dietetics position paper: Vegetarian Dietary Patterns for Adults (2025),Definitions,vegan dietary patterns exclude all foods of animal origin,https://doi.org/10.1016/j.jand.2025.02.002,quoted-abstract
+vegetarian,meat,Academy of Nutrition and Dietetics position paper: Vegetarian Dietary Patterns for Adults (2025),Definitions,"vegetarian dietary patterns exclude meat, poultry, and seafood",https://doi.org/10.1016/j.jand.2025.02.002,quoted-abstract
+vegetarian,fish_seafood,Academy of Nutrition and Dietetics position paper: Vegetarian Dietary Patterns for Adults (2025),Definitions,"vegetarian dietary patterns exclude meat, poultry, and seafood",https://doi.org/10.1016/j.jand.2025.02.002,quoted-abstract
+jain,meat,"Dundas, P. The Jains, 2nd ed., Routledge, 2002 (dietary rules)",Jain lacto-vegetarian diet,"lacto-vegetarian; meat, fish and eggs excluded",,secondary-to-verify
+jain,fish_seafood,"Dundas, P. The Jains, 2nd ed., Routledge, 2002 (dietary rules)",Jain lacto-vegetarian diet,"lacto-vegetarian; meat, fish and eggs excluded",,secondary-to-verify
+jain,egg_product,"Dundas, P. The Jains, 2nd ed., Routledge, 2002 (dietary rules)",Jain lacto-vegetarian diet,"lacto-vegetarian; meat, fish and eggs excluded",,secondary-to-verify
+jain,root_vegetable,"Dundas, P. The Jains, 2nd ed., Routledge, 2002 (dietary rules)",Root and bulb vegetables,"root vegetables such as potatoes, onions and garlic are not eaten",,secondary-to-verify

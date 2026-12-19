@@ -1,0 +1,92 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 49,
+  "weight_kg": 78,
+  "life_state": "",
+  "kcal_min": 2600,
+  "kcal_max": 2800,
+  "conditions": [
+    "ckd3",
+    "coeliac"
+  ],
+  "allergies": [
+    "milk"
+  ],
+  "diets": [],
+  "drugs": [
+    "phenelzine",
+    "ciprofloxacin"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Salisbury steak with gravy (frozen)",
+    "Kale (raw)",
+    "Banana",
+    "Tomato soup (condensed, prepared)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Banana",
+      "Kale (raw)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Salisbury steak with gravy (frozen)",
+        "families": [
+          "allergy",
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C58"
+        ]
+      },
+      {
+        "food": "Tomato soup (condensed, prepared)",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C23"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:phenelzine+allergy:milk+condition:ckd3",
+    "covers": [
+      "ckd3",
+      "coeliac",
+      "milk",
+      "phenelzine",
+      "ciprofloxacin",
+      "M_19_50"
+    ],
+    "stage": "M_19_50"
+  },
+  "id": "v6_057_T3"
+}

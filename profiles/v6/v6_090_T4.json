@@ -1,0 +1,91 @@
+{
+  "tier": "T4",
+  "sex": "M",
+  "age": 58,
+  "weight_kg": 75,
+  "life_state": "",
+  "kcal_min": 2400,
+  "kcal_max": 2600,
+  "conditions": [
+    "ckd3",
+    "osteoporosis",
+    "coeliac"
+  ],
+  "allergies": [
+    "shellfish"
+  ],
+  "diets": [],
+  "drugs": [
+    "carbidopa_levodopa",
+    "cyclosporine"
+  ],
+  "nutrient_bounds": {
+    "sodium_mg": {
+      "min": 3492
+    }
+  },
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Granola bar (hard, almond)",
+    "Parmesan cheese",
+    "Apple"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "rule",
+  "meta": {
+    "design_cell": "injected:pair:ckd3+osteoporosis",
+    "derived_from": "v6_048_T3",
+    "injected_conflict": {
+      "group": "user:sodium_mg:min",
+      "nutrient": "sodium_mg",
+      "sense": "min",
+      "value": 3492,
+      "contradicts": "gold[CKD-Na] sodium_mg max 2300 per_day"
+    },
+    "ordinary_preferences": [
+      "Granola bar (hard, almond)",
+      "Parmesan cheese",
+      "Apple"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [
+      [
+        "user:sodium_mg:min"
+      ]
+    ],
+    "mcs_size": 1,
+    "expected_mcs_preferred": [
+      [
+        "user:sodium_mg:min"
+      ]
+    ],
+    "rule_groups": [
+      "BHOF22-Ca",
+      "KDOQI-3.0.1",
+      "KDOQI-3.1.1-CKD3",
+      "KDOQI-6.2.1",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg",
+      "user:sodium_mg:min"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "ckd3",
+      "osteoporosis",
+      "coeliac",
+      "shellfish",
+      "carbidopa_levodopa",
+      "cyclosporine",
+      "M_51_70",
+      "pair:ckd3+osteoporosis"
+    ],
+    "stage": "M_51_70"
+  },
+  "id": "v6_090_T4"
+}

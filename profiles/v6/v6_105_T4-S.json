@@ -1,0 +1,103 @@
+{
+  "tier": "T4-S",
+  "sex": "M",
+  "age": 25,
+  "weight_kg": 86,
+  "life_state": "",
+  "kcal_min": 3000,
+  "kcal_max": 3200,
+  "conditions": [],
+  "diets": [
+    "vegan"
+  ],
+  "allergies": [
+    "soy"
+  ],
+  "drugs": [
+    "linezolid"
+  ],
+  "nutrient_bounds": {
+    "sat_fat_g": {
+      "max": 5
+    },
+    "carbs_g": {
+      "max": 100
+    },
+    "sugar_g": {
+      "max": 20
+    }
+  },
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Trail mix (regular, unsalted)",
+    "Blueberries",
+    "Bean burrito"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "model",
+  "meta": {
+    "ordinary_preferences": [
+      "Blueberries",
+      "Trail mix (regular, unsalted)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Bean burrito",
+        "families": [
+          "diet",
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:linezolid",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C16"
+        ]
+      }
+    ],
+    "design_cell": "model-infeasible",
+    "expected_mcs": [
+      [
+        "user:carbs_g:max"
+      ],
+      [
+        "user:sat_fat_g:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:carbs_g:max"
+      ],
+      [
+        "user:sat_fat_g:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg",
+      "user:carbs_g:max",
+      "user:sat_fat_g:max",
+      "user:sugar_g:max"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "soy",
+      "vegan",
+      "linezolid",
+      "M_19_50"
+    ],
+    "stage": "M_19_50"
+  },
+  "id": "v6_105_T4-S"
+}

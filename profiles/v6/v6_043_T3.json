@@ -1,0 +1,52 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 41,
+  "weight_kg": 73,
+  "life_state": "",
+  "kcal_min": 2150,
+  "kcal_max": 2350,
+  "conditions": [
+    "ckd3",
+    "kidney_transplant",
+    "hypertension"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [
+    "lisinopril",
+    "hydrochlorothiazide"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Blueberries",
+    "Spaghetti with tomato sauce (no meat)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Spaghetti with tomato sauce (no meat)",
+      "Blueberries"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:ckd3+kidney_transplant+hypertension",
+    "covers": [
+      "ckd3",
+      "kidney_transplant",
+      "hypertension",
+      "lisinopril",
+      "hydrochlorothiazide",
+      "F_19_50",
+      "pair:ckd3+hypertension",
+      "pair:ckd3+kidney_transplant",
+      "pair:hypertension+kidney_transplant"
+    ],
+    "stage": "F_19_50"
+  },
+  "id": "v6_043_T3"
+}

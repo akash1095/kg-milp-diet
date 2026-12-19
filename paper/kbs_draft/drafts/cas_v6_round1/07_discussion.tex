@@ -1,0 +1,53 @@
+% =====================================================================
+\section{Discussion}
+\label{sec:discussion}
+% =====================================================================
+
+\subsection{Principal findings}
+\label{sec:d-findings}
+
+\pid{7.1.1}Compiled from the KG, the optimisation models broke no rule of a gold reference built without the KG, and the ablations show where that safety comes from.
+Closure did most of the work: without it, more than half of the plans kept a food that a rule reaches only through a subclass or an ingredient.
+The applicability conditions mattered in a narrower but less visible way, because the one exception that loosens a bound, dialysis for protein, turned into a false conflict when it was dropped; the repair then relaxed the dialysis range, the statement that should have stayed, and produced a plan with too little protein while its report named a real guideline.
+The repair returned a minimum, preferred correction set for every conflict, and three exact solvers of two kinds agreed on adequacy wherever both proved the first stages.
+
+\pid{7.1.2}The dialysis case explains why provenance and conditions belong together.
+A repair can only choose among the statements present in the model, and once a rule that should not apply is compiled, relaxing it and relaxing the rule it contradicts look equally valid; the repair cannot tell them apart, and the error is invisible in the conflict report.
+The T4-G profiles mark the opposite limit: when two guidelines of equal standing disagree, the repair names both and relaxes the one that needs the smaller change, but which of the two a clinician should give up remains a clinical judgement that the correction set informs and does not make.
+
+\subsection{Relation to prior work}
+\label{sec:d-prior}
+
+\pid{7.2.1}The compiler uses the pre-materialised pattern of graph-grounded optimisation~\citep{Mandarapu2026GGO}, but its queries return constraints, and rules in the graph decide which constraints exist.
+The closure ablation removed no coefficient and no data, yet it changed the verdict on more than half of the plans, which suggests that this difference matters most where knowledge is hierarchical.
+Ontology-based planners~\citep{Stefanidis2022PROTEIN,Amiri2023} also remove foods before optimisation, and under closure such filtering and the exclusion rows compiled here admit the same foods.
+The difference lies in the quantity rules: ranges fixed per user group cannot express a protein range that depends on whether diabetes or dialysis accompanies CKD, and a filter cannot name the statements that make a day infeasible.
+The repair computes a minimum weighted diagnosis~\citep{Walter2017Diagnosis} whose elements are guideline statements and requests, the counterparts of the knowledge-base constraints and customer requirements of consistency-based diagnosis~\citep{Felfernig2004Diagnosis}, over statement groups rather than model rows~\citep{Liffiton2008}.
+
+\subsection{Design choices and generality}
+\label{sec:d-choices}
+
+\pid{7.3.1}Resolving applicability before solving (Definition~\ref{def:instance-only}) keeps the model linear and lets every exact solver receive the same rows, but it excludes rules whose applicability depends on the plan itself.
+Because the merge of bounds is a conjunction, every precedence decision is written next to a rule and can be inspected; the burden of stating exceptions then falls on the curator, and a missing exception surfaces as a reported conflict instead of a silent override.
+Relaxing statement groups rather than rows matches how clinicians reason about recommendations, at the price of a possibly larger relaxation.
+Every mapping rule has a domain-free form (Table~\ref{tab:generic}): in staff rostering, role hierarchies, rest rules conditional on night shifts and contracted-hour ranges take the places of food classes, conditional bounds and two-sided ranges.
+This transfer is an argument, not evidence; it needs a second domain with its own gold reference.
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+\pid{7.4.1}The evidence has the following limits.
+\begin{itemize}
+  \item \emph{Synthetic profiles.} The \rNProfiles{} profiles (\rNFeasible{} rule-feasible, \rNConflict{} conflicts) are synthetic combinations sampled to cover the rules and reviewed by the author. Drug--disease suitability is not modelled beyond MAOI combinations and contraindications in pregnancy.
+  \item \emph{Hidden preferences.} The keyword list that separates hidden from obvious preferences was written by the author. Hidden preferences are few in some families, a small set of dishes such as a bean burrito, baked beans and tomato soup recurs, and peanut, sesame, fish and shellfish allergies have no hidden foods.
+  \item \emph{Gold reference.} It tests faithful compilation, not clinical validity. Of its \rGoldRows{} rows, \rGoldVerified{} were verified against the full source text, \rGoldSecondary{} only against a secondary source and \rGoldDerived{} are derived; exclusions use FoodOn release 2026-09-20. Both the KG and the gold reference were written by the author, so an encoding by a dietitian blind to the KG would be the stronger test.
+  \item \emph{Gold gaps.} The gold reference misses some exclusions that the KG makes, mainly multi-ingredient foods whose FoodOn class does not reach the forbidden class (listed with the released data), and it does not enforce the hypertension potassium ceiling of 5,000\,mg. Violation rates of the lower rungs are therefore lower bounds.
+  \item \emph{Small effects and limits.} The context effect rests on \rNDialysis{} dialysis profiles. The tie-break stage is rarely proven, and every solve ran with \rTimeLimit{}\,s per stage on \rThreads{} thread.
+  \item \emph{Scope of the model.} Plans cover one day with whole servings; KDOQI states protein per kilogram of ideal body weight whereas the model uses actual weight; added salt is not modelled, and vitamin~D is assessed from food alone. The study does not test acceptance by patients, the judgement of dietitians or clinical outcomes.
+\end{itemize}
+
+\subsection{Implications}
+\label{sec:d-implications}
+
+\pid{7.5.1}For knowledge-based systems that feed an optimiser, the results favour keeping the decision about which constraints exist in an inspectable knowledge structure, compiling it before solving, and treating the solver as a replaceable component.
+Because bound conflicts do not depend on the data (Proposition~\ref{prop:conflict}), a rule base can be screened for them when it is assembled, before any instance is solved.

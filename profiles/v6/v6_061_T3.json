@@ -1,0 +1,83 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 39,
+  "weight_kg": 77,
+  "life_state": "lactating",
+  "kcal_min": 2650,
+  "kcal_max": 2850,
+  "conditions": [
+    "ckd3"
+  ],
+  "allergies": [
+    "milk"
+  ],
+  "diets": [],
+  "drugs": [
+    "tranylcypromine",
+    "baloxavir"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Baked beans (home prepared)",
+    "Omelet (whole egg)",
+    "Salisbury steak with gravy (frozen)",
+    "Rye bread"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Rye bread",
+      "Baked beans (home prepared)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Salisbury steak with gravy (frozen)",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen milk (allergy) via ingredient Butter (salted) (F54)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:milk",
+          "HAS_ALLERGEN(inv)",
+          "Food:F54",
+          "HAS_INGREDIENT(inv)",
+          "Food:C58"
+        ]
+      },
+      {
+        "food": "Omelet (whole egg)",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen milk (allergy) via ingredient Butter (salted) (F54)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:milk",
+          "HAS_ALLERGEN(inv)",
+          "Food:F54",
+          "HAS_INGREDIENT(inv)",
+          "Food:C11"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:tranylcypromine+allergy:milk+condition:ckd3",
+    "covers": [
+      "ckd3",
+      "milk",
+      "tranylcypromine",
+      "baloxavir",
+      "F_lactating_19_50"
+    ],
+    "stage": "F_lactating_19_50"
+  },
+  "id": "v6_061_T3"
+}

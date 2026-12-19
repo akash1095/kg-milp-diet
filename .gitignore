@@ -18,3 +18,7 @@ neo4j/
 
 # FoodKG downloads (see scripts/load_foodkg.py)
 data/foodkg/
+
+# generated food pools for the scalability study (scripts/build_scale_pools.py)
+data_scale/
+/.idea/

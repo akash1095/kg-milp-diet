@@ -1,0 +1,72 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 57,
+  "weight_kg": 54,
+  "life_state": "",
+  "kcal_min": 1750,
+  "kcal_max": 1950,
+  "conditions": [
+    "ckd3",
+    "dialysis",
+    "hypertension"
+  ],
+  "allergies": [
+    "tree_nut"
+  ],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Baked beans (home prepared)",
+    "Yogurt parfait with fruit and granola",
+    "Fried rice (no meat)",
+    "Carrot (raw)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Fried rice (no meat)",
+      "Carrot (raw)",
+      "Baked beans (home prepared)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Yogurt parfait with fruit and granola",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen tree_nut (allergy) via ingredient Almonds (F14)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:tree_nut",
+          "SUBCLASS_OF(inv)",
+          "Allergen:almond",
+          "HAS_ALLERGEN(inv)",
+          "Food:F14",
+          "HAS_INGREDIENT(inv)",
+          "Food:C45"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:ckd3+dialysis+hypertension",
+    "covers": [
+      "ckd3",
+      "dialysis",
+      "hypertension",
+      "tree_nut",
+      "F_51_70",
+      "pair:ckd3+dialysis",
+      "pair:ckd3+hypertension",
+      "pair:dialysis+hypertension"
+    ],
+    "stage": "F_51_70"
+  },
+  "id": "v6_040_T3"
+}

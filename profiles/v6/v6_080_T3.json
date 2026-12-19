@@ -1,0 +1,70 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 44,
+  "weight_kg": 62,
+  "life_state": "",
+  "kcal_min": 2000,
+  "kcal_max": 2200,
+  "conditions": [
+    "coeliac"
+  ],
+  "allergies": [
+    "tree_nut"
+  ],
+  "diets": [
+    "jain"
+  ],
+  "drugs": [
+    "phenelzine",
+    "hydrochlorothiazide"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Red bell pepper (raw)",
+    "Quinoa (cooked)",
+    "Spanish rice"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Quinoa (cooked)",
+      "Red bell pepper (raw)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Spanish rice",
+        "families": [
+          "diet"
+        ],
+        "reason": "class root_vegetable (diet) via ingredient Onion (raw) (F25)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:jain",
+          "FORBIDS",
+          "IS_A(inv)",
+          "Food:F25",
+          "HAS_INGREDIENT(inv)",
+          "Food:C59"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "fill",
+    "covers": [
+      "coeliac",
+      "tree_nut",
+      "jain",
+      "phenelzine",
+      "hydrochlorothiazide",
+      "F_19_50"
+    ],
+    "stage": "F_19_50"
+  },
+  "id": "v6_080_T3"
+}

@@ -1,0 +1,98 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 81,
+  "weight_kg": 86,
+  "life_state": "",
+  "kcal_min": 2300,
+  "kcal_max": 2500,
+  "conditions": [
+    "hypertension",
+    "t2dm",
+    "coeliac"
+  ],
+  "allergies": [
+    "egg"
+  ],
+  "diets": [],
+  "drugs": [
+    "digoxin",
+    "levothyroxine"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Tomato soup (condensed, prepared)",
+    "Pollock (Alaska, cooked)",
+    "Split pea soup (canned)",
+    "Salisbury steak with gravy (frozen)",
+    "Chia seeds",
+    "Sunflower seeds"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Split pea soup (canned)",
+      "Chia seeds",
+      "Sunflower seeds",
+      "Pollock (Alaska, cooked)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Tomato soup (condensed, prepared)",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C23"
+        ]
+      },
+      {
+        "food": "Salisbury steak with gravy (frozen)",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C58"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:hypertension+t2dm",
+    "covers": [
+      "hypertension",
+      "t2dm",
+      "coeliac",
+      "egg",
+      "digoxin",
+      "levothyroxine",
+      "M_71_plus",
+      "pair:hypertension+t2dm"
+    ],
+    "stage": "M_71_plus"
+  },
+  "id": "v6_049_T3"
+}

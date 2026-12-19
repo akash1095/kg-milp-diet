@@ -1,0 +1,83 @@
+{
+  "tier": "T4-S",
+  "sex": "M",
+  "age": 21,
+  "weight_kg": 63,
+  "life_state": "",
+  "kcal_min": 2650,
+  "kcal_max": 2850,
+  "conditions": [
+    "dyslipidaemia",
+    "prediabetes"
+  ],
+  "diets": [],
+  "allergies": [],
+  "drugs": [],
+  "nutrient_bounds": {
+    "fiber_g": {
+      "min": 45
+    },
+    "carbs_g": {
+      "max": 100
+    },
+    "phosphorus_mg": {
+      "max": 700
+    }
+  },
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Spaghetti with tomato sauce (no meat)",
+    "Rye crackers with cheese filling"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "model",
+  "meta": {
+    "ordinary_preferences": [
+      "Rye crackers with cheese filling",
+      "Spaghetti with tomato sauce (no meat)"
+    ],
+    "hidden_preferences": [],
+    "design_cell": "model-infeasible",
+    "expected_mcs": [
+      [
+        "AHA13-SFA"
+      ],
+      [
+        "user:carbs_g:max"
+      ],
+      [
+        "user:phosphorus_mg:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:carbs_g:max"
+      ],
+      [
+        "user:phosphorus_mg:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "AHA13-SFA",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg",
+      "user:carbs_g:max",
+      "user:fiber_g:min",
+      "user:phosphorus_mg:max"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "dyslipidaemia",
+      "prediabetes",
+      "M_19_50"
+    ],
+    "stage": "M_19_50"
+  },
+  "id": "v6_109_T4-S"
+}

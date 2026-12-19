@@ -1,0 +1,76 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 72,
+  "weight_kg": 71,
+  "life_state": "",
+  "kcal_min": 1900,
+  "kcal_max": 2100,
+  "conditions": [
+    "coeliac"
+  ],
+  "allergies": [
+    "soy",
+    "milk"
+  ],
+  "diets": [
+    "vegetarian"
+  ],
+  "drugs": [
+    "esomeprazole",
+    "lisinopril"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Cucumber (raw)",
+    "Tomato soup (condensed, prepared)",
+    "Trail mix (regular, unsalted)",
+    "Almonds"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Trail mix (regular, unsalted)",
+      "Cucumber (raw)",
+      "Almonds"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Tomato soup (condensed, prepared)",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C23"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "fill",
+    "covers": [
+      "coeliac",
+      "soy",
+      "milk",
+      "vegetarian",
+      "esomeprazole",
+      "lisinopril",
+      "F_71_plus"
+    ],
+    "stage": "F_71_plus"
+  },
+  "id": "v6_078_T3"
+}

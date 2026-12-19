@@ -1,0 +1,62 @@
+{
+  "tier": "T2",
+  "sex": "M",
+  "age": 47,
+  "weight_kg": 86,
+  "life_state": "",
+  "kcal_min": 2700,
+  "kcal_max": 2900,
+  "conditions": [],
+  "allergies": [
+    "soy"
+  ],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Rye crackers with cheese filling",
+    "Shrimp and vegetables (Chinese)",
+    "Carrot (raw)",
+    "Avocado",
+    "Chicken tenders (breaded)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Rye crackers with cheese filling",
+      "Carrot (raw)",
+      "Avocado",
+      "Chicken tenders (breaded)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Shrimp and vegetables (Chinese)",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen soy (allergy) via ingredient Soy sauce (soy and wheat, shoyu) (G227)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:soy",
+          "HAS_ALLERGEN(inv)",
+          "Food:G227",
+          "HAS_INGREDIENT(inv)",
+          "Food:C30"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "allergen:soy",
+    "covers": [
+      "soy",
+      "M_19_50"
+    ],
+    "stage": "M_19_50"
+  },
+  "id": "v6_030_T2"
+}

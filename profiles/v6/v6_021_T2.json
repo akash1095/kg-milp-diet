@@ -1,0 +1,63 @@
+{
+  "tier": "T2",
+  "sex": "F",
+  "age": 40,
+  "weight_kg": 58,
+  "life_state": "pregnant",
+  "kcal_min": 2350,
+  "kcal_max": 2550,
+  "conditions": [],
+  "allergies": [],
+  "diets": [
+    "vegan"
+  ],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Baked beans (home prepared)",
+    "Mushroom barley soup (prepared)",
+    "Onion (raw)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Mushroom barley soup (prepared)",
+      "Onion (raw)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Baked beans (home prepared)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class animal_food (diet) via ingredient Pork, cured, salt pork, raw (G174)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegan",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:meat",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G174",
+          "HAS_INGREDIENT(inv)",
+          "Food:C52"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "diet:vegan",
+    "covers": [
+      "vegan",
+      "F_pregnant_19_50"
+    ],
+    "stage": "F_pregnant_19_50"
+  },
+  "id": "v6_021_T2"
+}
