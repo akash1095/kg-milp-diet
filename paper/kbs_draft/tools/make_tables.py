@@ -122,7 +122,7 @@ def ladder() -> None:
         b_c = f"{bc[s][0]}/{bc[s][1]}" if s in bc else "--"
         f1 = f"{st['f1']:.3f}" if not math.isnan(st["f1"]) else "--"
         lines.append(f"{NAME[s]} & {st['n']} & {pct(mv)} [{pct(lo)}, {pct(hi)}] & {b_c} & {p} & {fam} & {f1} & "
-                     f"{pct(st['short'])} & {st['cost']:.2f} & {st['nop']} \\\\")
+                     f"{pct(st['short'])} & {st['nop']} \\\\")  # cost dropped: a stage-3 tie-break, not compared
     (GEN / "tab_ladder.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     # tiers
@@ -288,7 +288,7 @@ def solvers() -> None:
         m("svInfeasible", len(inf))
         out.append(f"{labels[sv]} & {len(planned)}/{len(feas)} & {viol} & {flag}/{len(inf)} & {same}/{len(keys)} & "
                    f"{mcs}/{len(rel)} & {sameq}/{len(rel)} & {eq}/{len(both)} & " + (f"{dphi:.3f}" if not math.isnan(dphi) else "--") +
-                   f" & {proven} & {med(tms):.1f} & {p90:.1f} & {cost:.2f} \\\\")
+                   f" & {proven} & {med(tms):.1f} & {p90:.1f} \\\\")  # cost dropped (stage-3 tie-break)
     # agreement where both runs are proven, and proof per stage (proven1-3 exist for runs from 15 Dec 2026 on)
     stage_cols = all(f"proven{i}" in rows[0] for i in (1, 2, 3))
 
@@ -338,12 +338,15 @@ def scale() -> None:
         pv = sum(bool(r["proven_optimal"]) for r in rs)
         pl = sum(r["status"] in ("optimal", "infeasible_relaxed") for r in rs)
         vars_ = med([r["n_model_vars"] for r in rs if r.get("n_model_vars")])
-        out.append(f"{n:,} & {lab} & {cm:.1f} & {vars_} & {sm:.1f} & {mx:.1f} & {pv}/{len(rs)} & {pl}/{len(rs)} \\\\")
+        p1 = sum(bool(r.get("proven1")) for r in rs)  # adequacy stage proven within the gap
+        out.append(f"{n:,} & {lab} & {cm:.1f} & {vars_} & {sm:.1f} & {mx:.1f} & {p1}/{len(rs)} & {pv}/{len(rs)} & {pl}/{len(rs)} \\\\")
         tag = f"{pool}{lab.replace('-', '')}"
         m(f"sc{tag.replace('n', 'N', 1) if tag[0] == 'n' else tag}Med", f"{sm:.1f}")
         m(f"sc{tag.replace('n', 'N', 1) if tag[0] == 'n' else tag}Comp", f"{cm:.1f}")
         m(f"sc{tag.replace('n', 'N', 1) if tag[0] == 'n' else tag}Planned", pl)
         m(f"sc{tag.replace('n', 'N', 1) if tag[0] == 'n' else tag}Proven", pv)
+        if any(r.get("proven1") is not None for r in rs):   # adequacy stage proven (runs from 15 Dec 2026 on)
+            m(f"sc{tag.replace('n', 'N', 1) if tag[0] == 'n' else tag}ProvenOne", sum(bool(r.get("proven1")) for r in rs))
     (GEN / "tab_scale.tex").write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
@@ -419,8 +422,102 @@ def gold() -> None:
     m("goldNumeric", sum(r["sense"] in ("min", "max", "range") for r in rows))
 
 
+def kg_stats() -> None:
+    """Size of the case-study KG and of the benchmark, read from data/*.csv and profiles/v6."""
+    def rows(name):
+        return list(csv.DictReader(open(ROOT / "data" / name, encoding="utf-8")))
+    foods, ing, cls = rows("foods.csv"), rows("food_ingredients.csv"), rows("food_classes.csv")
+    allergens, crules, drules = rows("allergens.csv"), rows("condition_rules.csv"), rows("drug_rules.csv")
+    m("kgFoods", f"{len(foods):,}")
+    composite = {r["food_id"] for r in ing}
+    m("kgComposite", len(composite))
+    m("kgSingle", len(foods) - len(composite))
+    m("kgIngEdges", len(ing))
+    m("kgClasses", len(cls))
+    m("kgAllergens", len(allergens))
+    m("kgAllergensTop", sum(not r["parent"] for r in allergens))
+    m("kgConditions", len(rows("conditions.csv")))
+    m("kgDrugs", len(rows("drugs.csv")))
+    m("kgDiets", len(rows("diets.csv")))
+    m("kgCondRules", len(crules))
+    m("kgCondRulesBound", sum(r["rule_type"] in ("LIMITS", "REQUIRES", "TARGETS") for r in crules))
+    m("kgCondRulesAdvice", sum(r["rule_type"] == "ADVISES" for r in crules))
+    m("kgCondRulesOnlyIf", sum(bool(r["only_if"].strip()) for r in crules))
+    m("kgCondRulesExceptIf", sum(bool(r["except_if"].strip()) for r in crules))
+    m("kgDrugRules", len(drules))
+    m("kgDrugRulesAvoid", sum(r["rule_type"] == "AVOID" for r in drules))
+    m("kgDrugRulesAdvice", sum(r["rule_type"] == "ADVISES" for r in drules))
+    m("kgDietRules", len(rows("diet_rules.csv")))
+    m("kgCondExclusions", len(rows("condition_exclusions.csv")))
+    m("kgPriceExact", sum(r["match_type"] == "exact" for r in foods))
+    tiers = {}
+    for f in PROFILES.glob("*.json"):
+        t = json.load(open(f, encoding="utf-8"))["tier"]
+        tiers[t] = tiers.get(t, 0) + 1
+    for t, n in tiers.items():
+        m("nTier" + t.replace("T", "", 1).replace("-", ""), n)
+    profs = [json.load(open(f, encoding="utf-8")) for f in PROFILES.glob("*.json")]
+    m("nHiddenProfiles", sum(bool(p["meta"].get("hidden_preferences")) for p in profs))
+    m("nPregnant", sum(p.get("life_state") == "pregnant" for p in profs))
+    m("nLactating", sum(p.get("life_state") == "lactating" for p in profs))
+    hdr = next(csv.reader(open(ROOT / "data" / "foods.csv", encoding="utf-8")))
+    m("kgNutrients", hdr.index("zinc_mg") - hdr.index("energy_kcal") + 1)
+
+
+def settings() -> None:
+    """Solver settings of the v6 runs, read from scripts/run_all.py and src/kgdiet/model.py."""
+    import re
+    run = (ROOT / "scripts" / "run_all.py").read_text(encoding="utf-8")
+    base = re.search(r"BASE = SolveOptions\(time_limit=(\d+), stage3_time_limit=(\d+), threads=(\d+)\)", run)
+    m("timeLimit", base.group(1))
+    m("timeLimitThree", base.group(2))
+    m("threads", base.group(3))
+    sc = re.search(r"replace\(BASE, time_limit=(\d+), stage3_time_limit=(\d+), solver=solver\)", run)
+    m("scaleTimeLimit", sc.group(1))
+    m("scaleTimeLimitThree", sc.group(2))
+    model = (ROOT / "src" / "kgdiet" / "model.py").read_text(encoding="utf-8")
+    gap = float(re.search(r"gap: float = ([0-9.]+)", model).group(1))
+    m("gapPct", f"{100 * gap:g}")
+    stats = (ROOT / "src" / "kgdiet" / "stats.py").read_text(encoding="utf-8")
+    m("bootN", f"{int(re.search(r'n_boot: int = ([0-9_]+)', stats).group(1).replace('_', '')):,}")
+    rows = read_csv(RES / "scale" / "runs.csv") if (RES / "scale" / "runs.csv").exists() else []
+    if rows:
+        m("scaleProfiles", len({r["profile"] for r in rows}))
+        sizes = sorted({r["n_foods_pool"] for r in rows})
+        m("scalePoolMin", f"{sizes[0]:,}")
+        m("scalePoolMax", f"{sizes[-1]:,}")
+
+
+def params() -> None:
+    """Model parameters, read from the source so that the parameter table cannot drift from the code."""
+    import re
+    src = ROOT / "src" / "kgdiet"
+    model = (src / "model.py").read_text(encoding="utf-8")
+    comp = (src / "compiler.py").read_text(encoding="utf-8")
+    back = (src / "backends.py").read_text(encoding="utf-8")
+    ver = (src / "verify.py").read_text(encoding="utf-8")
+    grab = lambda txt, pat: re.search(pat, txt).group(1)
+    m("parEps", grab(ver, r"TOL = ([0-9.]+)"))
+    m("parMaxFoods", grab(comp, r"max_foods: int = (\d+)"))
+    m("parSlotMax", grab(model, r"PER_MEAL_MAX_SERVINGS = (\d+)"))
+    m("parLambda", grab(model, r"SOFT_AVOID_PENALTY = ([0-9.]+)"))
+    m("parEta", grab(model, r"PARSIMONY = ([0-9.]+)"))
+    m("parUserW", f"{float(grab(model, r'USER_GROUP_WEIGHT = ([0-9.]+)')):.2f}")
+    m("parRuleW", f"{float(grab(model, r'RULE_GROUP_WEIGHT = ([0-9.]+)')):.2f}")
+    m("parContScale", f"{float(grab(back, r'CONT_SCALE = ([0-9.e]+)')):g}")
+    m("parRowPrecExp", f"{math.log10(float(grab(back, r'ROW_PRECISION = ([0-9.e]+)'))):.0f}")
+    m("parJayaPop", grab(back, r"pop: int = (\d+)"))
+    m("parJayaPenExp", f"{math.log10(float(grab(back, r'penalty = ([0-9.e]+)'))):.0f}")
+    for r in csv.DictReader(open(ROOT / "data" / "meal_slots.csv", encoding="utf-8")):
+        lo, hi = (round(100 * float(r[k])) for k in ("kcal_share_min", "kcal_share_max"))
+        m("parShare" + r["slot_id"].capitalize(), f"{lo}--{hi}\\%")
+
+
 def main() -> None:
     gold()
+    kg_stats()
+    settings()
+    params()
     ladder()
     solvers()
     scale()

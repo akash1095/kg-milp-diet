@@ -66,7 +66,7 @@ def fig_svr(rows: list[dict]) -> None:
 def fig_families(rows: list[dict]) -> None:
     systems = [s for s in LADDER if s != "strict_milp" and any(r["system"] == s for r in rows)]
     fams = [("allergy", S1), ("diet", S2), ("drug", S3), ("condition", S4)]
-    fig, ax = plt.subplots(figsize=(5.6, 2.4))
+    fig, ax = plt.subplots(figsize=(5, 3))
     for i, s in enumerate(systems):
         rs = [r for r in rows if r["system"] == s and not r["expect_infeasible"] and r["planned"]]
         left = 0

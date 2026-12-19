@@ -53,7 +53,7 @@ def convert(text: str) -> str:
     return text
 
 
-def gold_table_cas(src: Path, dst: Path, per_float: int = 17) -> None:
+def gold_table_cas(src: Path, dst: Path, per_float: int = 12) -> None:
     """Rewrite the generated longtable of gold rows as full-width floats (longtable does not work in two columns)."""
     lines = src.read_text(encoding="utf-8").splitlines()
     spec = re.match(r"\\begin\{longtable\}\{(.*)\}\s*$", lines[0]).group(1)

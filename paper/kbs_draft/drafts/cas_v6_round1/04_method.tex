@@ -1,0 +1,247 @@
+% =====================================================================
+\section{Compilation method}
+\label{sec:method}
+% =====================================================================
+
+\subsection{Overview}
+\label{sec:m-overview}
+
+\pid{4.1.1}Fig.~\ref{fig:overview} shows the pipeline.
+An instance specification is validated against the KG vocabulary, and an unknown term stops processing.
+The compiler then runs one named graph query per mapping rule and turns the returned rows into a solver-neutral linear model in which every row carries its provenance and statement group (Sections~\ref{sec:m-excl}--\ref{sec:m-compiler}).
+A back end passes the model to a MILP solver, a constraint programming solver or a heuristic (Section~\ref{sec:m-solvers}), and if the model has no solution, a repair model returns a minimum set of source statements whose relaxation admits one (Section~\ref{sec:m-repair}).
+
+\begin{figure*}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_overview}
+\caption{Pipeline of the method.}
+\label{fig:overview}
+\end{figure*}
+
+\begin{table*}[tbp]
+\centering
+\caption{Main notation.}
+\label{tab:notation}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.36\textwidth}l>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\toprule
+Symbol & Meaning & Symbol & Meaning \\
+\midrule
+$\mathcal{K}$ & knowledge graph & $X_P$, $S_P$ & excluded entities; low-severity penalty set \\
+$\mathcal{F}$, $\mathcal{F}_P$ & decision entities (foods); admissible entities of $P$ & $\mathcal{R}_P$ & applicable bound rules of $P$ \\
+$\mathcal{C}$, $\mathcal{A}$ & classes; instance attributes & $b_r$ & daily bound of rule $r$ (Eq.~\eqref{eq:daily-bound}) \\
+$\preceq$, $\sqsubseteq$ & class closure; composition closure & $L_n$, $U_n$ & merged lower and upper bound on property $n$ \\
+$\mathcal{N}$, $a_{fn}$ & measured properties; amount of $n$ per serving of $f$ & $x_{fm}$, $y_f$, $q_f$ & servings of $f$ in slot $m$; use indicator; total servings \\
+$P$, $\alpha(P)$ & instance; its attributes & $I_n$, $E$ & daily intake of property $n$; daily energy \\
+$w_P$, $\gamma(P)$ & body weight; reference group & $\mathcal{G}_P$, $d_g$, $t_g$ & goals; shortfall and target of goal $g$ \\
+$o_r$, $n_r$, $s_r$, $v_r$ & owner, property, sense and value of rule $r$ & $\Pi_P$ & admissible preferred entities and chosen substitutes \\
+$\beta_r$, $\pi_r$ & basis; provenance of rule $r$ & $\Phi_1$, $\Phi_2$, $\Phi_3$ & adequacy loss; preference term; cost term \\
+$\Omega_r$, $\Xi_r$ & \emph{only if} and \emph{except if} attributes & $K$, $\varepsilon$, $\delta$ & maximum distinct foods; bound tolerance; adequacy tolerance \\
+$\mathcal{M}_P$ & compiled model of $P$ & $z_g$, $e_k$, $\omega_g$, $\mathcal{Q}^\star$ & group relaxed; slack of row $k$; group weight; correction set \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Exclusion by class and composition closure}
+\label{sec:m-excl}
+
+\pid{4.2.1}An allergy, diet pattern, drug or condition names a class, and every entity of that class, or with a component of that class, has to leave the model.
+
+\begin{definition}[Excluded entities]
+\label{def:excl}
+\pid{4.2.2}Entity $f$ belongs to $X_P$ if some component $g \sqsubseteq f$ satisfies $g \preceq k$ for the class $k$ of a high-severity exclusion rule whose owner is in $\alpha(P)$.
+Allergen rules use the same definition over the allergen hierarchy; low-severity rules place $f$ in the penalty set $S_P$ instead.
+\end{definition}
+
+\pid{4.2.3}The closure is computed by variable-length path queries; for a diet pattern,
+\begin{center}\footnotesize
+\texttt{(p)-[:FORBIDS]->(k)<-[:SUBCLASS\_OF*0..]-(sub)}\\
+\texttt{\quad<-[:IS\_A]-(g)<-[:HAS\_INGREDIENT*0..]-(f)}
+\end{center}
+returns each excluded food $f$ with the matched path, which becomes the provenance of the exclusion.
+An excluded entity has no variables, which is equivalent to fixing them at zero and needs no big-$M$ constraint.
+In Fig.~\ref{fig:example}(a), one rule that forbids gluten-containing cereals removes couscous, which carries no gluten label of its own, and a soup whose only gluten source is barley.
+
+\begin{figure*}[tbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_example}
+\caption{(a) Class and composition closure for coeliac disease.
+(b) Protein rules for CKD alone, with type~2 diabetes and on maintenance dialysis; rule identifiers as in Table~\ref{tab:rulebase}.}
+\label{fig:example}
+\end{figure*}
+
+\subsection{Conditional bound rules}
+\label{sec:m-rules}
+
+\pid{4.3.1}Guidelines state exceptions in words, for instance that potassium should be raised in hypertension unless CKD is present.
+The KG keeps them as \emph{only if} and \emph{except if} conditions on the rule, where a reader can check them against the source, and the applicable rules $\mathcal{R}_P$ are those that pass Eq.~\eqref{eq:applicable}.
+Each applicable rule is converted to the unit of its property by a factor $c(u_r, u_{n_r})$, and compilation stops if no factor exists.
+Absolute, per-kilogram and reference-relative rules become daily bounds
+\begin{equation}
+  b_r = c(u_r, u_{n_r})\, v_r \cdot
+  \begin{cases}
+    1 & \text{absolute},\\
+    w_P & \text{per kg of body weight},\\
+    \mathrm{RDA}_{n_r}(\gamma(P)) & \text{reference-relative},
+  \end{cases}
+  \label{eq:daily-bound}
+\end{equation}
+where $\mathrm{RDA}_n(\gamma)$ is the recommended intake for group $\gamma$.
+Energy-relative rules stay linear because the daily energy $E$ is linear in the decision variables: a share-of-energy ceiling gives $\kappa_{n} I_{n} \le \rho_r E$, with $\kappa_n$ the energy density of $n$, and a density floor gives $I_{n} \ge \rho_r E$.
+
+\pid{4.3.2}Several sources can bound the same property: condition rules, upper intake levels, drug rules and the instance's own requests.
+The compiler keeps the tightest bound on each side,
+\begin{equation}
+  L_n = \max_{k \in \mathcal{B}^{\mathrm{lo}}_n} b_k, \qquad
+  U_n = \min_{k \in \mathcal{B}^{\mathrm{hi}}_n} b_k,
+  \label{eq:merge}
+\end{equation}
+and records every source that attains the extreme as the binding provenance of the row.
+The merge is a conjunction, not a priority scheme, so no rule silently overrides another: precedence that a guideline states is expressed through the conditions of Eq.~\eqref{eq:applicable}, as in Fig.~\ref{fig:example}(b), where dialysis suspends both CKD protein ranges and activates its own.
+A missing exception therefore leaves an extra bound in the model, and when that bound contradicts another, as the CKD and dialysis ranges do, the model has no solution.
+A target rule becomes a goal row $I_{n} + d \ge b_r$ whose shortfall $d \ge 0$ enters the first objective.
+
+\subsection{Mapping rules and compiler}
+\label{sec:m-compiler}
+
+\pid{4.4.1}Twelve mapping rules each match one KG pattern and emit one kind of model element (Table~\ref{tab:mapping}), reading the KG through a named Cypher template that also returns the matched path.
+Evaluating every template before the model is built follows the pre-materialised pattern of graph-grounded optimisation~\citep{Mandarapu2026GGO}; the queries here return rows and exclusions derived from rules rather than coefficients read from data.
+Each mapping rule can be switched off on its own, which is how the ablations of Section~\ref{sec:c-systems} are built.
+
+\begin{table*}[tbp]
+\centering
+\caption{Mapping rules from KG patterns to elements of the compiled model.}
+\label{tab:mapping}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.5\textwidth}>{\raggedright\arraybackslash}p{0.4\textwidth}@{}}
+\toprule
+ID & KG pattern & Model element \\
+\midrule
+M1 & instance specification & energy band; requested bounds; $\sum_f y_f \le K$ \\
+M2 & \rel{HAS\_INGREDIENT*}, \rel{HAS\_ALLERGEN}, allergen \rel{SUBCLASS\_OF*} & exclusion \\
+M3 & \rel{FORBIDS} from a diet pattern or a condition, \rel{SUBCLASS\_OF*}, \rel{IS\_A}, \rel{HAS\_INGREDIENT*} & exclusion \\
+M4 & \rel{AVOID} with severity & exclusion (high) or penalty (low) \\
+M5 & \rel{LIMITS} / \rel{REQUIRES}, absolute, per kilogram or per reference value & one-sided bound \\
+M6 & \rel{LIMITS} as a share of energy & $\kappa_n I_n \le \rho_r E$ \\
+M7 & \rel{REQUIRES} per unit of energy & $I_n \ge \rho_r E$ \\
+M8 & floor and ceiling in one statement group & two-sided bound \\
+M9 & \rel{DRI} recommended intake; \rel{TARGETS} & soft goal (normalised shortfall) \\
+M10 & \rel{DRI} tolerable upper intake level & upper bound \\
+M11 & \rel{SUITABLE\_FOR}, slot energy shares & variables per slot; share rows \\
+M12 & \rel{SUBSTITUTE\_FOR} & substitute for an excluded preferred entity \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Solver-neutral model and lexicographic objective}
+\label{sec:m-model}
+
+\pid{4.5.1}The compiled model is a list of named variables and named linear rows, each row with a sense, a right-hand side, a statement group and a provenance record; it imports no solver library.
+In the case study the variables are non-negative integer servings $x_{fm} \le \min(\bar{s}, \bar{s}_f)$ of each admissible food $f \in \mathcal{F}_P = \mathcal{F} \setminus X_P$ in each meal slot $m$ that suits it, a binary use indicator $y_f$ and a shortfall $d_g \in [0, t_g]$ for each goal.
+With $q_f = \sum_m x_{fm}$, $I_n = \sum_f a_{fn} q_f$ and $E = I_{\text{energy}}$, the rows are
+\begin{align}
+  & y_f \le q_f \le \bar{s}_f\, y_f, \quad \textstyle\sum_f y_f \le K, \label{eq:link}\\
+  & (1-\varepsilon) L_n \le I_n \le (1+\varepsilon) U_n, \quad n \in \mathcal{N}, \label{eq:bounds}\\
+  & \kappa_n I_n \le \rho_r E \;\text{or}\; I_n \ge \rho_r E, \quad r \in \mathcal{R}_P \text{ energy-relative}, \label{eq:ratio}\\
+  & \sigma^{\mathrm{lo}}_m E \le \textstyle\sum_f a_{f,\text{energy}}\, x_{fm} \le \sigma^{\mathrm{hi}}_m E, \quad m \in \mathcal{M}, \label{eq:meals}\\
+  & I_{n_g} + d_g \ge t_g, \quad g \in \mathcal{G}_P, \label{eq:goals}
+\end{align}
+where the energy band is one of the bounds in Eq.~\eqref{eq:bounds} and $\mathcal{G}_P$ holds the recommended intakes of the instance's group and its applicable targets.
+The tolerance $\varepsilon$ absorbs rounding in composition data and lets integer servings reach narrow ranges such as $[0.55, 0.60]\,w_P$; the gold checker applies the same tolerance.
+When a merged ceiling lies below the target of a goal on the same nutrient, the compiler lowers the target to the ceiling, so that an instance with CKD carries no protein shortfall that no plan could remove.
+
+\pid{4.5.2}Adequacy, acceptability and cost are not commensurable, so the three terms are optimised in strict order~\citep{Mavrotas2009}:
+\begin{align}
+  \Phi_1^\star &= \min\ \Phi_1 = \textstyle\sum_{g \in \mathcal{G}_P} d_g / t_g, \label{eq:lex1}\\
+  \Phi_2^\star &= \min\ \Phi_2 = \lambda \textstyle\sum_{f \in S_P} q_f - \sum_{f \in \Pi_P} y_f
+  \ \ \text{s.t. } \Phi_1 \le \Phi_1^\star + \delta, \label{eq:lex2}\\
+  &\phantom{=}\ \min\ \Phi_3 = \textstyle\sum_f p_f\, q_f + \eta \sum_f y_f
+  \ \ \text{s.t. } \Phi_1 \le \Phi_1^\star + \delta,\; \Phi_2 \le \Phi_2^\star, \label{eq:lex3}
+\end{align}
+where $\Pi_P$ holds the admissible preferred foods and the substitutes chosen for excluded ones and $p_f$ is the price of a serving.
+The third stage only breaks ties among plans of equal adequacy and preference.
+Exclusions and applicable rules are hard rows in every stage, so safety does not depend on the objective (Proposition~\ref{prop:sound}); a weighted sum of the three terms is kept for the sensitivity study.
+Table~\ref{tab:params} lists the parameters.
+
+\begin{table*}[tbp]
+\centering
+\caption{Model, solver and experiment parameters.}
+\label{tab:params}
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}@{}}
+\toprule
+Parameter & Value & Role \\
+\midrule
+$\varepsilon$ & \rParEps{} & relative tolerance on bounds, shared with the gold checker \\
+$K$; $\bar{s}$ & \rParMaxFoods{}; \rParSlotMax{} & maximum distinct foods per day; maximum servings of one food per slot \\
+$\sigma_m$ & \rParShareBreakfast{}, \rParShareLunch{}, \rParShareDinner{}, \rParShareSnack{} & energy shares of breakfast, lunch, dinner, snack \\
+$\delta$ & $\delta=0$ (sensitivity values in Table~\ref{tab:sensitivity}) & adequacy tolerance in Eqs.~\eqref{eq:lex2} and \eqref{eq:lex3} \\
+$\lambda$; $\eta$ & \rParLambda{}; \rParEta{} & penalty per low-severity serving; parsimony weight \\
+$\omega_g$ & \rParUserW{} (instance request), \rParRuleW{} (source statement) & repair weights in Eq.~\eqref{eq:repair-obj} \\
+Gap; time & \rGapPct\% relative gap; \rTimeLimit{}\,s per stage, \rTimeLimitThree{}\,s for $\Phi_3$; \rThreads{} thread & exact back ends; repair stage 1 at zero gap \\
+CP-SAT scaling & $V = \rParContScale\,v$ for continuous $v$; row precision $10^{\rParRowPrecExp}$ & Section~\ref{sec:m-solvers} \\
+Jaya & population \rParJayaPop{}; penalty $10^{\rParJayaPenExp}$; \rTimeLimit{}\,s & heuristic back end \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Solver back ends}
+\label{sec:m-solvers}
+
+\pid{4.6.1}Each back end receives the same neutral model.
+HiGHS~\citep{Huangfu2018HiGHS} and the COIN-OR Branch and Cut solver (CBC)~\citep{ForrestCBC} receive it unchanged through PuLP~\citep{Mitchell2011PuLP}, and the lexicographic and repair drivers call every back end through one interface.
+CP-SAT~\citep{PerronCPSAT} accepts only integer coefficients, so each continuous variable becomes a scaled integer and each row is multiplied by a power of ten and rounded conservatively: for a $\le$ row, coefficients up and the right-hand side down, and the reverse for a $\ge$ row.
+
+\begin{proposition}[Conservative scaling]
+\label{prop:scaling}
+\pid{4.6.2}If all variables are non-negative, every integer point that satisfies a rounded row satisfies the original row (proof in Appendix~\ref{app:proofs}).
+\end{proposition}
+
+\pid{4.6.3}The price is that CP-SAT may lose a small part of the feasible region at the edge of a narrow range.
+The fourth back end, the Jaya population heuristic~\citep{Rao2016Jaya}, treats every row as a penalty proportional to its violation; it proves neither optimality nor infeasibility, so it serves as a contrast on the planning model only.
+
+\subsection{Provenance and statement-level repair}
+\label{sec:m-repair}
+
+\pid{4.7.1}Every model element carries a provenance record: mapping rule, rule identifier, statement group, KG path, source, statement and verification status.
+Explanations are rendered from these records alone, suspended rules are reported with the attribute that suspended them, and advice is reported with its quote.
+
+\pid{4.7.2}A \emph{bound conflict} ($L_n > U_n$ in Eq.~\eqref{eq:merge}) is found before any solver call; a \emph{model conflict}, in which consistent bounds cannot be met with the admissible entities, is found when the strict model has no solution.
+In both cases every bound and ratio row is restored unmerged and assigned to its statement group $g(k)$: a source statement, an upper intake level or a request of the instance.
+Exclusions and the energy band are never relaxed, because dropping an allergy or a diet pattern is not an acceptable repair.
+Each relaxable row $k$ receives a slack $e_k$, with $0 \le e_k \le \bar{e}_k\, z_{g(k)}$ for a valid bound $\bar{e}_k$ and a binary $z_g$ per group, and the repair solves
+\begin{align}
+  Z^\star &= \min\ \textstyle\sum_{g} \omega_g z_g, \nonumber\\
+  E^\star &= \min\ \textstyle\sum_k e_k / |\text{rhs}_k| \ \ \text{s.t. } \textstyle\sum_g \omega_g z_g \le Z^\star, \label{eq:repair-obj}\\
+  &\phantom{=}\ \min\ \Phi_1 + \eta' \Phi_3 \ \ \text{s.t. } \textstyle\sum_g \omega_g z_g \le Z^\star,\ \textstyle\sum_k e_k / |\text{rhs}_k| \le E^\star, \nonumber
+\end{align}
+with a small weight $\eta'$.
+With weights close to one, $\mathcal{Q}^\star = \{g : z_g = 1\}$ is a minimum-cardinality correction set over statement groups~\citep{Liffiton2008,Chinneck2008}, and the weights prefer, among sets of equal size, those that relax requests of the instance~\citep{Junker2004}.
+Because this tie-break is smaller than the default gap, the first stage is solved to a zero gap.
+A relaxed plan is shown only together with the statements in $\mathcal{Q}^\star$ and the size of each relaxation.
+
+\subsection{Formal properties}
+\label{sec:m-props}
+
+\pid{4.8.1}The properties below concern how faithfully the compiled model represents the KG; whether the KG matches its sources is tested empirically in Section~\ref{sec:results}.
+Proofs are in Appendix~\ref{app:proofs}.
+
+\begin{proposition}[Soundness]
+\label{prop:sound}
+\pid{4.8.2}Every point that satisfies the rows of Section~\ref{sec:m-model} uses no entity in $X_P$ and satisfies every applicable bound rule within the relative tolerance $\varepsilon$; this holds for points returned by CP-SAT and for points returned at a time limit.
+\end{proposition}
+
+\begin{proposition}[Data-independent bound conflicts]
+\label{prop:conflict}
+\pid{4.8.3}If $(1-\varepsilon)L_n > (1+\varepsilon)U_n$ for some property $n$, the compiled model has no solution for any set of entities and any quantities $a_{fn}$.
+\end{proposition}
+
+\begin{proposition}[Minimality of the repair]
+\label{prop:mcs}
+\pid{4.8.4}With weights in $[1, 1 + 1/|\mathcal{Q}|)$, the first stage of Eq.~\eqref{eq:repair-obj} relaxes the smallest number of statement groups among all relaxations that admit an integer solution.
+\end{proposition}
+
+\pid{4.8.5}Proposition~\ref{prop:sound} makes zero violations of the compiled rules a property of the method, not a finding.
+The evaluation therefore measures how closely the compiled rules agree with a gold reference built without the KG, and how often planners that lack one KG mechanism break that reference.

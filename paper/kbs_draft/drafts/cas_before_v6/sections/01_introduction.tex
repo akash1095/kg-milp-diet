@@ -1,0 +1,61 @@
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+% =====================================================================
+
+\pid{1.1}Optimisation models for personalised decisions often take constraints from bodies of guidance whose rules interact.
+A model that misses one of these interactions can return a plan that appears valid yet breaks the guidance.
+In chronic kidney disease (CKD) without diabetes, protein is held at 0.55 to 0.60\,g/kg of body weight, whereas the same guideline sets 1.0 to 1.2\,g/kg for a patient on dialysis~\citep{Ikizler2020KDOQI}.
+A model that enforces both ranges has no solution.
+If a repair then relaxes the dialysis range, the plan contains too little protein, and the conflict report still names a real guideline statement.
+Rules can also name a class of foods: an allergy to tree nuts excludes every nut and every composite dish that contains one.
+Clinical guidelines are written one disease at a time and rarely address comorbidity~\citep{Lugtenberg2011}, so combining them is left to whoever builds the model.
+When that knowledge is coded by hand, each new combination of conditions needs a new model, and an infeasible model reports conflicting rows without the statements that produced them.
+
+\pid{1.2}Three families of methods each handle part of this problem, and each relies on an assumption that fails when constraints depend on conditional knowledge.
+Mathematical programming for diet design assumes that a modeller has already translated the guidance into a fixed constraint set~\citep{Gazan2018,vanDooren2018}.
+Of 56 reviewed diet-optimisation studies, only two departed from the standard linear formulation~\citep{Donkor2023}, and clinical requirements enter as scenarios written for each population~\citep{Alaofe2024,Bekele2023}.
+Graph-grounded optimisation stores the data of a model in a property graph and reads coefficients and aggregates through Cypher queries, either at every evaluation or once before solving~\citep{Mandarapu2026GGO}.
+The graph supplies data, but the modeller still writes the structure of each problem.
+Knowledge-based meal planners use ontologies and rules to decide which foods or meals are admissible, and pass the remaining items to a heuristic or an optimiser~\citep{Stefanidis2022PROTEIN,Amiri2023}.
+Because admissibility is settled item by item before quantities are chosen, the rules filter the input and never become constraints, so the link between a daily limit and its source is lost.
+Work on computer-interpretable guidelines detects interactions between recommendations~\citep{Zamborlini2016,MitPlan2021}, but it addresses therapies and alerts and leaves nutrient quantities aside.
+Infeasibility analysis in optimisation explains conflicts among model rows~\citep{Chinneck2008,Junker2004}, which carry no record of the statements behind them.
+
+\pid{1.3}This paper treats the knowledge graph (KG) as a knowledge base whose rules decide which constraints exist for each instance, and compiles the result into an optimisation model.
+The method rests on one observation.
+In the target class of problems, whether a rule applies depends only on attributes of the instance, such as the patient's conditions, treatments, allergies, drugs and body weight, and never on the decision variables.
+All KG reasoning can therefore run before any solver call: class and ingredient closure, the evaluation of \emph{only if} and \emph{except if} conditions, and the merging of bounds.
+The compiled model stays linear and small, and a rule that does not apply never reaches it; in the dialysis case above, the model receives one protein range and no conflict.
+Pre-evaluating graph queries before solving corresponds to the pre-materialised pattern of graph-grounded optimisation~\citep{Mandarapu2026GGO}.
+The difference lies in what the queries return: constraints derived from rules, where graph-grounded optimisation returns coefficients read from data.
+Every row of the compiled model is emitted from a rule and carries that rule's provenance.
+An infeasible model can therefore be repaired by relaxing the smallest set of source statements, and the repair reports those statements by name.
+
+\pid{1.4}The paper makes four contributions, each tested by a named experiment.
+The case study on multimorbid diet planning scores \rNProfiles{} synthetic profiles against a gold reference built from cited guidelines.
+\begin{enumerate}[(i)]
+  \item An applicability semantics for rules with \emph{only if} and \emph{except if} conditions, and a compiler from KG patterns to linear constraints with a soundness guarantee (Sections~\ref{sec:problem}, \ref{sec:m-rules} and \ref{sec:m-props}).
+  The compiled rule sets matched the gold reference in every profile, and no compiled plan broke a gold rule (0 of \rNFull{} planned rule-feasible profiles).
+  When the conditions were ignored, \rSvrNoCond{}\% of plans broke a gold rule, all for patients on dialysis.
+  Each of these profiles was wrongly declared infeasible and then repaired by relaxing the dialysis range.
+  The same ablation imposed bounds that did not apply in \rPrecNoCondCount{} of \rNNoCond{} profiles (Section~\ref{sec:r-rq1}).
+  The conditions therefore affect safety as well as precision.
+  \item A compilation of class hierarchies and ingredient composition into exclusion constraints (Section~\ref{sec:m-excl}).
+  Without the closure, \rSvrNoClos{}\% of plans contained a food that a rule forbids only through a subclass or an ingredient (Section~\ref{sec:r-rq1}).
+  \item Constraint-level provenance and a repair model that returns a minimum set of source statements whose relaxation admits a solution (Section~\ref{sec:m-repair}).
+  Exhaustive enumeration confirmed that the repair returned a correction set of minimum size in every conflict it decided.
+  This held for \rMinFullTFour{} of \rNFullTFour{} profiles with contradicting requests and for \rMinFullTFourG{} of \rNFullTFourG{} profiles in which two guidelines disagree, such as a CKD calcium ceiling and an osteoporosis calcium floor.
+  It also held for \rMinFullTFourS{} of \rNFullTFourS{} profiles that have no plan over the food pool; the remaining profile reached the time limit (Section~\ref{sec:r-rq3}).
+  \item A solver-neutral compiled model that runs unchanged on two mixed-integer linear programming (MILP) solvers, a constraint programming solver with conservative integer scaling, and a population heuristic (Section~\ref{sec:m-solvers}).
+  No plan from any of the four broke a gold rule.
+  The exact solvers differed in status only where a time limit was reached.
+  Every correction set from an exact solver had minimum size, except one from the constraint programming solver that the repair's time limit cut short (Section~\ref{sec:r-rq4}).
+\end{enumerate}
+The gold reference rule set, built from cited United States sources by a stated combining procedure, is released with the code.
+
+\pid{1.5}The claims concern one domain, one-day plans and synthetic profiles.
+The gold reference tests whether the compiled models are faithful to cited rules and whether each KG mechanism changes the result.
+It is not a clinical validation, and the study does not test patient outcomes, acceptance by patients or the judgement of dietitians.
+Building optimisation models from a KG is not claimed as new.
+Section~\ref{sec:related} reviews related work, Section~\ref{sec:problem} states the problem in domain-free terms, Section~\ref{sec:method} describes the method, Section~\ref{sec:case} instantiates it for diet planning, Section~\ref{sec:results} reports the results, Section~\ref{sec:discussion} discusses them and Section~\ref{sec:conclusion} concludes.

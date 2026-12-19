@@ -69,7 +69,10 @@ def score(spec: UserSpec, servings: dict, intake: dict, gold_leg: Gold, gold_ext
         row[f"breach_{tag}"] = round(max(ev.breach), 4) if ev.breach else 0.0
         row[f"details_{tag}"] = " | ".join(ev.semantic_violations)
         if applied is not None:
-            rf = rule_f1(applied, gold.gold_rule_set(spec))
+            # the energy band is checked separately (energy_ok) and is never a gold rule: leave it out of F1
+            def no_energy(rules: set) -> set:
+                return {x for x in rules if not (len(x) > 1 and x[1] == "energy_kcal")}
+            rf = rule_f1(no_energy(applied), no_energy(gold.gold_rule_set(spec)))
             row[f"rule_p_{tag}"], row[f"rule_r_{tag}"], row[f"rule_f1_{tag}"] = rf["precision"], rf["recall"], rf["f1"]
             if tag == "ext":
                 row["missed_rules_ext"] = " | ".join(rf["missed_rules"])

@@ -73,3 +73,18 @@ V/100
 
 # Profile identifier
 \_058\_T3
+
+# Added 16 Dec 2026 for the v6 rewrite (CAS copy)
+# Guideline values
+3500 $\le$ potassium $\le$ 5000 mg
+5,000 mg
+25 $\le$ energy $\le$ 35 kcal/kg
+# Dataset releases and source years
+2017/18
+2026-09-20
+requirement (2023)
+# Labels and conventions (stage numbers of the lexicographic order, percentiles, powers of ten)
+re:[Ss]tages? [123](?: and [123])?
+re:[Ss]tage [123] at
+90th percentile
+re:10\^\{\\r

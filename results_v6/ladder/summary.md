@@ -4,12 +4,12 @@
 
 | System | n | SVR % [95% CI] | SVR T1 | SVR T2 | SVR T3 | allergy | diet | drug | condition | Rule F1 | b/c | DRI shortfall % | Foods | Cost | Median ms | No plan | p (Holm) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| nutrient_table | 80 | 71.2 [61.3, 81.2] | 0% | 60% | 93% | 22 | 40 | 12 | 68 | 0.270 | 57/0 | 0.0 | 10.4 | 5.55 | 3670 | 0 | <0.001 |
-| flat_table | 79 | 59.5 [49.4, 70.9] | 0% | 53% | 76% | 17 | 39 | 10 | 36 | 0.569 | 47/0 | 0.6 | 10.7 | 7.21 | 5400 | 1 | <0.001 |
-| kg_no_hierarchy | 80 | 58.8 [47.5, 70.0] | 0% | 50% | 76% | 20 | 40 | 11 | 31 | 0.602 | 47/0 | 0.3 | 10.7 | 7.63 | 4934 | 0 | <0.001 |
-| kg_no_context | 80 | 6.2 [1.2, 12.5] | 0% | 3% | 10% | 0 | 0 | 0 | 5 | 0.963 | 5/0 | 0.7 | 10.8 | 9.00 | 6579 | 0 | 0.125 |
-| kg_full | 80 | 0.0 [0.0, 0.0] | 0% | 0% | 0% | 0 | 0 | 0 | 0 | 0.995 | — | 0.4 | 10.7 | 8.60 | 6008 | 0 | — |
-| strict_milp | 80 | 0.0 [0.0, 0.0] | 0% | 0% | 0% | 0 | 0 | 0 | 0 | 0.995 | 0/0 | 0.4 | 10.7 | 8.60 | 3127 | 0 | 1.000 |
+| nutrient_table | 80 | 71.2 [61.3, 81.2] | 0% | 60% | 93% | 22 | 40 | 12 | 68 | 0.273 | 57/0 | 0.0 | 10.4 | 5.55 | 3670 | 0 | <0.001 |
+| flat_table | 79 | 59.5 [49.4, 70.9] | 0% | 53% | 76% | 17 | 39 | 10 | 36 | 0.552 | 47/0 | 0.6 | 10.7 | 7.21 | 5400 | 1 | <0.001 |
+| kg_no_hierarchy | 80 | 58.8 [47.5, 70.0] | 0% | 50% | 76% | 20 | 40 | 11 | 31 | 0.596 | 47/0 | 0.3 | 10.7 | 7.63 | 4934 | 0 | <0.001 |
+| kg_no_context | 80 | 6.2 [1.2, 12.5] | 0% | 3% | 10% | 0 | 0 | 0 | 5 | 0.951 | 5/0 | 0.7 | 10.8 | 9.00 | 6579 | 0 | 0.125 |
+| kg_full | 80 | 0.0 [0.0, 0.0] | 0% | 0% | 0% | 0 | 0 | 0 | 0 | 0.994 | — | 0.4 | 10.7 | 8.60 | 6008 | 0 | — |
+| strict_milp | 80 | 0.0 [0.0, 0.0] | 0% | 0% | 0% | 0 | 0 | 0 | 0 | 0.994 | 0/0 | 0.4 | 10.7 | 8.60 | 3127 | 0 | 1.000 |
 
 Gold = leg. SVR = share of rule-feasible profiles whose plan breaks at least one gold semantic rule (bootstrap 95% CI, 10000 resamples over profiles). b/c = discordant pairs vs kg_full (system worse / system better); p = exact McNemar, Holm-adjusted over the systems shown. Family columns = number of violations by rule family. No plan = rule-feasible profiles without a plan.
 
@@ -17,12 +17,12 @@ Gold = leg. SVR = share of rule-feasible profiles whose plan breaks at least one
 
 | System | n | SVR % [95% CI] | SVR T1 | SVR T2 | SVR T3 | allergy | diet | drug | condition | Rule F1 | b/c | DRI shortfall % | Foods | Cost | Median ms | No plan | p (Holm) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| nutrient_table | 80 | 71.2 [61.3, 81.2] | 0% | 60% | 93% | 19 | 40 | 12 | 68 | 0.267 | 57/0 | 0.0 | 10.4 | 5.55 | 3670 | 0 | <0.001 |
-| flat_table | 79 | 59.5 [49.4, 70.9] | 0% | 53% | 76% | 16 | 39 | 10 | 36 | 0.534 | 47/0 | 0.6 | 10.7 | 7.21 | 5400 | 1 | <0.001 |
-| kg_no_hierarchy | 80 | 57.5 [46.2, 67.5] | 0% | 50% | 74% | 17 | 40 | 11 | 31 | 0.570 | 46/0 | 0.3 | 10.7 | 7.63 | 4934 | 0 | <0.001 |
-| kg_no_context | 80 | 6.2 [1.2, 12.5] | 0% | 3% | 10% | 0 | 0 | 0 | 5 | 0.931 | 5/0 | 0.7 | 10.8 | 9.00 | 6579 | 0 | 0.125 |
-| kg_full | 80 | 0.0 [0.0, 0.0] | 0% | 0% | 0% | 0 | 0 | 0 | 0 | 0.966 | — | 0.4 | 10.7 | 8.60 | 6008 | 0 | — |
-| strict_milp | 80 | 0.0 [0.0, 0.0] | 0% | 0% | 0% | 0 | 0 | 0 | 0 | 0.966 | 0/0 | 0.4 | 10.7 | 8.60 | 3127 | 0 | 1.000 |
+| nutrient_table | 80 | 71.2 [61.3, 81.2] | 0% | 60% | 93% | 19 | 40 | 12 | 68 | 0.273 | 57/0 | 0.0 | 10.4 | 5.55 | 3670 | 0 | <0.001 |
+| flat_table | 79 | 59.5 [49.4, 70.9] | 0% | 53% | 76% | 16 | 39 | 10 | 36 | 0.550 | 47/0 | 0.6 | 10.7 | 7.21 | 5400 | 1 | <0.001 |
+| kg_no_hierarchy | 80 | 57.5 [46.2, 67.5] | 0% | 50% | 74% | 17 | 40 | 11 | 31 | 0.595 | 46/0 | 0.3 | 10.7 | 7.63 | 4934 | 0 | <0.001 |
+| kg_no_context | 80 | 6.2 [1.2, 12.5] | 0% | 3% | 10% | 0 | 0 | 0 | 5 | 0.945 | 5/0 | 0.7 | 10.8 | 9.00 | 6579 | 0 | 0.125 |
+| kg_full | 80 | 0.0 [0.0, 0.0] | 0% | 0% | 0% | 0 | 0 | 0 | 0 | 0.989 | — | 0.4 | 10.7 | 8.60 | 6008 | 0 | — |
+| strict_milp | 80 | 0.0 [0.0, 0.0] | 0% | 0% | 0% | 0 | 0 | 0 | 0 | 0.989 | 0/0 | 0.4 | 10.7 | 8.60 | 3127 | 0 | 1.000 |
 
 Gold = ext. SVR = share of rule-feasible profiles whose plan breaks at least one gold semantic rule (bootstrap 95% CI, 10000 resamples over profiles). b/c = discordant pairs vs kg_full (system worse / system better); p = exact McNemar, Holm-adjusted over the systems shown. Family columns = number of violations by rule family. No plan = rule-feasible profiles without a plan. 0/110 profiles were scored with at least one gold row whose source text is not yet fully verified (see unverified_gold_rows; data/gold/gold_reference.csv, column verified).
 
@@ -73,4 +73,4 @@ Q* exact = correction set equals one of the brute-force minimum sets; preferred 
 
 | Seed | SVR | No plan | Detection |
 | --- | --- | --- | --- |
-|  | 0/80 | 0 | 110/110 |
+| None | 0/80 | 0 | 110/110 |

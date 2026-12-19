@@ -261,7 +261,7 @@ def rescore(_jobs: int) -> None:
     from kgdiet.model import compute_intake
     kg = KG.load()
     gl, ge = _gold(None)
-    profs = {(p["meta"].get("seed", ""), p["id"]): p for p in load_profiles(PROFILES)}
+    profs = {(str(p["meta"].get("seed", "") or ""), p["id"]): p for p in load_profiles(PROFILES)}
     cache: dict = {}
     for part in ("ladder", "sensitivity", "solvers"):
         path = RESULTS / part / "runs.csv"
@@ -270,7 +270,7 @@ def rescore(_jobs: int) -> None:
         rows = read_csv(path)
         changed = 0
         for r in rows:
-            key = (r["seed"], r["profile"])
+            key = (str(r["seed"] or ""), r["profile"])   # v6 has no seed: read_csv gives None, profiles give ""
             spec = UserSpec.from_dict(profs[key]).resolve(kg)
             system = "kg_full" if r["system"] == "strict_milp" else r["system"]
             if (key, system) not in cache:
@@ -283,7 +283,7 @@ def rescore(_jobs: int) -> None:
         if part == "ladder":
             write_ladder(rows, RESULTS / part)
         elif part == "sensitivity":
-            write_sensitivity(rows, RESULTS / part, [profs[k] for k in sorted({(r["seed"], r["profile"]) for r in rows})])
+            write_sensitivity(rows, RESULTS / part, [profs[k] for k in sorted({(str(r["seed"] or ""), r["profile"]) for r in rows})])
         else:
             write_solvers(rows, RESULTS / part)
 
