@@ -1,0 +1,183 @@
+% =====================================================================
+\section{Results}
+\label{sec:results}
+% =====================================================================
+
+\pid{6.0}Table~\ref{tab:claims} lists the four claims of the evaluation, the result that tests each claim and the table or figure that reports it.
+All results come from one run over the \rNProfiles{} profiles of Section~\ref{sec:c-bench}, \rNFeasible{} of them rule-feasible and \rNConflict{} conflict profiles, scored against the gold reference of Section~\ref{sec:c-gold}.
+A stage counts as \emph{proven} when the solver closed the relative gap to \rGapPct\% within its time limit.
+
+\begin{table*}[tbp]
+\centering
+\caption{Claims of the evaluation and the evidence for each. Violation rates are shares of the \rNFeasible{} rule-feasible profiles whose plan breaks at least one gold rule; $p$, exact McNemar test against the full KG with Holm correction.}
+\label{tab:claims}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.55\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}@{}}
+\toprule
+Claim & Result & Reported in \\
+\midrule
+C1. The knowledge in the graph decides whether plans are safe & violation rate \rSvrNut\% (nutrient table), \rSvrFlat\% (flat rule table), \rSvrNoClos\% (KG without closure), \rSvrNoCond\% (KG without conditions), \rSvrFull\% (full KG); $p$ \rPNut{}, \rPFlat{}, \rPNoClos{} and \rPNoCond{} & Table~\ref{tab:ladder}; Figs.~\ref{fig:families} and \ref{fig:dialysis} \\
+C2. Compiled models agree with a gold reference built without the KG & no full-KG plan breaks a gold rule (\rNFull{} plans); rule-set F1 \rFoneFull{} (precision \rPrecFull{}, recall \rRecFull{}) & Table~\ref{tab:ladder} \\
+C3. Conflicts are detected and repaired by relaxing a minimum set of statements & all \rNConflict{} conflict profiles flagged; \rFalseAlarmFull{} false alarms; every correction set minimum and preferred; the strict model returns no plan & Table~\ref{tab:conflicts} \\
+C4. Exact solvers reach the same adequacy on the same model & adequacy stage proven in \rSvHiGHSProvenStageOne{} (HiGHS), \rSvCBCProvenStageOne{} (CBC) and \rSvCPSATProvenStageOne{} (CP-SAT) runs; where both runs are proven, $\Phi_1$ equals that of HiGHS in \rSvCBCPhiEqProven{} of \rSvCBCPhiNProven{} (CBC) and \rSvCPSATPhiEqProven{} of \rSvCPSATPhiNProven{} (CP-SAT) profiles & Tables~\ref{tab:solvers} and \ref{tab:solvers-proof} \\
+Compilation cost & median \rMedCompileMs{}\,ms per profile; adequacy stage proven for \rScallHiGHSProvenOne{} of \rScaleProfiles{} profiles with \rScalePoolMax{} foods (HiGHS) & Table~\ref{tab:scale} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Effect of closure and applicability conditions on safety}
+\label{sec:r-rq1}
+
+\pid{6.1.1}The violation rate fell at every rung of the ladder (Table~\ref{tab:ladder}): from \rSvrNut\% with nutrient targets alone to \rSvrFlat\% with the flat rule table, \rSvrNoClos\% when the conditions were restored without closure, \rSvrNoCond\% when closure was restored without the conditions, and none with the full KG.
+The KG without closure was worse than the full KG in \rBNoClos{} of \rNNoClos{} profiles and better in none (Holm-adjusted $p$ \rPNoClos{}), so closure accounts for most of the gap.
+Its violations are foods that a rule reaches only through a subclass or an ingredient: dark rye flour and condensed tomato soup made with wheat flour under coeliac disease, milk under the vegan pattern, a bean burrito with cheese under phenelzine, and a parfait with granola under a tree-nut allergy.
+These violations occurred in all four rule families, and closure removed every allergy, diet and drug violation (Fig.~\ref{fig:families}); the conditions removed the remaining condition violations.
+
+\begin{table*}[tbp]
+\centering
+\caption{Ablation ladder on the rule-feasible profiles, scored with the gold reference. Violation rate with a 95\% bootstrap confidence interval; b/c, discordant pairs against \texttt{kg\_full} (system worse / system better); $p$, exact McNemar test with Holm correction; family columns, number of violations; F1, compiled rule set against the gold set; shortfall, mean normalised shortfall against recommended intakes; no plan, rule-feasible profiles without a plan within the time limit.}
+\label{tab:ladder}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrlrlrrrrrrr@{}}
+\toprule
+ & & Violation & & & \multicolumn{4}{c}{Violations by family} & & Short- & No \\
+\cmidrule(lr){6-9}
+System & $n$ & rate \% [CI] & b/c & $p$ & Allergy & Diet & Drug & Cond. & F1 & fall \% & plan \\
+\midrule
+\inputtab{generated/tab_ladder.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_violation_families}
+\caption{Gold-rule violations by rule family for each system of the ladder, summed over the rule-feasible profiles.}
+\label{fig:families}
+\end{figure}
+
+\pid{6.1.2}Removing the applicability conditions left \rDialViolNoCond{} violating plans, all on the \rNDialysis{} rule-feasible profiles on dialysis.
+The effect rests on \rBNoCond{} discordant pairs against \rCNoCond{} (Holm-adjusted $p$ \rPNoCond{}), so it is reported as a count.
+Without \emph{except if dialysis}, the CKD protein range of 0.55 to 0.60\,g/kg and the dialysis range of 1.0 to 1.2\,g/kg both apply.
+Because the ranges do not overlap, each of these profiles was declared infeasible, and the repair, which has no way of knowing that the CKD range should not apply, relaxed the dialysis statement and returned a plan below the dialysis range; Fig.~\ref{fig:dialysis} traces one of these profiles.
+The flat rule table failed in the same way (\rFalseAlarmFlat{} false alarms).
+In the other profiles, dropping the conditions only added bounds that do not apply, in \rPrecNoCondCount{} of \rNNoCond{} planned profiles, which lowered the precision of the compiled rule set to \rPrecNoCond{}.
+
+\begin{figure*}[tbp]
+\centering
+% \includegraphics[width=\textwidth]{figures/fig_dialysis_example}
+\fbox{\parbox{0.9\textwidth}{\centering\bigskip\bigskip PLACEHOLDER fig\_dialysis\_example: requirements in paper/kbs\_draft/FIGURE\_REQUESTS.md (repository)\bigskip\bigskip}}
+\caption{Protein rules, protein interval and repair for one profile with CKD on dialysis: (a) with applicability conditions (\texttt{kg\_full}); (b) without them (\texttt{kg\_no\_conditions}).}
+\label{fig:dialysis}
+\end{figure*}
+
+\subsection{Agreement with the gold reference}
+\label{sec:r-gold}
+
+\pid{6.2.1}No plan of the full KG broke a gold rule, every plan met the energy band (\rEnergyFull{} of \rNFull{}), and none exceeded an upper intake level.
+The compiled rule sets recalled every gold rule (recall \rRecFull{}) with precision \rPrecFull{}.
+The remaining mismatches are exclusions that the KG makes and the gold reference misses because of its FoodOn mapping, and the hypertension potassium ceiling of 5,000\,mg, which only the KG enforces (Section~\ref{sec:limitations}).
+Both gaps make the gold reference more lenient than the KG, so the violation rates of the lower rungs are lower bounds.
+The agreement is not circular, because the gold exclusions are computed from FoodOn classes by separate code: an error in the closure, the applicability conditions or the unit conversion would have appeared as a violation.
+Safety cost little adequacy: the mean shortfall of the full KG was \rShortFull\%, most of it protein in profiles whose kidney rules cap protein.
+
+\pid{6.2.2}The objective decided which safe plan was chosen, not whether it was safe.
+No setting of the sensitivity study produced a plan that broke a gold rule, and the lexicographic order with $\delta=0$ gave the lowest shortfall (\rSensLexZeropZeroShort\%, with \rSensLexZeropZeroPref{} preferred foods per plan), against \rSensWZeropOneShort{} to \rSensWTwopZeroShort\% for weighted sums with a positive preference weight (Appendix~\ref{app:sens}).
+
+\subsection{Conflict detection and repair}
+\label{sec:r-rq3}
+
+\pid{6.3.1}The full KG flagged every conflict profile as infeasible (Table~\ref{tab:conflicts}): \rFlFullTFour{} T4 profiles with a contradicting request, \rFlFullTFourG{} T4-G profiles in which two guidelines disagree, and \rFlFullTFourS{} T4-S profiles whose rules are consistent but cannot be met with the food pool.
+It raised \rFalseAlarmFull{} false alarms on the rule-feasible profiles.
+Every correction set had the minimum size found by exhaustive enumeration, equalled one of the enumerated minimum sets and was the preferred set, which relaxes requests of the instance before source statements; in T4 it contained every injected request (\rInjFullTFour{} of \rInjnFullTFour{} profiles with injected requests).
+No request is involved in T4-G, and there the set held either the CKD calcium ceiling or the osteoporosis floor, whichever needed the smaller normalised relaxation.
+The strict model flagged the same profiles and returned no plan for any of them.
+
+\pid{6.3.2}Missing knowledge also changed the repair.
+Without closure, the flat rule table found only \rFlFlatTFourS{} of the \rNFlatTFourS{} T4-S conflicts and planned the others with foods that the missing exclusions would have removed; all \rTsViolFlat{} of those plans broke a gold rule.
+In the T4 profile that combines dialysis with a protein ceiling, the flat table and the KG without conditions relaxed the dialysis range as well as the request, two statements where one suffices.
+
+\begin{table*}[tbp]
+\centering
+\caption{Conflict profiles. Flag., profiles reported infeasible; relax., profiles planned after repair; min., exact and pref., correction sets with the enumerated minimum size, equal to an enumerated minimum set, and equal to a minimum set that relaxes requests before source statements; inj., T4 profiles whose correction set contains every injected request; $|\mathcal{Q}^\star|$, mean size of the correction set in statement groups.}
+\label{tab:conflicts}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+System & Tier & $n$ & Flag. & Relax. & Min. & Exact & Pref. & Inj. & $|\mathcal{Q}^\star|$ \\
+\midrule
+\inputtab{generated/tab_conflicts.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Agreement between solvers}
+\label{sec:r-rq4}
+
+\pid{6.4.1}No exact back end returned a plan that broke a gold rule (Table~\ref{tab:solvers}).
+HiGHS proved the adequacy stage in \rSvHiGHSProvenStageOne{} of \rNAll{} runs, CBC and CP-SAT less often (Table~\ref{tab:solvers-proof}), and the rule-feasible profiles that CBC (\rSvCBCNop{}) and CP-SAT (\rSvCPSATNop{}) left without a plan also ended at the time limit.
+Where HiGHS and another exact solver both proved the adequacy and preference stages, adequacy loss $\Phi_1$ agreed within \rGapPct\% in every profile: \rSvCBCPhiEqProven{} of \rSvCBCPhiNProven{} for CBC and \rSvCPSATPhiEqProven{} of \rSvCPSATPhiNProven{} for CP-SAT.
+Every repair whose first stage was proven returned a minimum correction set; the two non-minimum sets of CP-SAT came from runs stopped at the time limit.
+The tie-break stage, which minimises cost, was proven far less often (\rSvHiGHSProvenStageThree{} of \rNAll{} runs for HiGHS), so the solvers agree on adequacy and preferences but not necessarily on cost.
+
+\pid{6.4.2}Jaya received the same rows and therefore also returned plans that broke no gold rule, but it cannot prove infeasibility or minimality.
+It flagged \rSvJayaFlag{} of the \rSvInfeasible{} conflict profiles, those visible in the merged bounds before any search, repaired none, and matched the adequacy of HiGHS in only \rSvJayaPhiEq{} of \rSvJayaPhiN{} profiles.
+
+\begin{table*}[tbp]
+\centering
+\caption{Back ends on the same compiled models (\texttt{kg\_full}, \rSvProfiles{} profiles). Planned, rule-feasible profiles with a plan; viol., plans breaking a gold rule; flag., conflict profiles flagged infeasible; status, same status as HiGHS; min.\ $\mathcal{Q}$, correction sets equal to an enumerated minimum set; same $\mathcal{Q}$, correction set identical to that of HiGHS; same $\Phi_1$, plans whose adequacy loss is within \rGapPct\% of HiGHS; $\Delta\Phi_1$, mean difference from HiGHS; proven, runs with every stage proven; time, median and 90th percentile per profile in seconds.}
+\label{tab:solvers}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+ & & & & & Min. & Same & Same & & & \multicolumn{2}{c}{Time (s)} \\
+\cmidrule(lr){11-12}
+Back end & Planned & Viol. & Flag. & Status & $\mathcal{Q}$ & $\mathcal{Q}$ & $\Phi_1$ & $\Delta\Phi_1$ & Proven & Median & P90 \\
+\midrule
+\inputtab{generated/tab_solvers.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[tbp]
+\centering
+\caption{Proof per lexicographic stage, over runs with a plan: stage 1 adequacy (or minimum correction set), stage 2 preferences, stage 3 cost tie-break. Last column, profiles whose $\Phi_1$ is within \rGapPct\% of HiGHS among those where both runs prove stages 1 and 2. Jaya proves nothing.}
+\label{tab:solvers-proof}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Back end & Stage 1 & Stage 2 & Stage 3 & Same $\Phi_1$ \\
+\midrule
+\inputtab{generated/tab_solvers_proof.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Compilation cost and scale}
+\label{sec:r-scale}
+
+\pid{6.5.1}Compiling one profile against the \rKgFoods{}-food KG took a median of \rMedCompileMs{}\,ms (maximum \rMaxCompileMs{}\,ms) and produced models with a median of \rMedVars{} variables and \rMedRows{} rows; the median plan time of the full KG with HiGHS was \rMedSolveFull{}\,s.
+On SR Legacy pools of \rScalePoolMin{} to \rScalePoolMax{} foods (Table~\ref{tab:scale}), the median compilation time rose from \rScNFiveZeroHiGHSComp{} to \rScallHiGHSComp{}\,ms, and both solvers planned every profile at every size.
+HiGHS proved the adequacy stage for every profile at every size, and CP-SAT for \rScallCPSATProvenOne{} of \rScaleProfiles{} profiles at the largest size.
+At the larger sizes the tie-break stage was seldom proven, so the solve times there mostly reflect the limit.
+Classes in these pools come from food names, so the pools serve for timing only; no safety claim rests on them.
+
+\begin{table*}[tbp]
+\centering
+\caption{Food-pool size (SR Legacy, timing only; \rScaleProfiles{} profiles, preferences removed, \rScaleTimeLimit{}\,s per stage). Compile, median compilation time in milliseconds; variables, median model size; solve, median and maximum over profiles in seconds; stage 1, profiles with the adequacy stage proven; all, profiles with every stage proven; planned, profiles with a plan.}
+\label{tab:scale}
+\small
+\begin{tabular}{@{}rlrrrrrrr@{}}
+\toprule
+ & & Compile & & \multicolumn{2}{c}{Solve (s)} & \multicolumn{2}{c}{Proven} & \\
+\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Foods & Back end & (ms) & Variables & Median & Max & Stage 1 & All & Planned \\
+\midrule
+\inputtab{generated/tab_scale.tex}
+\bottomrule
+\end{tabular}
+\end{table*}

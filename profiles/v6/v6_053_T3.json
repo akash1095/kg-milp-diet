@@ -1,0 +1,70 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 59,
+  "weight_kg": 72,
+  "life_state": "",
+  "kcal_min": 2400,
+  "kcal_max": 2600,
+  "conditions": [
+    "ckd3"
+  ],
+  "allergies": [
+    "milk"
+  ],
+  "diets": [],
+  "drugs": [
+    "isoniazid",
+    "atorvastatin"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Red bell pepper (raw)",
+    "Brown rice (cooked)",
+    "Raisins (seedless)",
+    "Spanish rice",
+    "Omelet (whole egg)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Brown rice (cooked)",
+      "Raisins (seedless)",
+      "Red bell pepper (raw)",
+      "Spanish rice"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Omelet (whole egg)",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen milk (allergy) via ingredient Butter (salted) (F54)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:milk",
+          "HAS_ALLERGEN(inv)",
+          "Food:F54",
+          "HAS_INGREDIENT(inv)",
+          "Food:C11"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:isoniazid+allergy:milk+condition:ckd3",
+    "covers": [
+      "ckd3",
+      "milk",
+      "isoniazid",
+      "atorvastatin",
+      "M_51_70"
+    ],
+    "stage": "M_51_70"
+  },
+  "id": "v6_053_T3"
+}

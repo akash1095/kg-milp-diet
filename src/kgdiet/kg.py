@@ -10,6 +10,7 @@ provenance). Use ``open_kg()`` to get the configured backend.
 from __future__ import annotations
 
 import csv
+import re
 from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -19,7 +20,7 @@ DEFAULT_DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 NUTRIENT_COLUMNS = [
     "energy_kcal", "protein_g", "carbs_g", "fat_g", "sat_fat_g", "fiber_g",
     "sugar_g", "sodium_mg", "potassium_mg", "phosphorus_mg", "calcium_mg",
-    "iron_mg", "vitamin_k_ug",
+    "iron_mg", "vitamin_k_ug", "vitamin_d_ug", "zinc_mg",
 ]
 
 
@@ -51,6 +52,12 @@ class BaseKG:
 
     def __init__(self) -> None:
         self.nodes: dict[str, dict] = {}
+        self.name_keywords: dict[tuple, list[str]] = {}    # (target_type, target_id) -> words (data/name_keywords.csv)
+
+    def name_hit(self, target: tuple, food_name: str) -> bool:
+        """True if the food name starts a word with a keyword of the class or allergen (name_filter baseline, and v6 profiles)."""
+        n = food_name.lower()
+        return any(re.search(r"\b" + re.escape(k), n) for k in self.name_keywords.get(target, []))
 
     def out(self, nid: str, etype: str) -> list[Edge]:
         raise NotImplementedError
@@ -79,10 +86,33 @@ class BaseKG:
     def food_class(self, food: str) -> str:
         return self.out(food, "IS_A")[0].dst
 
-    def q_life_stage(self, sex: str, age: int) -> str | None:
+    def containing(self, foods: list[str]) -> dict[str, list[list[str]]]:
+        """Composite foods that contain each food through HAS_INGREDIENT*1.., as chains
+        [food, ..., composite], shortest first then load order."""
+        raise NotImplementedError
+
+    def with_composites(self, rows: list[dict], hierarchy: bool) -> list[dict]:
+        """Add a row for every composite that contains an excluded food (M2-M4 through
+        HAS_INGREDIENT*0..). Off when ``hierarchy`` is False (direct tags only)."""
+        if not hierarchy:
+            return rows
+        chains = self.containing(sorted({r["food"] for r in rows}))
+        out: list[dict] = []
+        for r in rows:
+            out.append(r)
+            for chain in chains.get(r["food"], []):
+                hops: list[str] = []
+                for node in chain[1:]:
+                    hops += ["HAS_INGREDIENT(inv)", node]
+                out.append({**r, "food": chain[-1], "ingredient": r["food"], "path": r["path"] + hops})
+        return out
+
+    def q_life_stage(self, sex: str, age: int, state: str = "") -> str | None:
+        """DRI group for sex, age and physiological state ("" | "pregnant" | "lactating")."""
         for nid in self.ids("LifeStage"):
             n = self.nodes[nid]
-            if n["sex"] == sex.upper()[0] and n["age_min"] <= age <= n["age_max"]:
+            if (n["sex"] == sex.upper()[0] and n["age_min"] <= age <= n["age_max"]
+                    and (n.get("state") or "") == (state or "")):
                 return nid
         return None
 
@@ -144,13 +174,18 @@ class KG(BaseKG):
             for code in filter(None, r["meal_slots"].split("|")):
                 kg.add_edge("SUITABLE_FOR", fid, code_to_slot[code])
             for n in NUTRIENT_COLUMNS:
-                kg.add_edge("CONTAINS", fid, f"Nutrient:{n}", amount_per_100g=float(r[n]))
+                if r.get(n) not in (None, ""):
+                    kg.add_edge("CONTAINS", fid, f"Nutrient:{n}", amount_per_100g=float(r[n]))
+        if (d / "food_ingredients.csv").exists():
+            for r in _read(d / "food_ingredients.csv"):
+                kg.add_edge("HAS_INGREDIENT", f"Food:{r['food_id']}", f"Food:{r['ingredient_id']}",
+                            source=r["source"], status=r["status"])
         for r in _read(d / "substitutes.csv"):
             kg.add_edge("SUBSTITUTE_FOR", f"Food:{r['substitute_id']}", f"Food:{r['food_id']}",
                         similarity=float(r["similarity"]))
         for r in _read(d / "life_stages.csv"):
             kg.add_node("LifeStage", r["stage_id"], name=_stage_name(r), sex=r["sex"],
-                        age_min=int(r["age_min"]), age_max=int(r["age_max"]))
+                        age_min=int(r["age_min"]), age_max=int(r["age_max"]), state=r.get("state", ""))
         for r in _read(d / "dri.csv"):
             kg.add_edge("DRI", f"LifeStage:{r['stage_id']}", f"Nutrient:{r['nutrient_id']}",
                         rda=_num(r["rda"]), ul=_num(r["ul"]), source=r["source"],
@@ -159,7 +194,8 @@ class KG(BaseKG):
             kg.add_node("Condition", r["condition_id"], name=r["label"], icd10=r["icd10"],
                         aliases=_aliases(r))
         for r in _read(d / "condition_rules.csv"):
-            props = dict(rule_id=r["rule_id"], source=r["source"], statement=r["statement"],
+            props = dict(rule_id=r["rule_id"], statement_id=r.get("statement_id") or r["rule_id"],
+                         source=r["source"], statement=r["statement"],
                          quote=r["quote"], url=r["url"], status=r["status"],
                          only_if=[f"Condition:{c}" for c in _split(r["only_if"])],
                          except_if=[f"Condition:{c}" for c in _split(r["except_if"])])
@@ -171,10 +207,17 @@ class KG(BaseKG):
             props["max" if r["rule_type"] == "LIMITS" else "min"] = float(r["value"])
             kg.add_edge(r["rule_type"], f"Condition:{r['condition_id']}",
                         f"Nutrient:{r['nutrient_id']}", **props)
+        if (d / "condition_exclusions.csv").exists():   # a condition forbids a food class (M3)
+            for r in _read(d / "condition_exclusions.csv"):
+                kg.add_edge("FORBIDS", f"Condition:{r['condition_id']}", f"FoodClass:{r['forbids_class']}",
+                            rule_id=r["rule_id"], statement_id=r.get("statement_id") or r["rule_id"],
+                            source=r["source"], statement=r["statement"], quote=r["quote"], url=r["url"],
+                            status=r["status"])
         for r in _read(d / "drugs.csv"):
             kg.add_node("Drug", r["drug_id"], name=r["label"], code=r["code"], aliases=_aliases(r))
         for r in _read(d / "drug_rules.csv"):
-            common = dict(rule_id=r["rule_id"], source=r["source"], statement=r["statement"],
+            common = dict(rule_id=r["rule_id"], statement_id=r.get("statement_id") or r["rule_id"],
+                          source=r["source"], statement=r["statement"],
                           quote=r["quote"], url=r["url"], status=r["status"])
             if r["rule_type"] == "STABLE":
                 kg.add_edge("STABLE", f"Drug:{r['drug_id']}", f"Nutrient:{r['target']}",
@@ -182,11 +225,21 @@ class KG(BaseKG):
             elif r["rule_type"] == "AVOID":
                 kg.add_edge("AVOID", f"Drug:{r['drug_id']}", f"FoodClass:{r['target']}",
                             severity=r["severity"] or "high", **common)
+            elif r["rule_type"] == "ADVISES":   # qualitative: kept as advice, never compiled
+                if f"Nutrient:{r['target']}" in kg.nodes:
+                    kg.add_edge("ADVISES", f"Drug:{r['drug_id']}", f"Nutrient:{r['target']}", **common)
+                else:   # timing advice about a food class (e.g. "take on an empty stomach"): not a food exclusion
+                    kg.add_edge("ADVISES_TIMING", f"Drug:{r['drug_id']}", f"FoodClass:{r['target']}",
+                                lo=_num(r["lo"]), hi=_num(r["hi"]), unit=r["unit"], **common)
+        if (d / "name_keywords.csv").exists():
+            for r in _read(d / "name_keywords.csv"):
+                kg.name_keywords.setdefault((r["target_type"], r["target_id"]), []).append(r["keyword"].lower())
         for r in _read(d / "diets.csv"):
             kg.add_node("DietPattern", r["diet_id"], name=r["label"], aliases=_aliases(r))
         for r in _read(d / "diet_rules.csv"):
             kg.add_edge("FORBIDS", f"DietPattern:{r['diet_id']}", f"FoodClass:{r['forbids_class']}",
-                        source=r["source"], status=r["status"])
+                        source=r["source"], status=r["status"], statement=r.get("statement", ""),
+                        quote=r.get("quote", ""), url=r.get("url", ""))
         return kg
 
     # ---------------------------------------------------------------- helpers
@@ -214,6 +267,26 @@ class KG(BaseKG):
     def food_nutrients(self, food: str) -> dict[str, float]:
         return {e.dst.split(":", 1)[1]: e.props["amount_per_100g"] for e in self.out(food, "CONTAINS")}
 
+    def containing(self, foods: list[str]) -> dict[str, list[list[str]]]:
+        out: dict[str, list[list[str]]] = {}
+        for f in foods:
+            found: list[tuple[int, tuple, list[str]]] = []
+            frontier = [([f], ())]
+            seen = {f}
+            while frontier:
+                nxt = []
+                for chain, seqs in frontier:
+                    for e in self.inc(chain[-1], "HAS_INGREDIENT"):
+                        if e.src not in seen:
+                            seen.add(e.src)
+                            item = (chain + [e.src], seqs + (e.seq,))
+                            found.append((len(item[0]), item[1], item[0]))
+                            nxt.append(item)
+                frontier = nxt
+            if found:
+                out[f] = [c for _, _, c in sorted(found)]
+        return out
+
     # ------------------------------------------------- queries (Cypher mirrors)
     def q_allergen_foods(self, allergies: list[str], hierarchy: bool = True) -> list[dict]:
         """M2: (a)<-[:SUBCLASS_OF*0..]-(sub)<-[:HAS_ALLERGEN]-(f)."""
@@ -222,7 +295,7 @@ class KG(BaseKG):
             for sub, path in self.descendants(a, None if hierarchy else 0).items():
                 for e in self.inc(sub, "HAS_ALLERGEN"):
                     rows.append(allergen_row(a, sub, path, e.src))
-        return rows
+        return self.with_composites(rows, hierarchy)
 
     def _class_foods(self, cls: str, hierarchy: bool) -> list[tuple[str, list[str]]]:
         out = []
@@ -238,7 +311,7 @@ class KG(BaseKG):
             for e in self.out(p, "FORBIDS"):
                 for food, path in self._class_foods(e.dst, hierarchy):
                     rows.append(diet_row(p, e.dst, e.props, path, food))
-        return rows
+        return self.with_composites(rows, hierarchy)
 
     def q_drug_avoid_foods(self, drugs: list[str], hierarchy: bool = True) -> list[dict]:
         """M4: (u)-[:TAKES]->(d)-[r:AVOID]->(k)<-[:SUBCLASS_OF*0..]-()<-[:IS_A]-(f)."""
@@ -247,7 +320,25 @@ class KG(BaseKG):
             for e in self.out(d, "AVOID"):
                 for food, path in self._class_foods(e.dst, hierarchy):
                     rows.append(drug_avoid_row(d, e.dst, e.props, path, food))
-        return rows
+        return self.with_composites(rows, hierarchy)
+
+    def q_condition_forbidden_foods(self, conditions: list[str], hierarchy: bool = True) -> list[dict]:
+        """M3 (condition owner): (u)-[:HAS_CONDITION]->(c)-[:FORBIDS]->(k)<-[:SUBCLASS_OF*0..]-()<-[:IS_A]-(f)."""
+        rows = []
+        for c in conditions:
+            for e in self.out(c, "FORBIDS"):
+                for food, path in self._class_foods(e.dst, hierarchy):
+                    rows.append(condition_forbid_row(c, e.dst, e.props, path, food))
+        return self.with_composites(rows, hierarchy)
+
+    def q_drug_advice(self, drugs: list[str]) -> list[dict]:
+        """(u)-[:TAKES]->(d)-[r:ADVISES|ADVISES_TIMING]->(n): advice, recorded, never compiled.
+
+        ``nutrient`` holds the target node: a nutrient, or a food class for timing advice.
+        """
+        return [{"owner": d, "nutrient": e.dst, **e.props, "path": ["User", "TAKES", d, e.type, e.dst]}
+                for d in drugs
+                for e in sorted([*self.out(d, "ADVISES"), *self.out(d, "ADVISES_TIMING")], key=lambda e: e.seq)]
 
     def q_condition_rules(self, conditions: list[str], context: bool = True) -> list[dict]:
         """M5-M7: (u)-[:HAS_CONDITION]->(c)-[r:LIMITS|REQUIRES|ADVISES]->(n).
@@ -293,7 +384,7 @@ class KG(BaseKG):
 
 
 # ------------------------------------------------ query rows (both backends)
-RULE_TYPES = ("LIMITS", "REQUIRES", "ADVISES")
+RULE_TYPES = ("LIMITS", "REQUIRES", "TARGETS", "ADVISES")
 
 
 def allergen_row(allergen: str, via: str, chain: list[str], food: str) -> dict:
@@ -308,6 +399,14 @@ def diet_row(diet: str, cls: str, props: dict, chain: list[str], food: str) -> d
             "path": ["User", "FOLLOWS", diet, "FORBIDS"] + _hops(chain, "SUBCLASS_OF")
             + ["IS_A(inv)", food],
             "source": props.get("source", "")}
+
+
+def condition_forbid_row(cond: str, cls: str, props: dict, chain: list[str], food: str) -> dict:
+    return {"food": food, "reason": cond, "via": cls,
+            "path": ["User", "HAS_CONDITION", cond, "FORBIDS"] + _hops(chain, "SUBCLASS_OF")
+            + ["IS_A(inv)", food],
+            "source": props.get("source", ""), "rule_id": props.get("rule_id", ""),
+            "statement_id": props.get("statement_id", ""), "statement": props.get("statement", "")}
 
 
 def drug_avoid_row(drug: str, cls: str, props: dict, chain: list[str], food: str) -> dict:
@@ -361,7 +460,8 @@ def open_kg(backend: str | None = None, data_dir: str | Path | None = None, **ne
 def _stage_name(r: dict) -> str:
     who = "women" if r["sex"] == "F" else "men"
     top = "+" if int(r["age_max"]) >= 120 else f"-{r['age_max']}"
-    return f"DRI group ({who} {r['age_min']}{top})"
+    state = f", {r['state']}" if r.get("state") else ""
+    return f"DRI group ({who} {r['age_min']}{top}{state})"
 
 
 def _norm(text: str) -> str:

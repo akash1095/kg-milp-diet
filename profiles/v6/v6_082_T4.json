@@ -1,0 +1,71 @@
+{
+  "tier": "T4",
+  "sex": "F",
+  "age": 51,
+  "weight_kg": 73,
+  "life_state": "",
+  "kcal_min": 2050,
+  "kcal_max": 2250,
+  "conditions": [
+    "hypertension"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {
+    "sodium_mg": {
+      "min": 2600
+    }
+  },
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Cottage cheese (low fat)",
+    "Lentil soup (French lentil)",
+    "Macaroni and cheese (prepared)",
+    "Cucumber (raw)"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "rule",
+  "meta": {
+    "ordinary_preferences": [
+      "Cottage cheese (low fat)",
+      "Lentil soup (French lentil)",
+      "Cucumber (raw)",
+      "Macaroni and cheese (prepared)"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [
+      [
+        "user:sodium_mg:min"
+      ]
+    ],
+    "mcs_size": 1,
+    "design_cell": "request:hypertension",
+    "request_reason": "salt loading for endurance training; the guideline limit is 2,300 mg/day",
+    "expected_mcs_preferred": [
+      [
+        "user:sodium_mg:min"
+      ]
+    ],
+    "rule_groups": [
+      "AHA25-5.1-K",
+      "AHA25-5.1-K-Max",
+      "AHA25-5.1-Na",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg",
+      "user:sodium_mg:min"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "hypertension",
+      "F_51_70"
+    ],
+    "stage": "F_51_70"
+  },
+  "id": "v6_082_T4"
+}

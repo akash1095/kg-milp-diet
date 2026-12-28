@@ -1,0 +1,93 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 41,
+  "weight_kg": 77,
+  "life_state": "",
+  "kcal_min": 2200,
+  "kcal_max": 2400,
+  "conditions": [
+    "ckd3",
+    "osteoporosis",
+    "dyslipidaemia"
+  ],
+  "allergies": [
+    "milk"
+  ],
+  "diets": [
+    "jain"
+  ],
+  "drugs": [
+    "baloxavir",
+    "phenytoin"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Lentil soup (French lentil)",
+    "Coleslaw",
+    "Green peas (cooked)",
+    "Red bell pepper (raw)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Green peas (cooked)",
+      "Red bell pepper (raw)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Lentil soup (French lentil)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class root_vegetable (diet) via ingredient Carrot (raw) (F22)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:jain",
+          "FORBIDS",
+          "IS_A(inv)",
+          "Food:F22",
+          "HAS_INGREDIENT(inv)",
+          "Food:C25"
+        ]
+      },
+      {
+        "food": "Coleslaw",
+        "families": [
+          "diet"
+        ],
+        "reason": "class egg_product (diet) via ingredient Egg (hard-boiled) (F43)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:jain",
+          "FORBIDS",
+          "IS_A(inv)",
+          "Food:F43",
+          "HAS_INGREDIENT(inv)",
+          "Food:C53"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:ckd3+osteoporosis",
+    "covers": [
+      "ckd3",
+      "osteoporosis",
+      "dyslipidaemia",
+      "milk",
+      "jain",
+      "baloxavir",
+      "phenytoin",
+      "F_19_50",
+      "pair:ckd3+osteoporosis"
+    ],
+    "stage": "F_19_50"
+  },
+  "id": "v6_047_T3"
+}

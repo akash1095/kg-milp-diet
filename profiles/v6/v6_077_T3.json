@@ -1,0 +1,97 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 79,
+  "weight_kg": 77,
+  "life_state": "",
+  "kcal_min": 1950,
+  "kcal_max": 2150,
+  "conditions": [
+    "coeliac",
+    "prediabetes",
+    "osteoporosis"
+  ],
+  "allergies": [
+    "wheat"
+  ],
+  "diets": [
+    "jain"
+  ],
+  "drugs": [
+    "tranylcypromine",
+    "alendronate"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Split pea soup (canned)",
+    "Lentils (cooked)",
+    "Walnuts",
+    "Tomato soup (condensed, prepared)",
+    "Avocado"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Avocado",
+      "Walnuts",
+      "Lentils (cooked)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Tomato soup (condensed, prepared)",
+        "families": [
+          "allergy",
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C23"
+        ]
+      },
+      {
+        "food": "Split pea soup (canned)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class root_vegetable (diet) via ingredient Carrot (raw) (F22)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:jain",
+          "FORBIDS",
+          "IS_A(inv)",
+          "Food:F22",
+          "HAS_INGREDIENT(inv)",
+          "Food:C24"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "fill",
+    "covers": [
+      "coeliac",
+      "prediabetes",
+      "osteoporosis",
+      "wheat",
+      "jain",
+      "tranylcypromine",
+      "alendronate",
+      "F_71_plus"
+    ],
+    "stage": "F_71_plus"
+  },
+  "id": "v6_077_T3"
+}

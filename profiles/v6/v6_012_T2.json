@@ -1,0 +1,42 @@
+{
+  "tier": "T2",
+  "sex": "M",
+  "age": 20,
+  "weight_kg": 70,
+  "life_state": "",
+  "kcal_min": 2800,
+  "kcal_max": 3000,
+  "conditions": [
+    "dyslipidaemia"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Milk (2% fat)",
+    "Mushroom barley soup (prepared)",
+    "Lean beef 95% (cooked)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Milk (2% fat)",
+      "Lean beef 95% (cooked)",
+      "Mushroom barley soup (prepared)"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "condition:dyslipidaemia",
+    "covers": [
+      "dyslipidaemia",
+      "M_19_50"
+    ],
+    "stage": "M_19_50"
+  },
+  "id": "v6_012_T2"
+}

@@ -1,0 +1,54 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 31,
+  "weight_kg": 86,
+  "life_state": "",
+  "kcal_min": 2950,
+  "kcal_max": 3150,
+  "conditions": [
+    "ckd3",
+    "kidney_transplant",
+    "hypertension"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [
+    "spironolactone",
+    "nilotinib"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Chicken chow mein",
+    "Almonds",
+    "Chia seeds"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Almonds",
+      "Chia seeds",
+      "Chicken chow mein"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:ckd3+kidney_transplant+hypertension",
+    "covers": [
+      "ckd3",
+      "kidney_transplant",
+      "hypertension",
+      "spironolactone",
+      "nilotinib",
+      "M_19_50",
+      "pair:ckd3+hypertension",
+      "pair:ckd3+kidney_transplant",
+      "pair:hypertension+kidney_transplant"
+    ],
+    "stage": "M_19_50"
+  },
+  "id": "v6_044_T3"
+}

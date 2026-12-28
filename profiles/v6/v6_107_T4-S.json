@@ -1,0 +1,126 @@
+{
+  "tier": "T4-S",
+  "sex": "F",
+  "age": 19,
+  "weight_kg": 71,
+  "life_state": "",
+  "kcal_min": 2300,
+  "kcal_max": 2500,
+  "conditions": [
+    "ckd3",
+    "coeliac",
+    "dyslipidaemia"
+  ],
+  "diets": [],
+  "allergies": [
+    "tree_nut"
+  ],
+  "drugs": [],
+  "nutrient_bounds": {
+    "phosphorus_mg": {
+      "max": 700
+    },
+    "fiber_g": {
+      "min": 55
+    },
+    "carbs_g": {
+      "max": 130
+    }
+  },
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Yogurt parfait with fruit and granola",
+    "Brown rice (cooked)",
+    "Tomato (raw)",
+    "Salisbury steak with gravy (frozen)"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "model",
+  "meta": {
+    "ordinary_preferences": [
+      "Brown rice (cooked)",
+      "Tomato (raw)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Salisbury steak with gravy (frozen)",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C58"
+        ]
+      },
+      {
+        "food": "Yogurt parfait with fruit and granola",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen tree_nut (allergy) via ingredient Almonds (F14)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:tree_nut",
+          "SUBCLASS_OF(inv)",
+          "Allergen:almond",
+          "HAS_ALLERGEN(inv)",
+          "Food:F14",
+          "HAS_INGREDIENT(inv)",
+          "Food:C45"
+        ]
+      }
+    ],
+    "design_cell": "model-infeasible",
+    "expected_mcs": [
+      [
+        "AHA13-SFA"
+      ],
+      [
+        "user:carbs_g:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:carbs_g:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "AHA13-SFA",
+      "KDOQI-3.0.1",
+      "KDOQI-3.1.1-CKD3",
+      "KDOQI-6.2.1",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg",
+      "user:carbs_g:max",
+      "user:fiber_g:min",
+      "user:phosphorus_mg:max"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "ckd3",
+      "coeliac",
+      "dyslipidaemia",
+      "tree_nut",
+      "F_19_50"
+    ],
+    "stage": "F_19_50"
+  },
+  "id": "v6_107_T4-S"
+}

@@ -1,0 +1,68 @@
+{
+  "tier": "T4",
+  "sex": "M",
+  "age": 27,
+  "weight_kg": 71,
+  "life_state": "",
+  "kcal_min": 2750,
+  "kcal_max": 2950,
+  "conditions": [
+    "osteoporosis"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {
+    "calcium_mg": {
+      "max": 600
+    }
+  },
+  "objective": "cost",
+  "preferred_foods": [
+    "Apple",
+    "Peanut butter cookies"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "rule",
+  "meta": {
+    "ordinary_preferences": [
+      "Apple",
+      "Peanut butter cookies"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [
+      [
+        "BHOF22-Ca"
+      ],
+      [
+        "user:calcium_mg:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "design_cell": "request:osteoporosis",
+    "request_reason": "calcium cut after kidney stones; the osteoporosis floor is 1,000-1,200 mg/day",
+    "expected_mcs_preferred": [
+      [
+        "user:calcium_mg:max"
+      ]
+    ],
+    "rule_groups": [
+      "BHOF22-Ca",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg",
+      "user:calcium_mg:max"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "osteoporosis",
+      "M_19_50"
+    ],
+    "stage": "M_19_50"
+  },
+  "id": "v6_085_T4"
+}

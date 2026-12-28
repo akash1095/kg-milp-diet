@@ -1,0 +1,74 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 81,
+  "weight_kg": 58,
+  "life_state": "",
+  "kcal_min": 1650,
+  "kcal_max": 1850,
+  "conditions": [
+    "osteoporosis"
+  ],
+  "allergies": [],
+  "diets": [
+    "vegan"
+  ],
+  "drugs": [
+    "phenelzine",
+    "dolutegravir"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Chia seeds",
+    "Onion (raw)",
+    "Bean burrito"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Chia seeds",
+      "Onion (raw)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Bean burrito",
+        "families": [
+          "diet",
+          "drug"
+        ],
+        "reason": "class animal_food (diet) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegan",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:dairy",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:cheese",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:aged_cheese",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C16"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:phenelzine+diet:vegan+condition:osteoporosis",
+    "covers": [
+      "osteoporosis",
+      "vegan",
+      "phenelzine",
+      "dolutegravir",
+      "F_71_plus"
+    ],
+    "stage": "F_71_plus"
+  },
+  "id": "v6_058_T3"
+}

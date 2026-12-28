@@ -1,0 +1,39 @@
+{
+  "tier": "T1",
+  "sex": "F",
+  "age": 40,
+  "weight_kg": 71,
+  "life_state": "pregnant",
+  "kcal_min": 2450,
+  "kcal_max": 2650,
+  "conditions": [],
+  "allergies": [],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Cheese lasagna (frozen)",
+    "Cauliflower (raw)",
+    "Falafel (home prepared)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Falafel (home prepared)",
+      "Cauliflower (raw)",
+      "Cheese lasagna (frozen)"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "stage:F_pregnant_19_50",
+    "covers": [
+      "F_pregnant_19_50"
+    ],
+    "stage": "F_pregnant_19_50"
+  },
+  "id": "v6_005_T1"
+}

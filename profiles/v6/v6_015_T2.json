@@ -1,0 +1,40 @@
+{
+  "tier": "T2",
+  "sex": "F",
+  "age": 27,
+  "weight_kg": 65,
+  "life_state": "lactating",
+  "kcal_min": 2550,
+  "kcal_max": 2750,
+  "conditions": [
+    "hypertension"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Yogurt parfait with fruit and granola",
+    "Chicken breast (cooked)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Chicken breast (cooked)",
+      "Yogurt parfait with fruit and granola"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "condition:hypertension",
+    "covers": [
+      "hypertension",
+      "F_lactating_19_50"
+    ],
+    "stage": "F_lactating_19_50"
+  },
+  "id": "v6_015_T2"
+}

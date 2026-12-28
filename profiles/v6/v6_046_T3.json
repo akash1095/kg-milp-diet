@@ -1,0 +1,75 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 26,
+  "weight_kg": 75,
+  "life_state": "pregnant",
+  "kcal_min": 2550,
+  "kcal_max": 2750,
+  "conditions": [
+    "ckd3",
+    "kidney_transplant",
+    "t2dm"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [
+    "dolutegravir",
+    "phenelzine"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Egg (hard-boiled)",
+    "Tuna submarine sandwich (white bread)",
+    "Almond paste",
+    "Salisbury steak with gravy (frozen)",
+    "Bean burrito"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Egg (hard-boiled)",
+      "Almond paste",
+      "Salisbury steak with gravy (frozen)",
+      "Tuna submarine sandwich (white bread)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Bean burrito",
+        "families": [
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:phenelzine",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C16"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:ckd3+kidney_transplant+t2dm",
+    "covers": [
+      "ckd3",
+      "kidney_transplant",
+      "t2dm",
+      "dolutegravir",
+      "phenelzine",
+      "F_pregnant_19_50",
+      "pair:ckd3+kidney_transplant",
+      "pair:ckd3+t2dm",
+      "pair:kidney_transplant+t2dm"
+    ],
+    "stage": "F_pregnant_19_50"
+  },
+  "id": "v6_046_T3"
+}

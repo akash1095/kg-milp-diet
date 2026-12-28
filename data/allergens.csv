@@ -10,3 +10,15 @@ fish,Fish,,FDA-9,
 salmon,Salmon,fish,,
 tuna,Tuna,fish,,
 cod,Cod,fish,,
+pine_nut,Pine nut,tree_nut,,pine nuts
+wheat,Wheat,,FDA-9,wheats
+soy,Soy,,FDA-9,soya|soybean|soybeans
+sesame,Sesame,,FDA-9,sesame seeds|tahini
+shellfish,Crustacean shellfish,,FDA-9,crustaceans|crustacean|shellfish
+shrimp,Shrimp,shellfish,,shrimps|prawn|prawns
+crab,Crab,shellfish,,crabs
+lobster,Lobster,shellfish,,lobsters
+mollusc,Mollusc,,EU-14,molluscs|mollusks|mollusk
+pecan,Pecan,tree_nut,,pecans
+pistachio,Pistachio,tree_nut,,pistachios
+brazil_nut,Brazil nut,tree_nut,,brazil nuts

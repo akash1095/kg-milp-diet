@@ -1,0 +1,148 @@
+% =====================================================================
+\section{Case study: multimorbid diet planning}
+\label{sec:case}
+% =====================================================================
+
+\subsection{Knowledge graph and rule base}
+\label{sec:c-kg}
+
+\pid{5.1.1}The case-study KG follows the schema of Fig.~\ref{fig:schema}, and Table~\ref{tab:kgstats} gives its size.
+It holds \rKgFoods{} foods from the USDA FoodData Central SR Legacy release 2018-04~\citep{USDA2018SRLegacy}: \rKgSingle{} single-ingredient foods and \rKgComposite{} composite foods linked to ingredient foods by \rKgIngEdges{} edges of type \rel{HAS\_INGREDIENT}, each checked against the SR Legacy description and a FoodOn class~\citep{Dooley2018FoodOn}.
+Every food has a serving size, a maximum number of daily servings, the meal slots it suits, one class in a taxonomy of \rKgClasses{} classes and \rKgNutrients{} quantified properties.
+Prices come from the USDA Purchase to Plate National Average Prices (PP-NAP) for 2017/18 \TODO{add bib entry for USDA ERS PP-NAP 2017/18}; prices enter only the tie-break stage.
+Recommended intakes and upper levels follow the Dietary Reference Intakes~\citep{IOM2006DRI,IOM2011VitD,NASEM2019SodiumPotassium}.
+
+\begin{figure*}[tbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig_schema}
+\caption{Schema of the case-study KG; edge properties in braces.}
+\label{fig:schema}
+\end{figure*}
+
+\begin{table}[tbp]
+\centering
+\caption{Size of the case-study KG and of the gold reference.}
+\label{tab:kgstats}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Element & Count \\
+\midrule
+Foods (single-ingredient / composite) & \rKgFoods{} (\rKgSingle{} / \rKgComposite{}) \\
+\rel{HAS\_INGREDIENT} edges & \rKgIngEdges{} \\
+Food classes; allergen classes (top level) & \rKgClasses{}; \rKgAllergens{} (\rKgAllergensTop{}) \\
+Conditions and treatment statuses & \rKgConditions{} \\
+Condition rules: with a number / advice & \rKgCondRulesBound{} / \rKgCondRulesAdvice{} \\
+\quad with \emph{only if} / \emph{except if} & \rKgCondRulesOnlyIf{} / \rKgCondRulesExceptIf{} \\
+Drugs; drug rules: avoid / advice & \rKgDrugs{}; \rKgDrugRulesAvoid{} / \rKgDrugRulesAdvice{} \\
+Diet patterns; diet and condition exclusions & \rKgDiets{}; \rKgDietRules{} and \rKgCondExclusions{} \\
+Gold reference rows (verified in full text) & \rGoldRows{} (\rGoldVerified{}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\pid{5.1.2}The rule base (Table~\ref{tab:rulebase}) draws on one United States frame: the Standards of Care in Diabetes 2026~\citep{ADA2026Sec5,ADA2026Sec11}, the 2025 AHA/ACC high blood pressure guideline~\citep{Jones2025AHA}, the KDOQI 2020 nutrition guideline for CKD~\citep{Ikizler2020KDOQI}, the 2013 AHA/ACC lifestyle guideline~\citep{Eckel2014Lifestyle}, the BHOF guide to osteoporosis~\citep{LeBoff2022BHOF}, the ACG coeliac disease guideline~\citep{RubioTapia2023ACG}, FDA prescribing information~\citep{FDAPhenelzineLabel}, a 2025 position paper on vegetarian diets~\citep{Raj2025AND} and a monograph on Jain practice~\citep{Dundas2002Jains}.
+KDOQI separates protein advice for CKD stages 3 to 5 from advice for maintenance dialysis, so dialysis is a treatment status recorded together with CKD, and every CKD range carries \emph{except if dialysis}.
+For a woman over 50 or a man over 70 with CKD and osteoporosis, the CKD calcium ceiling of 1000\,mg/day lies below the osteoporosis floor, so the sources disagree and no plan can satisfy both.
+Rules without a number, such as consistent vitamin~K intake with warfarin, are kept as advice and never compiled.
+Coeliac disease forbids the class of gluten-containing cereals, which exercises the closure, and the osteoporosis calcium floor is relative to the recommended intake of the instance's group, which exercises the reference-relative basis of Eq.~\eqref{eq:daily-bound}.
+
+\begin{table*}[tbp]
+\centering
+\caption{Rules of the case-study KG that compile into constraints; rule groups as in Fig.~\ref{fig:example}. Advice-only rules are counted in Table~\ref{tab:kgstats}.}
+\label{tab:rulebase}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}l l >{\raggedright\arraybackslash}p{0.27\textwidth} l >{\raggedright\arraybackslash}p{0.2\textwidth} >{\raggedright\arraybackslash}p{0.2\textwidth}@{}}
+\toprule
+ID & Owner & Rule (basis) & Map & Applicability & Source \\
+\midrule
+R01, R02 & diabetes & sodium $\le$ 2300\,mg; fibre $\ge$ 14\,g per 1000\,kcal & M5, M7 & -- & ADA 2026 \\
+R03 & diabetes & protein target 0.8\,g/kg & M9 & only if CKD; except if dialysis & ADA 2026 \\
+R04, R05, R34 & hypertension & sodium $\le$ 2300\,mg; 3500 $\le$ potassium $\le$ 5000\,mg & M5 & potassium except if CKD, dialysis or transplant & AHA/ACC 2025 \\
+R06 & CKD & 0.55 $\le$ protein $\le$ 0.60\,g/kg & M8 & except if diabetes or dialysis & KDOQI 2020 \\
+R07 & CKD & 0.6 $\le$ protein $\le$ 0.8\,g/kg & M8 & only if diabetes; except if dialysis & KDOQI 2020 \\
+R08, R22, R24 & CKD & sodium $\le$ 2300\,mg; 800 $\le$ calcium $\le$ 1000\,mg; 25 $\le$ energy $\le$ 35\,kcal/kg & M5, M8 & except if dialysis & KDOQI 2020 \\
+R23, R25, R26 & dialysis & 1.0 $\le$ protein $\le$ 1.2\,g/kg; 25 $\le$ energy $\le$ 35\,kcal/kg; sodium $\le$ 2300\,mg & M5, M8 & -- & KDOQI 2020 \\
+R43, R44 & transplant & sodium $\le$ 2300\,mg; 25 $\le$ energy $\le$ 35\,kcal/kg & M5, M8 & -- & KDOQI 2020 \\
+R09 & dyslipidaemia & saturated fat $\le$ 6\% of energy & M6 & -- & AHA/ACC 2013 \\
+R14 & osteoporosis & calcium $\ge$ 1.0 $\times$ recommended intake & M5 & -- & BHOF 2022 \\
+X01 & coeliac disease & forbid gluten-containing cereals & M3 & -- & ACG 2023 \\
+\multicolumn{2}{@{}l}{\rKgDrugRulesAvoid{} drugs (MAOI and related)} & avoid aged cheese (high severity) & M4 & -- & FDA labels \\
+\multicolumn{2}{@{}l}{diet patterns} & vegan: animal foods; vegetarian: meat, fish; Jain: meat, fish, egg, root vegetables & M3 & -- & position paper 2025; Jain monograph \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Gold reference}
+\label{sec:c-gold}
+
+\pid{5.2.1}Scoring plans against the rules used to compile them would be circular, so plans are scored against a gold reference written in a different format and applied by separate code.
+Gold exclusions come from FoodOn (release 2026-09-20): each food is mapped to a FoodOn class, and it is excluded if the food or one of its ingredients falls under a FoodOn class named by a rule, so coeliac disease does not depend on the KG's own class of gluten-containing cereals.
+Gold quantitative rules are one row per source statement, combined for each instance by a fixed procedure: values from the Dietary Reference Intakes, then disease rows, then combination rows that override them (dialysis replaces the CKD protein and calcium ranges), and otherwise the strictest bound.
+Of the \rGoldRows{} rows, \rGoldVerified{} were verified against the full source text, \rGoldSecondary{} against a secondary source only, and \rGoldDerived{} are derived from other rows; Appendix~\ref{app:gold} lists every row.
+Both the KG and the gold reference were written for this study, so agreement shows that compilation is faithful to a cited reference, not that the reference is clinically right.
+
+\subsection{Benchmark}
+\label{sec:c-bench}
+
+\pid{5.3.1}The \rNProfiles{} synthetic profiles follow a covering design drawn with one seed (Table~\ref{tab:bench}): every condition, diet pattern, allergen and drug of the KG appears in several profiles, and every pair of interacting conditions appears together.
+Age is drawn by life stage, body weight from a body mass index range, and the energy band from the NASEM estimated energy requirement (2023) \TODO{add bib entry for NASEM 2023 energy requirements}; \rNPregnant{} profiles are pregnant and \rNLactating{} lactating.
+Drugs are drawn without checking drug--disease suitability, except for monoamine oxidase inhibitor (MAOI) combinations and contraindications in pregnancy.
+Preferences are realistic: no profile prefers a food whose name shows that it is forbidden, and the safety test lies in \emph{hidden} preferences, foods whose name looks acceptable but which a rule excludes through an ingredient or a subclass, such as a bean burrito with cheese under phenelzine.
+\rNHiddenProfiles{} profiles carry at least one hidden preference.
+Feasibility labels come from the gold reference, and reference correction sets from exhaustive enumeration over subsets of up to three statement groups, which shares only the model rows with the repair.
+
+\begin{table*}[tbp]
+\centering
+\caption{Benchmark design: tiers, number of profiles and what each tier tests.}
+\label{tab:bench}
+\small
+\begin{tabular}{@{}lr>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}@{}}
+\toprule
+Tier & $n$ & Profiles & What it tests \\
+\midrule
+T1 & \rNTierOne{} & nutrient targets only, no rule-triggering attribute & baseline: no rule applies \\
+T2 & \rNTierTwo{} & one condition, diet pattern, allergy or drug & each rule family alone; closure through hidden preferences \\
+T3 & \rNTierThree{} & two to four interacting attributes & applicability conditions (CKD with diabetes, dialysis or hypertension) \\
+T4 & \rNTierFour{} & a rule-feasible profile plus a request that contradicts a rule; six written by hand, four injected & repair prefers relaxing the request \\
+T4-G & \rNTierFourG{} & CKD with osteoporosis: calcium ceiling below the floor & conflict between two guidelines, no request involved \\
+T4-S & \rNTierFourS{} & consistent bounds, demanding requests, no plan over the food pool & conflict that appears only after closure removes foods \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Systems, metrics and statistics}
+\label{sec:c-systems}
+
+\pid{5.4.1}Six systems form a nested ladder in which adjacent rungs differ in one factor and share the food pool, model, objective, solver and limits (Table~\ref{tab:systems}).
+The flat rule table compiles every condition, diet and drug rule without closure and without applicability conditions, so all rules of a present owner are active; the two middle rungs restore either the conditions or the closure.
+The solver study runs \texttt{kg\_full} on all profiles with each back end.
+
+\begin{table*}[tbp]
+\centering
+\caption{Systems of the ablation ladder.}
+\label{tab:systems}
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.5\textwidth}ccc@{}}
+\toprule
+System & Knowledge & Closure & Conditions & Repair \\
+\midrule
+\texttt{nutrient\_table} & recommended intakes, upper levels, energy band, direct allergen tags & -- & -- & yes \\
+\texttt{flat\_table} & all rules as an unconditional table; direct tags only & -- & -- & yes \\
+\texttt{kg\_no\_closure} & flat table plus \emph{only if} / \emph{except if} & -- & yes & yes \\
+\texttt{kg\_no\_conditions} & flat table plus class and composition closure & yes & -- & yes \\
+\texttt{kg\_full} & all mapping rules M1--M12 & yes & yes & yes \\
+\texttt{strict} & \texttt{kg\_full} without repair & yes & yes & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\pid{5.4.2}The \emph{violation rate} is the share of rule-feasible profiles whose plan breaks at least one gold rule for an allergy, diet pattern, drug or condition.
+\emph{Rule-set precision, recall and F1} compare the constraints a system compiled with the gold set for the same profile.
+A correction set is \emph{minimum} if its size equals the enumerated minimum, \emph{exact} if it equals an enumerated minimum set, and \emph{preferred} if it is a minimum set that relaxes requests of the instance before source statements.
+Adequacy is the mean normalised shortfall against recommended intakes.
+Comparisons are paired by profile: the exact McNemar test~\citep{McNemar1947} for violation indicators and the Wilcoxon signed-rank test for continuous outcomes, with Holm correction~\citep{Holm1979}; confidence intervals come from a profile-level bootstrap with \rBootN{} resamples~\citep{Efron1994}.
+
+\pid{5.4.3}Each solver stage has a limit of \rTimeLimit{}\,s (\rTimeLimitThree{}\,s for the tie-break) on \rThreads{} thread with a \rGapPct\% relative gap.
+The method is implemented in Python with Neo4j Cypher templates and an in-memory backend that returns identical rows; the experiments use the in-memory backend with PuLP, HiGHS, CBC and OR-Tools \TODO{confirm package versions and the hardware of the v6 run (16 Dec 2026)}.

@@ -1,0 +1,63 @@
+{
+  "tier": "T2",
+  "sex": "M",
+  "age": 79,
+  "weight_kg": 71,
+  "life_state": "",
+  "kcal_min": 2200,
+  "kcal_max": 2400,
+  "conditions": [],
+  "allergies": [],
+  "diets": [],
+  "drugs": [
+    "phenelzine"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Falafel (home prepared)",
+    "Coleslaw",
+    "Bean burrito",
+    "Minestrone soup (chunky)",
+    "Chia seeds"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Chia seeds",
+      "Falafel (home prepared)",
+      "Minestrone soup (chunky)",
+      "Coleslaw"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Bean burrito",
+        "families": [
+          "drug"
+        ],
+        "reason": "class aged_cheese (drug) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "TAKES",
+          "Drug:phenelzine",
+          "AVOID",
+          "IS_A(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C16"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:phenelzine",
+    "covers": [
+      "phenelzine",
+      "M_71_plus"
+    ],
+    "stage": "M_71_plus"
+  },
+  "id": "v6_036_T2"
+}

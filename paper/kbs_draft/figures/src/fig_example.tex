@@ -1,0 +1,58 @@
+\documentclass[border=3pt]{standalone}
+% Source of a figure in the KBS manuscript; compile with pdflatex to figures/<name>.pdf
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{stix}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc}
+\newcommand{\rel}[1]{\textsf{\small #1}}
+\begin{document}
+\begin{tikzpicture}[
+  font=\scriptsize,
+  n/.style={draw, rounded corners=2pt, minimum height=5mm, inner sep=2pt, fill=#1},
+  n/.default=white,
+  e/.style={-{Stealth[length=1.5mm]}},
+  lab/.style={font=\tiny\sffamily, fill=white, inner sep=1pt}]
+\node[font=\footnotesize\bfseries] at (-2.0,2.6) {(a)};
+\node[n=orange!12] (pat) at (0.9,2.6) {Coeliac disease};
+\node[n=green!10] (gc) at (0.9,1.7) {gluten-containing cereal};
+\node[n=green!10] (wh) at (-1.0,0.8) {wheat};
+\node[n=green!10] (ba) at (0.9,0.8) {barley};
+\node[n=green!10] (ry) at (2.8,0.8) {rye};
+\node[n=red!10] (cc) at (-1.0,-0.1) {Couscous};
+\node[n=red!10] (bb) at (0.9,-0.1) {Barley};
+\node[n=red!10] (rb) at (2.8,-0.1) {Rye bread};
+\node[n=red!10] (soup) at (0.9,-1.1) {Mushroom barley soup};
+\draw[e] (pat) -- node[lab, right]{FORBIDS} (gc);
+\draw[e] (wh) -- (gc);
+\draw[e] (ba) -- node[lab, right]{SUBCLASS\_OF} (gc);
+\draw[e] (ry) -- (gc);
+\draw[e] (cc) -- node[lab, left]{IS\_A} (wh);
+\draw[e] (bb) -- (ba);
+\draw[e] (rb) -- (ry);
+\draw[e] (soup) -- node[lab, right]{HAS\_INGREDIENT} (bb);
+\begin{scope}[xshift=7.0cm]
+\node[font=\footnotesize\bfseries] at (-2.1,2.75) {(b)};
+\node[n=orange!12, text width=56mm, align=left, font=\tiny] (r6) at (1.0,2.45)
+  {R06 CKD: 0.55--0.60\,g/kg protein, \textit{except if} diabetes or dialysis};
+\node[n=orange!12, text width=56mm, align=left, font=\tiny] (r7) at (1.0,1.9)
+  {R07 CKD: 0.6--0.8\,g/kg protein, \textit{only if} diabetes; \textit{except if} dialysis};
+\node[n=orange!12, text width=56mm, align=left, font=\tiny] (r3) at (1.0,1.35)
+  {R03 diabetes: target 0.8\,g/kg protein, \textit{only if} CKD; \textit{except if} dialysis};
+\node[n=orange!12, text width=56mm, align=left, font=\tiny] (r23) at (1.0,0.8)
+  {R23 dialysis: 1.0--1.2\,g/kg protein};
+\node[n=blue!6, text width=15mm, align=center, font=\tiny] (p1) at (-0.95,-0.15) {CKD only};
+\node[n=blue!6, text width=15mm, align=center, font=\tiny] (p2) at (1.0,-0.15) {CKD and diabetes};
+\node[n=blue!6, text width=15mm, align=center, font=\tiny] (p3) at (2.95,-0.15) {CKD and dialysis};
+\node[n=green!12, text width=16mm, align=center, font=\tiny] (o1) at (-0.95,-1.3)
+  {R06 hard:\\$[0.55, 0.60]\,w_P$};
+\node[n=green!12, text width=17mm, align=center, font=\tiny] (o2) at (1.0,-1.3)
+  {R07 hard: $[0.6, 0.8]\,w_P$;\\R03 goal $0.8\,w_P$};
+\node[n=green!12, text width=17mm, align=center, font=\tiny] (o3) at (2.95,-1.3)
+  {R06, R07, R03 suspended;\\R23 hard: $[1.0, 1.2]\,w_P$};
+\draw[e] (p1) -- (o1);
+\draw[e] (p2) -- (o2);
+\draw[e] (p3) -- (o3);
+\end{scope}
+\end{tikzpicture}
+\end{document}

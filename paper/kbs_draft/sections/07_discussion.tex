@@ -1,0 +1,101 @@
+% =====================================================================
+\section{Discussion}
+\label{sec:discussion}
+% =====================================================================
+
+\subsection{Principal findings}
+\label{sec:d-findings}
+
+\pid{7.1.1}Compiled from the KG, the optimisation models reproduced the cited gold reference on every rule-feasible profile of the benchmark, and an independent recheck confirmed each verdict.
+The ablations indicate that the mechanisms do different work.
+Closure carried most of the safety of the plans: without it, more than two in five plans contained a food that a rule forbids only through a subclass or an ingredient.
+The applicability conditions did two kinds of work, depending on the direction of the exception.
+Exceptions that narrow the applicable rules, which are most of those in the KG, protected adequacy and cost: without them about a third of the profiles received bounds that do not apply to them.
+The one exception that loosens a bound, dialysis for protein, protected safety: without it every profile on dialysis was declared infeasible, and the repair, which cannot know that the CKD range should never have applied, relaxed the dialysis range instead and produced a plan with too little protein.
+A planner that drops exceptions therefore fails in a way that its own conflict report hides, since the report names a real statement.
+
+\pid{7.1.2}The repair returned a minimum correction set for every conflict profile it could decide, and in every case the set relaxed requests of the instance before source statements, as the weights of \cref{eq:repair-obj} intend.
+The T4-G profiles show the case the weights cannot settle: two source statements of equal standing disagree, and the repair names both as candidates and relaxes the one that needs the smaller relative change.
+Which of the two a clinician should give up is a clinical judgement that the correction set informs but does not make.
+The model-level conflicts of T4-S suggest why provenance has to be compiled with the rules rather than added afterwards.
+These profiles have no conflict between two numbers and become infeasible only after the closure has removed enough foods that the remaining pool cannot meet the bounds.
+A system with fewer rules saw a third of these conflicts and planned the rest by using the foods that the missing exclusions would have removed.
+
+\pid{7.1.3}The comparison of back ends supports the claim that the compiled model, not the solver, carries the knowledge.
+Three exact solvers of two kinds, MILP and constraint programming, returned plans of the same safety, adequacy within 1\% in almost every profile, and correction sets of the same minimum size, differing only in speed and in how often a time limit ended the search.
+The conservative scaling for CP-SAT, which \cref{prop:scaling} allows to cost some adequacy, caused no loss larger than the difference between the two MILP solvers.
+Jaya shows the boundary of the claim.
+A heuristic that receives the same rows produces safe plans, because safety is decided by which rows exist, but it cannot certify infeasibility, cannot return a minimum correction set and reaches clearly worse adequacy in the same time.
+
+\subsection{Comparison with prior work}
+\label{sec:d-prior}
+
+\pid{7.2.1}Graph-grounded optimisation reads coefficients and aggregates from a property graph and evaluates them either during the search or once before it~\citep{Mandarapu2026GGO}.
+The compiler described here uses the second pattern, but its queries return constraints rather than data, and which constraints exist is decided by rules in the graph.
+The results suggest that this difference matters most where the knowledge is hierarchical: the closure ablation removed no coefficient and no data, yet it changed the verdict on almost half of the plans.
+The knowledge-based planners of \citet{Stefanidis2022PROTEIN} and \citet{Amiri2023} also use ontologies and rules to remove foods before optimisation.
+Under the closure, filtering of this kind and the exclusion rows compiled here admit the same foods; the difference lies in the quantity rules.
+Ranges fixed per user group cannot express a protein range that depends on whether diabetes accompanies CKD, and a filter that runs before optimisation cannot name the statements that make a day infeasible.
+The correction sets reported here are minimal over statements in the sense of minimal correction sets in constraint reasoning~\citep{Liffiton2008}, with the difference that a statement may own several rows and that requests of the instance are relaxed before source statements.
+In the terms of knowledge-based configuration, the repair computes a minimum weighted diagnosis~\citep{Walter2017Diagnosis} whose elements are guideline statements and requests of the instance, the counterparts of the knowledge-base constraints and customer requirements that consistency-based diagnosis locates~\citep{Felfernig2004Diagnosis}.
+
+\subsection{Methodological choices}
+\label{sec:d-choices}
+
+\pid{7.3.1}Four choices shape the method and its results.
+First, applicability is resolved before the model is built (\cref{def:instance-only}).
+This keeps the model linear and small and lets every back end receive the same rows.
+It excludes, however, rules whose applicability depends on the plan, such as a limit that holds only when a particular food is chosen; those would need indicator constraints and would tie the method to solvers that support them.
+Second, the merge of bounds is a conjunction.
+Precedence between sources is expressed only through \emph{only if} and \emph{except if} conditions written next to the rule.
+Every precedence decision is then inspectable, but the burden of stating exceptions falls on whoever curates the KG; a missing exception does not cause a silent override, it causes a conflict that the repair then reports.
+Third, the repair relaxes statement groups rather than rows.
+A clinician reasons about recommendations, not about the rows that encode them, and one recommendation such as a protein range produces two rows; relaxing the group can, however, give a larger relaxation than a row-level repair would.
+Fourth, CP-SAT receives conservatively rounded rows.
+Soundness then holds for CP-SAT by \cref{prop:scaling}, at the cost of a feasible region that can be marginally smaller than the one the MILP solvers see.
+
+\subsection{Generality beyond diet planning}
+\label{sec:d-general}
+
+\pid{7.4.1}Every mapping rule has a domain-free form (\cref{tab:generic}); only the vocabulary is specific to diet.
+Staff rostering illustrates the transfer.
+Roles form a class hierarchy, so a restriction on a role reaches every sub-role through the same closure as an allergen.
+Rest rules that apply only after night shifts or only to staff under 18 are bound rules with \emph{only if} conditions on instance attributes.
+Contracted hours form two-sided ranges from one statement, and a demand that conflicts with a rest rule is a conflict between a request and a source statement, which the statement-level repair addresses.
+The sketch is an argument, not evidence.
+A second domain with its own gold reference would be needed to show that the mechanisms matter outside diet, and rostering rules that depend on the schedule itself, such as limits on consecutive shifts, would fall outside \cref{def:instance-only}.
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+\pid{7.5.1}The profiles are synthetic and adversarial.
+The generator chose preferences so that preferences pull towards forbidden foods, which raises the violation rates of the ablations above what real requests would produce; the size of each ablation effect therefore reflects the benchmark design, while its direction reflects the mechanism.
+Profiles drawn from survey data would be the next test.
+
+\pid{7.5.2}The gold reference was written for this study, and its combining procedure resembles the applicability semantics of the KG.
+Agreement between compiled rules and gold therefore shows faithful compilation of a cited reference, not clinical correctness, and the reference shares any misreading of a guideline that both encodings make.
+So far, \rGoldVerified{} of its \rGoldRows{} rows have been checked against the full source text, and \rGoldValues{} more have confirmed values whose statement numbers are still being checked.
+Several readings remain open.
+The limit of 6\% of energy for saturated fat in dyslipidaemia comes from the 2013 AHA/ACC lifestyle guideline~\citep{Eckel2014Lifestyle}; whether the 2026 dyslipidaemia guideline~\citep{Blumenthal2026Lipid} states the same ceiling has not yet been confirmed in its text.
+KDOQI states protein per kilogram of ideal body weight, whereas the model uses actual weight.
+KDIGO documents give different protein and sodium figures for CKD.
+An encoding by a dietitian blind to the KG, with an agreement statistic, would address the first two points.
+
+\pid{7.5.3}The rule base is small: eight conditions, one treatment status, two drugs and three diet patterns, with sixteen rules that carry numbers from twelve source statements.
+The KDOQI 2020 statement numbers cited for protein (3.0.1 and 3.0.2), protein on dialysis, calcium (6.2.1) and sodium (6.5.1) await a check against the full guideline \TODO{verify KDOQI 2020 statement numbers}.
+The calcium range applies only without active vitamin~D analogues, which the KG does not model, and dialysis is treated as metabolically stable maintenance dialysis of either kind.
+Plans cover one day, use whole servings of fixed size, and represent acceptability only through preferences, slots and substitutes.
+The food pool has 77 items; 32 nutrient values are imputed, and the ingredient lists of the composite foods and the FoodOn mappings were written for this study and await verification.
+Food prices come from USDA data whose release is still to be documented \TODO{exact USDA price source and year}, so cost figures compare systems with each other but say nothing about the price of a real diet.
+Added salt is not modelled, so food-based sodium understates real intake, and vitamin~D adequacy is assessed from food alone although the osteoporosis guideline expects supplements.
+
+\pid{7.5.4}This study does not show that the plans are acceptable to patients, that dietitians would approve them, or that following them improves any clinical outcome.
+A blinded comparison with dietitian-written plans would be needed for the first two claims and a prospective study for the third.
+
+\subsection{Implications}
+\label{sec:d-implications}
+
+\pid{7.6.1}For knowledge-based systems that feed an optimiser, the results suggest keeping the decision about which constraints exist in an inspectable knowledge structure, compiling it before solving, and treating the solver as a replaceable component.
+Because bound conflicts do not depend on the data (\cref{prop:conflict}), a rule base can be checked for them when it is assembled, before any instance is solved.
+Three extensions follow directly: the open readings of the gold reference, a second domain with its own reference, and planning over several days, where variety constraints couple the days and some rules may depend on the plan itself.
+

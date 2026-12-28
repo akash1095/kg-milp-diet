@@ -1,0 +1,9 @@
+Optimisation models for personalised decisions often draw constraints from guidance whose rules interact: a rule may apply only to some instances, be suspended in others, name a class instead of the items it covers, or conflict with another rule.
+Using a knowledge graph as a data store, or filtering items with ontology rules, leaves these interactions to problem-specific code.
+This paper presents a compiler in which rules held in a knowledge graph decide which constraints each instance receives.
+Applicability is evaluated before solving, so the model stays linear and solver-neutral; class and ingredient closure turns one rule into every exclusion it implies; and each row keeps its source statement, so an infeasible model is repaired by relaxing a minimum set of statements.
+In a diet-planning case study with \rKgConditions{} conditions and treatment statuses, \rKgDrugs{} drugs and \rKgDiets{} diet patterns over \rKgFoods{} foods, \rNProfiles{} synthetic profiles were scored against a gold reference built from cited guidelines.
+Compiled plans broke no gold rule on the \rNFull{} rule-feasible profiles, against \rSvrNoClos{}\% without closure and \rSvrNut{}\% with nutrient targets alone.
+Without applicability conditions, every rule-feasible profile on dialysis was declared infeasible and repaired by relaxing the dialysis protein range, which gave plans that break the guideline.
+The repair returned a minimum, preferred correction set for all \rNConflict{} conflict profiles, and HiGHS, CBC and CP-SAT reached the same adequacy wherever both runs were proven.
+The evidence concerns faithful compilation of cited rules, not clinical benefit.

@@ -1,0 +1,121 @@
+{
+  "tier": "T4-G",
+  "sex": "F",
+  "age": 82,
+  "weight_kg": 71,
+  "life_state": "",
+  "kcal_min": 1850,
+  "kcal_max": 2050,
+  "conditions": [
+    "ckd3",
+    "gout",
+    "osteoporosis"
+  ],
+  "allergies": [],
+  "diets": [
+    "jain"
+  ],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "French toast (made with 2% milk)",
+    "Black beans (cooked)",
+    "Split pea soup (canned)",
+    "Raisins (seedless)"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "rule",
+  "meta": {
+    "ordinary_preferences": [
+      "Black beans (cooked)",
+      "Raisins (seedless)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "French toast (made with 2% milk)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class egg_product (diet) via ingredient Egg (hard-boiled) (F43)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:jain",
+          "FORBIDS",
+          "IS_A(inv)",
+          "Food:F43",
+          "HAS_INGREDIENT(inv)",
+          "Food:C44"
+        ]
+      },
+      {
+        "food": "Split pea soup (canned)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class root_vegetable (diet) via ingredient Carrot (raw) (F22)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:jain",
+          "FORBIDS",
+          "IS_A(inv)",
+          "Food:F22",
+          "HAS_INGREDIENT(inv)",
+          "Food:C24"
+        ]
+      }
+    ],
+    "expected_mcs": [
+      [
+        "BHOF22-Ca"
+      ],
+      [
+        "KDOQI-6.2.1"
+      ]
+    ],
+    "mcs_size": 1,
+    "design_cell": "gold-disagreement:ckd3+gout+osteoporosis",
+    "disagreements": [
+      [
+        "calcium_mg",
+        "gold[OST-Ca-F51] calcium_mg min 1200 per_day",
+        "gold[CKD-Ca] calcium_mg range 800-1000 per_day"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "BHOF22-Ca"
+      ],
+      [
+        "KDOQI-6.2.1"
+      ]
+    ],
+    "rule_groups": [
+      "BHOF22-Ca",
+      "KDOQI-3.0.1",
+      "KDOQI-3.1.1-CKD3",
+      "KDOQI-6.2.1",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "ckd3",
+      "gout",
+      "osteoporosis",
+      "jain",
+      "F_71_plus",
+      "pair:ckd3+osteoporosis"
+    ],
+    "stage": "F_71_plus"
+  },
+  "id": "v6_100_T4-G"
+}

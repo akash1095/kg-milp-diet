@@ -1,0 +1,108 @@
+{
+  "tier": "T4-S",
+  "sex": "M",
+  "age": 68,
+  "weight_kg": 92,
+  "life_state": "",
+  "kcal_min": 2650,
+  "kcal_max": 2850,
+  "conditions": [
+    "hypertension",
+    "gout"
+  ],
+  "diets": [
+    "jain"
+  ],
+  "allergies": [],
+  "drugs": [],
+  "nutrient_bounds": {
+    "carbs_g": {
+      "max": 100
+    },
+    "fat_g": {
+      "max": 40
+    },
+    "sugar_g": {
+      "max": 10
+    }
+  },
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Whole wheat pasta (cooked)",
+    "Egg roll (vegetable)",
+    "Banana",
+    "Hummus (home prepared)",
+    "Red bell pepper (raw)"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "model",
+  "meta": {
+    "ordinary_preferences": [
+      "Hummus (home prepared)",
+      "Red bell pepper (raw)",
+      "Whole wheat pasta (cooked)",
+      "Banana"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Egg roll (vegetable)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class root_vegetable (diet) via ingredient Carrot (raw) (F22)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:jain",
+          "FORBIDS",
+          "IS_A(inv)",
+          "Food:F22",
+          "HAS_INGREDIENT(inv)",
+          "Food:C57"
+        ]
+      }
+    ],
+    "design_cell": "model-infeasible",
+    "expected_mcs": [
+      [
+        "user:carbs_g:max"
+      ],
+      [
+        "user:fat_g:max"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "user:carbs_g:max"
+      ],
+      [
+        "user:fat_g:max"
+      ]
+    ],
+    "mcs_size": 1,
+    "rule_groups": [
+      "AHA25-5.1-K",
+      "AHA25-5.1-K-Max",
+      "AHA25-5.1-Na",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg",
+      "user:carbs_g:max",
+      "user:fat_g:max",
+      "user:sugar_g:max"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "hypertension",
+      "gout",
+      "jain",
+      "M_51_70"
+    ],
+    "stage": "M_51_70"
+  },
+  "id": "v6_102_T4-S"
+}

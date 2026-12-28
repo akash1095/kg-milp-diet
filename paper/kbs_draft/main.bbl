@@ -1,0 +1,419 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{Lugtenberg2011}
+M.~Lugtenberg, J.~S. Burgers, C.~Clancy, G.~P. Westert, E.~C. Schneider,
+  Current guidelines have limited applicability to patients with comorbid
+  conditions: a systematic analysis of evidence-based guidelines, PLoS ONE
+  6~(10) (2011) e25987.
+\newblock \href {https://doi.org/10.1371/journal.pone.0025987}
+  {\path{doi:10.1371/journal.pone.0025987}}.
+
+\bibitem{Gazan2018}
+R.~Gazan, C.~M.~C. Brouzes, F.~Vieux, M.~Maillot, A.~Lluch, N.~Darmon,
+  Mathematical optimization to explore tomorrow's sustainable diets: A
+  narrative review, Advances in Nutrition 9~(5) (2018) 602--616, tODO-VERIFY:
+  author list and pages against the publisher page.
+\newblock \href {https://doi.org/10.1093/advances/nmy049}
+  {\path{doi:10.1093/advances/nmy049}}.
+
+\bibitem{vanDooren2018}
+C.~van Dooren, A review of the use of linear programming to optimize diets,
+  nutritiously, economically and environmentally, Frontiers in Nutrition 5
+  (2018) 48.
+\newblock \href {https://doi.org/10.3389/fnut.2018.00048}
+  {\path{doi:10.3389/fnut.2018.00048}}.
+
+\bibitem{Donkor2023}
+L.~Donkor, E.~Essien, N.~S. Afrifah, A systematic review of linear programming
+  techniques as applied to diet optimisation and opportunities for improvement,
+  Journal of Optimization 2023 (2023) 1271115, same paper as the earlier draft
+  key lpreview.
+\newblock \href {https://doi.org/10.1155/2023/1271115}
+  {\path{doi:10.1155/2023/1271115}}.
+
+\bibitem{Alaofe2024}
+H.~Alaof{\`e}, M.~Mahdavimanshadi, C.~Miz{\'e}houn-Adissoda, A.~Okechukwu,
+  W.~A. Hounkpatin, E.~J. Bedrick, J.~Gninkoun, N.~Fan, J.~Ehiri, Precision
+  nutrition for type 2 diabetes in {Benin}: leveraging linear goal programming
+  to optimize diets with emphasis on adequacy, affordability, accessibility,
+  and culture, Frontiers in Nutrition 11 (2024) 1400594.
+\newblock \href {https://doi.org/10.3389/fnut.2024.1400594}
+  {\path{doi:10.3389/fnut.2024.1400594}}.
+
+\bibitem{Bekele2023}
+T.~H. Bekele, M.~van Rooijen, J.~C. Gerdessen, I.~D. Brouwer, E.~J.~M. Feskens,
+  L.~Trijsburg, D.~Alemayehu, J.~H.~M. de~Vries, Developing feasible healthy
+  diets for {Ethiopian} women of reproductive age: a linear goal programming
+  approach, Public Health Nutrition 26~(10) (2023) 2096--2107, tODO-VERIFY:
+  author first names.
+\newblock \href {https://doi.org/10.1017/S1368980023001374}
+  {\path{doi:10.1017/S1368980023001374}}.
+
+\bibitem{Mandarapu2026GGO}
+M.~Mandarapu, S.~Kunkunuru, Graph-grounded optimization: Rao-family
+  metaheuristics, classical {OR}, and {SLM}-driven formulation over knowledge
+  graphs, preprint (v2, 13 May 2026). (2026).
+\newblock \href {http://arxiv.org/abs/2605.12204} {\path{arXiv:2605.12204}}.
+
+\bibitem{Stefanidis2022PROTEIN}
+K.~Stefanidis, D.~Tsatsou, D.~Konstantinidis, L.~Gymnopoulos, P.~Daras, others,
+  K.~Dimitropoulos, {PROTEIN} {AI} advisor: A knowledge-based recommendation
+  framework using expert-validated meals for healthy diets, Nutrients 14~(20)
+  (2022) 4435.
+\newblock \href {https://doi.org/10.3390/nu14204435}
+  {\path{doi:10.3390/nu14204435}}.
+
+\bibitem{Amiri2023}
+M.~Amiri, J.~Li, W.~Hasan, Personalized flexible meal planning for individuals
+  with diet-related health concerns: System design and feasibility validation
+  study, JMIR Formative Research 7 (2023) e46434.
+\newblock \href {https://doi.org/10.2196/46434} {\path{doi:10.2196/46434}}.
+
+\bibitem{Zamborlini2016}
+V.~Zamborlini, R.~Hoekstra, M.~Da~Silveira, C.~Pruski, A.~ten Teije, F.~van
+  Harmelen, Inferring recommendation interactions in clinical guidelines:
+  Case-studies on multimorbidity, Semantic Web 7~(4) (2016) 421--446.
+\newblock \href {https://doi.org/10.3233/SW-150212}
+  {\path{doi:10.3233/SW-150212}}.
+
+\bibitem{MitPlan2021}
+M.~Michalowski, S.~Wilk, W.~Michalowski, M.~Carrier, {MitPlan}: A planning
+  approach to mitigating concurrently applied clinical practice guidelines,
+  Artificial Intelligence in Medicine 112 (2021) 102002.
+\newblock \href {https://doi.org/10.1016/j.artmed.2020.102002}
+  {\path{doi:10.1016/j.artmed.2020.102002}}.
+
+\bibitem{Chinneck2008}
+J.~W. Chinneck, Feasibility and Infeasibility in Optimization: Algorithms and
+  Computational Methods, Vol. 118 of International Series in Operations
+  Research \& Management Science, Springer, New York, 2008.
+\newblock \href {https://doi.org/10.1007/978-0-387-74932-7}
+  {\path{doi:10.1007/978-0-387-74932-7}}.
+
+\bibitem{Junker2004}
+U.~Junker, {QUICKXPLAIN}: Preferred explanations and relaxations for
+  over-constrained problems, in: Proceedings of the 19th National Conference on
+  Artificial Intelligence (AAAI 2004), AAAI Press / The MIT Press, 2004, pp.
+  167--172.
+
+\bibitem{Hogan2021KG}
+A.~Hogan, E.~Blomqvist, M.~Cochez, C.~d'Amato, G.~de~Melo, C.~Gutierrez,
+  S.~Kirrane, J.~E. Labra~Gayo, R.~Navigli, S.~Neumaier, A.-C. Ngonga~Ngomo,
+  A.~Polleres, S.~M. Rashid, A.~Rula, L.~Schmelzeisen, J.~Sequeda, S.~Staab,
+  A.~Zimmermann, Knowledge graphs, ACM Computing Surveys 54~(4) (2021)
+  71:1--71:37.
+\newblock \href {https://doi.org/10.1145/3447772} {\path{doi:10.1145/3447772}}.
+
+\bibitem{Haussmann2019}
+S.~Haussmann, O.~Seneviratne, Y.~Chen, Y.~Ne'eman, J.~Codella, C.-H. Chen,
+  D.~L. McGuinness, M.~J. Zaki, {FoodKG}: A semantics-driven knowledge graph
+  for food recommendation, in: The Semantic Web -- ISWC 2019, Vol. 11779 of
+  Lecture Notes in Computer Science, Springer, Cham, 2019, pp. 146--162.
+\newblock \href {https://doi.org/10.1007/978-3-030-30796-7_10}
+  {\path{doi:10.1007/978-3-030-30796-7_10}}.
+
+\bibitem{Dooley2018FoodOn}
+D.~M. Dooley, E.~J. Griffiths, G.~S. Gosal, P.~L. Buttigieg, R.~Hoehndorf,
+  M.~C. Lange, L.~M. Schriml, F.~S.~L. Brinkman, W.~W.~L. Hsiao, {FoodOn}: a
+  harmonized food ontology to increase global food traceability, quality
+  control and data integration, npj Science of Food 2 (2018) 23.
+\newblock \href {https://doi.org/10.1038/s41538-018-0032-6}
+  {\path{doi:10.1038/s41538-018-0032-6}}.
+
+\bibitem{Dragoni2018HeLiS}
+M.~Dragoni, T.~Bailoni, R.~Maimone, C.~Eccher, {HeLiS}: An ontology for
+  supporting healthy lifestyles, in: The Semantic Web -- ISWC 2018, Vol. 11137
+  of Lecture Notes in Computer Science, Springer, Cham, 2018, tODO-VERIFY:
+  pages; author order.
+\newblock \href {https://doi.org/10.1007/978-3-030-00668-6_4}
+  {\path{doi:10.1007/978-3-030-00668-6_4}}.
+
+\bibitem{pFoodReQ2021}
+Y.~Chen, A.~Subburathinam, C.-H. Chen, M.~J. Zaki, Personalized food
+  recommendation as constrained question answering over a large-scale food
+  knowledge graph, in: Proceedings of the 14th ACM International Conference on
+  Web Search and Data Mining (WSDM '21), ACM, 2021, pp. 544--552.
+\newblock \href {https://doi.org/10.1145/3437963.3441816}
+  {\path{doi:10.1145/3437963.3441816}}.
+
+\bibitem{Chen2023FKGM}
+Y.~Chen, Y.~Guo, Q.~Fan, Q.~Zhang, Y.~Dong, Health-aware food recommendation
+  based on knowledge graph and multi-task learning, Foods 12~(10) (2023) 2079.
+\newblock \href {https://doi.org/10.3390/foods12102079}
+  {\path{doi:10.3390/foods12102079}}.
+
+\bibitem{Fu2026CARE}
+Y.~Fu, L.~Cai, R.~Wu, Y.~Kang, Y.~Zhao, Nutrient-aware personalized meal
+  recommendation using structured food knowledge and constraint verification,
+  Foods 15~(10) (2026) 1647.
+\newblock \href {https://doi.org/10.3390/foods15101647}
+  {\path{doi:10.3390/foods15101647}}.
+
+\bibitem{Stigler1945}
+G.~J. Stigler, The cost of subsistence, Journal of Farm Economics 27~(2) (1945)
+  303--314.
+\newblock \href {https://doi.org/10.2307/1231810} {\path{doi:10.2307/1231810}}.
+
+\bibitem{Dantzig1963}
+G.~B. Dantzig, Linear Programming and Extensions, Princeton University Press,
+  Princeton, NJ, 1963.
+
+\bibitem{CharnesCooper1961}
+A.~Charnes, W.~W. Cooper, Management Models and Industrial Applications of
+  Linear Programming, Wiley, New York, 1961.
+
+\bibitem{Koenen2022}
+M.~F. Koenen, M.~Balvert, H.~Fleuren, Bi-objective goal programming for
+  balancing costs vs.\ nutritional adequacy, Frontiers in Nutrition 9 (2022)
+  1056205.
+\newblock \href {https://doi.org/10.3389/fnut.2022.1056205}
+  {\path{doi:10.3389/fnut.2022.1056205}}.
+
+\bibitem{AguileraMoreno2026MIGP}
+F.~Aguilera~Moreno, Mixed integer goal programming for personalized meal
+  optimization with user-defined serving granularity, preprint. Same paper as
+  the earlier draft key MIGP2026. (2026).
+\newblock \href {http://arxiv.org/abs/2605.13849} {\path{arXiv:2605.13849}}.
+
+\bibitem{Nordman2023}
+M.~Nordman, A.~D. Lassen, A.~Stockmarr, P.~van~'t Veer, S.~Biesbroek,
+  E.~Trolle, Exploring healthy and climate-friendly diets for {Danish} adults:
+  an optimization study using quadratic programming, Frontiers in Nutrition 10
+  (2023) 1158257, tODO-VERIFY: author first names.
+\newblock \href {https://doi.org/10.3389/fnut.2023.1158257}
+  {\path{doi:10.3389/fnut.2023.1158257}}.
+
+\bibitem{Hallinan2021}
+S.~Hallinan, C.~Rose, J.~Buszkiewicz, A.~Drewnowski, Some ultra-processed foods
+  are needed for nutrient adequate diets: Linear programming analyses of the
+  {Seattle} obesity study, Nutrients 13~(11) (2021) 3838.
+\newblock \href {https://doi.org/10.3390/nu13113838}
+  {\path{doi:10.3390/nu13113838}}.
+
+\bibitem{Riano2017}
+D.~Ria{\~n}o, W.~Ortega, Computer technologies to integrate medical treatments
+  to manage multimorbidity, Journal of Biomedical Informatics 75 (2017) 1--13.
+\newblock \href {https://doi.org/10.1016/j.jbi.2017.09.009}
+  {\path{doi:10.1016/j.jbi.2017.09.009}}.
+
+\bibitem{Bilici2018}
+E.~Bilici, G.~Despotou, T.~N. Arvanitis, The use of computer-interpretable
+  clinical guidelines to manage care complexities of patients with multimorbid
+  conditions: A review, Digital Health 4 (2018).
+\newblock \href {https://doi.org/10.1177/2055207618804927}
+  {\path{doi:10.1177/2055207618804927}}.
+
+\bibitem{Zamborlini2017}
+V.~Zamborlini, M.~da~Silveira, C.~Pruski, A.~ten Teije, E.~Geleijn, M.~van~der
+  Leeden, M.~Stuiver, F.~van Harmelen, Analyzing interactions on combining
+  multiple clinical guidelines, Artificial Intelligence in Medicine 81 (2017)
+  78--93.
+\newblock \href {https://doi.org/10.1016/j.artmed.2017.03.012}
+  {\path{doi:10.1016/j.artmed.2017.03.012}}.
+
+\bibitem{Wilk2013}
+S.~Wilk, W.~Michalowski, M.~Michalowski, K.~Farion, M.~M. Hing, S.~Mohapatra,
+  Mitigation of adverse interactions in pairs of clinical practice guidelines
+  using constraint logic programming, Journal of Biomedical Informatics 46~(2)
+  (2013) 341--353.
+\newblock \href {https://doi.org/10.1016/j.jbi.2013.01.002}
+  {\path{doi:10.1016/j.jbi.2013.01.002}}.
+
+\bibitem{Liffiton2008}
+M.~H. Liffiton, K.~A. Sakallah, Algorithms for computing minimal unsatisfiable
+  subsets of constraints, Journal of Automated Reasoning 40~(1) (2008) 1--33.
+\newblock \href {https://doi.org/10.1007/s10817-007-9084-z}
+  {\path{doi:10.1007/s10817-007-9084-z}}.
+
+\bibitem{DeBock2024}
+K.~W. De~Bock, K.~Coussement, A.~De~Caigny, R.~S{\l}owi{\'n}ski, B.~Baesens,
+  R.~N. Boute, T.-M. Choi, D.~Delen, M.~Kraus, S.~Lessmann, S.~Maldonado,
+  D.~Martens, M.~{\'O}skarsd{\'o}ttir, C.~Vairetti, W.~Verbeke, R.~Weber,
+  Explainable {AI} for operational research: A defining framework, methods,
+  applications, and a research agenda, European Journal of Operational Research
+  317~(2) (2024) 249--272.
+\newblock \href {https://doi.org/10.1016/j.ejor.2023.09.026}
+  {\path{doi:10.1016/j.ejor.2023.09.026}}.
+
+\bibitem{Bonami2015}
+P.~Bonami, A.~Lodi, A.~Tramontani, S.~Wiese, On mathematical programming with
+  indicator constraints, Mathematical Programming 151~(1) (2015) 191--223.
+\newblock \href {https://doi.org/10.1007/s10107-015-0891-4}
+  {\path{doi:10.1007/s10107-015-0891-4}}.
+
+\bibitem{Mavrotas2009}
+G.~Mavrotas, Effective implementation of the $\varepsilon$-constraint method in
+  multi-objective mathematical programming problems, Applied Mathematics and
+  Computation 213~(2) (2009) 455--465.
+\newblock \href {https://doi.org/10.1016/j.amc.2009.03.037}
+  {\path{doi:10.1016/j.amc.2009.03.037}}.
+
+\bibitem{Huangfu2018HiGHS}
+Q.~Huangfu, J.~A.~J. Hall, Parallelizing the dual revised simplex method,
+  Mathematical Programming Computation 10~(1) (2018) 119--142.
+\newblock \href {https://doi.org/10.1007/s12532-017-0130-5}
+  {\path{doi:10.1007/s12532-017-0130-5}}.
+
+\bibitem{ForrestCBC}
+J.~Forrest, T.~Ralphs, S.~Vigerske, et~al., {CBC}: {COIN-OR} branch and cut
+  solver, \url{https://github.com/coin-or/Cbc}, software, version bundled with
+  PuLP 2.9. TODO-VERIFY: Zenodo DOI and version. (2023).
+
+\bibitem{Mitchell2011PuLP}
+S.~Mitchell, M.~O'Sullivan, I.~Dunning, {PuLP}: A linear programming toolkit
+  for {Python}, Tech. rep., Department of Engineering Science, The University
+  of Auckland, tODO-VERIFY: report details. (2011).
+
+\bibitem{PerronCPSAT}
+L.~Perron, F.~Didier, {CP-SAT}, {OR-Tools} version 9.15, Google,
+  \url{https://developers.google.com/optimization/cp/cp_solver}, software.
+  TODO-VERIFY: version string and year of the release used. (2025).
+
+\bibitem{Rao2016Jaya}
+R.~V. Rao, Jaya: A simple and new optimization algorithm for solving
+  constrained and unconstrained optimization problems, International Journal of
+  Industrial Engineering Computations 7~(1) (2016) 19--34.
+\newblock \href {https://doi.org/10.5267/j.ijiec.2015.8.004}
+  {\path{doi:10.5267/j.ijiec.2015.8.004}}.
+
+\bibitem{USDA2018SRLegacy}
+{U.S. Department of Agriculture, Agricultural Research Service}, {FoodData
+  Central}: {SR} legacy, release 2018-04, \url{https://fdc.nal.usda.gov},
+  dataset. (2018).
+
+\bibitem{IOM2006DRI}
+{Institute of Medicine}, Dietary Reference Intakes: The Essential Guide to
+  Nutrient Requirements, The National Academies Press, Washington, DC, 2006.
+\newblock \href {https://doi.org/10.17226/11537} {\path{doi:10.17226/11537}}.
+
+\bibitem{IOM2011VitD}
+{Institute of Medicine}, Dietary Reference Intakes for Calcium and Vitamin {D},
+  The National Academies Press, Washington, DC, 2011.
+\newblock \href {https://doi.org/10.17226/13050} {\path{doi:10.17226/13050}}.
+
+\bibitem{NASEM2019SodiumPotassium}
+{National Academies of Sciences, Engineering, and Medicine}, Dietary Reference
+  Intakes for Sodium and Potassium, The National Academies Press, Washington,
+  DC, 2019.
+\newblock \href {https://doi.org/10.17226/25353} {\path{doi:10.17226/25353}}.
+
+\bibitem{ADA2026Sec5}
+{American Diabetes Association Professional Practice Committee}, 5.
+  facilitating positive health behaviors and well-being to improve health
+  outcomes: Standards of care in diabetes--2026, Diabetes Care 49~(Supplement
+  1) (2026) S89--S131.
+\newblock \href {https://doi.org/10.2337/dc26-S005}
+  {\path{doi:10.2337/dc26-S005}}.
+
+\bibitem{ADA2026Sec11}
+{American Diabetes Association Professional Practice Committee}, 11. chronic
+  kidney disease and risk management: Standards of care in diabetes--2026,
+  Diabetes Care 49(Supplement 1), tODO-VERIFY: pages and DOI (expected
+  10.2337/dc26-S011); recommendation text checked against the 2025 version
+  (Rec. 11.7). (2026).
+
+\bibitem{Jones2025AHA}
+D.~W. Jones, K.~C. Ferdinand, S.~J. Taler, H.~M. Johnson, D.~Shimbo, et~al.,
+  2025
+  {AHA/\allowbreak{}ACC/\allowbreak{}AANP/\allowbreak{}AAPA/\allowbreak{}ABC/\allowbreak{}ACCP/\allowbreak{}ACPM/\allowbreak{}AGS/\allowbreak{}AMA/\allowbreak{}ASPC/\allowbreak{}NMA/\allowbreak{}PCNA/\allowbreak{}SGIM}
+  guideline for the prevention, detection, evaluation and management of high
+  blood pressure in adults, Circulation 152~(11) (2025) e114--e218.
+\newblock \href {https://doi.org/10.1161/CIR.0000000000001356}
+  {\path{doi:10.1161/CIR.0000000000001356}}.
+
+\bibitem{Ikizler2020KDOQI}
+T.~A. Ikizler, J.~D. Burrowes, L.~D. Byham-Gray, K.~L. Campbell, J.-J. Carrero,
+  W.~Chan, D.~Fouque, A.~N. Friedman, S.~Ghaddar, D.~J. Goldstein-Fuchs, G.~A.
+  Kaysen, J.~D. Kopple, D.~Teta, A.~Y.-M. Wang, L.~Cuppari, {KDOQI} clinical
+  practice guideline for nutrition in {CKD}: 2020 update, American Journal of
+  Kidney Diseases 76~(3 Suppl 1) (2020) S1--S107.
+\newblock \href {https://doi.org/10.1053/j.ajkd.2020.05.006}
+  {\path{doi:10.1053/j.ajkd.2020.05.006}}.
+
+\bibitem{Eckel2014Lifestyle}
+R.~H. Eckel, J.~M. Jakicic, J.~D. Ard, et~al., 2013 {AHA/ACC} guideline on
+  lifestyle management to reduce cardiovascular risk, Circulation 129~(25 Suppl
+  2) (2014) S76--S99.
+\newblock \href {https://doi.org/10.1161/01.cir.0000437740.48606.d1}
+  {\path{doi:10.1161/01.cir.0000437740.48606.d1}}.
+
+\bibitem{LeBoff2022BHOF}
+M.~S. LeBoff, S.~L. Greenspan, K.~L. Insogna, E.~M. Lewiecki, K.~G. Saag, A.~J.
+  Singer, E.~S. Siris, The clinician's guide to prevention and treatment of
+  osteoporosis, Osteoporosis International 33~(10) (2022) 2049--2102.
+\newblock \href {https://doi.org/10.1007/s00198-021-05900-y}
+  {\path{doi:10.1007/s00198-021-05900-y}}.
+
+\bibitem{RubioTapia2023ACG}
+A.~Rubio-Tapia, I.~D. Hill, C.~Semrad, C.~P. Kelly, K.~B. Greer, B.~N.
+  Limketkai, B.~Lebwohl, American college of gastroenterology guidelines
+  update: Diagnosis and management of celiac disease, American Journal of
+  Gastroenterology 118~(1) (2023) 59--76.
+\newblock \href {https://doi.org/10.14309/ajg.0000000000002075}
+  {\path{doi:10.14309/ajg.0000000000002075}}.
+
+\bibitem{Heidenreich2022HF}
+P.~A. Heidenreich, B.~Bozkurt, D.~Aguilar, et~al., 2022 {AHA/ACC/HFSA}
+  guideline for the management of heart failure, Circulation 145~(18) (2022)
+  e895--e1032.
+\newblock \href {https://doi.org/10.1161/CIR.0000000000001063}
+  {\path{doi:10.1161/CIR.0000000000001063}}.
+
+\bibitem{FitzGerald2020Gout}
+J.~D. FitzGerald, N.~Dalbeth, T.~Mikuls, et~al., 2020 {American College of
+  Rheumatology} guideline for the management of gout, Arthritis Care \&
+  Research 72~(6) (2020) 744--760.
+\newblock \href {https://doi.org/10.1002/acr.24180}
+  {\path{doi:10.1002/acr.24180}}.
+
+\bibitem{FDAPhenelzineLabel}
+{U.S. Food and Drug Administration}, {Nardil} (phenelzine sulfate) tablets:
+  prescribing information,
+  \url{https://www.accessdata.fda.gov/drugsatfda_docs/label/2009/011909s038lbl.pdf},
+  tODO-VERIFY: label year and the section on tyramine-rich foods. (2009).
+
+\bibitem{NIHODSVitaminK}
+{National Institutes of Health, Office of Dietary Supplements}, Vitamin {K}:
+  Fact sheet for health professionals,
+  \url{https://ods.od.nih.gov/factsheets/VitaminK}, tODO: add access date.
+  (n.d.).
+
+\bibitem{Raj2025AND}
+S.~Raj, N.~S. Guest, M.~J. Landry, A.~R. Mangels, R.~Pawlak, M.~Rozga,
+  Vegetarian dietary patterns for adults: A position paper of the {Academy of
+  Nutrition and Dietetics}, Journal of the Academy of Nutrition and Dietetics
+  125~(6) (2025) 831--846.e2, tODO-VERIFY: author list.
+\newblock \href {https://doi.org/10.1016/j.jand.2025.02.002}
+  {\path{doi:10.1016/j.jand.2025.02.002}}.
+
+\bibitem{Dundas2002Jains}
+P.~Dundas, The Jains, 2nd Edition, Routledge, London, 2002, tODO-VERIFY: page
+  numbers for the dietary rules (root vegetables, eggs).
+
+\bibitem{KDIGO2024CKD}
+{Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group}, {KDIGO}
+  2024 clinical practice guideline for the evaluation and management of chronic
+  kidney disease, Kidney International 105~(4S) (2024) S117--S314.
+\newblock \href {https://doi.org/10.1016/j.kint.2023.10.018}
+  {\path{doi:10.1016/j.kint.2023.10.018}}.
+
+\bibitem{McNemar1947}
+Q.~McNemar, Note on the sampling error of the difference between correlated
+  proportions or percentages, Psychometrika 12~(2) (1947) 153--157.
+\newblock \href {https://doi.org/10.1007/BF02295996}
+  {\path{doi:10.1007/BF02295996}}.
+
+\bibitem{Holm1979}
+S.~Holm, A simple sequentially rejective multiple test procedure, Scandinavian
+  Journal of Statistics 6~(2) (1979) 65--70.
+
+\bibitem{Efron1994}
+B.~Efron, R.~J. Tibshirani, An Introduction to the Bootstrap, Chapman \&
+  Hall/CRC, New York, 1994.
+
+\end{thebibliography}

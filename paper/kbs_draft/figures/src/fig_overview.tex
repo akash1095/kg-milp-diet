@@ -1,0 +1,33 @@
+\documentclass[border=3pt]{standalone}
+% Source of a figure in the KBS manuscript; compile with pdflatex to figures/<name>.pdf
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{stix}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc}
+\newcommand{\rel}[1]{\textsf{\small #1}}
+\begin{document}
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=10mm, text width=25mm, fill=#1},
+  box/.default=white,
+  arr/.style={-{Stealth[length=2mm]}, semithick},
+  lbl/.style={font=\scriptsize, fill=white, inner sep=1pt}]
+\node[box=blue!6] (spec) at (0,0) {Instance\\specification};
+\node[box=blue!6] (val) at (3.3,0) {Validator:\\terms $\rightarrow$ KG nodes};
+\node[box=orange!10] (comp) at (6.8,0) {\textbf{Compiler}\\closure, applicability,\\merge (M1--M12)};
+\node[box=green!8, text width=46mm] (kg) at (6.8,2.5) {\textbf{Knowledge graph}: entities, classes, composition, quantities, rules with conditions and provenance};
+\node[box=orange!10, text width=29mm] (cm) at (10.6,0) {Solver-neutral model; rows with provenance and statement groups};
+\node[box=gray!10, text width=29mm] (be) at (14.5,0) {Back end: HiGHS, CBC (MILP); CP-SAT (scaled); Jaya};
+\node[box=green!12, text width=25mm] (plan) at (18.3,0) {Plan and explanations from provenance};
+\node[box=red!8, text width=29mm] (rep) at (14.5,-2.5) {Repair: minimum set of source statements};
+\draw[arr] (spec) -- (val);
+\draw[arr] (val) -- (comp);
+\draw[arr] (kg) -- node[lbl, right]{named queries, evaluated before solving} (comp);
+\draw[arr] (comp) -- (cm);
+\draw[arr] (cm) -- (be);
+\draw[arr] (be) -- node[lbl, above]{solution} (plan);
+\draw[arr] (be) -- node[lbl, right]{no solution} (rep);
+\draw[arr] (rep) -| node[lbl, pos=0.25, below]{relaxed plan and report} (plan);
+\end{tikzpicture}
+\end{document}

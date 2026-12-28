@@ -1,0 +1,39 @@
+{
+  "tier": "T1",
+  "sex": "M",
+  "age": 76,
+  "weight_kg": 76,
+  "life_state": "",
+  "kcal_min": 2300,
+  "kcal_max": 2500,
+  "conditions": [],
+  "allergies": [],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Greek yogurt (plain nonfat)",
+    "Lentils (cooked)",
+    "Beef stew (canned)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Greek yogurt (plain nonfat)",
+      "Beef stew (canned)",
+      "Lentils (cooked)"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "stage:M_71_plus",
+    "covers": [
+      "M_71_plus"
+    ],
+    "stage": "M_71_plus"
+  },
+  "id": "v6_008_T1"
+}

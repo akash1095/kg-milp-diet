@@ -1,0 +1,160 @@
+% =====================================================================
+\section{Related work}
+\label{sec:related}
+% =====================================================================
+
+Prior work is grouped by the role that knowledge plays relative to the
+optimisation model: as a source of data, as a filter in front of the
+optimiser, as constraints written by a modeller, or as the object of
+interaction analysis. Each group is closed by the assumption that keeps
+it from building instance-specific constraint sets from conditional
+knowledge.
+
+\subsection{Graphs as data sources for optimisation}
+\label{sec:rw-ggo}
+
+A KG represents entities and the relations between entities as a
+labelled graph,
+often with a schema or ontology that supports inference over
+classes~\citep{Hogan2021KG}. Graph-grounded optimisation sources the
+decision variables, constraints and objective coefficients of a
+problem from a property graph through parameterised Cypher
+queries~\citep{Mandarapu2026GGO}. Two patterns are defined there. In
+the first, the decision vector is substituted into a query at every
+evaluation, which is needed when a constraint depends on the selected
+subset. In the second, per-candidate aggregates are materialised once
+before solving; when the aggregates do not depend on the decision,
+this pattern is reported to be several orders of magnitude faster per
+evaluation. Constraints are returned as violation degrees, and the
+problems, which range from drug repurposing to evacuation routing, are
+solved by a portfolio of Rao-family metaheuristics and by the
+OR-Tools reference solvers CP-SAT and GLOP. The
+graph in this design holds the data of a problem whose structure has
+been fixed by the modeller. Which constraints exist, and why, is not
+represented in the graph, so conditional rules, class hierarchies and
+the provenance of a constraint lie outside its scope, and the preprint
+does not discuss infeasibility.
+
+\subsection{Knowledge-based filtering before optimisation}
+\label{sec:rw-filter}
+
+Food KGs join composition tables, recipes and ontologies under one
+vocabulary. FoodKG links about one million recipes to nutrient
+records of the United States Department of Agriculture (USDA) and to
+FoodOn classes~\citep{Haussmann2019}, FoodOn provides a
+food ontology whose class hierarchy can carry food-group and
+allergen semantics~\citep{Dooley2018FoodOn}, and HeLiS adds rules for
+monitoring adherence to lifestyle recommendations~\citep{Dragoni2018HeLiS}.
+Recommenders built on such resources either answer constrained
+queries, as pFoodReQ does by expressing health guidelines as query
+constraints over FoodKG~\citep{pFoodReQ2021}, or learn health-aware
+rankings~\citep{Chen2023FKGM}. CARE adds a verification step after
+KG-based retrieval, which raised item-level constraint satisfaction
+from 85.0\% to 98.5\%~\citep{Fu2026CARE}.
+
+Two systems combine semantic rules with an optimisation step and are
+the closest comparators in the diet domain. PROTEIN AI Advisor applies
+an ontology of expert rules through fuzzy inference to decide which
+expert-validated meals suit a user and then assembles daily plans that
+optimise intake within expert-defined ranges~\citep{Stefanidis2022PROTEIN}.
+The planner of \citet{Amiri2023} models food and nutrition in an
+ontology, encodes dietary guidelines for each health concern as
+semantic rules, removes foods that violate mandatory rules such as
+allergies and religious restrictions, and then selects meals by a
+heuristic search over fuzzy nutrition scores followed by multi-criteria
+ranking. Both designs assume that admissibility can be decided food by
+food or meal by meal before quantities are chosen. The rules therefore
+act on the input of the optimiser rather than on its constraints, the
+daily totals are checked against ranges set per user group or through
+fuzzy scores, and neither system reports which rule a quantity limit
+came from or which rules conflict when no plan exists.
+
+\subsection{Diet optimisation with constraints written by hand}
+\label{sec:rw-diet}
+
+Diet optimisation chooses food quantities that satisfy nutrient
+constraints while minimising cost or another
+objective~\citep{Stigler1945,Dantzig1963,Gazan2018}. Its constraints
+have grown from nutrients to cost, acceptability and environmental
+limits~\citep{vanDooren2018}; integer variables remove fractional
+servings, and goal programming replaces hard targets with penalised
+deviations so that a best-effort diet exists even when targets
+conflict~\citep{CharnesCooper1961,Koenen2022}. A recent preprint that
+combines integer servings with normalised deviations solved all 810 of
+its benchmark instances, against 48\% for a hard-constraint integer
+program~\citep{AguileraMoreno2026MIGP}. Clinical and cultural
+requirements enter these models as scenarios built for a population:
+diabetes-specific requirements for adults in Benin~\citep{Alaofe2024},
+fasting practices in Ethiopia~\citep{Bekele2023}, and nested
+constraint sets in a Danish study, reported side by side so that the
+effect of each family can be read off~\citep{Nordman2023}.
+Infeasibility is treated as a finding in this tradition:
+\citet{Hallinan2021} found no nutrient-adequate pattern in some
+restricted food baskets until one criterion was relaxed. The modeller
+decides, outside the model, which foods are excluded and which bounds
+apply to whom, so a new combination of conditions needs a new
+scenario, and the solver names conflicting rows rather than the
+statements behind them.
+
+\subsection{Interacting guidelines and infeasible models}
+\label{sec:rw-conflict}
+
+Computer-interpretable guidelines address multimorbidity
+directly~\citep{Riano2017,Bilici2018}. TMR4I represents
+recommendations in Semantic Web languages and infers contradictory,
+alternative and repeated recommendations when guidelines are
+combined~\citep{Zamborlini2016,Zamborlini2017}; constraint logic
+programming has been used to mitigate adverse interactions between
+pairs of guidelines~\citep{Wilk2013}, and MitPlan recasts the
+mitigation of concurrent guidelines as automated
+planning~\citep{MitPlan2021}. These methods reason about medications,
+tests and therapeutic actions, and the output is a qualitative plan
+or an alert rather than a quantity. On the optimisation side, an
+infeasible model is diagnosed through irreducible infeasible
+subsystems or elastic relaxations that report which slacks become
+active~\citep{Chinneck2008}. Minimal correction sets, the complements
+of maximal satisfiable subsets, are the corresponding notion in
+satisfiability and constraint reasoning~\citep{Liffiton2008}, and
+QuickXplain computes preferred conflicts and relaxations from an order
+over constraints~\citep{Junker2004}; explainable operational research
+has since been framed as a research agenda~\citep{DeBock2024}. These
+techniques operate on rows or constraints of the model as given. When
+one guideline statement produces several rows, or one row merges
+several statements, a row-level explanation does not tell a user which
+statement has to give way.
+
+\subsection{Positioning}
+\label{sec:rw-position}
+
+\Cref{tab:rw-compare} places the closest approaches against the
+capabilities that the problem of \cref{sec:intro} requires. The
+present work keeps the second pattern of graph-grounded optimisation,
+pre-evaluating graph queries before the solver runs, but uses the
+graph as a knowledge base: rules with conditions, class and
+composition hierarchies, together with provenance, decide which
+constraints exist for each instance. It shares with PROTEIN AI Advisor and the
+planner of \citet{Amiri2023} the separation between deciding what is
+allowed and deciding how much, but compiles the first decision into
+constraints of the same model instead of filtering the second one's
+input. From the conflict literature it takes minimal correction sets
+and lifts them from rows to source statements.
+
+\begin{table}[tbp]
+\centering
+\caption{Capabilities of the closest approaches.}
+\label{tab:rw-compare}
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Approach & Role of the knowledge & Who decides which constraints exist & Guarantee on aggregate totals & When no solution exists \\
+\midrule
+Graph-grounded optimisation~\citep{Mandarapu2026GGO} (preprint) & data store; coefficients and aggregates read by Cypher & the modeller, once per problem & soft violation degrees; heuristic or exact solver & not addressed \\
+PROTEIN AI Advisor~\citep{Stefanidis2022PROTEIN}; \citet{Amiri2023} & rules and ontology filter foods or meals before optimisation & rules filter candidates; nutrient ranges fixed per user group & per-meal or fuzzy checks & not addressed \\
+Diet optimisation~\citep{Gazan2018,Alaofe2024,Nordman2023} & none; constraints written by hand & the modeller, per scenario & exact, for the stated model & solver reports rows \\
+Guideline interaction~\citep{Zamborlini2016,MitPlan2021} & rules over therapies and actions & rule reasoning & none (no quantities) & mitigation of interacting recommendations \\
+This work & knowledge base: conditional rules, class and composition hierarchies, provenance & KG reasoning, per instance & exact on exact solvers, within a stated tolerance & minimum set of source statements to relax \\
+\bottomrule
+\end{tabularx}
+\end{table}

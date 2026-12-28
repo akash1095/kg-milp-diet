@@ -4,11 +4,14 @@ Input: a resolved UserSpec and the KG. Output: a solver-independent
 ``CompiledModel`` in which every exclusion, bound, ratio row and goal
 carries the provenance (rule id, KG path, guideline source) that produced it.
 
-Compiler rules (see the proposal's "KG schema and mapping" tab):
+Compiler rules:
   1. Units: rule values are converted to the nutrient's unit; unknown units stop compilation.
-  2. Merge: several upper bounds keep the tightest (min); several lower bounds keep the highest.
-  3. Pre-solve conflicts: merged lower > merged upper is reported before solving.
-  4. Provenance: every row name maps to its provenance records.
+  2. Basis: per_day (absolute), per_kg (x body weight), per_rda (x the instance's DRI reference value),
+     pct_kcal and per_1000kcal (linear rows relative to energy).
+  3. Merge: several upper bounds keep the tightest (min); several lower bounds keep the highest.
+  4. Pre-solve conflicts: merged lower > merged upper is reported before solving.
+  5. Provenance: every row carries its rule id, KG path, source and statement group; rows from the
+     same source statement share a group, which is the unit of conflict repair.
 """
 from __future__ import annotations
 
@@ -35,6 +38,7 @@ class CompileOptions:
     allergy_rules: bool = True    # HAS_ALLERGY (M2)
     dri: bool = True              # DRI goals and upper limits (M9, M10)
     meals: bool = True            # meal slots and shares (M11)
+    name_filter: bool = False     # baseline: exclude by food-name keywords only (no SUBCLASS_OF, no HAS_INGREDIENT, no tags)
 
 
 @dataclass
@@ -45,10 +49,11 @@ class Prov:
     status: str = ""
     rule_id: str = ""
     statement: str = ""
+    group: str = ""          # source statement id (repair relaxes whole statements)
 
     def as_dict(self) -> dict:
-        return {"rule": self.rule, "rule_id": self.rule_id, "kg_path": self.path, "source": self.source,
-                "statement": self.statement, "status": self.status}
+        return {"rule": self.rule, "rule_id": self.rule_id, "group": self.group, "kg_path": self.path,
+                "source": self.source, "statement": self.statement, "status": self.status}
 
 
 @dataclass
@@ -108,6 +113,7 @@ class CompiledModel:
     max_foods: int = 12
     suspended: list[dict] = field(default_factory=list)   # rules not applied, with the reason
     advice: list[dict] = field(default_factory=list)      # qualitative rules (not compiled)
+    capped: list[dict] = field(default_factory=list)      # goals lowered to a hard upper bound
 
     @property
     def allowed_foods(self) -> list[str]:
@@ -166,22 +172,34 @@ def compile_spec(kg: BaseKG, spec: UserSpec, options: CompileOptions | None = No
             else:
                 cm.exclusions.setdefault(r["food"], []).append(prov)
 
-    if opts.allergy_rules:
-        _exclude(kg.q_allergen_foods(spec.allergy_ids, opts.hierarchy), "M2")
-    if opts.diet_rules:
-        _exclude(kg.q_diet_forbidden_foods(spec.diet_ids, opts.hierarchy), "M3")
-    if opts.drug_rules:
-        _exclude(kg.q_drug_avoid_foods(spec.drug_ids, opts.hierarchy), "M4")
+    if opts.name_filter:
+        _exclude(_name_filter_rows(kg, spec), "M2")
+    else:
+        if opts.allergy_rules:
+            _exclude(kg.q_allergen_foods(spec.allergy_ids, opts.hierarchy), "M2")
+        if opts.diet_rules:
+            _exclude(kg.q_diet_forbidden_foods(spec.diet_ids, opts.hierarchy), "M3")
+        if opts.drug_rules:
+            _exclude(kg.q_drug_avoid_foods(spec.drug_ids, opts.hierarchy), "M4")
+        if opts.clinical_rules and hasattr(kg, "q_condition_forbidden_foods"):
+            _exclude(kg.q_condition_forbidden_foods(spec.condition_ids, opts.hierarchy), "M3")
 
-    # M5-M7: condition rules
+    # reference values of the instance's DRI group (used by per_rda rules)
+    rda_of = {_key(r["nutrient"]): r["rda"] for r in kg.q_dri(spec.life_stage) if r.get("rda") is not None}
+
+    # M5-M7: condition rules; TARGETS become soft goals (M9)
     if opts.clinical_rules:
         for r in kg.q_condition_rules(spec.condition_ids, context=opts.rule_context):
             if r["rule_type"] == "ADVISES":
                 cm.advice.append(r)
             elif not r["active"]:
                 cm.suspended.append(r)
+            elif r["rule_type"] == "TARGETS":
+                _compile_target(kg, cm, r, rda_of)
             else:
-                _compile_rate_rule(kg, cm, r, "M5" if r["rule_type"] == "LIMITS" else "M7")
+                _compile_rate_rule(kg, cm, r, "M5", rda_of)
+    if opts.drug_rules and hasattr(kg, "q_drug_advice"):
+        cm.advice += kg.q_drug_advice(spec.drug_ids)
 
     # M8: drug ranges
     if opts.drug_rules:
@@ -220,11 +238,86 @@ def compile_spec(kg: BaseKG, spec: UserSpec, options: CompileOptions | None = No
         else:
             cm.preferred.append(f)
 
+    _label_ranges(cm)
     _merge(cm)
+    _cap_goals(cm)
     return cm
 
 
-def _compile_rate_rule(kg: BaseKG, cm: CompiledModel, r: dict, rule: str) -> None:
+def _name_filter_rows(kg: BaseKG, spec: UserSpec) -> list[dict]:
+    """Name-filter baseline: a food is excluded when its name contains a keyword of a forbidden allergen or class.
+
+    The forbidden allergens are the user's own (no subclasses), the forbidden classes are those named directly by the
+    diet, condition or drug rule (no subclasses). Ingredients and tags are not followed. The numeric rules stay as in kg_full.
+    """
+    if not getattr(kg, "name_keywords", None):
+        raise CompileError("name_filter needs data/name_keywords.csv (and the in-memory backend)")
+    owners = [("allergy", "allergen", a, a) for a in spec.allergy_ids]
+    for kind, ids in (("diet", spec.diet_ids), ("condition", spec.condition_ids)):
+        owners += [(kind, "class", e.dst.split(":", 1)[1], o) for o in ids for e in kg.out(o, "FORBIDS")]
+    owners += [("drug", "class", e.dst.split(":", 1)[1], o) for o in spec.drug_ids for e in kg.out(o, "AVOID")
+               if e.props.get("severity", "high") == "high"]
+    rows = []
+    for fid in kg.ids("Food"):
+        name = kg.nodes[fid]["name"]
+        for kind, ttype, key, owner in owners:
+            tkey = owner.split(":", 1)[1] if ttype == "allergen" else key
+            if kg.name_hit((ttype, tkey), name):
+                rows.append({"food": fid, "reason": owner, "via": f"name keyword of {tkey}",
+                             "path": ["User", kind, owner, "name_filter", fid], "source": "name keywords (data/name_keywords.csv)"})
+    return rows
+
+
+def _cap_goals(cm: CompiledModel) -> None:
+    """A soft goal never asks for more than a hard upper bound allows.
+
+    Example: the protein RDA (56 g) is a goal for everyone, but in CKD the hard ceiling of
+    0.6 g/kg may lie below it. Without the cap, every such plan carries a shortfall that no
+    plan can remove. The cap uses the merged (tightest) per-day ceiling; ratio rows are not used.
+    """
+    for g in cm.goals:
+        hi = cm.merged.get(g.nutrient, {}).get("hi")
+        if hi and hi["value"] < g.target - 1e-9:
+            cm.capped.append({"nutrient": g.nutrient, "goal": g.target, "cap": hi["value"],
+                              "goal_rule": g.prov.rule, "by": [b.prov.as_dict() for b in hi["binding"]]})
+            g.target = hi["value"]
+
+
+def _label_ranges(cm: CompiledModel) -> None:
+    """M8: a floor and a ceiling on the same nutrient from one source statement form a two-sided range."""
+    senses: dict[tuple, set] = {}
+    for b in cm.bounds:
+        if b.rule == "M5" and b.prov.group:
+            senses.setdefault((b.prov.group, b.nutrient), set()).add(b.sense)
+    for b in cm.bounds:
+        if b.rule == "M5" and senses.get((b.prov.group, b.nutrient)) == {"min", "max"}:
+            b.rule = "M8"
+            b.prov.rule = "M8"
+
+
+def _compile_target(kg: BaseKG, cm: CompiledModel, r: dict, rda_of: dict) -> None:
+    """A condition target (e.g. ADA 0.8 g/kg protein) is a soft goal: its shortfall enters Phi1."""
+    n = _key(r["nutrient"])
+    node = kg.nodes[r["nutrient"]]
+    value = _absolute(cm, r, r["min"], node, rda_of)
+    cm.goals.append(Goal(n, value, 1.0, _prov("M9", r)))
+
+
+def _absolute(cm: CompiledModel, r: dict, raw: float, node: dict, rda_of: dict) -> float:
+    basis = r["basis"]
+    if basis == "per_kg":
+        return convert(raw * cm.spec.weight_kg, r["unit"], node["unit"])
+    if basis == "per_day":
+        return convert(raw, r["unit"], node["unit"])
+    if basis == "per_rda":
+        n = node["key"]
+        if n not in rda_of:
+            raise CompileError(f"{n}: per_rda rule but the DRI group has no reference value")
+        return raw * rda_of[n]
+    raise CompileError(f"unknown basis {basis!r} on {r['path']}")
+
+
+def _compile_rate_rule(kg: BaseKG, cm: CompiledModel, r: dict, rule: str, rda_of: dict | None = None) -> None:
     n = _key(r["nutrient"])
     node = kg.nodes[r["nutrient"]]
     basis = r["basis"]
@@ -248,18 +341,13 @@ def _compile_rate_rule(kg: BaseKG, cm: CompiledModel, r: dict, rule: str) -> Non
                                   value / 1000.0, "M7", prov,
                                   f"{node['name']} {'≤' if sense == 'max' else '≥'} {raw:g} {r['unit']} per 1,000 kcal ({cond})"))
         return
-    if basis == "per_kg":
-        value = convert(raw * cm.spec.weight_kg, r["unit"], node["unit"])
-    elif basis == "per_day":
-        value = convert(raw, r["unit"], node["unit"])
-    else:
-        raise CompileError(f"unknown basis {basis!r} on {r['path']}")
+    value = _absolute(cm, r, raw, node, rda_of or {})
     cm.bounds.append(Bound(n, sense, value, rule, _prov(rule, r)))
 
 
 def _prov(rule: str, r: dict) -> Prov:
     return Prov(rule, r["path"], r.get("source", ""), r.get("status", ""),
-                r.get("rule_id", ""), r.get("statement", ""))
+                r.get("rule_id", ""), r.get("statement", ""), r.get("statement_id") or r.get("rule_id", ""))
 
 
 SEMANTIC_RULES = {"M5", "M6", "M7", "M8"}
@@ -268,9 +356,17 @@ SEMANTIC_RULES = {"M5", "M6", "M7", "M8"}
 def semantic_rule_set(cm: CompiledModel) -> set[tuple]:
     """Canonical set of semantic constraints a system applied (for rule-level F1 vs gold)."""
     out: set[tuple] = {("exclude", f.split(":", 1)[1]) for f in cm.exclusions}
+    # only the binding bound per (sense, nutrient) counts, as in step 4 of the gold procedure:
+    # a CKD calcium floor of 800 mg next to an osteoporosis floor of 1000 mg is one constraint, not two
+    best: dict[tuple, float] = {}
     for b in cm.bounds:
         if b.rule in SEMANTIC_RULES:
-            out.add((b.sense, b.nutrient, round(b.value, 3)))
+            k = (b.sense, b.nutrient)
+            v = best.get(k)
+            if v is None or (b.value < v if b.sense == "max" else b.value > v):
+                best[k] = b.value
+    for (sense, n), v in best.items():
+        out.add((sense, n, round(v, 3)))
     for r in cm.ratios:
         kind = "pct_kcal" if r.rule == "M6" else "per_1000kcal"
         scale = 100 if r.rule == "M6" else 1000

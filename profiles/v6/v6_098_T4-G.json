@@ -1,0 +1,87 @@
+{
+  "tier": "T4-G",
+  "sex": "F",
+  "age": 81,
+  "weight_kg": 72,
+  "life_state": "",
+  "kcal_min": 1800,
+  "kcal_max": 2000,
+  "conditions": [
+    "ckd3",
+    "hypertension",
+    "osteoporosis"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Sweet potato (baked)",
+    "Whole wheat bread",
+    "Pancakes (from dry mix, prepared)",
+    "Almond paste"
+  ],
+  "query": "",
+  "expect_infeasible": true,
+  "infeasible_level": "rule",
+  "meta": {
+    "ordinary_preferences": [
+      "Sweet potato (baked)",
+      "Almond paste",
+      "Whole wheat bread",
+      "Pancakes (from dry mix, prepared)"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [
+      [
+        "BHOF22-Ca"
+      ],
+      [
+        "KDOQI-6.2.1"
+      ]
+    ],
+    "mcs_size": 1,
+    "design_cell": "gold-disagreement:ckd3+hypertension+osteoporosis",
+    "disagreements": [
+      [
+        "calcium_mg",
+        "gold[OST-Ca-F51] calcium_mg min 1200 per_day",
+        "gold[CKD-Ca] calcium_mg range 800-1000 per_day"
+      ]
+    ],
+    "expected_mcs_preferred": [
+      [
+        "BHOF22-Ca"
+      ],
+      [
+        "KDOQI-6.2.1"
+      ]
+    ],
+    "rule_groups": [
+      "AHA25-5.1-Na",
+      "BHOF22-Ca",
+      "KDOQI-3.0.1",
+      "KDOQI-3.1.1-CKD3",
+      "KDOQI-6.2.1",
+      "KDOQI-6.5.1",
+      "dri_ul:calcium_mg",
+      "dri_ul:iron_mg",
+      "dri_ul:phosphorus_mg",
+      "dri_ul:sodium_mg",
+      "dri_ul:vitamin_d_ug",
+      "dri_ul:zinc_mg"
+    ],
+    "reference": "brute-force enumeration, <=3 statement groups",
+    "covers": [
+      "ckd3",
+      "hypertension",
+      "osteoporosis",
+      "F_71_plus",
+      "pair:ckd3+hypertension",
+      "pair:ckd3+osteoporosis"
+    ],
+    "stage": "F_71_plus"
+  },
+  "id": "v6_098_T4-G"
+}

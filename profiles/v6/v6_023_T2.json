@@ -1,0 +1,75 @@
+{
+  "tier": "T2",
+  "sex": "M",
+  "age": 59,
+  "weight_kg": 66,
+  "life_state": "",
+  "kcal_min": 2250,
+  "kcal_max": 2450,
+  "conditions": [],
+  "allergies": [
+    "egg"
+  ],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Trail mix (regular, unsalted)",
+    "Tuna salad",
+    "Blueberries",
+    "Tuna submarine sandwich (white bread)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Trail mix (regular, unsalted)",
+      "Blueberries"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Tuna salad",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen egg (allergy) via ingredient Egg (hard-boiled) (F43)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:egg",
+          "HAS_ALLERGEN(inv)",
+          "Food:F43",
+          "HAS_INGREDIENT(inv)",
+          "Food:C10"
+        ]
+      },
+      {
+        "food": "Tuna submarine sandwich (white bread)",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen egg (allergy) via ingredient Egg (hard-boiled) (F43)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:egg",
+          "HAS_ALLERGEN(inv)",
+          "Food:F43",
+          "HAS_INGREDIENT(inv)",
+          "Food:C54"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "allergen:egg",
+    "covers": [
+      "egg",
+      "M_51_70"
+    ],
+    "stage": "M_51_70"
+  },
+  "id": "v6_023_T2"
+}

@@ -19,7 +19,7 @@ NUTRIENT_NBR = {
     "energy_kcal": "208", "protein_g": "203", "carbs_g": "205", "fat_g": "204",
     "sat_fat_g": "606", "fiber_g": "291", "sugar_g": "269", "sodium_mg": "307",
     "potassium_mg": "306", "phosphorus_mg": "305", "calcium_mg": "301",
-    "iron_mg": "303", "vitamin_k_ug": "430",
+    "iron_mg": "303", "vitamin_k_ug": "430", "vitamin_d_ug": "328", "zinc_mg": "309",
 }
 
 

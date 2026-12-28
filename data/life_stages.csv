@@ -1,7 +1,9 @@
-stage_id,sex,age_min,age_max
-F_19_50,F,19,50
-F_51_70,F,51,70
-F_71_plus,F,71,120
-M_19_50,M,19,50
-M_51_70,M,51,70
-M_71_plus,M,71,120
+stage_id,sex,age_min,age_max,state
+F_19_50,F,19,50,
+F_51_70,F,51,70,
+F_71_plus,F,71,120,
+M_19_50,M,19,50,
+M_51_70,M,51,70,
+M_71_plus,M,71,120,
+F_pregnant_19_50,F,19,50,pregnant
+F_lactating_19_50,F,19,50,lactating

@@ -1,0 +1,76 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 58,
+  "weight_kg": 75,
+  "life_state": "",
+  "kcal_min": 2400,
+  "kcal_max": 2600,
+  "conditions": [
+    "ckd3",
+    "osteoporosis",
+    "coeliac"
+  ],
+  "allergies": [
+    "shellfish"
+  ],
+  "diets": [],
+  "drugs": [
+    "carbidopa_levodopa",
+    "cyclosporine"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Apple",
+    "Granola bar (hard, almond)",
+    "Parmesan cheese",
+    "Salisbury steak with gravy (frozen)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Granola bar (hard, almond)",
+      "Parmesan cheese",
+      "Apple"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Salisbury steak with gravy (frozen)",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C58"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:ckd3+osteoporosis",
+    "covers": [
+      "ckd3",
+      "osteoporosis",
+      "coeliac",
+      "shellfish",
+      "carbidopa_levodopa",
+      "cyclosporine",
+      "M_51_70",
+      "pair:ckd3+osteoporosis"
+    ],
+    "stage": "M_51_70"
+  },
+  "id": "v6_048_T3"
+}

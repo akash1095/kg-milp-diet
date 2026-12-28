@@ -1,0 +1,86 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 71,
+  "weight_kg": 58,
+  "life_state": "",
+  "kcal_min": 1750,
+  "kcal_max": 1950,
+  "conditions": [
+    "ckd3"
+  ],
+  "allergies": [
+    "milk"
+  ],
+  "diets": [],
+  "drugs": [
+    "linezolid",
+    "eltrombopag"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Chicken pot pie (frozen)",
+    "Cucumber (raw)",
+    "Chili con carne with beans (canned)",
+    "Sunflower seeds",
+    "Bean burrito"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Sunflower seeds",
+      "Chili con carne with beans (canned)",
+      "Cucumber (raw)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Chicken pot pie (frozen)",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen milk (allergy) via ingredient Milk (2% fat) (F38)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:milk",
+          "HAS_ALLERGEN(inv)",
+          "Food:F38",
+          "HAS_INGREDIENT(inv)",
+          "Food:C28"
+        ]
+      },
+      {
+        "food": "Bean burrito",
+        "families": [
+          "allergy",
+          "drug"
+        ],
+        "reason": "allergen milk (allergy) via ingredient Cheddar cheese (F40)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:milk",
+          "HAS_ALLERGEN(inv)",
+          "Food:F40",
+          "HAS_INGREDIENT(inv)",
+          "Food:C16"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:linezolid+allergy:milk+condition:ckd3",
+    "covers": [
+      "ckd3",
+      "milk",
+      "linezolid",
+      "eltrombopag",
+      "F_71_plus"
+    ],
+    "stage": "F_71_plus"
+  },
+  "id": "v6_055_T3"
+}

@@ -1,0 +1,72 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 57,
+  "weight_kg": 88,
+  "life_state": "",
+  "kcal_min": 2700,
+  "kcal_max": 2900,
+  "conditions": [
+    "coeliac"
+  ],
+  "allergies": [
+    "milk"
+  ],
+  "diets": [
+    "vegan"
+  ],
+  "drugs": [
+    "prednisolone",
+    "rifampin"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Kale (raw)",
+    "White rice (cooked)",
+    "Tomato soup (condensed, prepared)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "White rice (cooked)",
+      "Kale (raw)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Tomato soup (condensed, prepared)",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C23"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "overlap:vegan+milk allergy",
+    "covers": [
+      "coeliac",
+      "milk",
+      "vegan",
+      "prednisolone",
+      "rifampin",
+      "M_51_70"
+    ],
+    "stage": "M_51_70"
+  },
+  "id": "v6_064_T3"
+}

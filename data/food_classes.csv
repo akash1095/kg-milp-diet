@@ -22,3 +22,8 @@ cheese,Cheese,dairy
 aged_cheese,Aged cheese,cheese
 fresh_cheese,Fresh cheese,cheese
 egg_product,Egg,animal_food
+mixed_dish,Mixed dish or composite food,food
+gluten_cereal,"Gluten-containing cereal (wheat, barley, rye)",grain
+wheat_product,Wheat product,gluten_cereal
+barley_product,Barley product,gluten_cereal
+rye_product,Rye product,gluten_cereal

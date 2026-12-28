@@ -1,0 +1,71 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 77,
+  "weight_kg": 71,
+  "life_state": "",
+  "kcal_min": 1850,
+  "kcal_max": 2050,
+  "conditions": [],
+  "allergies": [
+    "fish"
+  ],
+  "diets": [
+    "vegetarian"
+  ],
+  "drugs": [
+    "digoxin",
+    "spironolactone"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Baked beans (home prepared)",
+    "Cashews",
+    "Raisins (seedless)",
+    "Lentil soup (French lentil)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Cashews",
+      "Lentil soup (French lentil)",
+      "Raisins (seedless)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Baked beans (home prepared)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class meat (diet) via ingredient Pork, cured, salt pork, raw (G174)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:vegetarian",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:red_meat",
+          "IS_A(inv)",
+          "Food:G174",
+          "HAS_INGREDIENT(inv)",
+          "Food:C52"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "overlap:vegetarian+fish allergy",
+    "covers": [
+      "fish",
+      "vegetarian",
+      "digoxin",
+      "spironolactone",
+      "F_71_plus"
+    ],
+    "stage": "F_71_plus"
+  },
+  "id": "v6_066_T3"
+}

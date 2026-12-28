@@ -2,3 +2,11 @@ condition_id,label,icd10,aliases
 t2dm,Type 2 diabetes,E11,type 2 diabetes|diabetes|t2d|diabetic
 hypertension,Hypertension,I10,high blood pressure|htn
 ckd3,Chronic kidney disease stage 3,N18.3,ckd|kidney disease|chronic kidney disease
+dyslipidaemia,Dyslipidaemia,E78.5,dyslipidemia|high cholesterol|high ldl|hyperlipidaemia
+coeliac,Coeliac disease,K90.0,celiac|celiac disease|coeliac disease
+osteoporosis,Osteoporosis,M81.0,low bone density
+heart_failure,Heart failure,I50.9,hf|congestive heart failure
+gout,Gout,M10.9,gouty arthritis
+dialysis,Maintenance dialysis (CKD stage 5D; recorded together with CKD),Z99.2,haemodialysis|hemodialysis|peritoneal dialysis|on dialysis|ckd 5d
+prediabetes,Prediabetes,R73.03,pre-diabetes|impaired fasting glucose|impaired glucose tolerance|at risk for diabetes
+kidney_transplant,Kidney transplant recipient,Z94.0,renal transplant|posttransplantation|kidney graft

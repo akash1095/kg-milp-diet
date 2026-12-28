@@ -1,0 +1,75 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 72,
+  "weight_kg": 78,
+  "life_state": "",
+  "kcal_min": 2350,
+  "kcal_max": 2550,
+  "conditions": [
+    "heart_failure"
+  ],
+  "allergies": [
+    "soy",
+    "milk"
+  ],
+  "diets": [
+    "jain"
+  ],
+  "drugs": [
+    "phenelzine",
+    "rifampin"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Egg roll (vegetable)",
+    "Pine nuts (dried)",
+    "Hummus (home prepared)",
+    "Whole wheat pasta (cooked)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Hummus (home prepared)",
+      "Whole wheat pasta (cooked)",
+      "Pine nuts (dried)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Egg roll (vegetable)",
+        "families": [
+          "allergy",
+          "diet"
+        ],
+        "reason": "class root_vegetable (diet) via ingredient Carrot (raw) (F22)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:jain",
+          "FORBIDS",
+          "IS_A(inv)",
+          "Food:F22",
+          "HAS_INGREDIENT(inv)",
+          "Food:C57"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "fill",
+    "covers": [
+      "heart_failure",
+      "soy",
+      "milk",
+      "jain",
+      "phenelzine",
+      "rifampin",
+      "M_71_plus"
+    ],
+    "stage": "M_71_plus"
+  },
+  "id": "v6_073_T3"
+}

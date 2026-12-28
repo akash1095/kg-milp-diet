@@ -1,0 +1,93 @@
+{
+  "tier": "T3",
+  "sex": "F",
+  "age": 50,
+  "weight_kg": 64,
+  "life_state": "lactating",
+  "kcal_min": 2400,
+  "kcal_max": 2600,
+  "conditions": [
+    "t2dm",
+    "coeliac"
+  ],
+  "allergies": [
+    "peanut"
+  ],
+  "diets": [],
+  "drugs": [
+    "furosemide",
+    "omadacycline"
+  ],
+  "nutrient_bounds": {},
+  "objective": "cost",
+  "preferred_foods": [
+    "Cheese sauce (from recipe)",
+    "Tomato soup (condensed, prepared)",
+    "Kale (raw)",
+    "Blueberries",
+    "Red bell pepper (raw)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Blueberries",
+      "Red bell pepper (raw)",
+      "Kale (raw)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Cheese sauce (from recipe)",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C46"
+        ]
+      },
+      {
+        "food": "Tomato soup (condensed, prepared)",
+        "families": [
+          "condition"
+        ],
+        "reason": "class gluten_cereal (condition) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_CONDITION",
+          "Condition:coeliac",
+          "FORBIDS",
+          "SUBCLASS_OF(inv)",
+          "FoodClass:wheat_product",
+          "IS_A(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C23"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "lactating+t2dm",
+    "covers": [
+      "t2dm",
+      "coeliac",
+      "peanut",
+      "furosemide",
+      "omadacycline",
+      "F_lactating_19_50"
+    ],
+    "stage": "F_lactating_19_50"
+  },
+  "id": "v6_070_T3"
+}

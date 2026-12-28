@@ -1,0 +1,66 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 72,
+  "weight_kg": 72,
+  "life_state": "",
+  "kcal_min": 2150,
+  "kcal_max": 2350,
+  "conditions": [
+    "ckd3"
+  ],
+  "allergies": [
+    "milk"
+  ],
+  "diets": [],
+  "drugs": [
+    "selegiline",
+    "esomeprazole"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Green peas (cooked)",
+    "Chia seeds",
+    "Omelet (whole egg)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Green peas (cooked)",
+      "Chia seeds"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Omelet (whole egg)",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen milk (allergy) via ingredient Butter (salted) (F54)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:milk",
+          "HAS_ALLERGEN(inv)",
+          "Food:F54",
+          "HAS_INGREDIENT(inv)",
+          "Food:C11"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "drug:selegiline+allergy:milk+condition:ckd3",
+    "covers": [
+      "ckd3",
+      "milk",
+      "selegiline",
+      "esomeprazole",
+      "M_71_plus"
+    ],
+    "stage": "M_71_plus"
+  },
+  "id": "v6_059_T3"
+}

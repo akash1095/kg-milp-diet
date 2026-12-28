@@ -1,0 +1,77 @@
+{
+  "tier": "T3",
+  "sex": "M",
+  "age": 67,
+  "weight_kg": 78,
+  "life_state": "",
+  "kcal_min": 2350,
+  "kcal_max": 2550,
+  "conditions": [
+    "ckd3",
+    "kidney_transplant",
+    "t2dm"
+  ],
+  "allergies": [
+    "tree_nut"
+  ],
+  "diets": [],
+  "drugs": [
+    "atorvastatin",
+    "phenytoin"
+  ],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Mushrooms (white raw)",
+    "Yogurt parfait with fruit and granola",
+    "Rolled oats (dry)",
+    "Cheese quesadilla"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Cheese quesadilla",
+      "Rolled oats (dry)",
+      "Mushrooms (white raw)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Yogurt parfait with fruit and granola",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen tree_nut (allergy) via ingredient Almonds (F14)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:tree_nut",
+          "SUBCLASS_OF(inv)",
+          "Allergen:almond",
+          "HAS_ALLERGEN(inv)",
+          "Food:F14",
+          "HAS_INGREDIENT(inv)",
+          "Food:C45"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "pair:ckd3+kidney_transplant+t2dm",
+    "covers": [
+      "ckd3",
+      "kidney_transplant",
+      "t2dm",
+      "tree_nut",
+      "atorvastatin",
+      "phenytoin",
+      "M_51_70",
+      "pair:ckd3+kidney_transplant",
+      "pair:ckd3+t2dm",
+      "pair:kidney_transplant+t2dm"
+    ],
+    "stage": "M_51_70"
+  },
+  "id": "v6_045_T3"
+}

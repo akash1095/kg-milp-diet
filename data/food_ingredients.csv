@@ -1,0 +1,235 @@
+food_id,ingredient_id,source,status,ingredient_foodon_id,ingredient_foodon_label,dish_foodon_id,dish_foodon_label
+C01,F11,SR Legacy (FDC 170654) + FoodOn (FOODON_00003054),verified,FOODON_00002099,peanut food product,FOODON_00003054,trail mix
+C01,F14,SR Legacy (FDC 170654) + FoodOn (FOODON_00003054),verified,FOODON_00001587,almond food product,FOODON_00003054,trail mix
+C01,F17,SR Legacy (FDC 170654) + FoodOn (FOODON_00003054),verified,FOODON_00002294,sunflower food product,FOODON_00003054,trail mix
+C01,F53,SR Legacy (FDC 170654) + FoodOn (FOODON_00003054),verified,FOODON_03301283,raisin,FOODON_00003054,trail mix
+C02,F50,SR Legacy (FDC 171579) + FoodOn (FOODON_03310218),verified,FOODON_00002065,olive fat or oil refined food product,FOODON_03310218,pesto sauce
+C02,F42,SR Legacy (FDC 171579) + FoodOn (FOODON_03310218),verified,FOODON_03302978,parmesan cheese (grated),FOODON_03310218,pesto sauce
+C02,F52,SR Legacy (FDC 171579) + FoodOn (FOODON_03310218),verified,FOODON_00002280,stone pine nut food product,FOODON_03310218,pesto sauce
+C03,F08,SR Legacy (FDC 172454) + FoodOn (FOODON_00003049),verified,FOODON_00001199,chickpea food product,FOODON_00003049,hummus
+C03,F50,SR Legacy (FDC 172454) + FoodOn (FOODON_00003049),verified,FOODON_00002065,olive fat or oil refined food product,FOODON_00003049,hummus
+C03,G225,SR Legacy (FDC 172454) + FoodOn (FOODON_00003049); tahini verified (v5.2),verified,FOODON_00004525,sesame butter,FOODON_00003049,hummus
+C04,F03,SR Legacy (FDC 167543) + FoodOn (FOODON_03309706),verified,FOODON_00001189,oat food product,FOODON_03309706,granola bar
+C04,F14,SR Legacy (FDC 167543) + FoodOn (FOODON_03309706),verified,FOODON_00001587,almond food product,FOODON_03309706,granola bar
+C04,F50,FoodOn (FOODON_03309706: fat or oil added) + SR Legacy (25.5g fat/100g),verified,FOODON_00002065,olive fat or oil refined food product,FOODON_03309706,granola bar
+C05,F55,SR Legacy (FDC 174195) + FoodOn (FOODON_03307809),verified,FOODON_03411843,alaska pollock,FOODON_03307809,fish stick (frozen)
+C05,G222,SR Legacy (FDC 174195) + FoodOn (FOODON_03307809),verified,FOODON_00001210,wheat flour food product,FOODON_03307809,fish stick (frozen)
+C05,F50,SR Legacy (FDC 174195: 16.2g fat/100g breaded fried fish sticks),verified,FOODON_00002065,olive fat or oil refined food product,FOODON_03307809,fish stick (frozen)
+C06,F14,SR Legacy (FDC 174832) + FoodOn (FOODON_00003157),verified,FOODON_00001587,almond food product,FOODON_00003157,almond milk
+C07,G214,SR Legacy (FDC 169770) + FoodOn (FOODON_03306275),verified,FOODON_03306347,pasta,FOODON_03306275,macaroni and cheese (prepared)
+C07,F40,SR Legacy (FDC 169770) + FoodOn (FOODON_03306275),verified,FOODON_00001027,cheddar cheese food product,FOODON_03306275,macaroni and cheese (prepared)
+C07,F38,SR Legacy (FDC 169770) + FoodOn (FOODON_03306275),verified,FOODON_00001042,bovine milk beverage,FOODON_03306275,macaroni and cheese (prepared)
+C07,F54,SR Legacy (FDC 169770) + FoodOn (FOODON_03306275),verified,FOODON_03302643,butter (salted),FOODON_03306275,macaroni and cheese (prepared)
+C08,G222,SR Legacy (FDC 170317) + FoodOn (FOODON_03302031),verified,FOODON_00001210,wheat flour food product,FOODON_03302031,cheese pizza (cooked)
+C08,F51,SR Legacy (FDC 170317) + FoodOn (FOODON_03302031),verified,FOODON_03301788,"mozzarella cheese (made with whole milk, natural)",FOODON_03302031,cheese pizza (cooked)
+C08,G232,SR Legacy (FDC 170317) + FoodOn (FOODON_03302031),verified,FOODON_03301217,tomato sauce,FOODON_03302031,cheese pizza (cooked)
+C08,F50,SR Legacy (FDC 170317) typical cheese pizza dough/sauce recipe,verified,FOODON_00002065,olive fat or oil refined food product,FOODON_03302031,cheese pizza (cooked)
+C09,F12,SR Legacy (FDC 172727) + FoodOn (FOODON_03311620),verified,FOODON_03306867,peanut butter,FOODON_03311620,"cookie, peanut butter"
+C09,G222,SR Legacy (FDC 172727) + FoodOn (FOODON_03311620),verified,FOODON_00001210,wheat flour food product,FOODON_03311620,"cookie, peanut butter"
+C09,F43,SR Legacy (FDC 172727) + FoodOn (FOODON_03311620),verified,FOODON_00001275,chicken egg food product,FOODON_03311620,"cookie, peanut butter"
+C09,F54,SR Legacy (FDC 172727) + FoodOn (FOODON_03311620),verified,FOODON_03302643,butter (salted),FOODON_03311620,"cookie, peanut butter"
+C10,F48,SR Legacy (FDC 175160) + FoodOn (FOODON_03308735),verified,FOODON_00002320,tuna food product,FOODON_03308735,tuna salad
+C10,F43,SR Legacy (FDC 175160) + FoodOn (FOODON_03308735),verified,FOODON_00001275,chicken egg food product,FOODON_03308735,tuna salad
+C10,F50,FoodOn (FOODON_03308735: fat or oil added) + SR Legacy (FDC 175160: 9.3g fat/100g),verified,FOODON_00002065,olive fat or oil refined food product,FOODON_03308735,tuna salad
+C10,F25,SR Legacy (FDC 175160) typical tuna salad recipe,verified,FOODON_00002069,onion food product,FOODON_03308735,tuna salad
+C11,F43,SR Legacy (FDC 172185) + FoodOn (FOODON_00003252),verified,FOODON_00001275,chicken egg food product,FOODON_00003252,omelette
+C11,F54,SR Legacy (FDC 172185) + FoodOn (FOODON_00003252),verified,FOODON_03302643,butter (salted),FOODON_00003252,omelette
+C12,G214,SR Legacy (FDC 168960) + FoodOn (FOODON_03306137),verified,FOODON_03306347,pasta,FOODON_03306137,lasagna casserole (frozen)
+C12,F51,SR Legacy (FDC 168960) + FoodOn (FOODON_03306137),verified,FOODON_03301788,"mozzarella cheese (made with whole milk, natural)",FOODON_03306137,lasagna casserole (frozen)
+C12,G042,SR Legacy (FDC 168960) + FoodOn (FOODON_03306137),verified,FOODON_03302908,ricotta cheese,FOODON_03306137,lasagna casserole (frozen)
+C12,G232,SR Legacy (FDC 168960) + FoodOn (FOODON_03306137),verified,FOODON_03301217,tomato sauce,FOODON_03306137,lasagna casserole (frozen)
+C12,F25,SR Legacy (FDC 168960) typical cheese lasagna sauce,verified,FOODON_00002069,onion food product,FOODON_03306137,lasagna casserole (frozen)
+C13,F15,SR Legacy (FDC 170163) + FoodOn (FOODON_03303382),verified,FOODON_00001688,cashew nut food product,FOODON_03303382,cashew butter
+C14,F14,SR Legacy (FDC 170160) + FoodOn (FOODON_03305617),verified,FOODON_00001587,almond food product,FOODON_03305617,almond paste
+C15,G099,SR Legacy (FDC 171550) + FoodOn (FOODON_03304952),verified,FOODON_03309779,red kidney bean,FOODON_03304952,minestrone soup
+C15,G214,SR Legacy (FDC 171550) + FoodOn (FOODON_03304952),verified,FOODON_03306347,pasta,FOODON_03304952,minestrone soup
+C15,G232,SR Legacy (FDC 171550) + FoodOn (FOODON_03304952),verified,FOODON_03301217,tomato sauce,FOODON_03304952,minestrone soup
+C15,F22,SR Legacy (FDC 171550) + FoodOn (FOODON_03304952),verified,FOODON_00001687,carrot food product,FOODON_03304952,minestrone soup
+C15,F25,SR Legacy (FDC 171550) + FoodOn (FOODON_03304952),verified,FOODON_00002069,onion food product,FOODON_03304952,minestrone soup
+C16,G108,SR Legacy (FDC 170734) + FoodOn (FOODON_00002510),verified,FOODON_03310088,refried beans (dish),FOODON_00002510,burrito
+C16,G229,SR Legacy (FDC 170734) + FoodOn (FOODON_00002510),verified,FOODON_03307668,tortilla,FOODON_00002510,burrito
+C16,F40,SR Legacy (FDC 170734) + FoodOn (FOODON_00002510),verified,FOODON_00001027,cheddar cheese food product,FOODON_00002510,burrito
+C16,F25,SR Legacy (FDC 170734) + FoodOn (FOODON_00002510),verified,FOODON_00002069,onion food product,FOODON_00002510,burrito
+C16,G222,SR Legacy (FDC 170734) flour tortilla wheat base (ensures FoodOn wheat/coeliac subsumption),verified,FOODON_00001210,wheat flour food product,FOODON_00002510,burrito
+C17,F56,SR Legacy (FDC 172914) typical recipe (mapped to KG foods),verified,FOODON_00001191,barley food product,,
+C17,F31,SR Legacy (FDC 172914) typical recipe (mapped to KG foods),verified,FOODON_00002434,mushroom food product,,
+C17,F25,SR Legacy (FDC 172914) typical recipe (mapped to KG foods),verified,FOODON_00002069,onion food product,,
+C17,F22,SR Legacy (FDC 172914) typical recipe (mapped to KG foods),verified,FOODON_00001687,carrot food product,,
+C18,F56,SR Legacy (FDC 174073) + FoodOn (FOODON_03304088),verified,FOODON_00001191,barley food product,FOODON_03304088,beef barley soup
+C18,F46,SR Legacy (FDC 174073) + FoodOn (FOODON_03304088),verified,FOODON_00001134,bovine meat food product,FOODON_03304088,beef barley soup
+C18,F22,SR Legacy (FDC 174073) + FoodOn (FOODON_03304088),verified,FOODON_00001687,carrot food product,FOODON_03304088,beef barley soup
+C18,F25,SR Legacy (FDC 174073) + FoodOn (FOODON_03304088),verified,FOODON_00002069,onion food product,FOODON_03304088,beef barley soup
+C19,G199,SR Legacy (FDC 172743) + FoodOn (FOODON_03303209),verified,FOODON_03302492,rye flour,FOODON_03303209,cracker sandwich (cheese-filled)
+C19,F40,SR Legacy (FDC 172743) + FoodOn (FOODON_03303209),verified,FOODON_00001027,cheddar cheese food product,FOODON_03303209,cracker sandwich (cheese-filled)
+C19,G222,SR Legacy (FDC 172743) rye sandwich cracker wheat flour base,verified,FOODON_00001210,wheat flour food product,FOODON_03303209,cracker sandwich (cheese-filled)
+C20,G214,SR Legacy (FDC 172089) + FoodOn (FOODON_03317305),verified,FOODON_03306347,pasta,FOODON_03317305,spaghetti with meat sauce
+C20,G231,SR Legacy (FDC 172089) + FoodOn (FOODON_03317305),verified,FOODON_00001282,beef (ground),FOODON_03317305,spaghetti with meat sauce
+C20,G232,SR Legacy (FDC 172089) + FoodOn (FOODON_03317305),verified,FOODON_03301217,tomato sauce,FOODON_03317305,spaghetti with meat sauce
+C20,F25,SR Legacy (FDC 172089) + FoodOn (FOODON_03317305),verified,FOODON_00002069,onion food product,FOODON_03317305,spaghetti with meat sauce
+C21,G214,SR Legacy (FDC 169033) typical recipe (mapped to KG foods),verified,FOODON_03306347,pasta,,
+C21,G232,SR Legacy (FDC 169033) typical recipe (mapped to KG foods),verified,FOODON_03301217,tomato sauce,,
+C21,F26,SR Legacy (FDC 169033) typical recipe (mapped to KG foods),verified,FOODON_00001164,tomato food product,,
+C21,F25,SR Legacy (FDC 169033) typical recipe (mapped to KG foods),verified,FOODON_00002069,onion food product,,
+C21,F50,SR Legacy (FDC 169033) typical recipe (mapped to KG foods),verified,FOODON_00002065,olive fat or oil refined food product,,
+C22,F44,SR Legacy (FDC 174548) + FoodOn (FOODON_03302730),verified,FOODON_00001040,chicken meat food product,FOODON_03302730,chicken noodle soup
+C22,G214,SR Legacy (FDC 174548) + FoodOn (FOODON_03302730),verified,FOODON_03306347,pasta,FOODON_03302730,chicken noodle soup
+C22,F22,SR Legacy (FDC 174548) + FoodOn (FOODON_03302730),verified,FOODON_00001687,carrot food product,FOODON_03302730,chicken noodle soup
+C22,F25,SR Legacy (FDC 174548) + FoodOn (FOODON_03302730),verified,FOODON_00002069,onion food product,FOODON_03302730,chicken noodle soup
+C23,G232,SR Legacy (FDC 174547) + FoodOn (FOODON_03304909),verified,FOODON_03301217,tomato sauce,FOODON_03304909,tomato soup
+C23,G222,SR Legacy (FDC 174547) + FoodOn (FOODON_03304909),verified,FOODON_00001210,wheat flour food product,FOODON_03304909,tomato soup
+C24,F30,SR Legacy (FDC 174534) + FoodOn (FOODON_03304927),verified,FOODON_00002296,sweet pea food product,FOODON_03304927,pea soup
+C24,F22,SR Legacy (FDC 174534) + FoodOn (FOODON_03304927),verified,FOODON_00001687,carrot food product,FOODON_03304927,pea soup
+C24,F25,SR Legacy (FDC 174534) + FoodOn (FOODON_03304927),verified,FOODON_00002069,onion food product,FOODON_03304927,pea soup
+C25,F07,SR Legacy (FDC 171577) + FoodOn (FOODON_03309463),verified,FOODON_03310641,lentil,FOODON_03309463,lentil soup
+C25,F22,SR Legacy (FDC 171577) + FoodOn (FOODON_03309463),verified,FOODON_00001687,carrot food product,FOODON_03309463,lentil soup
+C25,F25,SR Legacy (FDC 171577) + FoodOn (FOODON_03309463),verified,FOODON_00002069,onion food product,FOODON_03309463,lentil soup
+C25,F26,SR Legacy (FDC 171577) + FoodOn (FOODON_03309463),verified,FOODON_00001164,tomato food product,FOODON_03309463,lentil soup
+C25,F50,SR Legacy (FDC 171577) + FoodOn (FOODON_03309463),verified,FOODON_00002065,olive fat or oil refined food product,FOODON_03309463,lentil soup
+C26,G231,SR Legacy (FDC 172097) + FoodOn (FOODON_03317312),verified,FOODON_00001282,beef (ground),FOODON_03317312,chili with beans (canned)
+C26,G099,SR Legacy (FDC 172097) + FoodOn (FOODON_03317312),verified,FOODON_03309779,red kidney bean,FOODON_03317312,chili with beans (canned)
+C26,G232,SR Legacy (FDC 172097) + FoodOn (FOODON_03317312),verified,FOODON_03301217,tomato sauce,FOODON_03317312,chili with beans (canned)
+C26,F25,SR Legacy (FDC 172097) + FoodOn (FOODON_03317312),verified,FOODON_00002069,onion food product,FOODON_03317312,chili with beans (canned)
+C27,F46,SR Legacy (FDC 173330) + FoodOn (FOODON_03304779),verified,FOODON_00001134,bovine meat food product,FOODON_03304779,beef stew
+C27,F23,SR Legacy (FDC 173330) + FoodOn (FOODON_03304779),verified,FOODON_00001148,potato food product,FOODON_03304779,beef stew
+C27,F22,SR Legacy (FDC 173330) + FoodOn (FOODON_03304779),verified,FOODON_00001687,carrot food product,FOODON_03304779,beef stew
+C27,F25,SR Legacy (FDC 173330) + FoodOn (FOODON_03304779),verified,FOODON_00002069,onion food product,FOODON_03304779,beef stew
+C28,F44,SR Legacy (FDC 173331) + FoodOn (FOODON_03303007),verified,FOODON_00001040,chicken meat food product,FOODON_03303007,chicken pot pie (frozen)
+C28,F23,SR Legacy (FDC 173331) + FoodOn (FOODON_03303007),verified,FOODON_00001148,potato food product,FOODON_03303007,chicken pot pie (frozen)
+C28,F22,SR Legacy (FDC 173331) + FoodOn (FOODON_03303007),verified,FOODON_00001687,carrot food product,FOODON_03303007,chicken pot pie (frozen)
+C28,F30,SR Legacy (FDC 173331) + FoodOn (FOODON_03303007),verified,FOODON_00002296,sweet pea food product,FOODON_03303007,chicken pot pie (frozen)
+C28,G222,SR Legacy (FDC 173331) + FoodOn (FOODON_03303007),verified,FOODON_00001210,wheat flour food product,FOODON_03303007,chicken pot pie (frozen)
+C28,F54,SR Legacy (FDC 173331) + FoodOn (FOODON_03303007),verified,FOODON_03302643,butter (salted),FOODON_03303007,chicken pot pie (frozen)
+C28,F38,SR Legacy (FDC 173331) + FoodOn (FOODON_03303007),verified,FOODON_00001042,bovine milk beverage,FOODON_03303007,chicken pot pie (frozen)
+C29,F02,SR Legacy (FDC 167668) + FoodOn (FOODON_00002849),verified,FOODON_00001185,rice food product,FOODON_00002849,fried rice
+C29,F43,SR Legacy (FDC 167668) + FoodOn (FOODON_00002849),verified,FOODON_00001275,chicken egg food product,FOODON_00002849,fried rice
+C29,F30,SR Legacy (FDC 167668) + FoodOn (FOODON_00002849),verified,FOODON_00002296,sweet pea food product,FOODON_00002849,fried rice
+C29,F22,SR Legacy (FDC 167668) + FoodOn (FOODON_00002849),verified,FOODON_00001687,carrot food product,FOODON_00002849,fried rice
+C29,F25,SR Legacy (FDC 167668) + FoodOn (FOODON_00002849),verified,FOODON_00002069,onion food product,FOODON_00002849,fried rice
+C29,G227,SR Legacy (FDC 167668) + FoodOn (FOODON_00002849),verified,FOODON_00001235,soy sauce food product,FOODON_00002849,fried rice
+C29,F50,SR Legacy (FDC 167668) + FoodOn (FOODON_00002849),verified,FOODON_00002065,olive fat or oil refined food product,FOODON_00002849,fried rice
+C30,G224,SR Legacy (FDC 168080) typical recipe (mapped to KG foods),verified,FOODON_00002239,shrimp food product,,
+C30,F21,SR Legacy (FDC 168080) typical recipe (mapped to KG foods),verified,FOODON_00001666,broccoli food product,,
+C30,F22,SR Legacy (FDC 168080) typical recipe (mapped to KG foods),verified,FOODON_00001687,carrot food product,,
+C30,F31,SR Legacy (FDC 168080) typical recipe (mapped to KG foods),verified,FOODON_00002434,mushroom food product,,
+C30,G227,SR Legacy (FDC 168080) typical recipe (mapped to KG foods),verified,FOODON_00001235,soy sauce food product,,
+C30,F50,SR Legacy (FDC 168080) typical recipe (mapped to KG foods),verified,FOODON_00002065,olive fat or oil refined food product,,
+C31,F44,SR Legacy (FDC 168083) + FoodOn (FOODON_03303353),verified,FOODON_00001040,chicken meat food product,FOODON_03303353,chicken chow mein
+C31,G212,SR Legacy (FDC 168083) + FoodOn (FOODON_03303353),verified,FOODON_03303354,chow mein noodle,FOODON_03303353,chicken chow mein
+C31,F25,SR Legacy (FDC 168083) + FoodOn (FOODON_03303353),verified,FOODON_00002069,onion food product,FOODON_03303353,chicken chow mein
+C31,G227,SR Legacy (FDC 168083) + FoodOn (FOODON_03303353),verified,FOODON_00001235,soy sauce food product,FOODON_03303353,chicken chow mein
+C31,F31,FoodOn (FOODON_03303353: chicken chow mein includes mushroom food product),verified,FOODON_00002434,mushroom food product,FOODON_03303353,chicken chow mein
+C31,F50,SR Legacy (FDC 168083) stir-fry cooking oil,verified,FOODON_00002065,olive fat or oil refined food product,FOODON_03303353,chicken chow mein
+C32,G214,SR Legacy (FDC 167677) typical recipe (mapped to KG foods),verified,FOODON_03306347,pasta,,
+C32,F21,SR Legacy (FDC 167677) typical recipe (mapped to KG foods),verified,FOODON_00001666,broccoli food product,,
+C32,F22,SR Legacy (FDC 167677) typical recipe (mapped to KG foods),verified,FOODON_00001687,carrot food product,,
+C32,F31,SR Legacy (FDC 167677) typical recipe (mapped to KG foods),verified,FOODON_00002434,mushroom food product,,
+C32,G227,SR Legacy (FDC 167677) typical recipe (mapped to KG foods),verified,FOODON_00001235,soy sauce food product,,
+C32,F50,SR Legacy (FDC 167677) typical recipe (mapped to KG foods),verified,FOODON_00002065,olive fat or oil refined food product,,
+C33,G229,SR Legacy (FDC 167658) + FoodOn (FOODON_03307744),verified,FOODON_03307668,tortilla,FOODON_03307744,taco
+C33,G231,SR Legacy (FDC 167658) + FoodOn (FOODON_03307744),verified,FOODON_00001282,beef (ground),FOODON_03307744,taco
+C33,F40,SR Legacy (FDC 167658) + FoodOn (FOODON_03307744),verified,FOODON_00001027,cheddar cheese food product,FOODON_03307744,taco
+C33,G090,SR Legacy (FDC 167658) + FoodOn (FOODON_03307744),verified,FOODON_00001998,lettuce head food product,FOODON_03307744,taco
+C33,G222,SR Legacy (FDC 167658) flour tortilla wheat base (ensures FoodOn wheat/coeliac subsumption),verified,FOODON_00001210,wheat flour food product,FOODON_03307744,taco
+C34,G229,SR Legacy (FDC 169035) + FoodOn (FOODON_00002538),verified,FOODON_03307668,tortilla,FOODON_00002538,quesadilla
+C34,F40,SR Legacy (FDC 169035) + FoodOn (FOODON_00002538),verified,FOODON_00001027,cheddar cheese food product,FOODON_00002538,quesadilla
+C34,G222,SR Legacy (FDC 169035) flour tortilla wheat base (ensures FoodOn wheat/coeliac subsumption),verified,FOODON_00001210,wheat flour food product,FOODON_00002538,quesadilla
+C35,G229,SR Legacy (FDC 170765) + FoodOn (FOODON_00002538),verified,FOODON_03307668,tortilla,FOODON_00002538,quesadilla
+C35,F40,SR Legacy (FDC 170765) + FoodOn (FOODON_00002538),verified,FOODON_00001027,cheddar cheese food product,FOODON_00002538,quesadilla
+C35,F44,SR Legacy (FDC 170765) + FoodOn (FOODON_00002538),verified,FOODON_00001040,chicken meat food product,FOODON_00002538,quesadilla
+C35,G222,SR Legacy (FDC 170765) flour tortilla wheat base (ensures FoodOn wheat/coeliac subsumption),verified,FOODON_00001210,wheat flour food product,FOODON_00002538,quesadilla
+C36,G229,SR Legacy (FDC 169855) + FoodOn (FOODON_03307355),verified,FOODON_03307668,tortilla,FOODON_03307355,cheese enchilada (frozen)
+C36,F40,SR Legacy (FDC 169855) + FoodOn (FOODON_03307355),verified,FOODON_00001027,cheddar cheese food product,FOODON_03307355,cheese enchilada (frozen)
+C36,G232,SR Legacy (FDC 169855) + FoodOn (FOODON_03307355),verified,FOODON_03301217,tomato sauce,FOODON_03307355,cheese enchilada (frozen)
+C36,G222,Flour tortilla wheat base (consistent with G229; note: swap G229+G222 -> G064 if modeling corn-tortilla enchilada),verified,FOODON_00001210,wheat flour food product,FOODON_03307355,cheese enchilada (frozen)
+C37,G230,SR Legacy (FDC 170294) + FoodOn (FOODON_03304654),verified,FOODON_03301931,wheat roll or bun,FOODON_03304654,cheeseburger
+C37,G231,SR Legacy (FDC 170294) + FoodOn (FOODON_03304654),verified,FOODON_00001282,beef (ground),FOODON_03304654,cheeseburger
+C37,F40,SR Legacy (FDC 170294) + FoodOn (FOODON_03304654),verified,FOODON_00001027,cheddar cheese food product,FOODON_03304654,cheeseburger
+C38,G230,SR Legacy (FDC 170296) typical recipe (mapped to KG foods),verified,FOODON_03301931,wheat roll or bun,,
+C38,F49,SR Legacy (FDC 170296) typical recipe (mapped to KG foods),verified,FOODON_00001750,cod food product,,
+C38,F43,SR Legacy (FDC 170296) typical recipe (mapped to KG foods),verified,FOODON_00001275,chicken egg food product,,
+C38,F50,SR Legacy (FDC 170296) typical recipe (mapped to KG foods),verified,FOODON_00002065,olive fat or oil refined food product,,
+C39,F44,SR Legacy (FDC 173321) + FoodOn (FOODON_03311864),verified,FOODON_00001040,chicken meat food product,FOODON_03311864,chicken (breaded)
+C39,G222,SR Legacy (FDC 173321) + FoodOn (FOODON_03311864),verified,FOODON_00001210,wheat flour food product,FOODON_03311864,chicken (breaded)
+C39,F43,SR Legacy (FDC 173321) + FoodOn (FOODON_03311864),verified,FOODON_00001275,chicken egg food product,FOODON_03311864,chicken (breaded)
+C39,F50,SR Legacy (FDC 173321: 13.95g fat/100g breaded chicken tenders),verified,FOODON_00002065,olive fat or oil refined food product,FOODON_03311864,chicken (breaded)
+C40,G230,SR Legacy (FDC 170295) + FoodOn (FOODON_00003158),verified,FOODON_03301931,wheat roll or bun,FOODON_00003158,poultry sandwich
+C40,F44,SR Legacy (FDC 170295) + FoodOn (FOODON_00003158),verified,FOODON_00001040,chicken meat food product,FOODON_00003158,poultry sandwich
+C40,G222,SR Legacy (FDC 170295) + FoodOn (FOODON_00003158),verified,FOODON_00001210,wheat flour food product,FOODON_00003158,poultry sandwich
+C40,F50,SR Legacy (FDC 170295: 11.19g fat/100g breaded chicken fillet sandwich),verified,FOODON_00002065,olive fat or oil refined food product,FOODON_00003158,poultry sandwich
+C41,F08,SR Legacy (FDC 172455) + FoodOn (FOODON_03310709),verified,FOODON_00001199,chickpea food product,FOODON_03310709,falafel (cooked)
+C41,F25,SR Legacy (FDC 172455) + FoodOn (FOODON_03310709),verified,FOODON_00002069,onion food product,FOODON_03310709,falafel (cooked)
+C41,F50,SR Legacy (FDC 172455) + FoodOn (FOODON_03310709),verified,FOODON_00002065,olive fat or oil refined food product,FOODON_03310709,falafel (cooked)
+C42,F23,SR Legacy (FDC 173343) + FoodOn (FOODON_03307696),verified,FOODON_00001148,potato food product,FOODON_03307696,potato salad (with egg)
+C42,F43,SR Legacy (FDC 173343) + FoodOn (FOODON_03307696),verified,FOODON_00001275,chicken egg food product,FOODON_03307696,potato salad (with egg)
+C42,F50,SR Legacy (FDC 173343) + FoodOn (FOODON_03307696),verified,FOODON_00002065,olive fat or oil refined food product,FOODON_03307696,potato salad (with egg)
+C42,F25,SR Legacy (FDC 173343) + FoodOn (FOODON_03307696),verified,FOODON_00002069,onion food product,FOODON_03307696,potato salad (with egg)
+C43,G222,SR Legacy (FDC 175006) + FoodOn (FOODON_03315258),verified,FOODON_00001210,wheat flour food product,FOODON_03315258,pancake
+C43,F38,SR Legacy (FDC 175006) + FoodOn (FOODON_03315258),verified,FOODON_00001042,bovine milk beverage,FOODON_03315258,pancake
+C43,F43,SR Legacy (FDC 175006) + FoodOn (FOODON_03315258),verified,FOODON_00001275,chicken egg food product,FOODON_03315258,pancake
+C44,G228,SR Legacy (FDC 174998) + FoodOn (FOODON_03302695),verified,FOODON_03301055,white bread,FOODON_03302695,french toast
+C44,F43,SR Legacy (FDC 174998) + FoodOn (FOODON_03302695),verified,FOODON_00001275,chicken egg food product,FOODON_03302695,french toast
+C44,F38,SR Legacy (FDC 174998) + FoodOn (FOODON_03302695),verified,FOODON_00001042,bovine milk beverage,FOODON_03302695,french toast
+C45,F39,SR Legacy (FDC 170355) + FoodOn (FOODON_03307443),verified,FOODON_00001014,yogurt food product,FOODON_03307443,yogurt with fruit
+C45,F36,SR Legacy (FDC 170355) + FoodOn (FOODON_03307443),verified,FOODON_00002282,strawberry food product,FOODON_03307443,yogurt with fruit
+C45,F03,SR Legacy (FDC 170355) + FoodOn (FOODON_03307443),verified,FOODON_00001189,oat food product,FOODON_03307443,yogurt with fruit
+C45,F14,SR Legacy (FDC 170355) + FoodOn (FOODON_03307443),verified,FOODON_00001587,almond food product,FOODON_03307443,yogurt with fruit
+C46,F54,SR Legacy (FDC 172200) + FoodOn (FOODON_03304042),verified,FOODON_03302643,butter (salted),FOODON_03304042,cheese sauce
+C46,G222,SR Legacy (FDC 172200) + FoodOn (FOODON_03304042),verified,FOODON_00001210,wheat flour food product,FOODON_03304042,cheese sauce
+C46,F38,SR Legacy (FDC 172200) + FoodOn (FOODON_03304042),verified,FOODON_00001042,bovine milk beverage,FOODON_03304042,cheese sauce
+C46,F40,SR Legacy (FDC 172200) + FoodOn (FOODON_03304042),verified,FOODON_00001027,cheddar cheese food product,FOODON_03304042,cheese sauce
+C47,F12,SR Legacy (FDC 174070) + FoodOn (FOODON_03311869),verified,FOODON_03306867,peanut butter,FOODON_03311869,peanut sauce
+C47,G227,SR Legacy (FDC 174070) + FoodOn (FOODON_03311869),verified,FOODON_00001235,soy sauce food product,FOODON_03311869,peanut sauce
+C48,G222,SR Legacy (FDC 167516) + FoodOn (FOODON_03307194),verified,FOODON_00001210,wheat flour food product,FOODON_03307194,waffle (frozen)
+C48,F43,SR Legacy (FDC 167516) + FoodOn (FOODON_03307194),verified,FOODON_00001275,chicken egg food product,FOODON_03307194,waffle (frozen)
+C48,F38,SR Legacy (FDC 167516) + FoodOn (FOODON_03307194),verified,FOODON_00001042,bovine milk beverage,FOODON_03307194,waffle (frozen)
+C49,G178,SR Legacy (FDC 169781) + FoodOn (FOODON_03304667),verified,FOODON_00001007,meat sausage food product,FOODON_03304667,sausage and biscuit sandwich
+C49,F43,SR Legacy (FDC 169781) + FoodOn (FOODON_03304667),verified,FOODON_00001275,chicken egg food product,FOODON_03304667,sausage and biscuit sandwich
+C49,F40,SR Legacy (FDC 169781) + FoodOn (FOODON_03304667),verified,FOODON_00001027,cheddar cheese food product,FOODON_03304667,sausage and biscuit sandwich
+C49,G222,SR Legacy (FDC 169781) + FoodOn (FOODON_03304667),verified,FOODON_00001210,wheat flour food product,FOODON_03304667,sausage and biscuit sandwich
+C49,F54,SR Legacy (FDC 169781) + FoodOn (FOODON_03304667),verified,FOODON_03302643,butter (salted),FOODON_03304667,sausage and biscuit sandwich
+C50,F22,SR Legacy (FDC 172900) + FoodOn (FOODON_03303897),verified,FOODON_00001687,carrot food product,FOODON_03303897,vegetable soup (canned)
+C50,F26,SR Legacy (FDC 172900) + FoodOn (FOODON_03303897),verified,FOODON_00001164,tomato food product,FOODON_03303897,vegetable soup (canned)
+C50,F30,SR Legacy (FDC 172900) + FoodOn (FOODON_03303897),verified,FOODON_00002296,sweet pea food product,FOODON_03303897,vegetable soup (canned)
+C50,F25,SR Legacy (FDC 172900) + FoodOn (FOODON_03303897),verified,FOODON_00002069,onion food product,FOODON_03303897,vegetable soup (canned)
+C51,F23,SR Legacy (FDC 168555) + FoodOn (FOODON_03302333),verified,FOODON_00001148,potato food product,FOODON_03302333,"potato (peeled, boiled, mashed)"
+C51,F38,SR Legacy (FDC 168555) + FoodOn (FOODON_03302333),verified,FOODON_00001042,bovine milk beverage,FOODON_03302333,"potato (peeled, boiled, mashed)"
+C51,F54,SR Legacy (FDC 168555) + FoodOn (FOODON_03302333),verified,FOODON_03302643,butter (salted),FOODON_03302333,"potato (peeled, boiled, mashed)"
+C52,G099,SR Legacy (FDC 173731) + FoodOn (FOODON_03301946),verified,FOODON_03309779,red kidney bean,FOODON_03301946,baked beans (dish)
+C52,F25,SR Legacy (FDC 173731) + FoodOn (FOODON_03301946),verified,FOODON_00002069,onion food product,FOODON_03301946,baked beans (dish)
+C52,G232,SR Legacy (FDC 173731) + FoodOn (FOODON_03301946),verified,FOODON_03301217,tomato sauce,FOODON_03301946,baked beans (dish)
+C52,G174,"CRITICAL FIX: SR Legacy FDC 173731 (baked beans, home prepared) has 12.7 mg cholesterol/cup & 1.95 g/100g sat fat from cured salt pork/bacon",verified,FOODON_00001039,cured meat food product,FOODON_03301946,baked beans (dish)
+C53,G080,SR Legacy (FDC 169026) + FoodOn (FOODON_03304707),verified,FOODON_00001016,cabbage food product,FOODON_03304707,coleslaw
+C53,F22,SR Legacy (FDC 169026) + FoodOn (FOODON_03304707),verified,FOODON_00001687,carrot food product,FOODON_03304707,coleslaw
+C53,F43,SR Legacy (FDC 169026) + FoodOn (FOODON_03304707),verified,FOODON_00001275,chicken egg food product,FOODON_03304707,coleslaw
+C53,F50,SR Legacy (FDC 169026) + FoodOn (FOODON_03304707),verified,FOODON_00002065,olive fat or oil refined food product,FOODON_03304707,coleslaw
+C54,G228,SR Legacy (FDC 170299) + FoodOn (FOODON_03307771),verified,FOODON_03301055,white bread,FOODON_03307771,tuna salad sandwich
+C54,F48,SR Legacy (FDC 170299) + FoodOn (FOODON_03307771),verified,FOODON_00002320,tuna food product,FOODON_03307771,tuna salad sandwich
+C54,F43,SR Legacy (FDC 170299) + FoodOn (FOODON_03307771),verified,FOODON_00001275,chicken egg food product,FOODON_03307771,tuna salad sandwich
+C54,F50,SR Legacy (FDC 170299) + FoodOn (FOODON_03307771),verified,FOODON_00002065,olive fat or oil refined food product,FOODON_03307771,tuna salad sandwich
+C54,G090,SR Legacy (FDC 170299) + FoodOn (FOODON_03307771),verified,FOODON_00001998,lettuce head food product,FOODON_03307771,tuna salad sandwich
+C54,F26,SR Legacy (FDC 170299) + FoodOn (FOODON_03307771),verified,FOODON_00001164,tomato food product,FOODON_03307771,tuna salad sandwich
+C55,G228,SR Legacy (FDC 170298) + FoodOn (FOODON_00003881),verified,FOODON_03301055,white bread,FOODON_00003881,submarine sandwich
+C55,F46,SR Legacy (FDC 170298) + FoodOn (FOODON_00003881),verified,FOODON_00001134,bovine meat food product,FOODON_00003881,submarine sandwich
+C55,G090,SR Legacy (FDC 170298) + FoodOn (FOODON_00003881),verified,FOODON_00001998,lettuce head food product,FOODON_00003881,submarine sandwich
+C55,F26,SR Legacy (FDC 170298) + FoodOn (FOODON_00003881),verified,FOODON_00001164,tomato food product,FOODON_00003881,submarine sandwich
+C56,F43,SR Legacy (FDC 173272) + FoodOn (FOODON_03304791),verified,FOODON_00001275,chicken egg food product,FOODON_03304791,scrambled chicken egg
+C56,F54,SR Legacy (FDC 173272) + FoodOn (FOODON_03304791),verified,FOODON_03302643,butter (salted),FOODON_03304791,scrambled chicken egg
+C57,G222,SR Legacy (FDC 172105) + FoodOn (FOODON_03303375),verified,FOODON_00001210,wheat flour food product,FOODON_03303375,egg roll
+C57,G080,SR Legacy (FDC 172105) + FoodOn (FOODON_03303375),verified,FOODON_00001016,cabbage food product,FOODON_03303375,egg roll
+C57,F22,SR Legacy (FDC 172105) + FoodOn (FOODON_03303375),verified,FOODON_00001687,carrot food product,FOODON_03303375,egg roll
+C57,F25,SR Legacy (FDC 172105) + FoodOn (FOODON_03303375),verified,FOODON_00002069,onion food product,FOODON_03303375,egg roll
+C57,F50,SR Legacy (FDC 172105) + FoodOn (FOODON_03303375),verified,FOODON_00002065,olive fat or oil refined food product,FOODON_03303375,egg roll
+C57,G227,SR Legacy (FDC 172105) + FoodOn (FOODON_03303375),verified,FOODON_00001235,soy sauce food product,FOODON_03303375,egg roll
+C58,F46,SR Legacy (FDC 168965) + FoodOn (FOODON_03311381),verified,FOODON_00001134,bovine meat food product,FOODON_03311381,beef with gravy
+C58,G222,SR Legacy (FDC 168965) + FoodOn (FOODON_03311381),verified,FOODON_00001210,wheat flour food product,FOODON_03311381,beef with gravy
+C58,F25,SR Legacy (FDC 168965) + FoodOn (FOODON_03311381),verified,FOODON_00002069,onion food product,FOODON_03311381,beef with gravy
+C58,F54,SR Legacy (FDC 168965) + FoodOn (FOODON_03311381),verified,FOODON_03302643,butter (salted),FOODON_03311381,beef with gravy
+C59,F02,SR Legacy (FDC 167665) + FoodOn (FOODON_00002867),verified,FOODON_00001185,rice food product,FOODON_00002867,mexican rice (dish)
+C59,G232,SR Legacy (FDC 167665) + FoodOn (FOODON_00002867),verified,FOODON_03301217,tomato sauce,FOODON_00002867,mexican rice (dish)
+C59,F25,SR Legacy (FDC 167665) + FoodOn (FOODON_00002867),verified,FOODON_00002069,onion food product,FOODON_00002867,mexican rice (dish)
+C59,F28,SR Legacy (FDC 167665) + FoodOn (FOODON_00002867),verified,FOODON_03315874,red bell pepper (raw),FOODON_00002867,mexican rice (dish)
+C60,G229,SR Legacy (FDC 173278) + FoodOn (FOODON_00002510),verified,FOODON_03307668,tortilla,FOODON_00002510,burrito
+C60,G099,SR Legacy (FDC 173278) + FoodOn (FOODON_00002510),verified,FOODON_03309779,red kidney bean,FOODON_00002510,burrito
+C60,G231,SR Legacy (FDC 173278) + FoodOn (FOODON_00002510),verified,FOODON_00001282,beef (ground),FOODON_00002510,burrito
+C60,F40,SR Legacy (FDC 173278) + FoodOn (FOODON_00002510),verified,FOODON_00001027,cheddar cheese food product,FOODON_00002510,burrito
+C60,G222,SR Legacy (FDC 173278) flour tortilla wheat base (ensures FoodOn wheat/coeliac subsumption),verified,FOODON_00001210,wheat flour food product,FOODON_00002510,burrito

@@ -1,0 +1,79 @@
+{
+  "tier": "T2",
+  "sex": "M",
+  "age": 55,
+  "weight_kg": 66,
+  "life_state": "",
+  "kcal_min": 2300,
+  "kcal_max": 2500,
+  "conditions": [],
+  "allergies": [
+    "wheat"
+  ],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Sunflower seeds",
+    "Salisbury steak with gravy (frozen)",
+    "Lentil soup (French lentil)",
+    "Soy milk (unsweetened)",
+    "Fried rice (no meat)",
+    "Spinach (raw)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Lentil soup (French lentil)",
+      "Sunflower seeds",
+      "Soy milk (unsweetened)",
+      "Spinach (raw)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Salisbury steak with gravy (frozen)",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen wheat (allergy) via ingredient Wheat flour, white (industrial), 10% protein, unbleached, enriched (G222)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:wheat",
+          "HAS_ALLERGEN(inv)",
+          "Food:G222",
+          "HAS_INGREDIENT(inv)",
+          "Food:C58"
+        ]
+      },
+      {
+        "food": "Fried rice (no meat)",
+        "families": [
+          "allergy"
+        ],
+        "reason": "allergen wheat (allergy) via ingredient Soy sauce (soy and wheat, shoyu) (G227)",
+        "path": [
+          "User",
+          "HAS_ALLERGY",
+          "Allergen:wheat",
+          "HAS_ALLERGEN(inv)",
+          "Food:G227",
+          "HAS_INGREDIENT(inv)",
+          "Food:C29"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "allergen:wheat",
+    "covers": [
+      "wheat",
+      "M_51_70"
+    ],
+    "stage": "M_51_70"
+  },
+  "id": "v6_032_T2"
+}

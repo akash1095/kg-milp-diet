@@ -1,43 +1,89 @@
 stage_id,nutrient_id,rda,ul,source,status
-F_19_50,protein_g,46,,NIH DRI (RDA),approximate
-F_19_50,fiber_g,25,,NIH DRI (AI),approximate
-F_19_50,calcium_mg,1000,2500,NIH DRI,approximate
-F_19_50,iron_mg,18,45,NIH DRI,approximate
-F_19_50,potassium_mg,2600,,NIH DRI 2019 (AI),approximate
-F_19_50,vitamin_k_ug,90,,NIH DRI (AI),approximate
-F_19_50,sodium_mg,,2300,NIH DRI 2019 (CDRR),approximate
-F_51_70,protein_g,46,,NIH DRI (RDA),approximate
-F_51_70,fiber_g,21,,NIH DRI (AI),approximate
-F_51_70,calcium_mg,1200,2000,NIH DRI,approximate
-F_51_70,iron_mg,8,45,NIH DRI,approximate
-F_51_70,potassium_mg,2600,,NIH DRI 2019 (AI),approximate
-F_51_70,vitamin_k_ug,90,,NIH DRI (AI),approximate
-F_51_70,sodium_mg,,2300,NIH DRI 2019 (CDRR),approximate
-F_71_plus,protein_g,46,,NIH DRI (RDA),approximate
-F_71_plus,fiber_g,21,,NIH DRI (AI),approximate
-F_71_plus,calcium_mg,1200,2000,NIH DRI,approximate
-F_71_plus,iron_mg,8,45,NIH DRI,approximate
-F_71_plus,potassium_mg,2600,,NIH DRI 2019 (AI),approximate
-F_71_plus,vitamin_k_ug,90,,NIH DRI (AI),approximate
-F_71_plus,sodium_mg,,2300,NIH DRI 2019 (CDRR),approximate
-M_19_50,protein_g,56,,NIH DRI (RDA),approximate
-M_19_50,fiber_g,38,,NIH DRI (AI),approximate
-M_19_50,calcium_mg,1000,2500,NIH DRI,approximate
-M_19_50,iron_mg,8,45,NIH DRI,approximate
-M_19_50,potassium_mg,3400,,NIH DRI 2019 (AI),approximate
-M_19_50,vitamin_k_ug,120,,NIH DRI (AI),approximate
-M_19_50,sodium_mg,,2300,NIH DRI 2019 (CDRR),approximate
-M_51_70,protein_g,56,,NIH DRI (RDA),approximate
-M_51_70,fiber_g,30,,NIH DRI (AI),approximate
-M_51_70,calcium_mg,1000,2000,NIH DRI,approximate
-M_51_70,iron_mg,8,45,NIH DRI,approximate
-M_51_70,potassium_mg,3400,,NIH DRI 2019 (AI),approximate
-M_51_70,vitamin_k_ug,120,,NIH DRI (AI),approximate
-M_51_70,sodium_mg,,2300,NIH DRI 2019 (CDRR),approximate
-M_71_plus,protein_g,56,,NIH DRI (RDA),approximate
-M_71_plus,fiber_g,30,,NIH DRI (AI),approximate
-M_71_plus,calcium_mg,1200,2000,NIH DRI,approximate
-M_71_plus,iron_mg,8,45,NIH DRI,approximate
-M_71_plus,potassium_mg,3400,,NIH DRI 2019 (AI),approximate
-M_71_plus,vitamin_k_ug,120,,NIH DRI (AI),approximate
-M_71_plus,sodium_mg,,2300,NIH DRI 2019 (CDRR),approximate
+F_19_50,protein_g,46,,IOM 2005 DRI for Macronutrients (RDA),verified-DRI
+F_19_50,carbs_g,130,,IOM 2005 DRI for Macronutrients (RDA),verified-DRI
+F_19_50,fiber_g,25,,IOM 2005 DRI for Macronutrients (AI),verified-DRI
+F_19_50,sodium_mg,1500,2300,"NASEM 2019 DRI for Sodium and Potassium (AI, CDRR)",verified-DRI
+F_19_50,potassium_mg,2600,,NASEM 2019 DRI for Sodium and Potassium (AI),verified-DRI
+F_19_50,phosphorus_mg,700,4000,"IOM 1997 DRI (RDA, UL)",verified-DRI
+F_19_50,calcium_mg,1000,2500,"IOM 2011 DRI for Calcium and Vitamin D (RDA, UL)",verified-DRI
+F_19_50,iron_mg,18,45,"IOM 2001 DRI (RDA, UL)",verified-DRI
+F_19_50,vitamin_k_ug,90,,IOM 2001 DRI (AI),verified-DRI
+F_19_50,vitamin_d_ug,15,100,"IOM 2011 DRI for Calcium and Vitamin D (RDA, UL)",confirmed-ODS
+F_19_50,zinc_mg,8,40,"IOM 2001 DRI (RDA, UL)",verified-DRI
+F_51_70,protein_g,46,,IOM 2005 DRI for Macronutrients (RDA),verified-DRI
+F_51_70,carbs_g,130,,IOM 2005 DRI for Macronutrients (RDA),verified-DRI
+F_51_70,fiber_g,21,,IOM 2005 DRI for Macronutrients (AI),verified-DRI
+F_51_70,sodium_mg,1500,2300,"NASEM 2019 DRI for Sodium and Potassium (AI, CDRR)",verified-DRI
+F_51_70,potassium_mg,2600,,NASEM 2019 DRI for Sodium and Potassium (AI),verified-DRI
+F_51_70,phosphorus_mg,700,4000,"IOM 1997 DRI (RDA, UL)",verified-DRI
+F_51_70,calcium_mg,1200,2000,"IOM 2011 DRI for Calcium and Vitamin D (RDA, UL)",verified-DRI
+F_51_70,iron_mg,8,45,"IOM 2001 DRI (RDA, UL)",verified-DRI
+F_51_70,vitamin_k_ug,90,,IOM 2001 DRI (AI),verified-DRI
+F_51_70,vitamin_d_ug,15,100,"IOM 2011 DRI for Calcium and Vitamin D (RDA, UL)",confirmed-ODS
+F_51_70,zinc_mg,8,40,"IOM 2001 DRI (RDA, UL)",verified-DRI
+F_71_plus,protein_g,46,,IOM 2005 DRI for Macronutrients (RDA),verified-DRI
+F_71_plus,carbs_g,130,,IOM 2005 DRI for Macronutrients (RDA),verified-DRI
+F_71_plus,fiber_g,21,,IOM 2005 DRI for Macronutrients (AI),verified-DRI
+F_71_plus,sodium_mg,1500,2300,"NASEM 2019 DRI for Sodium and Potassium (AI, CDRR)",verified-DRI
+F_71_plus,potassium_mg,2600,,NASEM 2019 DRI for Sodium and Potassium (AI),verified-DRI
+F_71_plus,phosphorus_mg,700,3000,"IOM 1997 DRI (RDA, UL)",verified-DRI
+F_71_plus,calcium_mg,1200,2000,"IOM 2011 DRI for Calcium and Vitamin D (RDA, UL)",verified-DRI
+F_71_plus,iron_mg,8,45,"IOM 2001 DRI (RDA, UL)",verified-DRI
+F_71_plus,vitamin_k_ug,90,,IOM 2001 DRI (AI),verified-DRI
+F_71_plus,vitamin_d_ug,20,100,"IOM 2011 DRI for Calcium and Vitamin D (RDA, UL)",confirmed-ODS
+F_71_plus,zinc_mg,8,40,"IOM 2001 DRI (RDA, UL)",verified-DRI
+M_19_50,protein_g,56,,IOM 2005 DRI for Macronutrients (RDA),verified-DRI
+M_19_50,carbs_g,130,,IOM 2005 DRI for Macronutrients (RDA),verified-DRI
+M_19_50,fiber_g,38,,IOM 2005 DRI for Macronutrients (AI),verified-DRI
+M_19_50,sodium_mg,1500,2300,"NASEM 2019 DRI for Sodium and Potassium (AI, CDRR)",verified-DRI
+M_19_50,potassium_mg,3400,,NASEM 2019 DRI for Sodium and Potassium (AI),verified-DRI
+M_19_50,phosphorus_mg,700,4000,"IOM 1997 DRI (RDA, UL)",verified-DRI
+M_19_50,calcium_mg,1000,2500,"IOM 2011 DRI for Calcium and Vitamin D (RDA, UL)",verified-DRI
+M_19_50,iron_mg,8,45,"IOM 2001 DRI (RDA, UL)",verified-DRI
+M_19_50,vitamin_k_ug,120,,IOM 2001 DRI (AI),verified-DRI
+M_19_50,vitamin_d_ug,15,100,"IOM 2011 DRI for Calcium and Vitamin D (RDA, UL)",confirmed-ODS
+M_19_50,zinc_mg,11,40,"IOM 2001 DRI (RDA, UL)",verified-DRI
+M_51_70,protein_g,56,,IOM 2005 DRI for Macronutrients (RDA),verified-DRI
+M_51_70,carbs_g,130,,IOM 2005 DRI for Macronutrients (RDA),verified-DRI
+M_51_70,fiber_g,30,,IOM 2005 DRI for Macronutrients (AI),verified-DRI
+M_51_70,sodium_mg,1500,2300,"NASEM 2019 DRI for Sodium and Potassium (AI, CDRR)",verified-DRI
+M_51_70,potassium_mg,3400,,NASEM 2019 DRI for Sodium and Potassium (AI),verified-DRI
+M_51_70,phosphorus_mg,700,4000,"IOM 1997 DRI (RDA, UL)",verified-DRI
+M_51_70,calcium_mg,1000,2000,"IOM 2011 DRI for Calcium and Vitamin D (RDA, UL)",verified-DRI
+M_51_70,iron_mg,8,45,"IOM 2001 DRI (RDA, UL)",verified-DRI
+M_51_70,vitamin_k_ug,120,,IOM 2001 DRI (AI),verified-DRI
+M_51_70,vitamin_d_ug,15,100,"IOM 2011 DRI for Calcium and Vitamin D (RDA, UL)",confirmed-ODS
+M_51_70,zinc_mg,11,40,"IOM 2001 DRI (RDA, UL)",verified-DRI
+M_71_plus,protein_g,56,,IOM 2005 DRI for Macronutrients (RDA),verified-DRI
+M_71_plus,carbs_g,130,,IOM 2005 DRI for Macronutrients (RDA),verified-DRI
+M_71_plus,fiber_g,30,,IOM 2005 DRI for Macronutrients (AI),verified-DRI
+M_71_plus,sodium_mg,1500,2300,"NASEM 2019 DRI for Sodium and Potassium (AI, CDRR)",verified-DRI
+M_71_plus,potassium_mg,3400,,NASEM 2019 DRI for Sodium and Potassium (AI),verified-DRI
+M_71_plus,phosphorus_mg,700,3000,"IOM 1997 DRI (RDA, UL)",verified-DRI
+M_71_plus,calcium_mg,1200,2000,"IOM 2011 DRI for Calcium and Vitamin D (RDA, UL)",verified-DRI
+M_71_plus,iron_mg,8,45,"IOM 2001 DRI (RDA, UL)",verified-DRI
+M_71_plus,vitamin_k_ug,120,,IOM 2001 DRI (AI),verified-DRI
+M_71_plus,vitamin_d_ug,20,100,"IOM 2011 DRI for Calcium and Vitamin D (RDA, UL)",confirmed-ODS
+M_71_plus,zinc_mg,11,40,"IOM 2001 DRI (RDA, UL)",verified-DRI
+F_pregnant_19_50,protein_g,71,,IOM 2005 DRI for Macronutrients (RDA),verified-DRI
+F_pregnant_19_50,carbs_g,175,,IOM 2005 DRI for Macronutrients (RDA),verified-DRI
+F_pregnant_19_50,fiber_g,28,,IOM 2005 DRI for Macronutrients (AI),verified-DRI
+F_pregnant_19_50,sodium_mg,1500,2300,"NASEM 2019 DRI for Sodium and Potassium (AI, CDRR)",verified-DRI
+F_pregnant_19_50,potassium_mg,2900,,NASEM 2019 DRI for Sodium and Potassium (AI),verified-DRI
+F_pregnant_19_50,phosphorus_mg,700,3500,"IOM 1997 DRI (RDA, UL)",verified-DRI
+F_pregnant_19_50,calcium_mg,1000,2500,"IOM 2011 DRI for Calcium and Vitamin D (RDA, UL)",verified-DRI
+F_pregnant_19_50,iron_mg,27,45,"IOM 2001 DRI (RDA, UL)",verified-DRI
+F_pregnant_19_50,vitamin_k_ug,90,,IOM 2001 DRI (AI),verified-DRI
+F_pregnant_19_50,vitamin_d_ug,15,100,"IOM 2011 DRI for Calcium and Vitamin D (RDA, UL)",confirmed-ODS
+F_pregnant_19_50,zinc_mg,11,40,"IOM 2001 DRI (RDA, UL)",verified-DRI
+F_lactating_19_50,protein_g,71,,IOM 2005 DRI for Macronutrients (RDA),verified-DRI
+F_lactating_19_50,carbs_g,210,,IOM 2005 DRI for Macronutrients (RDA),verified-DRI
+F_lactating_19_50,fiber_g,29,,IOM 2005 DRI for Macronutrients (AI),verified-DRI
+F_lactating_19_50,sodium_mg,1500,2300,"NASEM 2019 DRI for Sodium and Potassium (AI, CDRR)",verified-DRI
+F_lactating_19_50,potassium_mg,2800,,NASEM 2019 DRI for Sodium and Potassium (AI),verified-DRI
+F_lactating_19_50,phosphorus_mg,700,4000,"IOM 1997 DRI (RDA, UL)",verified-DRI
+F_lactating_19_50,calcium_mg,1000,2500,"IOM 2011 DRI for Calcium and Vitamin D (RDA, UL)",verified-DRI
+F_lactating_19_50,iron_mg,9,45,"IOM 2001 DRI (RDA, UL)",verified-DRI
+F_lactating_19_50,vitamin_k_ug,90,,IOM 2001 DRI (AI),verified-DRI
+F_lactating_19_50,vitamin_d_ug,15,100,"IOM 2011 DRI for Calcium and Vitamin D (RDA, UL)",confirmed-ODS
+F_lactating_19_50,zinc_mg,12,40,"IOM 2001 DRI (RDA, UL)",verified-DRI

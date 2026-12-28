@@ -1,0 +1,24 @@
+% =====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% =====================================================================
+
+A knowledge graph can decide which constraints an optimisation
+instance receives, provided that the applicability of each rule depends
+only on the instance. Under that condition the rules compile into a
+linear model that any exact solver accepts, class and ingredient
+closure turns one rule into every exclusion it implies, and the
+statements behind the rows make an infeasible model repairable by
+relaxing a minimum set of recommendations. In a case study on diet
+planning for people with several chronic conditions, the compiled
+models broke none of the rules of a cited gold reference on
+\rNFull{} rule-feasible profiles, whereas \rSvrNoClos{}\% of plans did
+so without closure and \rSvrNoCond{}\% when an exception that loosens a
+bound was ignored. The repair returned a minimum correction set for
+every conflict it decided, including disagreements between two
+guidelines. HiGHS, CBC and
+CP-SAT gave plans of the same safety from the same compiled models.
+Whether the mechanisms carry over to a second domain, and whether the
+plans would satisfy dietitians and patients, remains to be tested: the
+first needs a gold reference for that domain, the second a blinded
+comparison with plans written by dietitians.

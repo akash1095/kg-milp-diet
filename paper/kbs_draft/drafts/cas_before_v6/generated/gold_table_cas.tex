@@ -1,0 +1,52 @@
+\begin{table*}[tbp]
+\centering
+\caption{Gold reference rows, combining step and verification status.\label{tab:gold}}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.235\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}l@{}}
+\toprule ID & Scope & Rule & Source, version, statement & Step & Verified \\ \midrule
+GEN-Na & general & sodium\_mg max 2300 mg per\_day & DRI (Sodium and Potassium 2019; Calcium and Vitamin D 2011); Table 2: sodium CDRR, adults 14+ (DRI Sodium and Potassium 2019) & 1 general value & yes \\
+T2D-Na & t2dm & sodium\_mg max 2300 mg per\_day & ADA (2026, Section 5); Rec. 5.20 & 2 disease-specific & yes \\
+T2D-Fib & t2dm & fiber\_g min 14 g per\_1000kcal & ADA (2026, Section 5); Rec. 5.24 & 2 disease-specific & yes \\
+T2D-SFA & t2dm & sat\_fat\_g advice & ADA (2026, Section 5); Rec. 5.31 & 2 no number -$>$ advice & yes \\
+HTN-Na & hypertension & sodium\_mg max 2300 mg per\_day & AHA/ACC blood pressure (2025); Rec. 5.2.2 (sodium) & 2 disease-specific & yes \\
+HTN-Na-ideal & hypertension & sodium\_mg advice 1500 mg per\_day & AHA/ACC blood pressure (2025); Lifestyle: sodium (ideal) & 2 recorded, not enforced (added salt not modelled) & yes \\
+HTN-K & hypertension & potassium\_mg min 3500 mg per\_day & AHA/ACC blood pressure (2025); Rec. 5.2.2 (potassium); top take-home message: dietary potassium 3,500 to 5,000 mg/d & 2 disease-specific & yes \\
+CKD-Pro & ckd3 & protein\_g range 0.55-0.60 g per\_kg & KDOQI (2020 update); Guideline 3.0.1 (CKD 3-5, metabolically stable, without diabetes) & 2 disease-specific & values-confirmed \\
+CKD-Pro-alt & ckd3 & protein\_g alternative 0.8 g per\_kg & KDIGO (2024); Rec. 3.3.1.1 & equal-rank disagreement, recorded and flagged & values-confirmed \\
+CKD-Na & ckd3 & sodium\_mg max 2300 mg per\_day & KDOQI (2020 update); Guideline 6.5.1 & 2 disease-specific & values-confirmed \\
+CKD-Na-alt & ckd3 & sodium\_mg alternative 2000 mg per\_day & KDIGO (2024); Sodium intake $<$2 g/day ($<$90 mmol/day; $<$5 g salt) in adults with CKD (2C) & alternative: recorded, not enforced (KDOQI 2300 mg is the main CKD source) & secondary \\
+CKD-K & ckd3 & potassium\_mg advice & KDOQI (2020 update); Guideline 6.4.1 & 2 no number -$>$ advice & values-confirmed \\
+CKD-P & ckd3 & phosphorus\_mg advice & KDOQI (2020 update); Guideline 6.3.1 & 2 no number -$>$ advice & values-confirmed \\
+LIP-SFA & dyslipidaemia & sat\_fat\_g max 6 pct pct\_kcal & AHA/ACC lifestyle (2013); LDL-C lowering recommendation 2 (NHLBI grade A; COR I, LOE A); the 2026 dyslipidaemia guideline, Rec. 4.1.2.1, gives no number & 2 disease-specific (newest source has no number; older numeric source used) & values-confirmed \\
+LIP-2026 & dyslipidaemia & sat\_fat\_g advice & ACC/AHA dyslipidaemia (2026); Rec. 4.1.2.1 (COR 1, B-NR) & 2 no number -$>$ advice & secondary \\
+OST-Ca-F51 & osteoporosis & calcium\_mg min 1200 mg per\_day (sex=F; age$>$=51) & BHOF (2022); Universal recommendations: calcium & 2 disease-specific & values-confirmed \\
+OST-Ca-M71 & osteoporosis & calcium\_mg min 1200 mg per\_day (sex=M; age$>$=71) & BHOF (2022); Universal recommendations: calcium & 2 disease-specific & values-confirmed \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[tbp]
+\centering
+\caption{Gold reference rows (continued).}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.235\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}l@{}}
+\toprule ID & Scope & Rule & Source, version, statement & Step & Verified \\ \midrule
+OST-Ca-M50 & osteoporosis & calcium\_mg min 1000 mg per\_day (sex=M; age$>$=50; age$<$=70) & BHOF (2022); Universal recommendations: calcium & 2 disease-specific & values-confirmed \\
+OST-Ca-young & osteoporosis & calcium\_mg min 1000 mg per\_day (age$<$=50; not(sex=M; age$>$=50)) & NASEM/IOM Dietary Reference Intakes for Calcium and Vitamin D (2011); BHOF covers adults 50+; younger adults: calcium RDA 1000 mg (general value) & 1 general value fills a gap in the disease source & values-confirmed \\
+OST-VitD & osteoporosis & vitamin\_d\_ug advice 20-25 ug per\_day & BHOF (2022); Universal recommendations: vitamin D (supplement) & 2 supplement, not a food constraint -$>$ advice & values-confirmed \\
+CEL-X & coeliac & foods exclude wheat|barley|rye & ACG coeliac (2023); Management: definition of CD (gluten in wheat, barley and rye); GFD requires strict lifelong avoidance & 2 exclusion (FoodOn classes, ingredient closure) & yes \\
+CEL-Oats & coeliac & foods advice & ACG coeliac (2023); Recommendation 5 (strong recommendation, moderate quality of evidence) & 2 advice & yes \\
+HF-Na & heart\_failure & sodium\_mg advice & AHA/ACC/HFSA heart failure (2022); Dietary sodium (no number) & 2 no number -$>$ advice & values-confirmed \\
+GOUT-Pur & gout & purine\_mg advice & ACR gout (2020); Lifestyle (no number) & 2 no number -$>$ advice & values-confirmed \\
+WAR-VitK & drug:warfarin & vitamin\_k\_ug advice & NIH vitamin K fact sheet (consumer fact sheet, accessed 2026-12); Interactions with medications: warfarin & 2 no number -$>$ advice (by decision) & yes \\
+CKD+T2D-Pro & ckd3 + t2dm & protein\_g range 0.6-0.8 g per\_kg; replaces CKD-Pro & KDOQI (2020 update); Guideline 3.0.2 (CKD 3-5 with diabetes) & 3 combination override & values-confirmed \\
+CKD+T2D-Pro-target & ckd3 + t2dm & protein\_g target 0.8 g per\_kg & ADA (2026, Section 11 (recommendation text as in 2025, Rec. 11.7)); Rec. 11.8 (2025 text; 2026 not yet checked) & 3 goal inside the combination range (not a hard limit) & values-confirmed \\
+HTN+CKD-K & hypertension + ckd3 & potassium\_mg none; replaces HTN-K & AHA/ACC blood pressure (2025); Rec. 5.2.2: exception for CKD or drugs that reduce potassium excretion & 3 combination override (removes the floor) & yes \\
+CKD+T2D-Pro-alt & ckd3 + t2dm & protein\_g alternative 0.8 g per\_kg & KDIGO diabetes and CKD (2026); KDIGO 2026 diabetes and CKD guideline (conference slides) & equal-rank disagreement with KDOQI 2020, recorded and flagged & secondary \\
+CKD+T2D-Na-alt & ckd3 + t2dm & sodium\_mg alternative 2000 mg per\_day & KDIGO diabetes and CKD (2026); KDIGO 2026 diabetes and CKD guideline (conference slides) & equal-rank disagreement with KDOQI 2020, recorded and flagged & secondary \\
+CKD-Ca & ckd3 & calcium\_mg range 800-1000 mg per\_day & KDOQI (2020 update); Guideline 6.2.1: adults with CKD 3-4 not taking active vitamin D analogues (statement number to check) & 2 disease-specific & values-confirmed \\
+CKD+DIAL-Pro & ckd3 + dialysis & protein\_g range 1.0-1.2 g per\_kg; replaces CKD-Pro|CKD+T2D-Pro|CKD+T2D-Pro-target|CKD-Ca & KDOQI (2020 update); Guideline 3 (protein amount): adults with CKD 5D on maintenance haemodialysis or peritoneal dialysis, metabolically stable, with or without diabetes (statement numbers to check) & 3 combination override (dialysis replaces the CKD 3-5 protein range and the calcium range) & values-confirmed \\
+CKD+OST-Ca & ckd3 + osteoporosis & calcium\_mg conflict  mg per\_day & KDOQI 6.2.1 and BHOF (2020 and 2022); CKD calcium ceiling 1000 mg/day against the osteoporosis floor of 1200 mg/day (women 51+, men 71+) & equal-rank disagreement, recorded and flagged: no combined value; profiles where the floor exceeds the ceiling are expected infeasible and either statement may be relaxed & derived \\
+\bottomrule
+\end{tabular}
+\end{table*}

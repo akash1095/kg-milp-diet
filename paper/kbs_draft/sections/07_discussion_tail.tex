@@ -1,0 +1,105 @@
+\subsection{Methodological choices}
+\label{sec:d-choices}
+
+Four choices shape the method and its results. First, applicability is
+resolved before the model is built (\cref{def:instance-only}). This
+keeps the model linear and small and lets every back end receive the
+same rows. It excludes, however, rules whose applicability depends on the
+plan, such as a limit that holds only when a particular food is chosen;
+those would need indicator constraints and would tie the method to
+solvers that support them. Second, the merge of bounds is a
+conjunction. Precedence between sources is expressed only through
+\emph{only if} and \emph{except if} conditions written next to the
+rule. Every precedence decision is then inspectable, but the
+burden of stating exceptions falls on whoever curates the KG; a missing
+exception does not cause a silent override, it causes a conflict that
+the repair then reports. Third, the repair relaxes statement groups
+rather than rows. A clinician reasons about recommendations, not about
+the rows that encode them, and one recommendation such as a protein
+range produces two rows; relaxing the group can, however, give a
+larger relaxation than a row-level repair would. Fourth, CP-SAT
+receives conservatively rounded rows. Soundness then holds for CP-SAT
+by \cref{prop:scaling}, at the cost of a feasible region that can be
+marginally smaller than the one the MILP solvers see.
+
+\subsection{Generality beyond diet planning}
+\label{sec:d-general}
+
+Every mapping rule has a domain-free form (\cref{tab:generic}); only
+the vocabulary is specific to diet. Staff rostering illustrates the
+transfer. Roles form a class hierarchy, so a restriction on a role
+reaches every sub-role through the same closure as an allergen.
+Rest rules
+that apply only after night shifts or only to staff under 18 are
+bound rules with \emph{only if} conditions on instance attributes.
+Contracted hours form two-sided ranges from one statement, and a
+demand that conflicts with a rest rule is a conflict between a request
+and a source statement, which the statement-level repair addresses.
+The sketch is an argument, not evidence. A second domain with its own
+gold reference would be needed to show that the mechanisms matter
+outside diet, and rostering rules that depend on the schedule itself,
+such as limits on consecutive shifts, would fall outside
+\cref{def:instance-only}.
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+The profiles are synthetic and adversarial. The generator chose
+preferences so that preferences pull towards forbidden foods, which raises the
+violation rates of the ablations above what real requests would
+produce; the size of each ablation effect therefore reflects the
+benchmark design, while its direction reflects the mechanism. Profiles
+drawn from survey data would be the next test.
+
+The gold reference was written for this study, and its combining
+procedure resembles the applicability semantics of the KG. Agreement
+between compiled rules and gold therefore shows faithful compilation
+of a cited reference, not clinical correctness, and the reference
+shares any misreading of a guideline that both encodings make. Only
+\rGoldVerified{} of its \rGoldRows{} rows have been checked against the
+full source text so far. Several readings remain open. The saturated fat
+limit for dyslipidaemia comes from a 2013 guideline because the 2026
+guideline gives no number. KDOQI states protein per kilogram of ideal
+body weight, whereas the model uses actual weight. KDIGO documents
+give different protein and sodium figures for CKD. An encoding by a
+dietitian blind to the KG, with an agreement statistic, would address
+the first two points.
+
+The rule base is small: eight conditions, one treatment status, two
+drugs and three diet patterns, with sixteen rules that carry numbers
+from twelve source statements. The KDOQI statement numbers for the
+calcium range and for protein on dialysis are taken from secondary
+sources and await a check against the full guideline. The calcium
+range applies only without active vitamin~D analogues, which the KG
+does not model, and dialysis is treated as metabolically stable
+maintenance dialysis of either kind. Plans cover one day, use whole servings of fixed
+size, and represent acceptability only through preferences, slots and
+substitutes. The food pool has 77 items; 32 nutrient values are
+imputed, and the ingredient lists of the composite foods and the
+FoodOn mappings were written for this study and await verification.
+Food prices come from USDA data whose release is still to be
+documented \TODO{exact USDA price source and year}, so cost
+figures compare systems with each other but say nothing about the
+price of a real diet. Added salt is not modelled, so
+food-based sodium understates real intake, and vitamin~D adequacy is assessed from food alone although
+the osteoporosis guideline expects supplements.
+
+This study does not show that the plans are acceptable to patients,
+that dietitians would approve them, or that following them improves
+any clinical outcome. A blinded comparison with dietitian-written plans
+would be needed for the first two claims and a prospective study for
+the third.
+
+\subsection{Implications}
+\label{sec:d-implications}
+
+For knowledge-based systems that feed an optimiser, the results
+suggest keeping the decision about which constraints exist in an
+inspectable knowledge structure, compiling it before solving, and
+treating the solver as a replaceable component. Because bound
+conflicts do not depend on the data (\cref{prop:conflict}), a rule base can be
+checked for them when it is assembled, before any instance is solved.
+Three extensions follow directly: the open readings of the gold
+reference, a second domain with its own
+reference, and planning over several days, where variety constraints
+couple the days and some rules may depend on the plan itself.

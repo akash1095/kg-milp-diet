@@ -1,0 +1,77 @@
+{
+  "tier": "T2",
+  "sex": "M",
+  "age": 26,
+  "weight_kg": 91,
+  "life_state": "",
+  "kcal_min": 3100,
+  "kcal_max": 3300,
+  "conditions": [],
+  "allergies": [],
+  "diets": [
+    "jain"
+  ],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Black beans (cooked)",
+    "Soy milk (unsweetened)",
+    "Split pea soup (canned)",
+    "Egg roll (vegetable)"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Soy milk (unsweetened)",
+      "Black beans (cooked)"
+    ],
+    "hidden_preferences": [
+      {
+        "food": "Egg roll (vegetable)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class root_vegetable (diet) via ingredient Carrot (raw) (F22)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:jain",
+          "FORBIDS",
+          "IS_A(inv)",
+          "Food:F22",
+          "HAS_INGREDIENT(inv)",
+          "Food:C57"
+        ]
+      },
+      {
+        "food": "Split pea soup (canned)",
+        "families": [
+          "diet"
+        ],
+        "reason": "class root_vegetable (diet) via ingredient Carrot (raw) (F22)",
+        "path": [
+          "User",
+          "FOLLOWS",
+          "DietPattern:jain",
+          "FORBIDS",
+          "IS_A(inv)",
+          "Food:F22",
+          "HAS_INGREDIENT(inv)",
+          "Food:C24"
+        ]
+      }
+    ],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "diet:jain",
+    "covers": [
+      "jain",
+      "M_19_50"
+    ],
+    "stage": "M_19_50"
+  },
+  "id": "v6_020_T2"
+}

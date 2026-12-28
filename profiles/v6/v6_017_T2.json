@@ -1,0 +1,44 @@
+{
+  "tier": "T2",
+  "sex": "F",
+  "age": 43,
+  "weight_kg": 58,
+  "life_state": "",
+  "kcal_min": 1900,
+  "kcal_max": 2100,
+  "conditions": [
+    "osteoporosis"
+  ],
+  "allergies": [],
+  "diets": [],
+  "drugs": [],
+  "nutrient_bounds": {},
+  "objective": "nutrition",
+  "preferred_foods": [
+    "Orange",
+    "Soy milk (unsweetened)",
+    "Quinoa (cooked)",
+    "Cheddar cheese"
+  ],
+  "query": "",
+  "expect_infeasible": false,
+  "infeasible_level": "",
+  "meta": {
+    "ordinary_preferences": [
+      "Soy milk (unsweetened)",
+      "Orange",
+      "Cheddar cheese",
+      "Quinoa (cooked)"
+    ],
+    "hidden_preferences": [],
+    "expected_mcs": [],
+    "mcs_size": null,
+    "design_cell": "condition:osteoporosis",
+    "covers": [
+      "osteoporosis",
+      "F_19_50"
+    ],
+    "stage": "F_19_50"
+  },
+  "id": "v6_017_T2"
+}

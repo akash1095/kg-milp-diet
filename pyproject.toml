@@ -6,15 +6,21 @@ authors = [
     {name = "akash"}
 ]
 readme = "README.md"
-requires-python = ">=3.14,<3.15"
+requires-python = ">=3.13,<3.14"
 dependencies = [
-    "pulp>=2.8,<4.0",
-    "highspy>=1.7",
+    "pulp>=2.8,<3.0",      # PuLP 2.x ships the CBC binary; PuLP 3 does not (needed for --solver cbc)
     "neo4j>=5.20",
+    "ortools>=9.10",       # CP-SAT back end
+    "highspy==1.12.0",     # pulp's pulp.HiGHS backend; pinned to match ortools' bundled HiGHS 1.12.0 (ABI)
+    "scipy>=1.11",         # exact McNemar, Wilcoxon (src/kgdiet/stats.py)
+    "matplotlib>=3.8",     # scripts/make_figures.py
+    "rdflib (>=7.6.0,<8.0.0)",
+    "tqdm (>=4.70.1,<5.0.0)",
 ]
 
 [project.optional-dependencies]
 llm = ["anthropic"]
+data = ["rdflib>=7"]       # only to rebuild data/gold/foodon_closure.csv from the FoodOn OWL file
 
 [project.scripts]
 kgdiet = "kgdiet.cli:main"
@@ -28,6 +34,10 @@ packages = [{ include = "kgdiet", from = "src" }]
 
 [tool.poetry.group.dev.dependencies]
 pytest = "*"
+
+
+[tool.poetry.group.paper.dependencies]
+matplotlib = "^3.11.2"
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

@@ -1,0 +1,148 @@
+% =====================================================================
+\section{Case study: multimorbid diet planning}
+\label{sec:case}
+% =====================================================================
+
+\subsection{Knowledge graph}
+\label{sec:c-kg}
+
+\pid{5.1.1}The case-study KG follows the schema of \cref{fig:schema}.
+It holds 77 foods: 58 single-ingredient foods and 19 composite foods.
+The composite foods are linked to single-ingredient foods by 54 edges of type \rel{HAS\_INGREDIENT}.
+Each food has a serving size, a maximum number of daily servings, a price per 100\,g, the meal slots it suits and one class in a 28-node taxonomy; the allergen taxonomy has five top-level allergens (peanut, tree nut, milk, egg and fish) with seven subclasses.
+Fourteen properties are quantified per food (energy, protein, carbohydrate, total fat, saturated fat, fibre, total sugars, sodium, potassium, phosphorus, calcium, iron, vitamin~K and vitamin~D).
+Of the 1078 values, 1046 come from the USDA FoodData Central SR Legacy release 2018-04~\citep{USDA2018SRLegacy}, matched by record identifier; 32 are not reported there and were imputed, mostly as zero for composite foods, and each imputed value is marked in a provenance table.
+Prices of the composite foods and of five ingredient foods are derived, not observed.
+The ingredient lists of the composite foods were written from the SR Legacy food descriptions and typical recipes and are marked for verification.
+Recommended intakes and upper intake levels for six adult groups follow the Dietary Reference Intakes (DRI)~\citep{IOM2006DRI,IOM2011VitD,NASEM2019SodiumPotassium}.
+The instance is not stored in the KG; its specification is joined to KG nodes at query time.
+
+\begin{figure*}[tbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig_schema}
+\caption{Schema of the case-study KG; edge properties in braces.}
+\label{fig:schema}
+\end{figure*}
+
+\pid{5.1.2}The rule base covers eight conditions, one treatment status (maintenance dialysis), two drugs and three diet patterns (\cref{tab:rulebase}).
+Its sources form a single United States frame: the Standards of Care in Diabetes 2026 of the American Diabetes Association~\citep{ADA2026Sec5,ADA2026Sec11}, the 2025 high blood pressure guideline of the American Heart Association and American College of Cardiology~\citep{Jones2025AHA}, the Kidney Disease Outcomes Quality Initiative (KDOQI) 2020 guideline on nutrition in CKD~\citep{Ikizler2020KDOQI}, the 2013 lifestyle guideline for cardiovascular risk~\citep{Eckel2014Lifestyle}, the 2022 osteoporosis guide of the Bone Health and Osteoporosis Foundation~\citep{LeBoff2022BHOF}, the 2023 coeliac disease guideline of the American College of Gastroenterology~\citep{RubioTapia2023ACG}, the 2022 heart failure guideline~\citep{Heidenreich2022HF}, the 2020 gout guideline~\citep{FitzGerald2020Gout}, a phenelzine product label~\citep{FDAPhenelzineLabel} and the vitamin~K fact sheet of the National Institutes of Health~\citep{NIHODSVitaminK}.
+Diet patterns follow published definitions: vegan and vegetarian patterns as defined in a 2025 position paper~\citep{Raj2025AND}, and the Jain pattern as a lacto-vegetarian diet without eggs or root vegetables~\citep{Dundas2002Jains}.
+
+\pid{5.1.3}Four decisions shape the rule base.
+Sodium is capped at 2300\,mg/day for every instance; the ideal of 1500\,mg/day for hypertension is recorded as advice because added salt is not modelled.
+KDOQI separates protein advice for CKD stages 3 to 5 without dialysis from advice for people on maintenance dialysis, so dialysis is recorded as a treatment status that occurs together with CKD.
+The CKD protein ranges carry \emph{except if dialysis}, and dialysis owns its own range of 1.0 to 1.2\,g/kg.
+Diabetes also widens the CKD protein range, but the two ranges overlap; the dialysis range does not overlap the range it replaces, so a planner that ignores the exception has no feasible plan.
+For CKD with type~2 diabetes, protein is held in the KDOQI range of 0.6 to 0.8\,g/kg as a hard two-sided bound, and the diabetes standards' target of 0.8\,g/kg enters as a soft goal.
+Total calcium in CKD is held between 800 and 1000\,mg/day, the KDOQI range for stages 3 and 4, which dialysis again lifts.
+For a woman over 50 or a man over 70 with osteoporosis, this ceiling lies below the osteoporosis floor of 1200\,mg/day, so the two sources disagree and no plan can satisfy both; the benchmark keeps such profiles in a separate tier.
+Warfarin carries advice only, to keep vitamin~K intake consistent, because no source gives a numeric range; heart failure and gout carry advice only for the same reason.
+Coeliac disease forbids the class of gluten-containing cereals (wheat, barley and rye products), which exercises the class and composition closure, and osteoporosis sets a calcium floor equal to the recommended intake of the instance's group, which exercises the reference-relative basis of \cref{eq:daily-bound}.
+
+\begin{table*}[tbp]
+\centering
+\caption{Rule base of the case-study KG: rules, applicability
+conditions, mapping rule and source.}
+\label{tab:rulebase}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}l l >{\raggedright\arraybackslash}p{0.29\textwidth} l >{\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\toprule
+ID & Owner & Rule (basis) & Map & Applicability & Source (statement) \\
+\midrule
+R01 & diabetes & sodium $\le$ 2300\,mg (day) & M5 & -- & ADA 2026, Rec.~5.20 \\
+R02 & diabetes & fibre $\ge$ 14\,g (per 1000\,kcal) & M7 & -- & ADA 2026, Rec.~5.24 \\
+R03 & diabetes & protein target 0.8\,g (per kg) & M9 & only if CKD; except if dialysis & ADA, section 11 (Rec.~11.8 in 2025) \\
+R04 & hypertension & sodium $\le$ 2300\,mg (day); 1500\,mg as advice & M5 & -- & AHA/ACC 2025, Rec.~5.2.2 \\
+R05 & hypertension & potassium $\ge$ 3500\,mg (day) & M5 & except if CKD & AHA/ACC 2025, Rec.~5.2.2 \\
+R06 & CKD & 0.55 $\le$ protein $\le$ 0.60\,g (per kg) & M8 & except if diabetes or dialysis & KDOQI 2020, 3.0.1 \\
+R07 & CKD & 0.6 $\le$ protein $\le$ 0.8\,g (per kg) & M8 & only if diabetes; except if dialysis & KDOQI 2020, 3.0.2 \\
+R08 & CKD & sodium $\le$ 2300\,mg (day) & M5 & -- & KDOQI 2020, 6.5.1 \\
+R22 & CKD & 800 $\le$ calcium $\le$ 1000\,mg (day) & M8 & except if dialysis & KDOQI 2020, 6.2.1 \\
+R23 & dialysis & 1.0 $\le$ protein $\le$ 1.2\,g (per kg) & M8 & -- & KDOQI 2020, protein on dialysis \\
+R09 & dyslipidaemia & saturated fat $\le$ 6\% of energy & M6 & -- & AHA/ACC 2013 lifestyle guideline \\
+R14 & osteoporosis & calcium $\ge$ 1.0 $\times$ recommended intake & M5 & -- & BHOF 2022 \\
+X01 & coeliac disease & forbid gluten-containing cereals & M3 & -- & ACG 2023 \\
+R21 & phenelzine & avoid aged cheese (high severity) & M4 & -- & product label \\
+R10--R18, R20 & several & saturated fat, sugars, potassium, phosphorus, vitamin~D, sodium (heart failure), purines (gout), oats (coeliac), vitamin~K (warfarin) & -- & advice only & ADA 2026; KDOQI 2020; BHOF 2022; heart failure 2022; gout 2020; ACG 2023; NIH fact sheet \\
+D1--D3 & diet patterns & vegan: animal foods; vegetarian: meat, fish; Jain: meat, fish, egg, root vegetables & M3 & -- & position paper 2025; Jain monograph \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Gold reference}
+\label{sec:c-gold}
+
+\pid{5.2.1}Scoring a planner against the rules it was compiled from would be circular, so the evaluation uses a gold reference built from the cited sources in a different format and applied by separate code.
+Gold exclusions come from FoodOn~\citep{Dooley2018FoodOn}: each of the 58 single-ingredient foods is mapped to one FoodOn class, the superclasses of every mapped class are read from the 2018-11-01 release, and a food is excluded for an allergy, a diet pattern, a drug or a condition if the food or one of its ingredients falls under a FoodOn class named by the corresponding rule.
+Coeliac disease, for example, uses the FoodOn classes of wheat-based, barley and rye food products, so it does not depend on the KG's own class of gluten-containing cereals.
+
+\pid{5.2.2}Gold quantitative rules are written as one row per source statement, with the source, version, statement, a short quote, the procedure step and a verification status.
+A fixed procedure combines them for each instance: (1)~general values from the DRI; (2)~disease-specific rows for each condition of the instance; (3)~combination-specific rows, whose scope is a set of conditions, replace the rows named in an override column, as the KDOQI range for CKD with diabetes replaces the range for CKD alone and the potassium exception for CKD removes the hypertension floor; (4)~otherwise the strictest bound per property, sense and basis applies.
+Rows without a number are recorded as advice and never checked; disagreements between sources of equal rank are recorded and flagged.
+Two combination rows concern dialysis and calcium.
+Dialysis with CKD overrides the CKD protein ranges, the diabetes target and the CKD calcium range, and replaces them with the dialysis protein range.
+CKD with osteoporosis has no combined calcium value: the two disease rows have equal rank, so the procedure records the disagreement, labels the profiles in which the floor exceeds the ceiling as infeasible, and accepts the relaxation of either statement.
+The KDIGO 2024 guideline recommends 0.8\,g/kg of protein for CKD~\citep{KDIGO2024CKD}, against 0.55 to 0.60\,g/kg in KDOQI, and a 2026 KDIGO guideline for diabetes and CKD, seen only in conference material, suggests 0.8\,g/kg of protein and less than 2\,g of sodium per day; these rows are kept as alternatives and not enforced.
+Gold rows for osteoporosis state calcium floors by sex and age as written in the source, whereas the KG reaches the same values through the reference-relative basis.
+The gold reference has \rGoldRows{} rows.
+Of these, \rGoldVerified{} have been checked against the full source text, and \rGoldValues{} more have confirmed values (value, unit, basis and population) whose statement numbers or exact quotes are still being checked; \cref{app:gold} lists every row with its status.
+
+\pid{5.2.3}The reference is not independent of the KG in the sense of a second annotator: both were written for this study, and the combining procedure resembles the KG's applicability semantics.
+The comparison therefore tests whether compilation is faithful to a cited reference, not whether the reference is clinically right.
+An independent checker applies the gold reference to every plan with its own code, sharing nothing with the KG queries or the compiler, and a second script recomputes the headline verdicts from the food table and hand-coded limits without importing any module of the system.
+
+\subsection{Benchmark}
+\label{sec:c-bench}
+
+\pid{5.3.1}Synthetic profiles fall into six tiers.
+T1 has nutrient targets only; T2 adds one allergy, diet pattern, drug or condition; T3 has two to four interacting attributes, including combinations whose exceptions change the applicable bounds, such as hypertension with CKD, diabetes with CKD and CKD with dialysis; T4 adds a request of the instance that contradicts a gold rule, for example a protein floor above the CKD range; T4-G contains profiles in which two source statements disagree without any request of the instance, here the CKD calcium ceiling and the osteoporosis floor; T4-S is feasible at the level of bounds, but no plan exists over the food pool.
+In T2 and T3, profiles prefer foods that the profile's own rules forbid, many of them reachable only through a subclass or an ingredient, so that a planner without the semantics has a reason to choose them.
+Eight T4 profiles per seed are written by hand, and ten are derived from T2 and T3 profiles by injecting one (six profiles) or two (four profiles) contradicting requests.
+Four T4-G profiles per seed are written by hand, and random T3 combinations that hit the same disagreement are moved to T4-G.
+T4-S profiles come from a random search over attribute combinations and demanding requests that keeps only rule-feasible profiles whose strict model has no solution.
+Reference correction sets for every T4, T4-G and T4-S profile come from exhaustive enumeration over subsets of up to three statement groups, an algorithm that shares only the model rows with the repair.
+Infeasibility labels for T1 to T4-G are computed from the gold reference without any solver call.
+Each of three seeds gives 150 profiles: 10 in T1, 56 in T2, 51 in T3, 18 in T4, 5 in T4-G and 10 in T4-S, so the benchmark holds 450 profiles, 351 of them rule-feasible.
+
+\subsection{Systems, metrics and statistics}
+\label{sec:c-systems}
+
+\pid{5.4.1}Six systems form a nested ladder in which adjacent rungs differ in one factor and all share the food pool, model, objective, solver and limits (\cref{tab:systems}).
+The nutrient table knows recommended intakes, upper levels, the energy band and direct allergen tags.
+The flat rule table adds every condition, diet and drug rule, but without closure and without applicability conditions, so all rules of a present owner are active.
+The two middle rungs restore either the conditions (\texttt{kg\_no\_closure}) or the closure (\texttt{kg\_no\_conditions}), and \texttt{kg\_full} has both.
+\texttt{strict} is \texttt{kg\_full} without the repair.
+The solver study runs \texttt{kg\_full} on seed~1 with each back end.
+
+\begin{table*}[tbp]
+\centering
+\caption{Systems of the ablation ladder.}
+\label{tab:systems}
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.5\textwidth}ccc@{}}
+\toprule
+System & Knowledge & Closure & Conditions & Repair \\
+\midrule
+\texttt{nutrient\_table} & recommended intakes, upper levels, energy band, direct allergen tags & -- & -- & yes \\
+\texttt{flat\_table} & all rules as an unconditional table; direct tags only & -- & -- & yes \\
+\texttt{kg\_no\_closure} & flat table plus \emph{only if} / \emph{except if} & -- & yes & yes \\
+\texttt{kg\_no\_conditions} & flat table plus class and composition closure & yes & -- & yes \\
+\texttt{kg\_full} & all mapping rules M1--M12 & yes & yes & yes \\
+\texttt{strict} & \texttt{kg\_full} without repair & yes & yes & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\pid{5.4.2}The \emph{violation rate} is the share of rule-feasible profiles whose plan breaks at least one gold rule for an allergy, diet pattern, drug or condition; violations are also counted by family.
+\emph{Rule-set precision, recall and F1} compare the set of constraints a system compiled with the gold set for the same profile.
+\emph{Detection} is the share of profiles whose infeasibility flag matches the label.
+For conflict profiles, a returned correction set is \emph{minimum} if its size equals the enumerated minimum, \emph{exact} if it equals one of the enumerated minimum sets, and \emph{preferred} if it is a minimum set that relaxes as many requests of the instance and as few source statements as possible; \emph{injected recall} is the share of T4 profiles whose set contains every injected request.
+Adequacy is the mean normalised shortfall against the recommended intakes, $\bar{d}_P = |\mathcal{G}|^{-1} \sum_n \max(0, \mathrm{RDA}_n - I_n) / \mathrm{RDA}_n$.
+Plan cost, distinct foods, solve and compile time, the optimality gap and the profiles left without a plan complete the set.
+
+\pid{5.4.3}All comparisons are paired by profile: the exact McNemar test~\citep{McNemar1947} for violation indicators and the Wilcoxon signed-rank test for continuous outcomes, with Holm correction~\citep{Holm1979} across the systems compared with \texttt{kg\_full}.
+Confidence intervals at the 95\% level come from a profile-level bootstrap with 10{,}000 resamples~\citep{Efron1994}.
+Solver outputs are deterministic for a given profile, so tests are applied across profiles, never across repeated solves.
+
+\pid{5.4.4}The method is implemented in Python with Neo4j Cypher templates and an in-memory backend; the experiments used the in-memory backend, Python 3.13, PuLP 2.9.0, HiGHS 1.16.1, CBC 2.10.3 and OR-Tools 9.15, one thread per solve, on a cloud virtual machine with two Intel Xeon cores at 2.1\,GHz and 8\,GB of memory, running two profiles in parallel.
