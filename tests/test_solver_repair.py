@@ -137,3 +137,30 @@ def test_jaya_plans_are_checked_not_trusted(kg):
     s = _spec(kg, "p01_healthy_f")
     p = plan(kg, compile_spec(kg, s), opts=SolveOptions(solver="jaya", time_limit=5))
     assert p.status in ("optimal", "no_plan") and not p.proven_optimal
+
+def test_repair_without_a_stage3_plan_is_not_proven(kg, monkeypatch):
+    """A repair whose last stage ends without a solution is not 'all stages proven'."""
+    import kgdiet.model as M
+    calls = []
+
+    def fake(core, objective, o, time_limit=None, gap=None):
+        calls.append(1)
+        return M.Result("no_plan") if len(calls) == 3 else real(core, objective, o, time_limit, gap)
+    real = M._stage
+    monkeypatch.setattr(M, "_stage", fake)
+    s = _spec(kg, "p11_ckd3_high_protein_conflict")
+    p = M.repair(kg, compile_spec(kg, s), SolveOptions(solver="highs", time_limit=30))
+    assert p.status == "infeasible_relaxed"
+    assert p.stage_proven == {"s1": True, "s2": True, "s3": False}
+    assert not p.proven_optimal
+
+
+def test_correction_set_names_what_the_plan_relaxes(kg):
+    """The reported set is the relaxed set, also when a later stage switches between sets of equal size."""
+    from kgdiet.model import relaxed_groups
+    s = UserSpec.from_file(ROOT / "profiles" / "v6" / "v6_091_T4-G.json").resolve(kg)
+    cm = compile_spec(kg, s)
+    p = plan(kg, cm, opts=FAST)
+    assert p.status == "infeasible_relaxed"
+    assert p.correction_set == sorted({r["group"] for r in p.relaxations})
+    assert p.correction_set == relaxed_groups(kg, cm, p.servings)

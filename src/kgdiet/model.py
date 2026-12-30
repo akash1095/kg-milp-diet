@@ -586,7 +586,8 @@ def repair(kg: BaseKG, cm: CompiledModel, opts: SolveOptions | None = None) -> P
         "s2": r2.proven,
         "s3": r3.status == "optimal" and r3.proven,
     }
-    plan_.correction_set = sorted(g for g, v in z.items() if v.value(r1.values) > 0.5)
+    # plan_.correction_set = sorted(g for g, v in z.items() if v.value(r1.values) > 0.5)
+    # name the statements that the returned plan relaxes; a later stage may switch to another set of equal size
     for r in rows:
         amount = r["e"].value(final.values)
         if amount > 1e-6:
@@ -600,8 +601,34 @@ def repair(kg: BaseKG, cm: CompiledModel, opts: SolveOptions | None = None) -> P
                     "provenance": [r["prov"].as_dict()],
                 }
             )
+    plan_.correction_set = sorted({r["group"] for r in plan_.relaxations}) or sorted(
+        g for g, v in z.items() if v.value(final.values) > 0.5
+    )
     core.extract(kg, plan_, final.values)
     return plan_
+
+
+def relaxed_groups(
+    kg: BaseKG, cm: CompiledModel, servings: dict[str, int]
+) -> list[str]:
+    """Statement groups whose rows a saved repaired plan breaks (its correction set), without a solver."""
+    core = Core(kg, cm, "relaxed")
+    slot = {}
+    for (
+        f,
+        _,
+    ), name in (
+        core.x.items()
+    ):  # rows use daily totals only, so one slot per food is enough
+        slot.setdefault(f, name)
+    values = {name: 0.0 for name in core.x.values()}
+    values.update({slot[f]: float(n) for f, n in servings.items()})
+    out = set()
+    for r in relaxable_rows(core, cm):
+        excess = r["expr"].value(values) - r["rhs"]
+        if (excess if r["sense"] == "max" else -excess) > 1e-3:
+            out.add(r["group"])
+    return sorted(out)
 
 
 def rule_groups(kg: BaseKG, cm: CompiledModel) -> list[str]:
